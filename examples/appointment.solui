@@ -1,0 +1,42 @@
+app appointment version=1 title="Appointment desk" theme=auto {
+  state confirmation value="";
+
+  action book {
+    set confirmation from=email;
+    go receipt;
+  }
+
+  nav menu label="Appointment pages" {
+    link bookingLink label="Book an appointment" to=booking;
+    link receiptLink label="Confirmation" to=receipt;
+  }
+
+  component help {
+    card helpCard variant=outlined {
+      heading helpTitle label="What happens next?" level=2;
+      text helpBody label="Your email is displayed on the confirmation page. This demo does not send email.";
+    }
+  }
+
+  page booking title="Book an appointment" {
+    heading bookingTitle label="Book an appointment";
+    text intro label="Choose a date and enter your email to confirm your appointment.";
+    row bookingColumns {
+      card bookingCard {
+        form bookingForm action=book {
+          input date label="Appointment date" type=date required=true;
+          input email label="Email address" type=email required=true;
+          button confirm label="Confirm appointment" submit=true;
+        }
+      }
+      use bookingHelp component=help;
+    }
+  }
+
+  page receipt title="Confirmation" {
+    heading receiptTitle label="Appointment confirmation";
+    text confirmationLabel label="Email address";
+    text confirmationResult bind=confirmation live=true;
+    link back label="Back to booking" to=booking;
+  }
+}

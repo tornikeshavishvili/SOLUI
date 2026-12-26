@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.solui/
+playwright-report/
+test-results/

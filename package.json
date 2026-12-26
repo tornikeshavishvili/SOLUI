@@ -1,0 +1,20 @@
+{
+  "name": "solui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "compile": "tsc",
+    "build": "npm run compile && node dist/cli.js build examples/appointment.solui .solui/appointment",
+    "test": "npm run compile && node --test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@types/node": "26.6.12",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2"
+  }
+}

@@ -30,6 +30,8 @@ The owner had previously considered an AI-oriented UI development language in th
 | D-012 | Position SOLUI as a proposed systemic integration and improvement of the strongest capabilities of existing technologies, not as an unprecedented compact language. | Agreed direction; improvement remains to be proven |
 | D-013 | Use Codex as the workspace for subsequent project work, beginning with context review and architecture discussion. | Agreed next step |
 | D-014 | Preserve project requirements and research as English Markdown files for Codex. | Requested handoff |
+| D-015 | Compile SOLUI source to HTML, CSS and JavaScript for execution in the browser (D-001, RUN-06, RUN-10). | Agreed 2026-12-27 |
+| D-016 | Implement and evaluate a first vertical slice under delegated authority. Use TypeScript on Node.js for tooling, native browser APIs for generated apps, and browser automation for verification. | Authorized 2026-12-27 |
 
 The detailed 99-ID specification includes both explicit owner decisions and requirements proposed by the assistant and consolidated in the discussion. It is the working baseline; the owner can revise it. Requirements should not be silently removed or treated as already implemented.
 
@@ -59,7 +61,7 @@ Completed during the conversation:
 
 Not yet completed:
 
-- Any code or prototype for SOLUI.
+- Any code or prototype for SOLUI as of the original handoff.
 - A technology stack, final architecture, grammar, runtime model, layout algorithm or internal representation.
 - A frozen MVP, component inventory or scoped delivery schedule.
 - Independent source-code review and practical version-pinned competitor tests.
@@ -75,7 +77,7 @@ The questions below are discussion prompts, not decisions:
 3. How will actual rendered state, constraints and user intent be made inspectable and traceable, including when components have custom behavior?
 4. Which visual and functional rules are deterministic and objectively checkable? How should intentional exceptions, subjective judgments and ambiguous intent be handled?
 5. Which portion of design knowledge should be supplied by default, and how can users and AI override it without compromising predictability?
-6. What execution model best satisfies the requirement for a language and its own execution environment while remaining web-compatible and interoperable?
+6. Given the HTML, CSS and JavaScript compilation targets (D-015), which responsibilities belong to the compiler, which require shared browser runtime code, and which belong to development tools for inspection and verification?
 7. Which existing libraries, tools or standards can be reused, and what capability truly requires a new language or runtime? Do not reinvent a solved problem without a measured reason.
 8. How should state, events, dynamic data, navigation, integration and safe execution be represented?
 9. How will local modifications preserve intent and prevent regressions? What constitutes a verified correction?
