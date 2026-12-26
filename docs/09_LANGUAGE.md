@@ -81,4 +81,6 @@ Material colors follow the accent seed. Theme can be light, dark or auto. Style 
 
 A requirement property associates a rendered element with an externally defined requirement. Mark a declaration private to omit its content from inspection text. Repair uses source IDs and expected values. A null expected value inserts a property. A null replacement removes a property. Every edited candidate must compile, and guarded repair also requires the supplied browser checks to pass.
 
+For a failed assertion on bound text, the verifier lists the action steps that write the value. Use their addresses in the source and repair commands. For example, action/book/0 refers to the first step in the book action. Guard the present property value before editing a step.
+
 Version 1 remains the source format for all current examples. Unsupported version numbers produce a compile error. Incompatible language changes require a new version and migration instructions.

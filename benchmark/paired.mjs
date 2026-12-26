@@ -1,0 +1,390 @@
+import { execFileSync, spawn } from "node:child_process";
+import { createHash } from "node:crypto";
+import { createReadStream } from "node:fs";
+import { createServer as createHttpServer } from "node:http";
+import { createServer } from "node:net";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import { chromium } from "playwright";
+import { AxeBuilder } from "@axe-core/playwright";
+import { prepareBuild, publish } from "../dist/build.js";
+import { summarizeRuns } from "../dist/metrics.js";
+import { references } from "./references.mjs";
+
+const [binary, modelPath, model, repeatInput = "3"] = process.argv.slice(2);
+const repeats = Number(repeatInput);
+if (!binary || !modelPath || !model || !Number.isInteger(repeats) || repeats < 1 || repeats > 20) {
+  throw new Error("Usage: node benchmark/paired.mjs <llama-server> <GGUF path> <model label> [repeats]");
+}
+
+const views = [{ width: 360, height: 780 }, { width: 1200, height: 800 }];
+const device = process.env.SOLUI_BENCH_DEVICE ?? "Vulkan1";
+const repairTask = process.env.SOLUI_BENCH_TASK === "repair";
+const task = repairTask ? "seeded-mobile-clipping-repair" : "preferences-generation-and-revision";
+const original = "Save your preferred name. You can change it again any time.";
+const revision = "Set the name you want us to use. Saving a new name replaces the previous preference.";
+const prompt = [
+  "Build a working accessible Preferences screen. Add a level-one heading Preferences, description " + JSON.stringify(original) +
+    ", required Name field, Save button, and an initially blank live status with role=status.",
+  "Submitting by keyboard must display the exact entered name as plain text in the status, with no navigation. Empty names must be rejected by the browser.",
+  "Put the heading, description, form, and status inside one main landmark.",
+  "Support 360px portrait and 1200px desktop without horizontal overflow or clipping. Prefer native HTML components.",
+].join("\n");
+const soluiSyntax = [
+  'Reply with one JSON object whose only property, "source", is a string containing literal SOLUI code. The value is a DSL program, including braces and semicolons.',
+  'SOLUI declarations use kind ID then properties name=value. Quoted positional text is a title for app/page and a label elsewhere.',
+  'Leaves end in ; and containers use braces. Common declarations are app, page, state, action, set, heading, text, card, form, input and button.',
+  'The root needs version=1. Reference an action on a form with action=saveAction. Use submit=true on the button and required=true on the input.',
+  'Declare state with value="". A set declaration inside an action takes a state ID and from=name to copy the named control.',
+  'Text can bind=stateId and live=true. Every ID is unique. Plain labels must be quoted. The compiler adds responsive styling automatically.',
+  "Example in a different domain: " + JSON.stringify({
+    source: 'app demo "Feedback" version=1 { state message value=""; action send { set message from=comment; } page feedback "Feedback" { heading headingId "Leave feedback"; form feedbackForm action=send { input comment "Comment" required=true; button sendButton "Send" submit=true; } text receipt bind=message live=true; } }',
+  }),
+].join("\n");
+const webSyntax = [
+  'Reply with one JSON object with string fields html, css, js. Include a whole HTML document with linked ./app.css and ./app.js.',
+  'Place styles and scripts in their separate fields. Use semantic HTML, normal CSS and native browser APIs. Use system fonts and a small coherent layout.',
+].join("\n");
+const reactSyntax = [
+  'Reply with one JSON object {"jsx":"..."} containing your JSX entry module.',
+  'Use React, react-dom/client, and @mui/material. Use createRoot(document.getElementById("root")).render(...).',
+  'MUI supplies styling and responsive defaults. Use MUI controls and native form submission behavior. The harness provides the HTML shell.',
+  'Use semantic HTML and keep all processing local to the browser. The JSX can import only the named packages.',
+].join("\n");
+const stacks = {
+  solui: soluiSyntax,
+  "html-css-js": webSyntax,
+  "react-mui": reactSyntax,
+};
+
+function seededArtifact(stack, reference) {
+  const artifact = { ...reference };
+  if (stack === "solui") {
+    const field = "source";
+    const clean = "text description " + JSON.stringify(original) + ";";
+    const broken = clean.replace(/;$/, " maxWidth=80 clip=true;");
+    artifact[field] = artifact[field].replace(clean, broken);
+    return { artifact, field, excerpt: broken };
+  }
+  const rules = "max-width:80px;white-space:nowrap;overflow:hidden";
+  if (stack === "html-css-js") {
+    const field = "css";
+    const excerpt = "main > p:first-of-type{" + rules + "}";
+    artifact[field] += "\n" + excerpt;
+    return { artifact, field, excerpt };
+  }
+  const field = "jsx";
+  const clean = "<p>" + original + "</p>";
+  const excerpt = "<Box component=\"p\" sx={{maxWidth:80,whiteSpace:\"nowrap\",overflow:\"hidden\"}}>" + original + "</Box>";
+  artifact[field] = artifact[field].replace(clean, excerpt);
+  return { artifact, field, excerpt };
+}
+
+async function previewArtifact(dir) {
+  const routes = new Map([
+    ["/", ["index.html", "text/html"]],
+    ["/app.css", ["app.css", "text/css"]],
+    ["/app.js", ["app.js", "text/javascript"]],
+    ["/roboto.woff2", ["roboto.woff2", "font/woff2"]],
+  ]);
+  const server = createHttpServer(async (request, response) => {
+    try {
+      const asset = routes.get(request.url);
+      if (!asset || request.method !== "GET") {
+        response.writeHead(404).end();
+        return;
+      }
+      const [name, type] = asset;
+      const bytes = await readFile(join(dir, name));
+      response.writeHead(200, {
+        "Content-Type": type,
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'",
+      }).end(bytes);
+    } catch {
+      response.writeHead(404).end();
+    }
+  });
+  await new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  return { server, url: "http://127.0.0.1:" + server.address().port + "/" };
+}
+
+const runner = createServer();
+await new Promise(resolve => runner.listen(0, "127.0.0.1", resolve));
+const port = runner.address().port;
+await new Promise((resolve, reject) => runner.close(error => error ? reject(error) : resolve()));
+const origin = "http://127.0.0.1:" + port;
+const server = spawn(binary, ["-m", modelPath, "--host", "127.0.0.1", "--port", String(port), "--no-webui",
+  "--device", device, "-ngl", "99", "-c", "8192", "-np", "1", "--reasoning", "off"], { windowsHide: true });
+let tail = "";
+let startupError;
+server.on("error", error => { startupError = error; });
+server.stdout.resume();
+server.stderr.on("data", chunk => { tail = (tail + chunk).slice(-3000); });
+
+async function ready() {
+  for (let attempt = 0; attempt < 150; attempt++) {
+    if (startupError) throw startupError;
+    if (server.exitCode !== null) throw new Error(tail);
+    const response = await fetch(origin + "/health", { signal: AbortSignal.timeout(1000) }).catch(() => undefined);
+    if (response?.ok) return;
+    await delay(1000);
+  }
+  throw new Error("The inference server did not become ready.");
+}
+
+async function ask(messages, calls, seed) {
+  const response = await fetch(origin + "/v1/chat/completions", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      messages, max_tokens: 2000, temperature: 0.15, seed, cache_prompt: false, response_format: { type: "json_object" },
+    }),
+    signal: AbortSignal.timeout(180000),
+  });
+  if (!response.ok) throw new Error("Inference failed with status " + response.status);
+  const body = await response.json();
+  if (!Number.isInteger(body.usage?.prompt_tokens) || !Number.isInteger(body.usage?.completion_tokens)) {
+    throw new Error("The local inference server did not provide token counts.");
+  }
+  calls.push({
+    input: body.usage.prompt_tokens, output: body.usage.completion_tokens,
+    cachedInput: body.usage.prompt_tokens_details?.cached_tokens ?? 0,
+  });
+  return body.choices[0].message.content;
+}
+
+async function build(dir, stack, artifact) {
+  if (stack === "solui") {
+    if (typeof artifact.source !== "string") throw new Error("Expected a SOLUI source string.");
+    await publish(dir, await prepareBuild(artifact.source, {}));
+    return;
+  }
+  if (stack === "react-mui") {
+    if (typeof artifact.jsx !== "string") throw new Error("Expected a JSX entry module.");
+    const { build: bundle } = await import("esbuild");
+    const result = await bundle({
+      stdin: { contents: artifact.jsx, loader: "jsx", sourcefile: "benchmark-entry.jsx", resolveDir: import.meta.dirname },
+      bundle: true, platform: "browser", format: "iife", define: { "process.env.NODE_ENV": '"production"' },
+      jsx: "automatic", write: false, logLevel: "silent",
+      plugins: [{
+        name: "benchmark-imports",
+        setup(plugin) {
+          plugin.onResolve({ filter: /.*/ }, args => {
+            if (!/(?:^|[\\/])benchmark-entry\.jsx$/.test(args.importer)) return;
+            if (/^(react(\/jsx-runtime)?|react-dom\/client|@mui\/material(\/[a-zA-Z]+)?)$/.test(args.path)) return;
+            return { errors: [{ text: "The benchmark entry cannot import " + args.path }] };
+          });
+        },
+      }],
+    });
+    await writeFile(join(dir, "app.js"), result.outputFiles[0].contents);
+    await writeFile(join(dir, "index.html"), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preferences</title><body><div id="root"></div><script src="./app.js" defer></script></body></html>');
+    return;
+  }
+  for (const [name, field] of [["index.html", "html"], ["app.css", "css"], ["app.js", "js"]]) {
+    if (typeof artifact[field] !== "string") throw new Error("Expected " + field + " to contain text.");
+    await writeFile(join(dir, name), artifact[field]);
+  }
+}
+
+async function assess(browser, dir, expected) {
+  const preview = await previewArtifact(dir);
+  try {
+    const failures = new Set();
+    for (const viewport of views) {
+      const context = await browser.newContext({ viewport, serviceWorkers: "block", reducedMotion: "reduce" });
+      try {
+        await context.route("**/*", route => {
+          const request = new URL(route.request().url());
+          return request.origin === new URL(preview.url).origin ? route.continue() : route.abort();
+        });
+        const page = await context.newPage();
+        page.setDefaultTimeout(1500);
+        page.on("pageerror", () => failures.add("Browser JavaScript produced an uncaught error."));
+        await page.goto(preview.url, { timeout: 2500 });
+        const main = page.getByRole("main");
+        const title = main.getByRole("heading", { name: "Preferences", level: 1, exact: true });
+        const description = main.getByText(expected, { exact: true });
+        const nameField = main.getByRole("textbox", { name: "Name", exact: true });
+        const save = main.getByRole("button", { name: "Save", exact: true });
+        const result = main.getByRole("status");
+        const check = async (node, condition, message) => {
+          try {
+            if (await node.count() !== 1 || !await condition(node)) failures.add(message);
+          } catch {
+            failures.add(message);
+          }
+        };
+        if (await main.count() !== 1) return ["Expected one visible main landmark for the Preferences screen."];
+        await check(main, node => node.isVisible(), "The main landmark is hidden.");
+        await check(title, node => node.isVisible(), "Expected one visible level-one Preferences heading.");
+        await check(description, node => node.isVisible(), "The description does not show the required text.");
+        await check(nameField, node => node.evaluate(el => el.required), "The Name field must be an accessible and required text box.");
+        await check(save, node => node.isVisible(), "Expected one visible Save button.");
+        await check(result, node => node.evaluate(el => el.textContent.trim() === ""), "Expected one initially empty status region.");
+        const pageOverflow = await page.evaluate(() => {
+          const root = document.documentElement;
+          return root.scrollWidth > root.clientWidth + 1;
+        });
+        const descriptionClips = await description.count() === 1 && await description.evaluate(element => {
+          const style = getComputedStyle(element);
+          return ["hidden", "clip"].includes(style.overflowX) && element.scrollWidth > element.clientWidth + 1;
+        });
+        if (pageOverflow || descriptionClips) failures.add("Rendered content clips or overflows at " + viewport.width + "px.");
+        const audit = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+        for (const finding of audit.violations) failures.add("Accessibility " + finding.id + ": " + finding.help);
+        try {
+          await save.click();
+          if ((await result.textContent()).trim()) failures.add("Blank form submission changed the result.");
+          for (const name of ["Avery", "Jo <b>Rivera</b>"]) {
+            await nameField.fill(name);
+            await nameField.press("Enter");
+            if ((await result.textContent()).trim() !== name || await result.locator("b").count()) {
+              failures.add("Keyboard save must show the exact latest name as plain text.");
+            }
+          }
+          if (page.url() !== preview.url) failures.add("Saving changed the location.");
+        } catch {
+          failures.add("Name or Save was unusable during the keyboard test.");
+        }
+      } finally {
+        await context.close();
+      }
+    }
+    return [...failures];
+  } finally {
+    await new Promise(resolve => preview.server.close(resolve));
+  }
+}
+
+function artifactFrom(answer) {
+  if (typeof answer !== "string") throw new Error("The model returned no text.");
+  return JSON.parse(answer.trim().replace(/^\x60{3}(?:json)?\s*|\s*\x60{3}$/g, ""));
+}
+
+await mkdir(".solui", { recursive: true });
+const work = await mkdtemp(join(".solui", "paired-"));
+try {
+  await ready();
+  const browser = await chromium.launch();
+  try {
+    const weights = createHash("sha256");
+    for await (const chunk of createReadStream(modelPath)) weights.update(chunk);
+    const compiler = createHash("sha256");
+    for (const file of ["language", "compiler", "runtime", "collections", "extensions", "theme"]) {
+      compiler.update(await readFile(new URL("../dist/" + file + ".js", import.meta.url)));
+    }
+    compiler.update(await readFile(new URL("../styles/material.css", import.meta.url)));
+    const metadata = {
+      protocol: "paired-v4", model, device, modelSha256: weights.digest("hex"),
+      compilerSha256: compiler.digest("hex"), browser: browser.version(), node: process.version,
+      inference: execFileSync(binary, ["--version"], { encoding: "utf8", windowsHide: true }).trim(),
+      repeats, task, stackVersions: JSON.parse(await readFile(new URL("./package.json", import.meta.url), "utf8")).dependencies,
+      views, maxCalls: 5, temperature: 0.15, maxOutputTokens: 2000,
+    };
+    await writeFile(join(work, "metadata.json"), JSON.stringify(metadata, null, 2) + "\n");
+    const originals = references(original);
+    for (const [stack, reference] of Object.entries(originals)) {
+      const directory = await mkdtemp(join(work, "reference-" + stack + "-"));
+      await build(directory, stack, reference);
+      const defects = await assess(browser, directory, original);
+      if (defects.length) throw new Error("Benchmark reference failed for " + stack + ": " + JSON.stringify(defects));
+    }
+    const runs = [];
+    for (let run = 1; run <= repeats; run++) {
+      const candidates = Object.keys(stacks);
+      const pivot = (run - 1) % candidates.length;
+      const order = [...candidates.slice(pivot), ...candidates.slice(0, pivot)];
+      for (const stack of order) {
+        const dir = await mkdtemp(join(work, stack + "-"));
+        const seeded = repairTask ? seededArtifact(stack, originals[stack]) : undefined;
+        let working = seeded?.artifact;
+        let excerpt = seeded?.excerpt;
+        const started = performance.now();
+        const messages = seeded ? [
+          { role: "system", content: 'Repair the supplied source excerpt. Reply with one JSON object with two string fields, find and replace. The find string must occur exactly once in the current excerpt. Put only the changed substring in these fields. Keep the description and all working behavior.' },
+          { role: "user", content: "A Preferences screen clips its description. The source excerpt is " + seeded.excerpt },
+        ] : [
+          { role: "system", content: stacks[stack] },
+          { role: "user", content: prompt },
+        ];
+        const calls = [];
+        const rounds = [];
+        let expected = original;
+        let defects = [];
+        if (seeded) {
+          await build(dir, stack, working);
+          defects = await assess(browser, dir, expected);
+          if (!defects.length || defects.some(defect => !defect.startsWith("Rendered content clips"))) {
+            throw new Error("Seed for " + stack + " did not isolate clipping: " + JSON.stringify(defects));
+          }
+          messages[1].content += "\nThe browser reports " + JSON.stringify(defects);
+        }
+        let repairs = 0;
+        let regressions = new Set();
+        for (let attempt = 0; attempt < 5; attempt++) {
+          const answer = await ask(messages, calls, run);
+          try {
+            let candidate = artifactFrom(answer);
+            if (seeded) {
+              if (typeof candidate.find !== "string" || !candidate.find || typeof candidate.replace !== "string" ||
+                excerpt.split(candidate.find).length !== 2 || working[seeded.field].split(candidate.find).length !== 2) {
+                throw new Error("Patch must match one exact substring in the current excerpt.");
+              }
+              excerpt = excerpt.replace(candidate.find, () => candidate.replace);
+              working = { ...working, [seeded.field]: working[seeded.field].replace(candidate.find, () => candidate.replace) };
+              candidate = working;
+            }
+            await build(dir, stack, candidate);
+            defects = await assess(browser, dir, expected);
+          } catch (error) {
+            const location = error.location ? " at " + error.location.line + ":" + error.location.column : "";
+            defects = [error.message.split("\n")[0].slice(0, 300) + location];
+          }
+          await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
+          rounds.push({ revision: expected === revision, defects, tokens: calls.at(-1) });
+          messages.push({ role: "assistant", content: answer ?? "" });
+          if (seeded) {
+            repairs++;
+            if (!defects.length) break;
+            messages.push({ role: "user", content: "The current excerpt is " + excerpt + ". Diagnostics: " +
+              JSON.stringify(defects) + ". Return a precise JSON patch." });
+            continue;
+          }
+          if (!defects.length && expected === revision) break;
+          if (!defects.length) {
+            expected = revision;
+            messages.push({ role: "user", content: "The browser checks passed. Change only the description to " +
+              JSON.stringify(expected) + ". Preserve every other requirement. Return the updated JSON artifact." });
+          } else {
+            if (expected === revision) {
+              for (const defect of defects) if (!defect.startsWith("The description ")) regressions.add(defect);
+            }
+            if (attempt < 4) repairs++;
+            messages.push({ role: "user", content: "Browser or build diagnostics: " + JSON.stringify(defects) +
+              ". Current required description: " + JSON.stringify(expected) + ". Repair the artifact and return JSON." });
+          }
+        }
+        const record = {
+          id: model + "/" + task + "/" + run + "/" + stack, task, stack, model,
+          tokenizer: model + " GGUF", protocol: "paired-v4", mode: "text",
+          verified: !defects.length && (repairTask || rounds.at(-1).revision), elapsedMs: Math.round(performance.now() - started),
+          defects: defects.length, repairIterations: repairs, regressions: regressions.size, calls, rounds,
+        };
+        runs.push(record);
+        await writeFile(join(work, "runs.json"), JSON.stringify(runs, null, 2) + "\n");
+        console.log(JSON.stringify(record));
+      }
+    }
+    console.log(JSON.stringify({ output: work, summary: summarizeRuns(runs) }, null, 2));
+  } finally {
+    await browser.close();
+  }
+} finally {
+  server.kill();
+}

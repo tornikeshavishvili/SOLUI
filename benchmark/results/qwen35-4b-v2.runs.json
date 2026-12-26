@@ -1,0 +1,578 @@
+[
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/1/solui",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5649,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 414,
+        "output": 100,
+        "cachedInput": 0
+      },
+      {
+        "input": 566,
+        "output": 100,
+        "cachedInput": 0
+      },
+      {
+        "input": 718,
+        "output": 101,
+        "cachedInput": 0
+      },
+      {
+        "input": 871,
+        "output": 102,
+        "cachedInput": 0
+      },
+      {
+        "input": 1025,
+        "output": 103,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID name at 1:295"
+        ],
+        "tokens": {
+          "input": 414,
+          "output": 100,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID name at 1:295"
+        ],
+        "tokens": {
+          "input": 566,
+          "output": 100,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID result at 1:370"
+        ],
+        "tokens": {
+          "input": 718,
+          "output": 101,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID result at 1:375"
+        ],
+        "tokens": {
+          "input": 871,
+          "output": 102,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unknown property role on text at 1:375"
+        ],
+        "tokens": {
+          "input": 1025,
+          "output": 103,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/1/html-css-js",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 52167,
+    "defects": 5,
+    "repairIterations": 4,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 223,
+        "output": 1020,
+        "cachedInput": 0
+      },
+      {
+        "input": 1305,
+        "output": 1020,
+        "cachedInput": 0
+      },
+      {
+        "input": 2387,
+        "output": 1297,
+        "cachedInput": 0
+      },
+      {
+        "input": 3782,
+        "output": 1360,
+        "cachedInput": 0
+      },
+      {
+        "input": 5240,
+        "output": 1368,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "name must be required and have an accessible name.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 223,
+          "output": 1020,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "name must be required and have an accessible name.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1305,
+          "output": 1020,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "name must be required and have an accessible name.",
+          "Rendered content clips or overflows at 360px.",
+          "Blank form submission changed the result.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rendered content clips or overflows at 1200px."
+        ],
+        "tokens": {
+          "input": 2387,
+          "output": 1297,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "name must be required and have an accessible name.",
+          "Rendered content clips or overflows at 360px.",
+          "Blank form submission changed the result.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rendered content clips or overflows at 1200px."
+        ],
+        "tokens": {
+          "input": 3782,
+          "output": 1360,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "name must be required and have an accessible name.",
+          "Rendered content clips or overflows at 360px.",
+          "Blank form submission changed the result.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rendered content clips or overflows at 1200px."
+        ],
+        "tokens": {
+          "input": 5240,
+          "output": 1368,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/2/html-css-js",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 63649,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 223,
+        "output": 1449,
+        "cachedInput": 0
+      },
+      {
+        "input": 1725,
+        "output": 1480,
+        "cachedInput": 0
+      },
+      {
+        "input": 3258,
+        "output": 1484,
+        "cachedInput": 0
+      },
+      {
+        "input": 4795,
+        "output": 1484,
+        "cachedInput": 0
+      },
+      {
+        "input": 6332,
+        "output": 1484,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 223,
+          "output": 1449,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 1725,
+          "output": 1480,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 3258,
+          "output": 1484,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 4795,
+          "output": 1484,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 6332,
+          "output": 1484,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/2/solui",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 25157,
+    "defects": 5,
+    "repairIterations": 4,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 414,
+        "output": 106,
+        "cachedInput": 0
+      },
+      {
+        "input": 598,
+        "output": 106,
+        "cachedInput": 0
+      },
+      {
+        "input": 782,
+        "output": 106,
+        "cachedInput": 0
+      },
+      {
+        "input": 966,
+        "output": 106,
+        "cachedInput": 0
+      },
+      {
+        "input": 1150,
+        "output": 106,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 414,
+          "output": 106,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 598,
+          "output": 106,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 782,
+          "output": 106,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 966,
+          "output": 106,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1150,
+          "output": 106,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/3/solui",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 11017,
+    "defects": 7,
+    "repairIterations": 4,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 414,
+        "output": 100,
+        "cachedInput": 0
+      },
+      {
+        "input": 566,
+        "output": 100,
+        "cachedInput": 0
+      },
+      {
+        "input": 718,
+        "output": 101,
+        "cachedInput": 0
+      },
+      {
+        "input": 871,
+        "output": 103,
+        "cachedInput": 0
+      },
+      {
+        "input": 1027,
+        "output": 101,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID name at 1:295"
+        ],
+        "tokens": {
+          "input": 414,
+          "output": 100,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID name at 1:295"
+        ],
+        "tokens": {
+          "input": 566,
+          "output": 100,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID result at 1:370"
+        ],
+        "tokens": {
+          "input": 718,
+          "output": 101,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unknown property role on text at 1:375"
+        ],
+        "tokens": {
+          "input": 871,
+          "output": 103,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1027,
+          "output": 101,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/3/html-css-js",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v2",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 23139,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 223,
+        "output": 1390,
+        "cachedInput": 0
+      },
+      {
+        "input": 1662,
+        "output": 1395,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 223,
+          "output": 1390,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 1662,
+          "output": 1395,
+          "cachedInput": 0
+        }
+      }
+    ]
+  }
+]

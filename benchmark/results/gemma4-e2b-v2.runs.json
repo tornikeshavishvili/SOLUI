@@ -1,0 +1,770 @@
+[
+  {
+    "id": "Gemma4-E2B-local/1/solui",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 32832,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 419,
+        "output": 142,
+        "cachedInput": 0
+      },
+      {
+        "input": 607,
+        "output": 150,
+        "cachedInput": 0
+      },
+      {
+        "input": 803,
+        "output": 150,
+        "cachedInput": 0
+      },
+      {
+        "input": 999,
+        "output": 150,
+        "cachedInput": 0
+      },
+      {
+        "input": 1195,
+        "output": 150,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 419,
+          "output": 142,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 607,
+          "output": 150,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 803,
+          "output": 150,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 999,
+          "output": 150,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 1195,
+          "output": 150,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/1/html-css-js",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 80950,
+    "defects": 13,
+    "repairIterations": 4,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 225,
+        "output": 1180,
+        "cachedInput": 0
+      },
+      {
+        "input": 1552,
+        "output": 1144,
+        "cachedInput": 0
+      },
+      {
+        "input": 2843,
+        "output": 1124,
+        "cachedInput": 0
+      },
+      {
+        "input": 4114,
+        "output": 1216,
+        "cachedInput": 0
+      },
+      {
+        "input": 5476,
+        "output": 1192,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 225,
+          "output": 1180,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1552,
+          "output": 1144,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 2843,
+          "output": 1124,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 4114,
+          "output": 1216,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 5476,
+          "output": 1192,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/2/html-css-js",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 81181,
+    "defects": 13,
+    "repairIterations": 4,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 225,
+        "output": 1215,
+        "cachedInput": 0
+      },
+      {
+        "input": 1587,
+        "output": 1188,
+        "cachedInput": 0
+      },
+      {
+        "input": 2922,
+        "output": 1244,
+        "cachedInput": 0
+      },
+      {
+        "input": 4313,
+        "output": 1249,
+        "cachedInput": 0
+      },
+      {
+        "input": 5708,
+        "output": 1254,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 225,
+          "output": 1215,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1587,
+          "output": 1188,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 2922,
+          "output": 1244,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 4313,
+          "output": 1249,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 5708,
+          "output": 1254,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/2/solui",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 4445,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 419,
+        "output": 142,
+        "cachedInput": 0
+      },
+      {
+        "input": 607,
+        "output": 150,
+        "cachedInput": 0
+      },
+      {
+        "input": 803,
+        "output": 150,
+        "cachedInput": 0
+      },
+      {
+        "input": 999,
+        "output": 150,
+        "cachedInput": 0
+      },
+      {
+        "input": 1195,
+        "output": 150,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 419,
+          "output": 142,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 607,
+          "output": 150,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 803,
+          "output": 150,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 999,
+          "output": 150,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 1195,
+          "output": 150,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/3/solui",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 4355,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 419,
+        "output": 142,
+        "cachedInput": 0
+      },
+      {
+        "input": 607,
+        "output": 150,
+        "cachedInput": 0
+      },
+      {
+        "input": 803,
+        "output": 150,
+        "cachedInput": 0
+      },
+      {
+        "input": 999,
+        "output": 150,
+        "cachedInput": 0
+      },
+      {
+        "input": 1195,
+        "output": 150,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 419,
+          "output": 142,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 607,
+          "output": 150,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 803,
+          "output": 150,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 999,
+          "output": 150,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Missing property title on app at 1:1"
+        ],
+        "tokens": {
+          "input": 1195,
+          "output": 150,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/3/html-css-js",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 80776,
+    "defects": 13,
+    "repairIterations": 4,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 225,
+        "output": 1220,
+        "cachedInput": 0
+      },
+      {
+        "input": 1592,
+        "output": 1188,
+        "cachedInput": 0
+      },
+      {
+        "input": 2927,
+        "output": 1249,
+        "cachedInput": 0
+      },
+      {
+        "input": 4322,
+        "output": 1284,
+        "cachedInput": 0
+      },
+      {
+        "input": 5752,
+        "output": 1270,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 225,
+          "output": 1220,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1592,
+          "output": 1188,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 2927,
+          "output": 1249,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 4322,
+          "output": 1284,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "home has no visible main region.",
+          "title is missing the Preferences heading.",
+          "description does not show the required description.",
+          "name must be required and have an accessible name.",
+          "save is missing.",
+          "result must be an initially empty status.",
+          "home is missing or duplicated.",
+          "title is missing or duplicated.",
+          "description is missing or duplicated.",
+          "name is missing or duplicated.",
+          "save is missing or duplicated.",
+          "result is missing or duplicated.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 5752,
+          "output": 1270,
+          "cachedInput": 0
+        }
+      }
+    ]
+  }
+]

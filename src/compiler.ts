@@ -14,6 +14,8 @@ export type SourceEntry = {
   repeat?: string;
   parent?: string;
   requirement?: string;
+  binding?: string;
+  writes?: { id: string; location: Location }[];
 };
 
 const containers = new Set(["page", "nav", "stack", "row", "card", "grid", "form", "when", "repeat", "select", "table", "menu", "dialog", "slot"]);
@@ -112,6 +114,7 @@ export function compile(source: string) {
   const stateExists = (node: Element, target: string) => {
     if (!Object.hasOwn(config.initial, target)) fail(node, "Unknown state " + target);
   };
+  const writes = new Map<string, NonNullable<SourceEntry["writes"]>>();
   const claimed = new Set<string>();
   for (const node of root.children.filter(entry => entry.kind === "service")) {
     const status = string(node, "status");
@@ -139,7 +142,7 @@ export function compile(source: string) {
     return value;
   };
   for (const action of root.children.filter((node) => node.kind === "action")) {
-    for (const step of action.children) {
+    for (const [index, step] of action.children.entries()) {
       if (step.children.length) fail(step, "Action step cannot contain children");
       switch (step.kind) {
         case "set":
@@ -184,6 +187,11 @@ export function compile(source: string) {
           fail(step, "Unknown action step " + step.kind);
           break;
       }
+      if (["set", "toggle", "add"].includes(step.kind)) {
+        const addresses = writes.get(step.id) ?? [];
+        addresses.push({ id: "action/" + action.id + "/" + index, location: step.location });
+        writes.set(step.id, addresses);
+      }
     }
     config.actions[action.id] = action.children.map(({ kind, id, props }) => ({ kind, id, props }));
   }
@@ -224,7 +232,9 @@ export function compile(source: string) {
       delete rest.private;
       node = { ...node, props: rest };
     }
-    sourceMap[id] = { kind: node.kind, location: node.location, values: node.values, instance, repeat: repeatId, parent, requirement: requirement || undefined };
+    const binding = typeof node.props.bind === "string" ? node.props.bind : undefined;
+    sourceMap[id] = { kind: node.kind, location: node.location, values: node.values, instance, repeat: repeatId, parent,
+      requirement: requirement || undefined, binding, writes: binding ? writes.get(binding) : undefined };
     const attrs = ' data-solui="' + id + '"' + (style ? ' data-style="' + style + '"' : "") + (privateContent ? " data-private" : "");
     if (node.kind === "use") {
       if (node.children.length) fail(node, "Component instances cannot contain children");

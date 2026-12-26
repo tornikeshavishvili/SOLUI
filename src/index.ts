@@ -4,7 +4,7 @@ export { compile } from "./compiler.js";
 export type { SourceEntry } from "./compiler.js";
 export { parse, SourceError } from "./language.js";
 export type { Element, Location, Scalar } from "./language.js";
-export { locate, replaceProperty } from "./repair.js";
+export { locate, replaceProperty, sourceEntry } from "./repair.js";
 export { guardedRepair } from "./guarded-repair.js";
 export { serve } from "./serve.js";
 export type { ApiHandler } from "./serve.js";

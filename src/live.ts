@@ -21,7 +21,7 @@ function browserLive() {
     try {
       const response = await fetch("/__solui/revision");
       if (!response.ok) return;
-      const revision = await response.json() as Revision & { buildError?: string };
+      const revision = await response.json() as Revision & { buildError?: boolean };
       if (revision.buildError) {
         status.textContent = "Build failed. The preview still shows the last successful build.";
         status.hidden = false;
@@ -74,7 +74,7 @@ function browserLive() {
 export async function watchApp(input: string, output: string, port: number, options: BuildOptions = {}, api?: ApiHandler) {
   let revision: Revision;
   let html: string;
-  let buildError: string | undefined;
+  let buildError: boolean | undefined;
   let observed: string | undefined;
   let building = false;
 
@@ -82,7 +82,10 @@ export async function watchApp(input: string, output: string, port: number, opti
     const source = await readFile(input, "utf8");
     const externalFiles = await Promise.all([options.css, options.host].map(path => path ? readFile(path) : Buffer.alloc(0)));
     const version = digest(JSON.stringify([source, ...externalFiles.map(file => digest(file))]));
-    if (version === observed) return;
+    if (version === observed) {
+      if (revision.version === version) buildError = undefined;
+      return;
+    }
     observed = version;
     const build = await prepareBuild(source, options);
     await publish(output, build);
@@ -93,6 +96,7 @@ export async function watchApp(input: string, output: string, port: number, opti
       compatibility: digest(JSON.stringify([build.app.compatibleHtml, files["app.js"], files["host.js"],
         Object.entries(files).filter(([name]) => name.startsWith("assets/"))])),
     };
+    buildError = undefined;
   }
 
   await rebuild();
@@ -106,10 +110,8 @@ export async function watchApp(input: string, output: string, port: number, opti
     building = true;
     try {
       await rebuild();
-      buildError = undefined;
-    } catch (error) {
-      observed = undefined;
-      buildError = error instanceof Error ? error.message : "Build failed";
+    } catch {
+      buildError = true;
     } finally {
       building = false;
     }

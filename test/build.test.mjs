@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { get } from "node:http";
 import { mkdir, mkdtemp, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { compile } from "../dist/compiler.js";
@@ -35,6 +36,13 @@ test("a build publishes declared assets, bundled type and licenses and skips ide
   const response = await fetch(url + "assets/tile.png");
   assert.equal(response.headers.get("Content-Type"), "image/png");
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), tile);
+  const unexpectedHost = await new Promise((resolve, reject) => {
+    get(url, { headers: { Host: "untrusted.example" } }, response => {
+      response.resume();
+      resolve(response.statusCode);
+    }).on("error", reject);
+  });
+  assert.equal(unexpectedHost, 421);
   for (const path of ["assets/private.txt", "solui-build.json", "solui-map.json", "assets/%2e%2e/gallery.solui"]) {
     assert.equal((await fetch(url + path)).status, 404);
   }

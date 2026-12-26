@@ -86,6 +86,16 @@ test("reports a functional regression when confirmation binds the wrong form fie
   assert.equal(failures[0].code, "scenario");
   assert.equal(failures[0].id, "confirmationResult");
   assert.match(failures[0].message, /case@example\.test.*2027-01-15/);
+  assert.equal(failures[0].writes[0].id, "action/book/0");
+  const change = join(work, "change.json");
+  const fixed = join(work, "fixed.solui");
+  await writeFile(change, JSON.stringify({
+    changes: [{ id: failures[0].writes[0].id, property: "from", expected: "date", value: "email" }],
+    verify: { views: [views[0]], scenarios },
+  }));
+  const repaired = await exec(process.execPath, ["dist/cli.js", "repair", input, change, fixed]);
+  assert.deepEqual(JSON.parse(repaired.stdout).affected, ["action/book/0", "confirmationResult"]);
+  assert.equal(await readFile(fixed, "utf8"), original.replace("from=email", 'from="email"'));
 });
 
 test("exercises filtered collections, form validation, dialog focus and keyboard cancel", async () => {
@@ -209,6 +219,12 @@ test("directory calls its real HTTP API and mounts and removes a supplied compon
       const result = await fetch(restarted.url + "api/directory?q=" + encodeURIComponent("élodie"));
       assert.equal(result.status, 200);
       assert.deepEqual((await result.json()).map(row => row.fields.name), ["Élodie Martin"]);
+      const create = () => fetch(restarted.url + "api/directory", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: "New Contact", team: "Operations" }),
+      });
+      const responses = await Promise.all([create(), create()]);
+      assert.deepEqual(responses.map(response => response.status).sort(), [201, 409]);
     } finally {
       await new Promise(resolve => restarted.server.close(resolve));
       second.close();
@@ -306,6 +322,9 @@ test("live preview applies text and CSS locally, preserving the browser and focu
     assert.equal(await intro.evaluate(node => getComputedStyle(node).maxInlineSize), "300px");
     assert.equal(await field.evaluate(element => window.testNode === element && document.activeElement === element), true);
     assert.equal(await field.inputValue(), "keep@example.test");
+    await writeFile(input, "invalid source");
+    await page.getByText("Build failed. The preview still shows the last successful build.").waitFor();
+    assert.equal(await intro.textContent(), "Select a date to book.");
     await writeFile(input, edited.replace("set confirmation from=email", "set confirmation from=date"));
     await page.getByText("The app structure or behavior changed. Reload the preview to apply this build.").waitFor();
     assert.equal(await field.inputValue(), "keep@example.test");
@@ -379,5 +398,29 @@ test("a 1000-row catalogue updates an existing item, sorts a directory, and reta
     t.diagnostic(JSON.stringify({ buildMs, updateMs: result.updateMs }));
   } finally {
     await browser.close();
+  }
+});
+
+test("long German copy and a regional Arabic locale render without horizontal reflow defects", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "translations-"));
+  const input = join(work, "language.solui");
+  const cases = [
+    { locale: "de-AT", direction: "ltr", title: "Benachrichtigungseinstellungen für das gesamte Benutzerkonto verwalten" },
+    { locale: "ar-EG", direction: "rtl", title: "إعدادات الإشعارات وتفضيلات الحساب" },
+  ];
+  for (const { locale, direction, title } of cases) {
+    const output = join(work, locale);
+    await writeFile(input, 'app language "Preferences" version=1 lang=' + locale + " dir=" + direction + ' {' +
+      ' message settings de="' + cases[0].title + '" ar="' + cases[1].title + '";' +
+      ' page home "Preferences" { heading title message=settings; } }');
+    await exec(process.execPath, ["dist/cli.js", "build", input, output]);
+    const report = await verify(output, [{ width: 320, height: 800, textScale: 2 }], [
+      { name: locale, steps: [
+        { op: "text", id: "title", value: title },
+        { op: "css", id: "title", property: "direction", value: direction },
+      ] },
+    ]);
+    assert.equal(report.passed, true, JSON.stringify(report));
   }
 });

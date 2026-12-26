@@ -49,5 +49,6 @@ npm run test:browser
 | [07_MANIFESTATION.md](docs/07_MANIFESTATION.md) | Prototype architecture, verification results, usage, and remaining requirements. |
 | [08_VERIFICATION_MATRIX.md](docs/08_VERIFICATION_MATRIX.md) | Evidence and open acceptance criteria for all 25 requirements. |
 | [09_LANGUAGE.md](docs/09_LANGUAGE.md) | Language grammar, declarations, runtime semantics and editing. |
+| [10_ARCHITECTURE_REVIEW.md](docs/10_ARCHITECTURE_REVIEW.md) | Decisions and trade-offs for the post-manifestation architecture review. |
 
 The first six documents preserve the original English handoff and decision log. The prototype guide records implementation evidence separately.

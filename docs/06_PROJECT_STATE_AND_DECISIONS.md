@@ -33,6 +33,9 @@ The owner had previously considered an AI-oriented UI development language in th
 | D-015 | Compile SOLUI source to HTML, CSS and JavaScript for execution in the browser (D-001, RUN-06, RUN-10). | Agreed 2026-12-27 |
 | D-016 | Implement and evaluate a first vertical slice under delegated authority. Use TypeScript on Node.js for tooling, native browser APIs for generated apps, and browser automation for verification. | Authorized 2026-12-27 |
 | D-017 | Implement all 25 project requirements end to end, integrate them, resolve regressions and maintain a verification matrix with evidence. Use real implementations and report open requirements and blockers. | Authorized 2026-12-27 |
+| D-018 | Record architecture and related implementation decisions during manifestation. Review those decisions with the owner after manifestation. | Requested |
+
+The architecture review log captures the individual choices, evidence and open questions. [Architecture review log](10_ARCHITECTURE_REVIEW.md)
 
 The detailed 99-ID specification includes both explicit owner decisions and requirements proposed by the assistant and consolidated in the discussion. It is the working baseline; the owner can revise it. Requirements should not be silently removed or treated as already implemented.
 

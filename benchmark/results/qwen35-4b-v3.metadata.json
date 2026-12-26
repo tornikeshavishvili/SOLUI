@@ -1,0 +1,32 @@
+{
+  "protocol": "paired-v3",
+  "model": "Qwen3.5-4B-Q4_K_M",
+  "device": "Vulkan1",
+  "modelSha256": "2ebe6eb67cb92adeffc7073c48dd4e3baf79465ac650793dc751cad2b29cf219",
+  "compilerSha256": "f736d00631ed294bd6f5bc00bcc0bdbd6936ee62e597bec4ea467390e5bfa26b",
+  "browser": "161.0.8219.4",
+  "node": "v24.21.0",
+  "inference": "",
+  "repeats": 3,
+  "stackVersions": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 780
+    },
+    {
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "maxCalls": 5,
+  "temperature": 0.15,
+  "maxOutputTokens": 2000
+}

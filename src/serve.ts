@@ -20,6 +20,12 @@ export async function serve(dir: string, port = 0, api?: ApiHandler, live?: Live
   dir = await realpath(dir);
   await readFile(join(dir, "index.html"));
   const server = createServer(async (request, response) => {
+    const port = request.socket.localPort;
+    const localNames = ["127.0.0.1", "localhost"];
+    if (!localNames.some(name => request.headers.host === name + ":" + port || (port === 80 && request.headers.host === name))) {
+      response.writeHead(421).end();
+      return;
+    }
     const path = request.url?.split("?")[0] ?? "";
     try {
       if (live && request.method === "GET" && ["/__solui/revision", "/__solui/live.js"].includes(path)) {

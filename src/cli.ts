@@ -3,12 +3,11 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { buildFile } from "./build.js";
-import { compile } from "./compiler.js";
 import { guardedRepair, parseChange } from "./guarded-repair.js";
 import { SourceError } from "./language.js";
 import { watchApp } from "./live.js";
 import { summarizeRuns } from "./metrics.js";
-import { locate, replaceProperty } from "./repair.js";
+import { replaceProperty, sourceEntry } from "./repair.js";
 import { serve, type ApiHandler } from "./serve.js";
 import { defaultViews, parseScenarios, parseSuite, verify } from "./verify.js";
 
@@ -61,7 +60,7 @@ async function main() {
   }
   if (command === "source" && input && output && flags.length === 0) {
     const source = await readFile(input, "utf8");
-    const entry = locate(compile(source).sourceMap, output);
+    const entry = sourceEntry(source, output);
     const { start, end } = entry.location;
     console.log(JSON.stringify({ id: output, kind: entry.kind, location: entry.location, source: source.slice(start, end) }));
     return;

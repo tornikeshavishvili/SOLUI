@@ -338,6 +338,7 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
           const exception = exceptions.find(rule => rule.id === entry.id && rule.code === entry.code &&
             (!rule.page || rule.page === entry.page) && (rule.maxWidth === undefined || view.width <= rule.maxWidth));
           return { ...entry, source: sourceEntry?.location, requirement: entry.requirement ?? sourceEntry?.requirement,
+            writes: entry.code === "scenario" ? sourceEntry?.writes : undefined,
             severity: exception ? "intentional" : "error", ...(exception && { reason: exception.reason }) };
         });
         results.push({

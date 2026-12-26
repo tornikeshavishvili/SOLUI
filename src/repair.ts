@@ -10,9 +10,19 @@ export function locate(sourceMap: Record<string, SourceEntry>, id: string) {
   throw new Error("Unknown rendered ID " + id);
 }
 
+export function sourceEntry(source: string, id: string, sourceMap = compile(source).sourceMap): SourceEntry {
+  if (!id.startsWith("action/")) return locate(sourceMap, id);
+  const match = /^action\/([A-Za-z_][\w-]*)\/(0|[1-9]\d*)$/.exec(id);
+  if (!match) throw new Error("Invalid action step address " + id);
+  const action = parse(source).children.find(node => node.kind === "action" && node.id === match[1]);
+  const step = action?.children[Number(match[2])];
+  if (!step) throw new Error("Unknown action step " + id);
+  return { kind: step.kind, location: step.location, values: step.values, binding: step.id };
+}
+
 export function replaceProperty(source: string, id: string, key: string, expected: Scalar | null, replacement: Scalar | null) {
   const { sourceMap } = compile(source);
-  const entry = locate(sourceMap, id);
+  const entry = sourceEntry(source, id, sourceMap);
   const location = entry.values[key];
   const declaration = parse(source.slice(entry.location.start, entry.location.end));
   if (!/^[a-zA-Z_][\w-]*$/.test(key)) throw new Error("Invalid property name");
@@ -38,6 +48,8 @@ export function replaceProperty(source: string, id: string, key: string, expecte
   }
   const next = source.slice(0, start) + text + source.slice(end);
   compile(next);
-  const affected = Object.entries(sourceMap).filter(([, node]) => node.location.start === entry.location.start).map(([target]) => target);
+  const affected = Object.entries(sourceMap).filter(([, node]) =>
+    node.location.start === entry.location.start || node.writes?.some(write => write.id === id)).map(([target]) => target);
+  if (id.startsWith("action/")) affected.unshift(id);
   return { source: next, affected };
 }
