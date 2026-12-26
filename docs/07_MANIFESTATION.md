@@ -58,6 +58,23 @@ node dist/cli.js verify .solui/fixed examples/appointment.scenarios.json
 
 The scenario format supports clicks, filling fields, key presses, and assertions for visibility, text, value, validity, focus, and overlap between named elements. Geometry diagnostics describe measurable conditions. The verifier reports visual intent, manual accessibility, and unsupplied states as unverified.
 
+Pass a suite object with views, scenarios and exceptions to choose browser engines, viewport dimensions, color schemes and text enlargement. Each scenario can name a requirement. A checkpoint step runs checks while the specified element is visible. An intentional geometry exception names its rendered ID and diagnostic code and gives a reason. It can also restrict the exception to a page and maximum viewport width.
+
+The inspector accepts an offset and limit for large render trees and can run a scenario before capturing its final state with the after option. Mark a declaration private to suppress its content and descendant labels in snapshots. Keep source files and verification scenarios private where they contain sensitive values.
+
+The repair command takes a JSON object with a changes array and a verify suite. Each change supplies the same ID, property, expected and value fields as a single patch. The command compiles the candidate and runs the full supplied browser suite in a temporary build. It creates the requested output source file only if the suite passes.
+
+~~~sh
+node dist/cli.js inspect .solui/appointment bookingForm --limit 8
+node dist/cli.js repair seeded.solui repair.json fixed.solui
+~~~
+
+The development preview watches the source and applies compatible text and CSS edits to the page in place. Form values, keyboard focus, collection contents, and browser state survive those edits. Structural or behavioral changes display a reload prompt. Use the regular build and serve commands for distribution checks, which omit the development script.
+
+~~~sh
+node dist/cli.js dev examples/appointment.solui .solui/appointment
+~~~
+
 ## Measurements
 
 `npm run test:browser` reproduces the measured repair and interaction checks. The seeded clipping defect was detected and mapped to `intro`. Changing one property cleared the defect. Two appointment scenarios passed at 390×844, 1280×800, and 844×390 in dark mode, for six successful scenario runs after repair. A separate seeded regression confirmed that the verifier catches a confirmation using the wrong field. The RTL host integration passed a third scenario covering an asynchronous error and retry at the same three configurations. These are fixture results in Chromium.

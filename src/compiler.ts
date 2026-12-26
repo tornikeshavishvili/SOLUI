@@ -23,7 +23,7 @@ const layout = new Set(["stack", "row", "card", "grid", "form", "text", "repeat"
 export function compile(source: string) {
   const root = parse(source);
   if (root.kind !== "app") fail(root, "Root must be an app");
-  properties(root, "version title lang dir theme accent icon brand", "version title");
+  properties(root, "version title lang dir theme accent icon brand", "version");
   if (root.props.version !== 1) fail(root, "Supported language version is 1");
   const direction = string(root, "dir", "ltr");
   const theme = string(root, "theme", "light");
@@ -45,12 +45,14 @@ export function compile(source: string) {
   const messages = new Map<string, Element>();
   const sourceMap: Record<string, SourceEntry> = Object.create(null);
   const cssOverrides: string[] = [];
+  const hotLabels: Record<string, string> = Object.create(null);
+  const privateNodes = new Set<string>();
   const styles = new Map<string, Element>();
   const assets = new Set<string>();
   const formInputs = new Map<string, Set<string>>();
   const handlers: { node: Element; action: string; form?: string; repeat?: string }[] = [];
   const collectionViews = new Map<string, { node: Element; name: string; fields: Set<string> }>();
-  const globalIds = new Set([root.id]);
+  const globalIds = new Set<string>();
   for (const node of root.children) {
     if (globalIds.has(node.id)) fail(node, "Duplicate top-level ID " + node.id);
     globalIds.add(node.id);
@@ -133,7 +135,7 @@ export function compile(source: string) {
     const wanted = lang.toLowerCase();
     const translations = new Map(Object.entries(message.props).map(([tag, value]) => [tag.toLowerCase(), value]));
     const value = translations.get(wanted) ?? translations.get(wanted.split("-")[0]!);
-    if (value === undefined) fail(node, "Missing translation " + lang + " for " + key);
+    if (typeof value !== "string") fail(node, "Missing translation " + lang + " for " + key);
     return value;
   };
   for (const action of root.children.filter((node) => node.kind === "action")) {
@@ -209,18 +211,21 @@ export function compile(source: string) {
     if (!visual.has(node.kind)) fail(node, "Unknown visual element " + node.kind);
     if (node.kind === "page" && parent) fail(node, "Pages must be top-level");
     if (node.kind === "form" && formId) fail(node, "Forms cannot be nested");
-    if (Object.hasOwn(sourceMap, id) || (parent && globalIds.has(id))) fail(node, "Duplicate rendered ID " + id);
+    if (Object.hasOwn(sourceMap, id)) fail(node, "Duplicate rendered ID " + id);
     const requirement = string(node, "requirement");
     const style = string(node, "style");
+    const privateContent = flag(node, "private");
+    if (privateContent || (parent && privateNodes.has(parent))) privateNodes.add(id);
     if (style && !styles.has(style)) fail(node, "Unknown style " + style);
-    if (style || requirement) {
+    if (style || requirement || node.props.private !== undefined) {
       const rest = Object.assign(Object.create(null), node.props);
       delete rest.requirement;
       delete rest.style;
+      delete rest.private;
       node = { ...node, props: rest };
     }
     sourceMap[id] = { kind: node.kind, location: node.location, values: node.values, instance, repeat: repeatId, parent, requirement: requirement || undefined };
-    const attrs = ' data-solui="' + id + '"' + (style ? ' data-style="' + style + '"' : "");
+    const attrs = ' data-solui="' + id + '"' + (style ? ' data-style="' + style + '"' : "") + (privateContent ? " data-private" : "");
     if (node.kind === "use") {
       if (node.children.length) fail(node, "Component instances cannot contain children");
       const name = string(node, "component");
@@ -254,7 +259,12 @@ export function compile(source: string) {
     const inner = () => node.children.map((child) =>
       render(child, path.length || repeatId || node.kind === "repeat" ? id + "--" + child.id : child.id,
         path, instance, id, node.kind === "form" ? id : formId, node.kind === "repeat" ? id : repeatId, params)).join("\n");
-    const label = () => escape(node.props.message === undefined ? string(node, "label") : translate(node, string(node, "message")));
+    const labelValue = () => node.props.message === undefined ? string(node, "label") : translate(node, string(node, "message"));
+    const label = () => escape(labelValue());
+    const hotLabel = (allow = true) => {
+      if (allow && !repeatId && !privateNodes.has(id)) hotLabels[id] = labelValue();
+      return label();
+    };
     const requireLabel = () => {
       if (Object.hasOwn(node.props, "label") === Object.hasOwn(node.props, "message")) fail(node, "Specify exactly one of label or message");
       if (!label().trim()) fail(node, "Label must contain text");
@@ -392,11 +402,12 @@ export function compile(source: string) {
         if (node.props.field === undefined) requireLabel();
         const level = node.props.level ?? 1;
         if (typeof level !== "number" || !Number.isInteger(level) || level < 1 || level > 6) fail(node, "Heading level must be 1–6");
-        return "<h" + level + attrs + (node.props.field === undefined ? "" : itemField()) + ">" + label() + "</h" + level + ">";
+        return "<h" + level + attrs + (node.props.field === undefined ? "" : itemField()) + ">" +
+          hotLabel(node.props.field === undefined) + "</h" + level + ">";
       }
       case "badge":
       case "text": {
-        properties(node, "label message bind field live variant" + layoutProps);
+        properties(node, "label message bind field live role variant" + layoutProps);
         const badge = node.kind === "badge";
         const variant = string(node, "variant", "default");
         const variants = badge ? ["default", "primary", "tertiary", "error"] : ["default", "display", "supporting", "label"];
@@ -406,8 +417,13 @@ export function compile(source: string) {
         const bind = string(node, "bind");
         if (node.props.bind !== undefined) stateExists(node, bind);
         if (bind && (node.props.label !== undefined || node.props.message !== undefined)) fail(node, "Bind is an exclusive content source");
-        return "<" + tag + attrs + classes + (bind ? ' data-bind="' + bind + '"' : "") + (node.props.field === undefined ? "" : itemField()) + (flag(node, "live") ? ' role="status"' : "") + ">" +
-          (bind ? escape(config.initial[bind]!) : label()) + "</" + tag + ">";
+        const live = flag(node, "live");
+        const role = string(node, "role", live ? "status" : "");
+        if (role && !["status", "alert", "note", "log"].includes(role)) fail(node, "Unsupported text role " + role);
+        if (live && !["status", "alert", "log"].includes(role)) fail(node, "A live region requires a live role");
+        return "<" + tag + attrs + classes + (bind ? ' data-bind="' + bind + '"' : "") + (node.props.field === undefined ? "" : itemField()) +
+          (role ? ' role="' + role + '"' : "") + ">" +
+          (bind ? escape(config.initial[bind]!) : hotLabel(node.props.field === undefined)) + "</" + tag + ">";
       }
       case "input":
       case "textarea":
@@ -521,7 +537,8 @@ export function compile(source: string) {
       }
     }
   }
-  const title = escape(string(root, "title"));
+  const defaultPage = root.children.find(node => node.kind === "page")!;
+  const title = escape(string(root, "title", string(defaultPage, "title")));
   const brand = root.props.brand === undefined || flag(root, "brand") ? '<div class="brand">' + icon(root) + title + "</div>" : "";
   const header = brand || navigation ? '<header><div class="app-bar">' + brand + navigation + "</div></header>" : "";
   const html = '<!doctype html>\n<html lang="' + lang + '" dir="' + direction + '" data-theme="' + theme + '">\n' +
@@ -531,5 +548,7 @@ export function compile(source: string) {
   const js = "(" + browserRuntime.toString() + ")(JSON.parse(" + JSON.stringify(JSON.stringify(config)) + "), " +
     collectionRenderer.toString() + ", " + installExtensions.toString() + ");\n";
   const colors = palette(accent, root.children.filter(node => node.kind === "color"));
-  return { html, js, sourceMap, assets: [...assets], cssOverrides: [colors, ...cssOverrides].join("\n") };
+  const compatibleHtml = html.replace(/(<(?:p|span|h[1-6]) data-solui="([^"]+)"[^>]*>)[^<]*/g, (markup, start: string, id: string) =>
+    Object.hasOwn(hotLabels, id) ? start : markup);
+  return { html, js, sourceMap, assets: [...assets], hotLabels, compatibleHtml, cssOverrides: [colors, ...cssOverrides].join("\n") };
 }

@@ -67,3 +67,12 @@ test("rejects ambiguous declarations and invalid references before producing an 
   assert.throws(() => compile(board.replace("level=2 field=name", "level=2 field=name label=redundant")), /exclusive content/);
   assert.throws(() => compile(board.replace("version=1", "version=1 lang=abcd")), /Invalid language tag/);
 });
+
+test("allows state and DOM IDs to use the same meaningful name without making lookups ambiguous", () => {
+  const source = 'app demo "Example" version=1 { state result value=""; page home "Home" { text result bind=result role=status; } }';
+  const output = compile(source);
+  assert.equal(output.sourceMap.result.kind, "text");
+  assert.match(output.html, /data-solui="result"[^>]+role="status"/);
+  assert.throws(() => compile(source.replace("role=status", "role=button")), /Unsupported text role/);
+  assert.throws(() => compile(source.replace('role=status;', 'role=status; text result "Repeated";')), /Duplicate rendered ID/);
+});

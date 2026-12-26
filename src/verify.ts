@@ -1,24 +1,49 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { chromium, type Page } from "playwright";
+import { chromium, firefox, webkit, type Browser, type Page } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import type { SourceEntry } from "./compiler.js";
 import { serve, type ApiHandler } from "./serve.js";
 import { locate } from "./repair.js";
 
-export type View = { width: number; height: number; scheme?: "light" | "dark" };
+export type View = { width: number; height: number; scheme?: "light" | "dark"; engine?: "chromium" | "firefox" | "webkit"; textScale?: number };
 export type Step =
   | { op: "fill" | "press"; id: string; value: string }
   | { op: "click"; id: string }
+  | { op: "checkpoint"; id: string; value: string }
   | { op: "select"; id: string; value: string }
   | { op: "check" | "checked" | "disabled"; id: string; value: boolean }
   | { op: "noOverlap"; id: string; value: string }
   | { op: "visible" | "valid" | "focused"; id: string; value: boolean }
   | { op: "text" | "value"; id: string; value: string };
-export type Scenario = { name: string; steps: Step[] };
-type Diagnostic = { code: string; id?: string; message: string };
+export type Scenario = { name: string; steps: Step[]; requirement?: string };
+export type Exception = { id: string; code: string; reason: string; page?: string; maxWidth?: number };
+export type InspectOptions = { id?: string; route?: string; offset?: number; limit?: number; scenario?: Scenario };
+type Diagnostic = { code: string; id?: string; message: string; page?: string; checkpoint?: string; requirement?: string };
 
 const idPattern = /^[a-zA-Z_][\w-]*$/;
+
+export const defaultViews: View[] = [{ width: 390, height: 844 }, { width: 1280, height: 800 }, { width: 844, height: 390, scheme: "dark" }];
+
+export function parseSuite(input: unknown) {
+  if (Array.isArray(input)) return { scenarios: parseScenarios(input), views: defaultViews, exceptions: [] as Exception[] };
+  if (!input || typeof input !== "object") throw new Error("Expected a verification suite");
+  const suite = input as Record<string, unknown>;
+  if (suite.views !== undefined && (!Array.isArray(suite.views) || suite.views.some(view =>
+    !view || typeof view !== "object" || (view.scheme !== undefined && view.scheme !== "light" && view.scheme !== "dark")))) {
+    throw new Error("Expected valid view entries");
+  }
+  if (suite.exceptions !== undefined && (!Array.isArray(suite.exceptions) || suite.exceptions.some(entry =>
+    !entry || typeof entry !== "object" || typeof entry.id !== "string" || typeof entry.code !== "string" ||
+    typeof entry.reason !== "string" || (entry.page !== undefined && typeof entry.page !== "string")))) {
+    throw new Error("Expected valid geometry exception entries");
+  }
+  return {
+    scenarios: parseScenarios(suite.scenarios ?? []),
+    views: (suite.views ?? defaultViews) as View[],
+    exceptions: (suite.exceptions ?? []) as Exception[],
+  };
+}
 
 export function parseScenarios(input: unknown): Scenario[] {
   if (!Array.isArray(input)) throw new Error("Scenario file must contain an array");
@@ -33,13 +58,15 @@ export function parseScenarios(input: unknown): Scenario[] {
       const { id, op } = step;
       if (op === "click") return { id, op };
       const value = "value" in step ? step.value : undefined;
-      if ((op === "fill" || op === "press" || op === "text" || op === "value" || op === "select") && typeof value === "string") return { id, op, value };
+      if ((op === "fill" || op === "press" || op === "text" || op === "value" || op === "select" || op === "checkpoint") && typeof value === "string") return { id, op, value };
       if ((op === "check" || op === "checked" || op === "disabled") && typeof value === "boolean") return { id, op, value };
       if (op === "noOverlap" && typeof value === "string" && idPattern.test(value) && id !== value) return { id, op, value };
       if ((op === "visible" || op === "valid" || op === "focused") && typeof value === "boolean") return { id, op, value };
       throw new Error("Unknown operation or invalid value in scenario " + scenario.name);
     });
-    return { name: scenario.name, steps };
+    const requirement = "requirement" in scenario ? scenario.requirement : undefined;
+    if (requirement !== undefined && (typeof requirement !== "string" || !requirement.trim())) throw new Error("Requirement must be text");
+    return { name: scenario.name, steps, requirement };
   });
 }
 
@@ -52,7 +79,7 @@ function target(page: Page, id: string) {
   return page.locator('[data-solui="' + id + '"]');
 }
 
-async function inspectPage(page: Page, id?: string) {
+async function inspectPage(page: Page, inspect?: InspectOptions) {
   await page.evaluate(async () => {
     await document.fonts.ready;
     const transitions = document.getAnimations().filter(animation => {
@@ -64,8 +91,9 @@ async function inspectPage(page: Page, id?: string) {
       new Promise(resolve => setTimeout(resolve, 1000)),
     ]);
   });
-  const locator = id ? target(page, id).locator("xpath=. | .//*[@data-solui]") : page.locator("[data-solui]");
-  return locator.evaluateAll((elements) => {
+  const scope = inspect?.id;
+  const locator = scope ? target(page, scope).locator("xpath=. | .//*[@data-solui]") : page.locator("[data-solui]");
+  return locator.evaluateAll((elements, options) => {
     const visible = elements.filter((node): node is HTMLElement =>
       node instanceof HTMLElement && node.getClientRects().length > 0 && getComputedStyle(node).visibility === "visible");
     const checks = visible.flatMap((node) => {
@@ -76,17 +104,23 @@ async function inspectPage(page: Page, id?: string) {
       if (box.width > 0 && (box.left < -1 || box.right > document.documentElement.clientWidth + 1)) {
         results.push({ code: "viewport-overflow", id, message: "Element extends outside the horizontal viewport" });
       }
-      if (["hidden", "clip"].includes(style.overflowX) && node.scrollWidth > node.clientWidth + 1) {
+      // Text entry controls use an internal scrolling area for long values.
+      const nativeEditor = node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement;
+      if (!nativeEditor && ["hidden", "clip"].includes(style.overflowX) && node.scrollWidth > node.clientWidth + 1) {
         results.push({ code: "horizontal-clipping", id, message: "Content needs " + node.scrollWidth + "px; the box provides " + node.clientWidth + "px" });
       }
-      if (["hidden", "clip"].includes(style.overflowY) && node.scrollHeight > node.clientHeight + 1) {
+      if (!nativeEditor && ["hidden", "clip"].includes(style.overflowY) && node.scrollHeight > node.clientHeight + 1) {
         results.push({ code: "vertical-clipping", id, message: "Content needs " + node.scrollHeight + "px; the box provides " + node.clientHeight + "px" });
+      }
+      if (node instanceof HTMLImageElement && node.complete && !node.naturalWidth) {
+        results.push({ code: "image-load", id, message: "Image could not be loaded" });
       }
       return results;
     });
-    const snapshot = visible.slice(0, 60).map((node) => {
+    const snapshot = options.enabled ? visible.slice(options.offset, options.offset + options.limit).map((node) => {
       const box = node.getBoundingClientRect();
-      const text = node instanceof HTMLInputElement ? node.labels?.[0]?.textContent :
+      const control = node instanceof HTMLInputElement || node instanceof HTMLSelectElement || node instanceof HTMLTextAreaElement;
+      const text = control ? node.labels?.[0]?.textContent :
         [...node.childNodes].filter((child) => child.nodeType === Node.TEXT_NODE).map((child) => child.textContent).join("");
       const style = getComputedStyle(node);
       return {
@@ -94,20 +128,28 @@ async function inspectPage(page: Page, id?: string) {
         parent: node.parentElement?.closest<HTMLElement>("[data-solui]")?.dataset.solui,
         tag: node.localName,
         role: node.getAttribute("role") ?? undefined,
-        label: (node.getAttribute("aria-label") ?? text ?? "").trim().slice(0, 100) || undefined,
+        label: node.closest("[data-private]") ? undefined : (node.getAttribute("aria-label") ?? node.getAttribute("alt") ?? text ?? "").trim().slice(0, 100) || undefined,
         box: [box.x, box.y, box.width, box.height].map(Math.round),
-        ...(node instanceof HTMLInputElement && { valid: node.validity.valid, required: node.required }),
+        ...(control && { valid: node.validity.valid, required: node.required, disabled: node.matches(":disabled") }),
+        ...(node instanceof HTMLInputElement && node.type === "checkbox" && { checked: node.checked }),
+        ...(node instanceof HTMLDialogElement && { open: node.open }),
         ...(node === document.activeElement && { focused: true }),
-        ...(elements.length === 1 && { style: { display: style.display, color: style.color, background: style.backgroundColor, overflow: style.overflow } }),
+        ...((elements.length === 1 || node.dataset.solui === options.scope) && { style: {
+          display: style.display, color: style.color, background: style.backgroundColor,
+          overflow: style.overflow, gap: style.gap, padding: style.padding, fontSize: style.fontSize,
+          direction: style.direction, position: style.position,
+        } }),
       };
-    });
-    return { snapshot, total: visible.length, checks };
-  });
+    }) : [];
+    const main = document.querySelector<HTMLElement>("[data-page]:not([hidden])");
+    return { snapshot, total: visible.length, checks, page: main?.dataset.page };
+  }, { enabled: Boolean(inspect), offset: inspect?.offset ?? 0, limit: inspect?.limit ?? 60, scope });
 }
 
 async function stepThrough(page: Page, step: Step) {
   const element = target(page, step.id);
   if (step.op === "click") return element.click();
+  if (step.op === "checkpoint") return element.waitFor({ state: "visible" });
   if (step.op === "fill") return element.fill(step.value);
   if (step.op === "press") return element.press(step.value);
   if (step.op === "select") return element.selectOption(step.value);
@@ -138,8 +180,18 @@ async function stepThrough(page: Page, step: Step) {
   if (actual !== step.value) throw new Error("Expected " + step.op + "=" + JSON.stringify(step.value) + ", got " + JSON.stringify(actual));
 }
 
-export async function verify(dir: string, views: View[], scenarios: Scenario[] = [], inspect?: { id?: string; route?: string }, api?: ApiHandler) {
+export async function verify(dir: string, views: View[], scenarios: Scenario[] = [], inspect?: InspectOptions, api?: ApiHandler, exceptions: Exception[] = []) {
   const source = await readMap(dir);
+  if (!views.length || views.some(view => !Number.isSafeInteger(view.width) || view.width < 1 ||
+    !Number.isSafeInteger(view.height) || view.height < 1 || (view.engine && !["chromium", "firefox", "webkit"].includes(view.engine)) ||
+    (view.textScale !== undefined && (!Number.isFinite(view.textScale) || view.textScale < 1 || view.textScale > 4)))) {
+    throw new Error("Invalid view configuration");
+  }
+  if (inspect?.scenario) scenarios = [...scenarios, inspect.scenario];
+  if (inspect && ((inspect.offset !== undefined && (!Number.isSafeInteger(inspect.offset) || inspect.offset < 0)) ||
+    (inspect.limit !== undefined && (!Number.isSafeInteger(inspect.limit) || inspect.limit < 1 || inspect.limit > 200)))) {
+    throw new Error("Invalid inspection range");
+  }
   if (inspect?.id) locate(source, inspect.id);
   for (const scenario of scenarios) {
     for (const step of scenario.steps) {
@@ -148,18 +200,41 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
     }
   }
   if (inspect?.route && (!Object.hasOwn(source, inspect.route) || source[inspect.route]?.kind !== "page")) throw new Error("Unknown route " + inspect.route);
+  for (const exception of exceptions) {
+    locate(source, exception.id);
+    if (!["horizontal-clipping", "vertical-clipping", "viewport-overflow"].includes(exception.code) ||
+      typeof exception.reason !== "string" || !exception.reason.trim() ||
+      (exception.page && locate(source, exception.page).kind !== "page") ||
+      (exception.maxWidth !== undefined && (!Number.isSafeInteger(exception.maxWidth) || exception.maxWidth < 1))) {
+      throw new Error("Invalid geometry exception");
+    }
+  }
   const { server, url } = await serve(dir, 0, api);
+  const browsers = new Map<string, Browser>();
   try {
-    const browser = await chromium.launch();
-    try {
       const results = [];
       for (const view of views) {
+        const engine = view.engine ?? "chromium";
+        const browser = browsers.get(engine) ?? await { chromium, firefox, webkit }[engine].launch();
+        browsers.set(engine, browser);
         const context = await browser.newContext({
           viewport: { width: view.width, height: view.height },
           colorScheme: view.scheme ?? "light",
-          bypassCSP: true,
+          serviceWorkers: "block",
+        });
+        const origin = new URL(url).origin;
+        await context.route("**/*", route => {
+          const destination = new URL(route.request().url());
+          return destination.origin === origin ? route.continue() : route.abort();
         });
         const page = await context.newPage();
+        if (view.textScale && view.textScale > 1) {
+          await page.addInitScript(scale => {
+            document.addEventListener("DOMContentLoaded", () => {
+              document.documentElement.style.fontSize = scale * 100 + "%";
+            });
+          }, view.textScale);
+        }
         page.setDefaultTimeout(2500);
         const diagnostics: Diagnostic[] = [];
         await page.exposeFunction("__reportSoluiError", (detail: { id?: string; message: string }) => {
@@ -173,9 +248,9 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
         });
         const manualAccessibility = new Set<string>();
         page.on("pageerror", (error) => diagnostics.push({ code: "runtime-error", message: error.message }));
-        const capture = async () => {
-          const result = await inspectPage(page, inspect?.id);
-          diagnostics.push(...result.checks);
+        const capture = async (checkpoint?: string) => {
+          const result = await inspectPage(page, inspect);
+          diagnostics.push(...result.checks.map(entry => ({ ...entry, page: result.page, checkpoint })));
           if (!inspect) {
             const axe = await new AxeBuilder({ page }).analyze();
             for (const rule of axe.incomplete) manualAccessibility.add(rule.id);
@@ -185,7 +260,7 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
                 const id = typeof selector === "string"
                   ? await page.locator(selector).first().evaluate((target) => target.closest<HTMLElement>("[data-solui]")?.dataset.solui ?? target.querySelector<HTMLElement>("[data-solui]")?.dataset.solui).catch(() => undefined)
                   : undefined;
-                diagnostics.push({ code: "axe:" + rule.id, id, message: rule.help });
+                diagnostics.push({ code: "axe:" + rule.id, id, message: rule.help, page: result.page, checkpoint });
               }
             }
           }
@@ -193,7 +268,15 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
         };
         const entryUrl = url + (inspect?.route ? "#" + inspect.route : "");
         await page.goto(entryUrl);
-        const initial = await capture();
+        let state = await capture();
+        if (!inspect) {
+          const pages = Object.entries(source).filter(([, entry]) => entry.kind === "page").map(([id]) => id);
+          for (const id of pages.slice(1)) {
+            await page.goto(url + "#" + id);
+            await target(page, id).waitFor({ state: "visible" });
+            await capture();
+          }
+        }
         const scenariosRun = [];
         for (const scenario of scenarios) {
           await page.goto("about:blank");
@@ -205,7 +288,9 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
               await stepThrough(page, step);
             } catch (error) {
               const message = error instanceof Error ? error.message.split("\n")[0]! : String(error);
-              diagnostics.push({ code: "scenario", id: step.id, message: scenario.name + " / " + step.op + ": " + message });
+              const node = await target(page, step.id).and(page.locator("[data-private], [data-private] *")).count() > 0;
+              diagnostics.push({ code: "scenario", id: step.id, requirement: scenario.requirement,
+                message: scenario.name + " / " + step.op + ": " + (node ? "Assertion failed for private content" : message) });
               passed = false;
               break;
             }
@@ -213,31 +298,39 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
               visited.add(page.url());
               await capture();
             }
+            if (step.op === "checkpoint") await capture(step.value);
           }
-          if (passed) await capture();
-          scenariosRun.push({ name: scenario.name, passed });
+          if (passed) state = await capture();
+          scenariosRun.push({ name: scenario.name, requirement: scenario.requirement, passed });
         }
         await context.close();
         const unique = [...new Map(diagnostics.map((entry) => [JSON.stringify(entry), entry])).values()];
+        const details = (id?: string) => id ? source[id.split("--item--")[0]!] : undefined;
+        const findings = unique.map(entry => {
+          const sourceEntry = details(entry.id);
+          const exception = exceptions.find(rule => rule.id === entry.id && rule.code === entry.code &&
+            (!rule.page || rule.page === entry.page) && (rule.maxWidth === undefined || view.width <= rule.maxWidth));
+          return { ...entry, source: sourceEntry?.location, requirement: entry.requirement ?? sourceEntry?.requirement,
+            severity: exception ? "intentional" : "error", ...(exception && { reason: exception.reason }) };
+        });
         results.push({
           view,
-          ...(inspect ? { elements: initial.snapshot.map((node) => ({ ...node, source: node.id ? source[node.id]?.location : undefined })), total: initial.total } : {}),
+          ...(inspect ? { elements: state.snapshot.map((node) => ({ ...node, source: details(node.id)?.location })),
+            total: state.total, offset: inspect.offset ?? 0, page: state.page } : {}),
           ...(!inspect && { manualAccessibility: [...manualAccessibility] }),
           scenarios: scenariosRun,
-          diagnostics: unique.map((entry) => ({ ...entry, source: entry.id ? source[entry.id]?.location : undefined })),
+          diagnostics: findings,
         });
       }
       return {
-        passed: results.every((result) => result.diagnostics.length === 0),
+        passed: results.every(result => result.diagnostics.every(entry => entry.severity !== "error")),
         results,
         unverified: inspect
           ? ["accessibility audit", "interaction scenarios", "visual intent"]
           : ["subjective visual quality", "intent behind clipping or overflow", "manual accessibility", "interaction paths and browser states outside the supplied scenarios"],
       };
-    } finally {
-      await browser.close();
-    }
   } finally {
+    await Promise.all([...browsers.values()].map(browser => browser.close()));
     server.close();
   }
 }

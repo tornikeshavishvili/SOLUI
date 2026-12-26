@@ -3,15 +3,17 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { buildFile } from "./build.js";
 import { compile } from "./compiler.js";
+import { guardedRepair, parseChange } from "./guarded-repair.js";
 import { SourceError } from "./language.js";
+import { watchApp } from "./live.js";
 import { summarizeRuns } from "./metrics.js";
 import { locate, replaceProperty } from "./repair.js";
 import { serve, type ApiHandler } from "./serve.js";
-import { parseScenarios, verify, type View } from "./verify.js";
+import { defaultViews, parseScenarios, parseSuite, verify } from "./verify.js";
 
 async function main() {
   const [command, input, ...args] = process.argv.slice(2);
-  const acceptsApi = command === "serve" || command === "verify";
+  const acceptsApi = command === "serve" || command === "verify" || command === "repair" || command === "dev";
   let api: ApiHandler | undefined;
   if (acceptsApi && args.at(-2) === "--api") {
     const { default: handler } = await import(pathToFileURL(resolve(args.at(-1)!)).href);
@@ -30,14 +32,28 @@ async function main() {
     console.log((await serve(input, port, api)).url);
     return;
   }
-  if (command === "inspect" && input && flags.length <= 1) {
-    console.log(JSON.stringify(await verify(input, [{ width: 390, height: 844 }], [], { id: output, route: flags[0] }), null, 2));
+  if (command === "inspect" && input) {
+    const id = output && !output.startsWith("--") ? args.shift() : undefined;
+    const route = args[0] && !args[0].startsWith("--") ? args.shift() : undefined;
+    const options = new Map<string, string>();
+    for (let index = 0; index < args.length; index += 2) {
+      const flag = args[index]!;
+      const value = args[index + 1];
+      if (!["--offset", "--limit", "--after"].includes(flag) || !value || options.has(flag)) throw new Error("Invalid inspection option " + flag);
+      options.set(flag, value);
+    }
+    const after = options.get("--after");
+    const scenario = after ? parseScenarios(JSON.parse(await readFile(after, "utf8")))[0] : undefined;
+    if (after && !scenario) throw new Error("Expected an inspection scenario");
+    const limit = options.get("--limit");
+    console.log(JSON.stringify(await verify(input, [defaultViews[0]!], [], {
+      id, route, offset: Number(options.get("--offset") ?? 0), limit: limit === undefined ? undefined : Number(limit), scenario,
+    }), null, 2));
     return;
   }
   if (command === "verify" && input && flags.length === 0) {
-    const views: View[] = [{ width: 390, height: 844 }, { width: 1280, height: 800 }, { width: 844, height: 390, scheme: "dark" }];
-    const scenarios = output ? parseScenarios(JSON.parse(await readFile(output, "utf8"))) : [];
-    const report = await verify(input, views, scenarios, undefined, api);
+    const { views, scenarios, exceptions } = parseSuite(output ? JSON.parse(await readFile(output, "utf8")) : []);
+    const report = await verify(input, views, scenarios, undefined, api, exceptions);
     console.log(JSON.stringify(report, null, 2));
     process.exitCode = report.passed ? 0 : 1;
     return;
@@ -50,12 +66,24 @@ async function main() {
     return;
   }
   if (command === "patch" && input && output && flags.length === 1) {
-    const change = JSON.parse(await readFile(output, "utf8")) as Record<string, unknown> | null;
-    if (!change || typeof change.id !== "string" || typeof change.property !== "string" ||
-      !isScalar(change.expected) || !isScalar(change.value)) throw new Error("Patch must specify id, property, expected and value");
+    const change = parseChange(JSON.parse(await readFile(output, "utf8")));
     const result = replaceProperty(await readFile(input, "utf8"), change.id, change.property, change.expected, change.value);
     await writeFile(flags[0]!, result.source, { flag: "wx" });
     console.log(JSON.stringify({ status: "patched", affected: result.affected }));
+    return;
+  }
+  if (command === "repair" && input && output && flags.length >= 1) {
+    const [target, ...options] = flags;
+    const repaired = await guardedRepair(input, target!, JSON.parse(await readFile(output, "utf8")), buildOptions(options), api);
+    console.log(JSON.stringify(repaired, null, 2));
+    process.exitCode = repaired.saved ? 0 : 1;
+    return;
+  }
+  if (command === "dev" && input && output) {
+    const hasPort = flags[0] && !flags[0].startsWith("--");
+    const port = Number(hasPort ? flags.shift() : 4173);
+    if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error("Invalid preview port");
+    console.log((await watchApp(input, output, port, buildOptions(flags), api)).url);
     return;
   }
   if (command !== "build" || !input || !output) {
@@ -63,13 +91,19 @@ async function main() {
       "Usage:",
       "  solui build <source.solui> <output-directory> [--css <trusted.css>] [--host <trusted.js>] [--assets <directory>]",
       "  solui serve <output-directory> [port] [--api <trusted.mjs>]",
-      "  solui inspect <output-directory> [element-id] [page-id]",
+      "  solui dev <source.solui> <output-directory> [port] [build options] [--api <trusted.mjs>]",
+      "  solui inspect <output-directory> [element-id] [page-id] [--offset n] [--limit n] [--after scenarios.json]",
       "  solui verify <output-directory> [scenarios.json] [--api <trusted.mjs>]",
       "  solui source <source.solui> <element-id>",
       "  solui patch <source.solui> <change.json> <new-source.solui>",
+      "  solui repair <source.solui> <repair.json> <new-source.solui> [build options] [--api <trusted.mjs>]",
       "  solui metrics <runs.json>",
     ].join("\n"));
   }
+  console.log(JSON.stringify(await buildFile(input, output, buildOptions(flags))));
+}
+
+function buildOptions(flags: string[]) {
   const options = new Map<string, string>();
   for (let index = 0; index < flags.length; index += 2) {
     const flag = flags[index]!;
@@ -77,13 +111,9 @@ async function main() {
     if (!["--css", "--host", "--assets"].includes(flag) || !file || options.has(flag)) throw new Error("Invalid build option " + flag);
     options.set(flag, file);
   }
-  console.log(JSON.stringify(await buildFile(input, output, {
+  return {
     host: options.get("--host"), css: options.get("--css"), assets: options.get("--assets"),
-  })));
-}
-
-function isScalar(value: unknown): value is string | number | boolean {
-  return typeof value === "string" || typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value));
+  };
 }
 
 main().catch((error: unknown) => {

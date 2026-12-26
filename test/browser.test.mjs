@@ -9,6 +9,7 @@ import { replaceProperty } from "../dist/repair.js";
 import { parseScenarios, verify } from "../dist/verify.js";
 import { chromium, firefox, webkit } from "playwright";
 import { serve } from "../dist/serve.js";
+import { watchApp } from "../dist/live.js";
 import directory from "../examples/directory.api.mjs";
 
 const exec = promisify(execFile);
@@ -183,6 +184,166 @@ test("directory calls its real HTTP API and mounts and removes a supplied compon
     await page.getByRole("button", { name: "Search" }).click();
     await page.getByText("No teammates found.").waitFor();
     assert.equal(await avatar.count(), 0);
+  } finally {
+    await browser.close();
+  }
+});
+
+test("audits otherwise unvisited pages and reports scoped geometry exceptions", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "verify-pages-"));
+  const input = join(work, "scoped.solui");
+  const output = join(work, "out");
+  await writeFile(input, original
+    .replace('text confirmationLabel label="Email address"', 'text confirmationLabel label="Email address" clip=true maxWidth=12 requirement=INFO-1')
+    .replace('text confirmationResult bind=confirmation live=true', 'text confirmationResult bind=confirmation live=true private=true'));
+  await exec(process.execPath, ["dist/cli.js", "build", input, output]);
+  const config = [{ width: 390, height: 844 }];
+  const report = await verify(output, config);
+  assert.equal(report.passed, false);
+  const [finding] = report.results[0].diagnostics;
+  assert.equal(finding.page, "receipt");
+  assert.equal(finding.id, "confirmationLabel");
+  assert.equal(finding.requirement, "INFO-1");
+  const accepted = await verify(output, config, [], undefined, undefined, [
+    { id: "confirmationLabel", code: "horizontal-clipping", page: "receipt", maxWidth: 390, reason: "Intentional fixture exception" },
+  ]);
+  assert.equal(accepted.passed, true);
+  assert.equal(accepted.results[0].diagnostics[0].severity, "intentional");
+  const inspection = await verify(output, config, [], {
+    id: "confirmationResult",
+    limit: 1,
+    scenario: { name: "Submit and inspect", steps: scenarios[1].steps.slice(0, 7) },
+  });
+  assert.equal(inspection.results[0].elements[0].id, "confirmationResult");
+  assert.equal(inspection.results[0].elements[0].label, undefined);
+  assert.ok(!JSON.stringify(inspection).includes("case@example.test"));
+});
+
+test("publishes a repaired source only after the supplied browser checks pass", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "guarded-"));
+  const input = join(work, "seed.solui");
+  const spec = join(work, "repair.json");
+  const output = join(work, "fixed.solui");
+  const seed = original.replace("text intro label=", "text intro maxWidth=12 clip=true label=");
+  await writeFile(input, seed);
+  const command = [process.execPath, ["dist/cli.js", "repair", input, spec, output]];
+  const verify = { views: [views[0]], scenarios };
+  const changes = [{ id: "intro", property: "clip", expected: true, value: false }];
+  await writeFile(spec, JSON.stringify({ changes: [...changes, {
+    id: "confirmationResult", property: "bind", expected: "confirmation", value: "missing",
+  }], verify }));
+  await assert.rejects(exec(...command), error => error.code === 1 && error.stderr.includes("Unknown state"));
+  await assert.rejects(readFile(output), { code: "ENOENT" });
+  await writeFile(spec, JSON.stringify({ changes, verify: { ...verify, scenarios: [
+    { name: "Independent oracle fails", steps: [{ op: "text", id: "intro", value: "Some other sentence" }] },
+  ] } }));
+  await assert.rejects(exec(...command), error => error.code === 1 && JSON.parse(error.stdout).saved === false);
+  await assert.rejects(readFile(output), { code: "ENOENT" });
+  await writeFile(spec, JSON.stringify({ changes, verify }));
+  const { stdout } = await exec(...command);
+  assert.equal(JSON.parse(stdout).report.passed, true);
+  assert.equal(await readFile(output, "utf8"), seed.replace("clip=true", "clip=false"));
+  assert.equal(await readFile(input, "utf8"), seed);
+});
+
+test("live preview applies text and CSS locally, preserving the browser and focused input", async t => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "live-"));
+  const input = join(work, "appointment.solui");
+  const output = join(work, "build");
+  await writeFile(input, original);
+  const preview = await watchApp(input, output, 0);
+  t.after(() => preview.server.close());
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto(preview.url);
+    const field = page.getByRole("textbox", { name: "Email address" });
+    await field.fill("keep@example.test");
+    await field.evaluate(element => {
+      window.testNode = element;
+    });
+    const edited = original.replace("Choose a date and enter your email to confirm your appointment.", "Select a date to book.")
+      .replace("text intro label=", "text intro maxWidth=300 label=");
+    await writeFile(input, edited);
+    const intro = page.locator('[data-solui="intro"]');
+    await page.waitForFunction(() => document.querySelector('[data-solui="intro"]').textContent === "Select a date to book.");
+    assert.equal(await intro.evaluate(node => getComputedStyle(node).maxInlineSize), "300px");
+    assert.equal(await field.evaluate(element => window.testNode === element && document.activeElement === element), true);
+    assert.equal(await field.inputValue(), "keep@example.test");
+    await writeFile(input, edited.replace("set confirmation from=email", "set confirmation from=date"));
+    await page.getByText("The app structure or behavior changed. Reload the preview to apply this build.").waitFor();
+    assert.equal(await field.inputValue(), "keep@example.test");
+  } finally {
+    await browser.close();
+  }
+});
+
+test("a packaged app works with external traffic disabled and enlarged text", async t => {
+  await mkdir(".solui", { recursive: true });
+  const output = await mkdtemp(join(".solui", "standalone-"));
+  await exec(process.execPath, ["dist/cli.js", "build", "examples/appointment.solui", output]);
+  const result = await verify(output, [
+    { width: 360, height: 840, engine: "firefox", textScale: 2 },
+    { width: 390, height: 844, engine: "webkit", scheme: "dark", textScale: 2 },
+  ], scenarios);
+  assert.equal(result.passed, true, JSON.stringify(result));
+  const preview = await serve(output);
+  t.after(() => preview.server.close());
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    const requests = new Set();
+    page.on("request", request => requests.add(request.url()));
+    await page.goto(preview.url);
+    await page.getByLabel("Appointment date").fill("2027-01-15");
+    await page.getByLabel("Email address").fill("local@example.test");
+    await page.getByRole("button", { name: "Confirm appointment" }).click();
+    await page.getByText("local@example.test").waitFor();
+    assert.ok([...requests].every(url => url.startsWith(preview.url)), JSON.stringify([...requests]));
+    assert.equal(await page.locator('script[src="/__solui/live.js"]').count(), 0);
+  } finally {
+    await browser.close();
+  }
+});
+
+test("a 1000-row catalogue updates an existing item, sorts a directory, and retains element identity", async t => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "catalogue-"));
+  const input = join(work, "catalogue.solui");
+  const output = join(work, "build");
+  const rows = Array.from({ length: 1000 }, (_, n) => 'item row' + n + ' name="Record ' + n + '";').join("\n");
+  await writeFile(input, 'app catalogue "Catalogue" version=1 { collection entries { ' + rows +
+    ' } page home "Catalogue" { heading title "Catalogue"; table records "Records" collection=entries sort=name { column name "Name"; } } }');
+  const started = performance.now();
+  await exec(process.execPath, ["dist/cli.js", "build", input, output]);
+  const buildMs = performance.now() - started;
+  const preview = await serve(output);
+  t.after(() => preview.server.close());
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto(preview.url);
+    await page.getByRole("cell", { name: "Record 999", exact: true }).waitFor();
+    const result = await page.evaluate(() => {
+      const before = document.querySelector('[data-key="row999"]');
+      const rows = window.solui.rows("entries");
+      rows[999].fields.name = "Record 1001";
+      const start = performance.now();
+      window.solui.replace("entries", rows);
+      return {
+        updateMs: performance.now() - start,
+        count: document.querySelectorAll("tbody [data-key]").length,
+        same: document.querySelector('[data-key="row999"]') === before,
+        last: document.querySelector("tbody tr:last-child").textContent,
+      };
+    });
+    assert.equal(result.count, 1000);
+    assert.equal(result.same, true);
+    assert.equal(result.last, "Record 1001");
+    t.diagnostic(JSON.stringify({ buildMs, updateMs: result.updateMs }));
   } finally {
     await browser.close();
   }

@@ -5,6 +5,7 @@ import { validAssetPath, mediaType } from "./assets.js";
 import type { Manifest } from "./build.js";
 
 export type ApiHandler = (request: IncomingMessage, response: ServerResponse) => void | Promise<void>;
+type Live = { script: string; get: () => object; html: () => string };
 
 const assets = new Map<string, [string, string]>([
   ["/", ["index.html", "text/html; charset=utf-8"]],
@@ -15,12 +16,18 @@ const assets = new Map<string, [string, string]>([
   ["/third-party-licenses.txt", ["third-party-licenses.txt", "text/plain; charset=utf-8"]],
 ]);
 
-export async function serve(dir: string, port = 0, api?: ApiHandler) {
+export async function serve(dir: string, port = 0, api?: ApiHandler, live?: Live) {
   dir = await realpath(dir);
   await readFile(join(dir, "index.html"));
   const server = createServer(async (request, response) => {
     const path = request.url?.split("?")[0] ?? "";
     try {
+      if (live && request.method === "GET" && ["/__solui/revision", "/__solui/live.js"].includes(path)) {
+        response.writeHead(200, { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+          "Content-Type": path.endsWith(".js") ? "text/javascript; charset=utf-8" : "application/json; charset=utf-8" })
+          .end(path.endsWith(".js") ? live.script : JSON.stringify(live.get()));
+        return;
+      }
       if (path.startsWith("/api/") && api) {
         response.setHeader("X-Content-Type-Options", "nosniff");
         response.setHeader("Cache-Control", "no-store");
@@ -42,7 +49,13 @@ export async function serve(dir: string, port = 0, api?: ApiHandler) {
       const resolved = await realpath(join(dir, name));
       const local = relative(dir, resolved);
       if (isAbsolute(local) || local.startsWith("..")) throw new Error("Unexpected output path");
-      const body = await readFile(resolved);
+      let body: Buffer | string = await readFile(resolved);
+      if (live && path === "/") {
+        const revision = JSON.stringify(live.get()).replaceAll("&", "&amp;").replaceAll('"', "&quot;")
+          .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+        body = live.html().replace("</body>", () =>
+          '<script type="module" src="/__solui/live.js" data-solui-dev-revision="' + revision + '"></script></body>');
+      }
       response.writeHead(200, {
         "Content-Type": type,
         "Cache-Control": "no-store",
