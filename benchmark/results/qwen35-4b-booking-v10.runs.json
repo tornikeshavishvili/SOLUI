@@ -1,0 +1,993 @@
+[
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/1/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v10",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 7545,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 575,
+        "output": 165,
+        "cachedInput": 0
+      },
+      {
+        "input": 790,
+        "output": 165,
+        "cachedInput": 0
+      },
+      {
+        "input": 790,
+        "output": 165,
+        "cachedInput": 0
+      },
+      {
+        "input": 790,
+        "output": 165,
+        "cachedInput": 0
+      },
+      {
+        "input": 790,
+        "output": 165,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 575,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 790,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 790,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 790,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 790,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/1/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v10",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 119801,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 269,
+        "output": 3000,
+        "cachedInput": 0
+      },
+      {
+        "input": 3331,
+        "output": 2535,
+        "cachedInput": 0
+      },
+      {
+        "input": 2872,
+        "output": 2682,
+        "cachedInput": 0
+      },
+      {
+        "input": 3019,
+        "output": 2677,
+        "cachedInput": 0
+      },
+      {
+        "input": 3014,
+        "output": 2677,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 10461 (line 5 column 2840)"
+        ],
+        "tokens": {
+          "input": 269,
+          "output": 3000,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 3331,
+          "output": 2535,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 2872,
+          "output": 2682,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 3019,
+          "output": 2677,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 3014,
+          "output": 2677,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/1/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v10",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 51252,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 298,
+        "output": 1322,
+        "cachedInput": 0
+      },
+      {
+        "input": 1685,
+        "output": 1197,
+        "cachedInput": 0
+      },
+      {
+        "input": 1560,
+        "output": 1197,
+        "cachedInput": 0
+      },
+      {
+        "input": 1560,
+        "output": 1197,
+        "cachedInput": 0
+      },
+      {
+        "input": 1560,
+        "output": 1197,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment clips or overflows at 360px near document.",
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 298,
+          "output": 1322,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_0_, #_r_1_",
+          "Book an appointment at 1200px: color-contrast for #_r_0_, #_r_1_"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment clips or overflows at 360px near document.",
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 1685,
+          "output": 1197,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_0_, #_r_1_",
+          "Book an appointment at 1200px: color-contrast for #_r_0_, #_r_1_"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment clips or overflows at 360px near document.",
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 1560,
+          "output": 1197,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_0_, #_r_1_",
+          "Book an appointment at 1200px: color-contrast for #_r_0_, #_r_1_"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment clips or overflows at 360px near document.",
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 1560,
+          "output": 1197,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_0_, #_r_1_",
+          "Book an appointment at 1200px: color-contrast for #_r_0_, #_r_1_"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment clips or overflows at 360px near document.",
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 1560,
+          "output": 1197,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_0_, #_r_1_",
+          "Book an appointment at 1200px: color-contrast for #_r_0_, #_r_1_"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/2/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v10",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 116889,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 269,
+        "output": 3000,
+        "cachedInput": 0
+      },
+      {
+        "input": 3329,
+        "output": 3000,
+        "cachedInput": 0
+      },
+      {
+        "input": 3332,
+        "output": 3000,
+        "cachedInput": 0
+      },
+      {
+        "input": 3332,
+        "output": 3000,
+        "cachedInput": 0
+      },
+      {
+        "input": 3332,
+        "output": 3000,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 9828 (line 5 column 990)"
+        ],
+        "tokens": {
+          "input": 269,
+          "output": 3000,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 10387 (line 5 column 1551)"
+        ],
+        "tokens": {
+          "input": 3329,
+          "output": 3000,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 10387 (line 5 column 1551)"
+        ],
+        "tokens": {
+          "input": 3332,
+          "output": 3000,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 10387 (line 5 column 1551)"
+        ],
+        "tokens": {
+          "input": 3332,
+          "output": 3000,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 10387 (line 5 column 1551)"
+        ],
+        "tokens": {
+          "input": 3332,
+          "output": 3000,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/2/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v10",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 80225,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 298,
+        "output": 1948,
+        "cachedInput": 0
+      },
+      {
+        "input": 2311,
+        "output": 1935,
+        "cachedInput": 0
+      },
+      {
+        "input": 2298,
+        "output": 1937,
+        "cachedInput": 0
+      },
+      {
+        "input": 2300,
+        "output": 1936,
+        "cachedInput": 0
+      },
+      {
+        "input": 2299,
+        "output": 2097,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment clips or overflows at 360px near document.",
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 298,
+          "output": 1948,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for .MuiButton-outlined.MuiButton-sizeMedium.css-1j8db1z:nth-child(2), h1, #_r_2_, #_r_3_",
+          "Book an appointment at 1200px: color-contrast for #_r_2_, #_r_3_"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment clips or overflows at 360px near document.",
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 2311,
+          "output": 1935,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for h1, #_r_2_, #_r_3_",
+          "Book an appointment at 1200px: color-contrast for #_r_2_, #_r_3_"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment clips or overflows at 360px near document.",
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 2298,
+          "output": 1937,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for h1, #_r_2_, #_r_3_",
+          "Book an appointment at 1200px: color-contrast for #_r_2_, #_r_3_"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment clips or overflows at 360px near document.",
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 2300,
+          "output": 1936,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for h1, #_r_2_, #_r_3_",
+          "Book an appointment at 1200px: color-contrast for #_r_2_, #_r_3_"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 2299,
+          "output": 2097,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_2_, #_r_3_",
+          "Book an appointment at 1200px: color-contrast for #_r_2_, #_r_3_"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/2/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v10",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 7271,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 575,
+        "output": 165,
+        "cachedInput": 0
+      },
+      {
+        "input": 790,
+        "output": 165,
+        "cachedInput": 0
+      },
+      {
+        "input": 790,
+        "output": 165,
+        "cachedInput": 0
+      },
+      {
+        "input": 790,
+        "output": 165,
+        "cachedInput": 0
+      },
+      {
+        "input": 790,
+        "output": 165,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 575,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 790,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 790,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 790,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 790,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/3/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v10",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 88855,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 298,
+        "output": 1849,
+        "cachedInput": 0
+      },
+      {
+        "input": 2201,
+        "output": 1845,
+        "cachedInput": 0
+      },
+      {
+        "input": 2197,
+        "output": 1845,
+        "cachedInput": 0
+      },
+      {
+        "input": 2197,
+        "output": 1845,
+        "cachedInput": 0
+      },
+      {
+        "input": 2197,
+        "output": 1845,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 298,
+          "output": 1849,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 2201,
+          "output": 1845,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 2197,
+          "output": 1845,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 2197,
+          "output": 1845,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 2197,
+          "output": 1845,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/3/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v10",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 7691,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 575,
+        "output": 165,
+        "cachedInput": 0
+      },
+      {
+        "input": 790,
+        "output": 165,
+        "cachedInput": 0
+      },
+      {
+        "input": 790,
+        "output": 165,
+        "cachedInput": 0
+      },
+      {
+        "input": 790,
+        "output": 165,
+        "cachedInput": 0
+      },
+      {
+        "input": 790,
+        "output": 165,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 575,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 790,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 790,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 790,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID fieldId at 1:389"
+        ],
+        "tokens": {
+          "input": 790,
+          "output": 165,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/3/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v10",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 106994,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 269,
+        "output": 3000,
+        "cachedInput": 0
+      },
+      {
+        "input": 3331,
+        "output": 3000,
+        "cachedInput": 0
+      },
+      {
+        "input": 3331,
+        "output": 2808,
+        "cachedInput": 0
+      },
+      {
+        "input": 3126,
+        "output": 2381,
+        "cachedInput": 0
+      },
+      {
+        "input": 2699,
+        "output": 2381,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 10423 (line 7 column 479)"
+        ],
+        "tokens": {
+          "input": 269,
+          "output": 3000,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 10341 (line 7 column 832)"
+        ],
+        "tokens": {
+          "input": 3331,
+          "output": 3000,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 3331,
+          "output": 2808,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 3126,
+          "output": 2381,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 2699,
+          "output": 2381,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  }
+]

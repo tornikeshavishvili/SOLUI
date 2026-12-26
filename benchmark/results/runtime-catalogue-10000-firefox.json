@@ -1,0 +1,26 @@
+{
+  "node": "v24.21.0",
+  "engine": "firefox",
+  "browser": "162.0.1",
+  "results": [
+    {
+      "rows": 10000,
+      "compile": {
+        "samples": 10,
+        "p50Ms": 29.17,
+        "p95Ms": 46.9
+      },
+      "load": {
+        "samples": 10,
+        "p50Ms": 150.23,
+        "p95Ms": 426.07
+      },
+      "update": {
+        "samples": 25,
+        "p50Ms": 8,
+        "p95Ms": 12
+      },
+      "appBytes": 662557
+    }
+  ]
+}

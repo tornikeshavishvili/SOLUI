@@ -1,6 +1,6 @@
 import { mkdir, mkdtemp } from "node:fs/promises";
 import { join } from "node:path";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 import { prepareBuild, publish } from "../dist/build.js";
 import { serve } from "../dist/serve.js";
 
@@ -9,6 +9,9 @@ if (!sizes.length) sizes.push(200, 1000, 5000);
 if (sizes.some(size => !Number.isSafeInteger(size) || size < 1 || size > 10000)) {
   throw new Error("Catalogue sizes must be integers from 1 to 10000");
 }
+const engines = { chromium, firefox, webkit };
+const engine = process.env.SOLUI_BENCH_ENGINE ?? "chromium";
+if (!Object.hasOwn(engines, engine)) throw new Error("SOLUI_BENCH_ENGINE must be chromium, firefox or webkit");
 
 function statistics(samples) {
   const values = [...samples].sort((a, b) => a - b);
@@ -18,7 +21,7 @@ function statistics(samples) {
 
 await mkdir(".solui", { recursive: true });
 const folder = await mkdtemp(join(".solui", "runtime-"));
-const browser = await chromium.launch();
+const browser = await engines[engine].launch();
 const results = [];
 try {
   for (const count of sizes) {
@@ -77,7 +80,7 @@ try {
       await new Promise(resolve => server.close(resolve));
     }
   }
-  console.log(JSON.stringify({ node: process.version, browser: browser.version(), results }, null, 2));
+  console.log(JSON.stringify({ node: process.version, engine, browser: browser.version(), results }, null, 2));
 } finally {
   await browser.close();
 }

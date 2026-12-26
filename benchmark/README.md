@@ -37,6 +37,10 @@ Set SOLUI_BENCH_TASK to booking for the appointment task. The runner verifies ea
 
 After a successful build, the model receives a one-line wording change. The harness applies the same exact-substring JSON patch contract for every stack and repeats the original browser checks. It retains the accepted artifact and gives the model the two descriptions for this edit. The protocol allows up to five model calls and 3,000 output tokens per call. The v11 trial sets SOLUI_BENCH_GUIDE to focused to test an expanded task-specific SOLUI guide. Native and React instructions and the browser rubric stay the same between v10 and v11.
 
+The Qwen v10 cohort completed none of the nine runs. SOLUI retried duplicate IDs. Native builds encountered truncated JSON, navigation or contrast failures. React + MUI builds encountered navigation and layout failures. Since none passed, this cohort cannot establish savings at equivalent quality. [Per-run evidence](results/qwen35-4b-booking-v10.runs.json) · [Configuration](results/qwen35-4b-booking-v10.metadata.json)
+
+## Runtime scale
+
 The runtime benchmark measures build preparation, browser load, collection mutation and bundle size on generated tables. It checks row identity and the displayed result after every update.
 
 ~~~sh
@@ -44,6 +48,14 @@ node benchmark/runtime.mjs 200 1000 5000
 ~~~
 
 In the recorded local Chromium run, the 5,000-row catalogue had a median browser load of 66.84 ms and a median update of 3 ms. The observed p95 values were 106.60 ms over ten loads and 4.70 ms over 25 updates. The uncompressed browser assets totaled 371,281 bytes. [Runtime samples summary](results/runtime-catalogue.json)
+
+Set SOLUI_BENCH_ENGINE to chromium, firefox or webkit to reproduce the 10,000-row measurements. Each run checks display and DOM identity across 25 updates. Load ends when the last row is attached. Update measures synchronous DOM work. Figures include ten loads per browser and describe one local catalogue workload. The browser assets total 662,557 uncompressed bytes at this size.
+
+| Browser | Median load | p95 load | Median update | p95 update |
+|---|---:|---:|---:|---:|
+| [Chromium](results/runtime-catalogue-10000-chromium.json) | 125.75 ms | 197.85 ms | 6.60 ms | 12 ms |
+| [Firefox](results/runtime-catalogue-10000-firefox.json) | 150.23 ms | 426.07 ms | 8 ms | 12 ms |
+| [WebKit](results/runtime-catalogue-10000-webkit.json) | 324.60 ms | 414.49 ms | 7 ms | 8 ms |
 
 ## Pilot results
 

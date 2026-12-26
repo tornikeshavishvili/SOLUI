@@ -1,0 +1,26 @@
+{
+  "node": "v24.21.0",
+  "engine": "webkit",
+  "browser": "27.2",
+  "results": [
+    {
+      "rows": 10000,
+      "compile": {
+        "samples": 10,
+        "p50Ms": 25.55,
+        "p95Ms": 45.47
+      },
+      "load": {
+        "samples": 10,
+        "p50Ms": 324.6,
+        "p95Ms": 414.49
+      },
+      "update": {
+        "samples": 25,
+        "p50Ms": 7,
+        "p95Ms": 8
+      },
+      "appBytes": 662557
+    }
+  ]
+}
