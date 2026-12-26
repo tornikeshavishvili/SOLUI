@@ -69,6 +69,8 @@ A param accepts type string, number, or boolean and can declare a default. To re
 
 Stack arranges elements vertically, row wraps elements, grid creates responsive columns and card groups related content. Cards support default, outlined, elevated and tonal variants. Headings accept levels one through six. Text can show a literal, message, state binding or repeated field. Set live=true or use a supported live role to announce status. A repeat shows keyed rows and supports filtering, sorting, an empty state and a grid layout. A table displays the selected collection columns through native table semantics.
 
+Rendered table cells use the table ID, column ID and row key. For example, roster--name--item--atlas identifies the name cell for the Atlas record. Inspection can trace that cell to its column. Mark a column private to omit its values in browser inspection.
+
 Forms support input, textarea and select. Inputs accept text, date, time, email, number, URL, telephone, search, checkbox and password. Use required, min, max, step, minLength, maxLength and pattern where supported by the control. Select requires option children. Input and change properties bind actions to their browser events. Bind synchronizes a control with state. Buttons support submit, action, disabled, disabledWhen, variants and icons.
 
 Dialog uses the browser modal and keyboard behavior. Menu uses native disclosure. Image, audio and video load packaged local assets. Supply alt text for meaningful images and captions for video with speech. When toggles a subtree based on scalar equality. It disables hidden form fields. Slot names a trusted renderer and can display fallback content. Progress can show a fixed or bound value. Badge and divider provide emphasis and separation.

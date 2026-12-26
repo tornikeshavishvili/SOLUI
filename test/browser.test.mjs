@@ -12,6 +12,7 @@ import { serve } from "../dist/serve.js";
 import { watchApp } from "../dist/live.js";
 import { exportSite } from "../dist/export.js";
 import { openDirectory } from "../examples/directory-store.mjs";
+import availability from "../examples/availability.api.mjs";
 
 const exec = promisify(execFile);
 const original = await readFile("examples/appointment.solui", "utf8");
@@ -71,7 +72,7 @@ test("renders an RTL app with a trusted asynchronous host, then recovers from an
   const html = await readFile(join(output, "index.html"), "utf8");
   assert.match(html, /<html lang="ar" dir="rtl"/);
   const cases = parseScenarios(JSON.parse(await readFile("examples/availability.scenarios.json", "utf8")));
-  const report = await verify(output, views, cases);
+  const report = await verify(output, views, cases, undefined, availability);
   assert.equal(report.passed, true, JSON.stringify(report));
 });
 
@@ -90,11 +91,17 @@ test("reports a functional regression when confirmation binds the wrong form fie
   assert.equal(failures[0].id, "confirmationResult");
   assert.match(failures[0].message, /case@example\.test.*2027-01-15/);
   assert.equal(failures[0].writes[0].id, "action/book/0");
+  const withEcho = scenarios.map(scenario => ({
+    ...scenario, steps: scenario.steps.map(step => step.id === "confirmationResult" ?
+      { op: "echo", id: step.id, value: "email" } : step),
+  }));
+  const echo = await verify(output, [views[0]], withEcho);
+  const suggestion = echo.results[0].diagnostics.find(entry => entry.id === "confirmationResult").suggestion;
   const change = join(work, "change.json");
   const fixed = join(work, "fixed.solui");
   await writeFile(change, JSON.stringify({
-    changes: [{ id: failures[0].writes[0].id, property: "from", expected: "date", value: "email" }],
-    verify: { views: [views[0]], scenarios },
+    changes: [suggestion],
+    verify: { views: [views[0]], scenarios: withEcho },
   }));
   const repaired = await exec(process.execPath, ["dist/cli.js", "repair", input, change, fixed]);
   assert.deepEqual(JSON.parse(repaired.stdout).affected, ["action/book/0", "confirmationResult"]);
@@ -259,13 +266,16 @@ test("audits otherwise unvisited pages and reports scoped geometry exceptions", 
   assert.equal(accepted.passed, true);
   assert.equal(accepted.results[0].diagnostics[0].severity, "intentional");
   const inspection = await verify(output, config, [], {
-    id: "confirmationResult",
+    id: "confirmationResult", accessibility: true,
     limit: 1,
     scenario: { name: "Submit and inspect", steps: scenarios[1].steps.slice(0, 7) },
   });
   assert.equal(inspection.results[0].elements[0].id, "confirmationResult");
   assert.equal(inspection.results[0].elements[0].label, undefined);
+  assert.match(inspection.results[0].accessibility.withheld, /private content/);
   assert.ok(!JSON.stringify(inspection).includes("case@example.test"));
+  const accessible = await verify(output, config, [], { id: "bookingForm", accessibility: true });
+  assert.match(accessible.results[0].accessibility.tree, /textbox "Email address"/);
 });
 
 test("publishes a repaired source only after the supplied browser checks pass", async () => {
@@ -328,18 +338,28 @@ test("live preview applies text, CSS, and action edits while preserving browser 
     await writeFile(input, "invalid source");
     await page.getByText("Build failed. The preview still shows the last successful build.").waitFor();
     assert.equal(await intro.textContent(), "Select a date to book.");
-    const changed = edited.replace("set confirmation from=email", "set confirmation from=date");
+    const changed = edited.replace("set confirmation from=email", "set confirmation from=date")
+      .replace('button confirm label="Confirm appointment" submit=true;', 'input notes "Notes"; button confirm "Confirm appointment" submit=true;')
+      .replace('text helpBody label="Your email is displayed on the confirmation page. This demo does not send email.";',
+        'text helpBody label="Your email appears on the confirmation page."; text added "Bring your booking details.";');
     await page.evaluate(() => {
-      document.addEventListener("solui:dev-actions", () => { window.actionUpdated = true; }, { once: true });
+      document.addEventListener("solui:dev-update", () => { window.actionUpdated = true; }, { once: true });
     });
     await writeFile(input, changed);
     await page.waitForFunction(() => window.actionUpdated);
+    await page.getByText("Bring your booking details.").waitFor();
+    await page.getByRole("textbox", { name: "Notes" }).waitFor();
     assert.equal(await field.evaluate(element => window.testNode === element && document.activeElement === element), true);
     assert.equal(await field.inputValue(), "keep@example.test");
     await page.getByLabel("Appointment date").fill("2027-01-15");
     await page.getByRole("button", { name: "Confirm appointment" }).click();
     await page.getByText("2027-01-15", { exact: true }).waitFor();
-    await writeFile(input, changed.replace("state confirmation value=", "state additional value=0; state confirmation value="));
+    const withState = changed.replace("state confirmation value=", "state additional value=0; state confirmation value=");
+    await writeFile(input, withState);
+    await page.waitForFunction(() => window.solui.get("additional") === 0);
+    await page.getByText("2027-01-15", { exact: true }).waitFor();
+    const withRoute = withState.replace(/\}\s*$/, 'page details "Details" { heading detailsTitle "Details"; } }');
+    await writeFile(input, withRoute);
     await page.getByText("The app structure changed. Reload the preview to apply this build.").waitFor();
     await page.getByText("2027-01-15", { exact: true }).waitFor();
   } finally {
@@ -357,7 +377,8 @@ test("a packaged app works with external traffic disabled and enlarged text", as
   ], scenarios);
   assert.equal(result.passed, true, JSON.stringify(result));
   const exported = join(output, "public");
-  await exportSite(output, exported);
+  await assert.rejects(exportSite(output, exported, { ...result, build: "invalid" }), /exact build/);
+  await exportSite(output, exported, result);
   const preview = await serve(exported);
   t.after(() => preview.server.close());
   const browser = await chromium.launch();
@@ -494,4 +515,41 @@ test("reports measured sibling intersections and confirms unintended overlap wit
   ]);
   assert.equal(confirmed.passed, false);
   assert.ok(confirmed.results[0].diagnostics.some(entry => entry.code === "scenario" && entry.severity === "error"));
+});
+
+test("detects seeded vertical clipping, off-screen content and low contrast", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "defect-suite-"));
+  const source = join(work, "app.solui");
+  const css = join(work, "defects.css");
+  const output = join(work, "site");
+  await writeFile(source, 'app defects "Layout checks" version=1 { page home "Layout checks" { heading title "Layout checks"; ' +
+    'text clipped "This paragraph should remain visible after a resize."; text offscreen "Expected on the slide."; ' +
+    'text faded "This text is too pale to read."; } }');
+  await writeFile(css, '[data-solui="clipped"]{block-size:6px;overflow:hidden}' +
+    '[data-solui="offscreen"]{position:relative;left:120vw}' +
+    '[data-solui="faded"]{color:#eee;background:#fff}');
+  await exec(process.execPath, ["dist/cli.js", "build", source, output, "--css", css]);
+  const report = await verify(output, [views[0]]);
+  assert.equal(report.passed, false);
+  for (const [id, code] of [["clipped", "vertical-clipping"], ["offscreen", "viewport-overflow"], ["faded", "axe:color-contrast"]]) {
+    assert.ok(report.results[0].diagnostics.some(finding => finding.id === id && finding.code === code && finding.source), JSON.stringify(report));
+  }
+});
+
+test("branded CSS preserves the complete Workboard interaction under desktop and mobile layouts", async () => {
+  await mkdir(".solui", { recursive: true });
+  const output = await mkdtemp(join(".solui", "branded-"));
+  await exec(process.execPath, ["dist/cli.js", "build", "examples/workboard.solui", output,
+    "--css", "examples/workboard.brand.css"]);
+  const cases = parseScenarios(JSON.parse(await readFile("examples/workboard.scenarios.json", "utf8")));
+  const report = await verify(output, [views[0], views[1]], [...cases, {
+    name: "Brand uses a serif heading and customized card corners",
+    requirement: "BRAND-01",
+    steps: [
+      { op: "css", id: "boardTitle", property: "font-family", value: 'Georgia, "Times New Roman", serif' },
+      { op: "css", id: "cards--project--item--atlas", property: "border-radius", value: "12px" },
+    ],
+  }]);
+  assert.equal(report.passed, true, JSON.stringify(report));
 });

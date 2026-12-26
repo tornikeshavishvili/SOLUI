@@ -276,8 +276,24 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
       commit(new Map(Object.entries(values)), new Map(Object.entries(rows))),
   });
   if (document.querySelector("[data-solui-dev-revision]")) {
-    document.addEventListener("solui:dev-actions", event => {
-      config.actions = (event as CustomEvent<RuntimeConfig["actions"]>).detail;
+    document.addEventListener("solui:dev-update", event => {
+      const update = (event as CustomEvent<Pick<RuntimeConfig, "actions" | "initial">>).detail;
+      const changed = new Set<string>();
+      for (const key of state.keys()) {
+        if (Object.hasOwn(update.initial, key)) continue;
+        state.delete(key);
+        changed.add(key);
+      }
+      for (const [key, initial] of Object.entries(update.initial)) {
+        if (state.has(key) && typeof initial === typeof config.initial[key]) continue;
+        state.set(key, initial);
+        changed.add(key);
+      }
+      config.actions = update.actions;
+      config.initial = update.initial;
+      bindings.clear();
+      register(document, true);
+      lists.commit(new Map(), changed);
     });
   }
   Object.defineProperty(window, "solui", { value: api });

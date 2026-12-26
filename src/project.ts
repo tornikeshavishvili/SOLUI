@@ -4,7 +4,7 @@ import { compile, type SourceEntry } from "./compiler.js";
 import { parse, SourceError, type Location } from "./language.js";
 import { fail, properties, string } from "./values.js";
 
-type Document = { filename: string; source: string; name: string; lines: number[] };
+type Document = { filename: string; requested: string; source: string; name: string; lines: number[] };
 type Segment = { document: Document; offset: number; start: number; end: number };
 
 function sourceLocation(document: Document, start: number, end: number): Location {
@@ -35,7 +35,7 @@ export async function loadProject(input: string, changes: ReadonlyMap<string, st
     if (length > 4_000_000) throw new Error("Combined SOLUI source exceeds four million characters");
   }
 
-  async function visit(filename: string, stack: string[]) {
+  async function visit(filename: string, stack: string[], requested: string) {
     if (stack.includes(filename)) throw new Error("SOLUI include cycle at " + relative(root, filename));
     if (stack.length > 24 || used.size >= 1000) throw new Error("SOLUI project exceeds its include limit");
     if (used.has(filename)) throw new Error("Duplicate SOLUI include " + relative(root, filename));
@@ -45,7 +45,7 @@ export async function loadProject(input: string, changes: ReadonlyMap<string, st
     if (overridden === undefined && (await stat(filename)).size > 16_000_000) throw new Error("Source file is too large: " + name);
     const source = overridden ?? await readFile(filename, "utf8");
     const document: Document = {
-      filename, name, source, lines: [0, ...[...source.matchAll(/\r\n|\n|\r/g)].map(match => match.index + match[0].length)],
+      filename, requested, name, source, lines: [0, ...[...source.matchAll(/\r\n|\n|\r/g)].map(match => match.index + match[0].length)],
     };
     documents.set(name, document);
     try {
@@ -75,7 +75,7 @@ export async function loadProject(input: string, changes: ReadonlyMap<string, st
         add(document, start, child.location.start);
         chunks.push("\n");
         length++;
-        await visit(destination, [...stack, filename]);
+        await visit(destination, [...stack, filename], requested);
         chunks.push("\n");
         length++;
         start = child.location.end;
@@ -87,7 +87,7 @@ export async function loadProject(input: string, changes: ReadonlyMap<string, st
     }
   }
 
-  await visit(entry, []);
+  await visit(entry, [], resolve(input));
   const source = chunks.join("");
   function origin(location: Location) {
     let offset = 0;

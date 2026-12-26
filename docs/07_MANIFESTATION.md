@@ -1,6 +1,6 @@
 # SOLUI manifestation
 
-This prototype exercises the workflow from description to real browser rendering, structured diagnosis, a guarded source edit, and re-verification. The two examples cover a two-page booking flow and an Arabic right-to-left availability interface connected to a simulated asynchronous service.
+The examples exercise the workflow from description to real browser rendering, structured diagnosis, a guarded source edit, and re-verification. They include a two-page booking flow, an Arabic availability interface, a project board and a persistent directory.
 
 ## Architecture
 
@@ -32,7 +32,13 @@ Use `--css` to layer trusted styles over Material-inspired defaults. Use `--host
 
 ~~~sh
 node dist/cli.js build examples/availability.solui .solui/availability --host examples/availability.host.js
-node dist/cli.js verify .solui/availability examples/availability.scenarios.json
+node dist/cli.js verify .solui/availability examples/availability.scenarios.json --api examples/availability.api.mjs
+~~~
+
+To build Workboard with its custom brand stylesheet, pass the stylesheet as a trusted build input. The browser suite verifies its computed typography and card corners along with the interaction scenarios.
+
+~~~sh
+node dist/cli.js build examples/workboard.solui .solui/workboard-brand --css examples/workboard.brand.css
 ~~~
 
 ## Inspect, repair, and verify
@@ -42,6 +48,12 @@ node dist/cli.js verify .solui/availability examples/availability.scenarios.json
 ~~~sh
 node dist/cli.js inspect .solui/appointment bookingForm
 node dist/cli.js source examples/appointment.solui intro
+~~~
+
+The guide command lists reference topics or returns a single topic as JSON for a model or editor. Use it to retrieve the relevant language rules without sending the entire reference.
+
+~~~sh
+node dist/cli.js guide actions
 ~~~
 
 For a reproducible defect, copy the appointment example and add `maxWidth=100 clip=true` to `text intro`. Build the copy and verify it with the appointment scenarios. The verifier should report `horizontal-clipping` at `intro`. Save this change as `change.json`.
@@ -58,9 +70,9 @@ node dist/cli.js verify .solui/fixed examples/appointment.scenarios.json
 
 The scenario format supports clicks, filling fields, key presses, and assertions for visibility, text, value, validity, focus, and overlap between named elements. Geometry diagnostics describe measurable conditions. The verifier reports visual intent, manual accessibility, and unsupplied states as unverified.
 
-Pass a suite object with views, scenarios and exceptions to choose browser engines, viewport dimensions, color schemes and text enlargement. Each scenario can name a requirement. A checkpoint step runs checks while the specified element is visible. CSS and size assertions enforce a computed property or measured dimension that a repair needs to preserve. An intentional geometry exception names its rendered ID and diagnostic code and gives a reason. It can also restrict the exception to a page and maximum viewport width.
+Pass a suite object with views, scenarios and exceptions to choose browser engines, viewport dimensions, browser locale, color schemes and text enlargement. Each scenario can name a requirement. A checkpoint step runs checks while the specified element is visible. CSS and size assertions enforce a computed property or measured dimension that a repair needs to preserve. An echo assertion links rendered text to a form field. If one traceable action writes the wrong field, the diagnostic can supply a guarded edit. An intentional geometry exception names its rendered ID and diagnostic code and gives a reason. It can also restrict the exception to a page and maximum viewport width.
 
-The inspector accepts an offset and limit for large render trees and can run a scenario before capturing its final state with the after option. Mark a declaration private to suppress its content and descendant labels in snapshots. Keep source files and verification scenarios private where they contain sensitive values.
+The inspector accepts an offset and limit for large render trees and can run a scenario before capturing its final state with the after option. Use --aria for a bounded browser accessibility snapshot. Mark a declaration private to suppress its content and descendant labels. This also withholds accessibility snapshots of a scope containing private content. Keep source files and verification scenarios private where they contain sensitive values.
 
 The repair command takes a JSON object with a changes array and a verify suite. Each change supplies the same ID, property, expected and value fields as a single patch. The command compiles the candidate and runs the full supplied browser suite in a temporary build. It creates the requested output source file only if the suite passes.
 
@@ -75,17 +87,17 @@ For an app split into modules, pass its entry file to repair-project. The comman
 node dist/cli.js repair-project app.solui repair.json .solui/repaired-sources
 ~~~
 
-The development preview watches the source and applies compatible text, CSS and action edits to the page in place. Form values, keyboard focus, collection contents, and browser state survive those edits. Structural or state schema changes display a reload prompt. Use the regular build and serve commands for distribution checks, which omit the development script.
+The development preview applies compatible text, CSS and action edits in place. It replaces static display subtrees and reconciles edits inside supported forms by matching stable control IDs. Existing form values, keyboard focus, collection contents and compatible state survive those edits. Changes to routing or unsupported regions display a reload prompt. Regular builds omit the development script.
 
 ~~~sh
 node dist/cli.js dev examples/appointment.solui .solui/appointment
 ~~~
 
-Use export after verifying a build to create a directory for static hosting. Export checks the build fingerprints and copies the browser assets and their notices to a fresh directory. The exported directory contains neither the source map nor the development build manifest.
+Use export after verification to create a directory for static hosting. Export checks the build fingerprints and copies the browser assets and their notices to a fresh directory. The proof option requires a passing verifier report for the same build manifest. The exported directory contains neither source maps nor the development build manifest.
 
 ~~~sh
-node dist/cli.js verify .solui/appointment examples/appointment.scenarios.json
-node dist/cli.js export .solui/appointment .solui/appointment-public
+node dist/cli.js verify .solui/appointment examples/appointment.scenarios.json --report .solui/appointment-report.json
+node dist/cli.js export .solui/appointment .solui/appointment-public --proof .solui/appointment-report.json
 ~~~
 
 ## Measurements
@@ -95,6 +107,12 @@ node dist/cli.js export .solui/appointment .solui/appointment-public
 `node dist/cli.js metrics runs.json` summarizes measured model runs grouped by task, stack, model, tokenizer, protocol, and input mode. Each run record requires a unique `id`, the grouping fields above, `mode` (`text` or `multimodal`), `verified`, `elapsedMs`, `repairIterations`, `defects`, `regressions`, and a `calls` array. Each call records total `input` tokens, `output` tokens, and optionally `cachedInput` as a subset. Use the provider totals for every call in the cycle, including prompts containing tool output and retries. Apply the same independent rubric across stacks and count failed attempts. Record versions, fixtures, and provider accounting conventions under the protocol identifier.
 
 The browser tests use scripted actions. The separate paired evaluations record real text-only model runs against native HTML/CSS/JS and React + Material UI. [Benchmark protocol and results](../benchmark/README.md)
+
+The release suite builds the booking app, branded Workboard, Arabic availability app and persistent directory, then runs their supplied scenarios in Chromium, Firefox and WebKit. All 18 scenario runs passed in the recorded release check. The verifier lists the page, selector and reason for accessibility checks that still need human review.
+
+~~~sh
+npm run test:release
+~~~
 
 ## HTTP services and component integrations
 

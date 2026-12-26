@@ -1,0 +1,901 @@
+[
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/1/solui",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5555,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 138,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 210,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 209,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 210,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 209,
+        "output": 29,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 138,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 210,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 209,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 210,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 209,
+          "output": 29,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/1/html-css-js",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5698,
+    "defects": 2,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 160,
+        "output": 126,
+        "cachedInput": 0
+      },
+      {
+        "input": 350,
+        "output": 44,
+        "cachedInput": 0
+      },
+      {
+        "input": 281,
+        "output": 48,
+        "cachedInput": 0
+      },
+      {
+        "input": 286,
+        "output": 48,
+        "cachedInput": 0
+      },
+      {
+        "input": 286,
+        "output": 46,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 160,
+          "output": 126,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 350,
+          "output": 44,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 281,
+          "output": 48,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 286,
+          "output": 48,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 286,
+          "output": 46,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/1/react-mui",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 6240,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 135,
+        "output": 26,
+        "cachedInput": 0
+      },
+      {
+        "input": 202,
+        "output": 27,
+        "cachedInput": 0
+      },
+      {
+        "input": 202,
+        "output": 26,
+        "cachedInput": 0
+      },
+      {
+        "input": 202,
+        "output": 27,
+        "cachedInput": 0
+      },
+      {
+        "input": 202,
+        "output": 26,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 135,
+          "output": 26,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 202,
+          "output": 27,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 202,
+          "output": 26,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 202,
+          "output": 27,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 202,
+          "output": 26,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/2/html-css-js",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5535,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 160,
+        "output": 116,
+        "cachedInput": 0
+      },
+      {
+        "input": 340,
+        "output": 117,
+        "cachedInput": 0
+      },
+      {
+        "input": 341,
+        "output": 117,
+        "cachedInput": 0
+      },
+      {
+        "input": 341,
+        "output": 117,
+        "cachedInput": 0
+      },
+      {
+        "input": 341,
+        "output": 117,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 160,
+          "output": 116,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 340,
+          "output": 117,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 341,
+          "output": 117,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 341,
+          "output": 117,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 341,
+          "output": 117,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/2/react-mui",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 6262,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 135,
+        "output": 26,
+        "cachedInput": 0
+      },
+      {
+        "input": 202,
+        "output": 25,
+        "cachedInput": 0
+      },
+      {
+        "input": 201,
+        "output": 25,
+        "cachedInput": 0
+      },
+      {
+        "input": 201,
+        "output": 25,
+        "cachedInput": 0
+      },
+      {
+        "input": 201,
+        "output": 25,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 135,
+          "output": 26,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 202,
+          "output": 25,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 201,
+          "output": 25,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 201,
+          "output": 25,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 201,
+          "output": 25,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/2/solui",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5341,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 138,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 210,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 209,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 210,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 209,
+        "output": 29,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 138,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 210,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 209,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 210,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 209,
+          "output": 29,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/3/react-mui",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 6524,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 135,
+        "output": 26,
+        "cachedInput": 0
+      },
+      {
+        "input": 202,
+        "output": 25,
+        "cachedInput": 0
+      },
+      {
+        "input": 201,
+        "output": 25,
+        "cachedInput": 0
+      },
+      {
+        "input": 201,
+        "output": 25,
+        "cachedInput": 0
+      },
+      {
+        "input": 201,
+        "output": 25,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 135,
+          "output": 26,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 202,
+          "output": 25,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 201,
+          "output": 25,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 201,
+          "output": 25,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 201,
+          "output": 25,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/3/solui",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5489,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 138,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 210,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 209,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 210,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 209,
+        "output": 29,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 138,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 210,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 209,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 210,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 209,
+          "output": 29,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/3/html-css-js",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 6119,
+    "defects": 2,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 160,
+        "output": 151,
+        "cachedInput": 0
+      },
+      {
+        "input": 375,
+        "output": 43,
+        "cachedInput": 0
+      },
+      {
+        "input": 281,
+        "output": 50,
+        "cachedInput": 0
+      },
+      {
+        "input": 291,
+        "output": 50,
+        "cachedInput": 0
+      },
+      {
+        "input": 288,
+        "output": 50,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 160,
+          "output": 151,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 375,
+          "output": 43,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 281,
+          "output": 50,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 291,
+          "output": 50,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 288,
+          "output": 50,
+          "cachedInput": 0
+        }
+      }
+    ]
+  }
+]

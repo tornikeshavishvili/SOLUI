@@ -13,6 +13,7 @@ type Run = {
   defects: number;
   regressions: number;
   calls: Call[];
+  usageComplete: boolean;
 };
 
 function object(value: unknown): Record<string, unknown> {
@@ -34,7 +35,9 @@ function readRun(json: unknown): Run {
   }
   if (row.mode !== "text" && row.mode !== "multimodal") throw new Error("Invalid mode");
   if (typeof row.verified !== "boolean") throw new Error("Expected a verified outcome");
-  if (!Array.isArray(row.calls) || row.calls.length === 0) throw new Error("Expected model calls with reported token usage");
+  if (!Array.isArray(row.calls) || (row.verified && row.calls.length === 0)) throw new Error("Expected model calls with reported token usage");
+  const usageComplete = row.usageComplete ?? (row.calls.length > 0);
+  if (typeof usageComplete !== "boolean" || (usageComplete && !row.calls.length)) throw new Error("Invalid model usage coverage");
   const calls = row.calls.map((entry: unknown) => {
     const call = object(entry);
     const input = count(call.input, "input");
@@ -49,7 +52,7 @@ function readRun(json: unknown): Run {
     mode: row.mode, verified: row.verified, elapsedMs: count(row.elapsedMs, "elapsedMs"),
     repairIterations: count(row.repairIterations, "repairIterations"),
     defects: count(row.defects, "defects"), regressions: count(row.regressions, "regressions"),
-    calls,
+    calls, usageComplete,
   };
 }
 
@@ -77,8 +80,10 @@ export function summarizeRuns(json: unknown) {
     let repairIterations = 0;
     let defects = 0;
     let regressions = 0;
+    let incompleteUsage = 0;
     for (const run of runs) {
       if (run.verified) verified++;
+      if (!run.usageComplete) incompleteUsage++;
       elapsedMs += run.elapsedMs;
       repairIterations += run.repairIterations;
       defects += run.defects;
@@ -95,7 +100,8 @@ export function summarizeRuns(json: unknown) {
       task, stack, model, tokenizer, protocol, mode, runs: runs.length, verified,
       successRate: verified / runs.length,
       inputTokens, outputTokens, totalTokens, cachedInputTokens, peakInputTokens, elapsedMs,
-      tokensPerVerifiedTask: verified ? totalTokens / verified : null,
+      incompleteUsage,
+      tokensPerVerifiedTask: verified && !incompleteUsage ? totalTokens / verified : null,
       msPerVerifiedTask: verified ? elapsedMs / verified : null,
       repairIterations, defects, regressions,
     };

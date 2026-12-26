@@ -17,13 +17,26 @@ export type SourceEntry = {
   parent?: string;
   requirement?: string;
   binding?: string;
-  writes?: { id: string; location: Location; file?: string }[];
+  writes?: { id: string; location: Location; file?: string; formField?: string; emptyAssignment?: string; state: string }[];
   explicitClip?: true;
 };
 
 const containers = new Set(["page", "nav", "stack", "row", "card", "grid", "form", "when", "repeat", "select", "table", "menu", "dialog", "slot"]);
 const visual = new Set([...containers, "heading", "text", "input", "textarea", "button", "link", "use", "badge", "image", "video", "audio", "divider", "progress"]);
 const layout = new Set(["stack", "row", "card", "grid", "form", "text", "repeat"]);
+const staticLayout = new Set(["stack", "row", "card", "grid"]);
+const staticContent = new Set([...staticLayout, "heading", "text", "badge", "divider"]);
+const editableControls = new Set([...staticContent, "form", "input", "textarea", "select", "option", "button", "when"]);
+
+function isStaticTree(node: Element): boolean {
+  return staticContent.has(node.kind) &&
+    !["bind", "field", "live", "role", "private"].some(key => Object.hasOwn(node.props, key)) &&
+    node.children.every(isStaticTree);
+}
+
+function isEditableForm(node: Element): boolean {
+  return editableControls.has(node.kind) && !Object.hasOwn(node.props, "private") && node.children.every(isEditableForm);
+}
 
 export function compile(source: string) {
   const root = parse(source);
@@ -51,6 +64,8 @@ export function compile(source: string) {
   const sourceMap: Record<string, SourceEntry> = Object.create(null);
   const cssOverrides: string[] = [];
   const hotLabels: Record<string, string> = Object.create(null);
+  const hotRegions = new Map<string, { markup: string; children: string; form?: boolean }>();
+  const insideHotRegion = new Set<string>();
   const privateNodes = new Set<string>();
   const styles = new Map<string, Element>();
   const assets = new Set<string>();
@@ -194,7 +209,12 @@ export function compile(source: string) {
       }
       if (["set", "toggle", "add"].includes(step.kind)) {
         const addresses = writes.get(step.id) ?? [];
-        addresses.push({ id: "action/" + action.id + "/" + index, location: step.location });
+        const declaration = source.slice(step.location.start, step.location.end);
+        addresses.push({
+          id: "action/" + action.id + "/" + index, location: step.location, state: step.id,
+          formField: typeof step.props.from === "string" ? step.props.from : undefined,
+          emptyAssignment: /^set\s+[A-Za-z_][\w-]*\s+value=""\s*;$/.test(declaration) ? declaration : undefined,
+        });
         writes.set(step.id, addresses);
       }
     }
@@ -230,6 +250,11 @@ export function compile(source: string) {
     const style = string(node, "style");
     const privateContent = flag(node, "private");
     if (privateContent || (parent && privateNodes.has(parent))) privateNodes.add(id);
+    const withinRegion = !!parent && insideHotRegion.has(parent);
+    const canEdit = !withinRegion && !repeatId && !privateNodes.has(id);
+    const region = canEdit && staticLayout.has(node.kind) && isStaticTree(node);
+    const formRegion = canEdit && node.kind === "form" && isEditableForm(node);
+    if (withinRegion || region || formRegion) insideHotRegion.add(id);
     if (style && !styles.has(style)) fail(node, "Unknown style " + style);
     if (style || requirement || node.props.private !== undefined) {
       const rest = Object.assign(Object.create(null), node.props);
@@ -279,7 +304,7 @@ export function compile(source: string) {
     const labelValue = () => node.props.message === undefined ? string(node, "label") : translate(node, string(node, "message"));
     const label = () => escape(labelValue());
     const hotLabel = (allow = true) => {
-      if (allow && !repeatId && !privateNodes.has(id)) hotLabels[id] = labelValue();
+      if (allow && !repeatId && !privateNodes.has(id) && !insideHotRegion.has(id)) hotLabels[id] = labelValue();
       return label();
     };
     const requireLabel = () => {
@@ -359,15 +384,21 @@ export function compile(source: string) {
       case "stack":
       case "row":
       case "grid":
-      case "card":
+      case "card": {
         properties(node, "variant" + layoutProps);
         if (!["default", "outlined", "tonal", "elevated"].includes(string(node, "variant", "default"))) fail(node, "Unknown variant");
-        return '<div class="' + node.kind + " " + string(node, "variant", "default") + '"' + attrs + ">" + inner() + "</div>";
+        const markup = '<div class="' + node.kind + " " + string(node, "variant", "default") + '"' + attrs + ">";
+        const children = inner();
+        if (region) hotRegions.set(id, { markup, children });
+        return markup + children + "</div>";
+      }
       case "form": {
         properties(node, "action" + layoutProps, "action");
         formInputs.set(id, new Set());
         const children = inner();
-        return '<form class="stack"' + attrs + action() + ">" + children + "</form>";
+        const markup = '<form class="stack"' + attrs + action() + ">";
+        if (formRegion) hotRegions.set(id, { markup, children, form: true });
+        return markup + children + "</form>";
       }
       case "when": {
         properties(node, "state equals", "state equals");
@@ -402,13 +433,18 @@ export function compile(source: string) {
         requireLabel();
         const columnIds = new Set<string>();
         const columns = node.children.map(column => {
-          if (column.kind !== "column" || column.children.length || columnIds.has(column.id)) fail(column, "Expected a unique table column");
-          properties(column, "label", "label");
+          if (column.kind !== "column" || column.children.length || columnIds.has(column.id) || column.id.includes("--item--")) fail(column, "Expected a unique table column");
+          properties(column, "label private", "label");
           columnIds.add(column.id);
           fields.add(column.id);
           return '<th scope="col">' + escape(string(column, "label")) + "</th>";
         });
-        const cells = node.children.map(column => '<td data-field="' + column.id + '"></td>');
+        const cells = node.children.map(column => {
+          const cell = id + "--" + column.id;
+          if (Object.hasOwn(sourceMap, cell)) fail(column, "Duplicate rendered cell ID " + cell);
+          sourceMap[cell] = { kind: "column", location: column.location, values: column.values, parent: id, repeat: id };
+          return '<td data-solui="' + cell + '" data-field="' + column.id + '"' + (flag(column, "private") ? " data-private" : "") + "></td>";
+        });
         const fallback = empty ? '<tr data-empty hidden><td colspan="' + columns.length + '">' + empty + "</td></tr>" : "";
         return '<div class="table-scroll" role="region" tabindex="0" aria-label="' + label() + '"' + attrs + '><table><caption>' +
           label() + "</caption><thead><tr>" + columns.join("") + "</tr></thead><tbody" + data +
@@ -565,9 +601,14 @@ export function compile(source: string) {
   const js = "(" + browserRuntime.toString() + ")(JSON.parse(" + JSON.stringify(JSON.stringify(config)) + "), " +
     collectionRenderer.toString() + ", " + installExtensions.toString() + ");\n";
   const colors = palette(accent, root.children.filter(node => node.kind === "color"));
-  const compatibleHtml = html.replace(/(<(?:p|span|h[1-6]) data-solui="([^"]+)"[^>]*>)[^<]*/g, (markup, start: string, id: string) =>
-    Object.hasOwn(hotLabels, id) ? start : markup);
-  const { actions: hotActions, ...runtimeShape } = config;
-  return { html, js, sourceMap, assets: [...assets], hotLabels, compatibleHtml, hotActions, runtimeShape,
+  let compatibleHtml = html.replace(/(<(?:p|span|h[1-6]) data-solui="([^"]+)"[^>]*>)[^<]*/g, (markup, start: string, id: string) =>
+    Object.hasOwn(hotLabels, id) || sourceMap[id]?.binding ? start : markup);
+  for (const region of hotRegions.values()) {
+    const close = region.form ? "</form>" : "</div>";
+    compatibleHtml = compatibleHtml.replace(region.markup + region.children + close, () => region.markup + close);
+  }
+  const { actions: hotActions, initial: hotState, ...runtimeShape } = config;
+  return { html, js, sourceMap, assets: [...assets], hotLabels, compatibleHtml, hotActions, hotState, runtimeShape,
+    hotRegions: Object.fromEntries([...hotRegions].map(([id, region]) => [id, { children: region.children, form: region.form }])),
     cssOverrides: [colors, ...cssOverrides].join("\n") };
 }

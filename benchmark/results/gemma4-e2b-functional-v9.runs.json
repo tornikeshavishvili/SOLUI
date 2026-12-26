@@ -1,0 +1,299 @@
+[
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/1/solui",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2143,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 193,
+        "output": 34,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 193,
+          "output": 34,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/1/html-css-js",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1379,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 216,
+        "output": 33,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 216,
+          "output": 33,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/1/react-mui",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1897,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 196,
+        "output": 44,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 196,
+          "output": 44,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/2/html-css-js",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1321,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 216,
+        "output": 33,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 216,
+          "output": 33,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/2/react-mui",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1810,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 196,
+        "output": 44,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 196,
+          "output": 44,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/2/solui",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1788,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 193,
+        "output": 34,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 193,
+          "output": 34,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/3/react-mui",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1845,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 196,
+        "output": 44,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 196,
+          "output": 44,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/3/solui",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1837,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 193,
+        "output": 34,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 193,
+          "output": 34,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/3/html-css-js",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1331,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 216,
+        "output": 33,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 216,
+          "output": 33,
+          "cachedInput": 0
+        }
+      }
+    ]
+  }
+]

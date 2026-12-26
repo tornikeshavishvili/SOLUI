@@ -25,7 +25,8 @@
     "prepack": "npm run compile",
     "build": "npm run compile && node dist/cli.js build examples/appointment.solui .solui/appointment",
     "test": "npm run compile && node --test test/compiler.test.mjs test/build.test.mjs",
-    "test:browser": "npm run compile && node --test test/browser.test.mjs"
+    "test:browser": "npm run compile && node --test test/browser.test.mjs",
+    "test:release": "npm run compile && node --test test/release.test.mjs"
   },
   "devDependencies": {
     "@types/node": "26.6.12",

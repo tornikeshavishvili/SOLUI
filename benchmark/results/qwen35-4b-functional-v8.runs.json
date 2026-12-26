@@ -1,0 +1,729 @@
+[
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/1/solui",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 2612,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 155,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 226,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 227,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 227,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 227,
+        "output": 30,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected ; or { at 1:100"
+        ],
+        "tokens": {
+          "input": 155,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected ; or { at 1:100"
+        ],
+        "tokens": {
+          "input": 226,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 227,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 227,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 227,
+          "output": 30,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/1/html-css-js",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2741,
+    "defects": 0,
+    "repairIterations": 2,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 170,
+        "output": 46,
+        "cachedInput": 0
+      },
+      {
+        "input": 293,
+        "output": 54,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 170,
+          "output": 46,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 293,
+          "output": 54,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/1/react-mui",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 2830,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 144,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 218,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 218,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 218,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 218,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 144,
+          "output": 35,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 218,
+          "output": 35,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 218,
+          "output": 35,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 218,
+          "output": 35,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 218,
+          "output": 35,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/2/html-css-js",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1567,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 170,
+        "output": 48,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 170,
+          "output": 48,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/2/react-mui",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 2712,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 144,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 218,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 218,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 218,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 218,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 144,
+          "output": 35,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 218,
+          "output": 35,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 218,
+          "output": 35,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 218,
+          "output": 35,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 218,
+          "output": 35,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/2/solui",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 2232,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 155,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 226,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 227,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 227,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 227,
+        "output": 30,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected ; or { at 1:100"
+        ],
+        "tokens": {
+          "input": 155,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected ; or { at 1:100"
+        ],
+        "tokens": {
+          "input": 226,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected ; or { at 1:100"
+        ],
+        "tokens": {
+          "input": 227,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected ; or { at 1:100"
+        ],
+        "tokens": {
+          "input": 227,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected ; or { at 1:100"
+        ],
+        "tokens": {
+          "input": 227,
+          "output": 30,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/3/react-mui",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 2694,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 144,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 218,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 218,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 218,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 218,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 144,
+          "output": 35,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 218,
+          "output": 35,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 218,
+          "output": 35,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 218,
+          "output": 35,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 218,
+          "output": 35,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/3/solui",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 2286,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 155,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 226,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 227,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 227,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 227,
+        "output": 30,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected ; or { at 1:100"
+        ],
+        "tokens": {
+          "input": 155,
+          "output": 29,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected ; or { at 1:100"
+        ],
+        "tokens": {
+          "input": 226,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected ; or { at 1:100"
+        ],
+        "tokens": {
+          "input": 227,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected ; or { at 1:100"
+        ],
+        "tokens": {
+          "input": 227,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected ; or { at 1:100"
+        ],
+        "tokens": {
+          "input": 227,
+          "output": 30,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-form-state-repair/3/html-css-js",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2604,
+    "defects": 0,
+    "repairIterations": 2,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 170,
+        "output": 45,
+        "cachedInput": 0
+      },
+      {
+        "input": 293,
+        "output": 54,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 170,
+          "output": 45,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 293,
+          "output": 54,
+          "cachedInput": 0
+        }
+      }
+    ]
+  }
+]

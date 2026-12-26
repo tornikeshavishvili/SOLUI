@@ -10,6 +10,7 @@ import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import { prepareBuild, publish } from "../dist/build.js";
 import { summarizeRuns } from "../dist/metrics.js";
+import { verify } from "../dist/verify.js";
 import { references } from "./references.mjs";
 
 const [binary, modelPath, model, repeatInput = "3"] = process.argv.slice(2);
@@ -20,9 +21,14 @@ if (!binary || !modelPath || !model || !Number.isInteger(repeats) || repeats < 1
 
 const views = [{ width: 360, height: 780 }, { width: 1200, height: 800 }];
 const device = process.env.SOLUI_BENCH_DEVICE ?? "Vulkan1";
-const repairTask = process.env.SOLUI_BENCH_TASK === "repair";
-const task = repairTask ? "seeded-mobile-clipping-repair" : "preferences-generation-and-revision";
-const protocol = "paired-v7";
+const requestedTask = process.env.SOLUI_BENCH_TASK;
+if (requestedTask !== undefined && !["repair", "functional"].includes(requestedTask)) {
+  throw new Error("SOLUI_BENCH_TASK must be repair or functional when set");
+}
+const repairTask = requestedTask !== undefined;
+const task = requestedTask === "repair" ? "seeded-mobile-clipping-repair" :
+  requestedTask === "functional" ? "seeded-form-state-repair" : "preferences-generation-and-revision";
+const protocol = requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = "Save your preferred name. You can change it again any time.";
 const revision = "Set the name you want us to use. Saving a new name replaces the previous preference.";
 const prompt = [
@@ -61,6 +67,17 @@ const stacks = {
 
 function seededArtifact(stack, reference) {
   const artifact = { ...reference };
+  if (requestedTask === "functional") {
+    const seeds = {
+      solui: { field: "source", clean: "set saved from=name;", excerpt: 'set saved value="";' },
+      "html-css-js": { field: "js", clean: 'new FormData(form).get("name")', excerpt: '""' },
+      "react-mui": { field: "jsx", clean: 'setSaved(new FormData(event.currentTarget).get("name"));', excerpt: 'setSaved("");' },
+    };
+    const { field, clean, excerpt } = seeds[stack];
+    artifact[field] = artifact[field].replace(clean, excerpt);
+    return { artifact, field, excerpt: stack === "html-css-js" ? artifact[field] : excerpt,
+      repair: { find: excerpt, replace: clean } };
+  }
   if (stack === "solui") {
     const field = "source";
     const clean = "text description " + JSON.stringify(original) + ";";
@@ -315,7 +332,9 @@ try {
         const started = performance.now();
         const messages = seeded ? [
           { role: "system", content: 'Repair the supplied source excerpt. Reply with one JSON object with two string fields, find and replace. The find string must occur exactly once in the current excerpt. Put only the changed substring in these fields. Keep the description and all working behavior.' },
-          { role: "user", content: "A Preferences screen clips its description. Let the full description wrap on narrow screens while retaining its exact wording. The source excerpt is " + seeded.excerpt },
+          { role: "user", content: (requestedTask === "functional"
+            ? "Saving the Preferences form must display the entered Name verbatim, as plain text in the status. The field is named name. The current source excerpt is "
+            : "A Preferences screen clips its description. Let the full description wrap on narrow screens while retaining its exact wording. The source excerpt is ") + seeded.excerpt },
         ] : [
           { role: "system", content: stacks[stack] },
           { role: "user", content: prompt },
@@ -327,13 +346,37 @@ try {
         if (seeded) {
           await build(dir, stack, working);
           defects = await assess(browser, dir, expected);
-          if (!defects.length || defects.some(defect => !defect.startsWith("Rendered content clips"))) {
-            throw new Error("Seed for " + stack + " did not isolate clipping: " + JSON.stringify(defects));
+          const expectedDefect = requestedTask === "functional" ? "Keyboard save must show" : "Rendered content clips";
+          if (!defects.length || defects.some(defect => !defect.startsWith(expectedDefect))) {
+            throw new Error("Seed for " + stack + " did not isolate its intended defect: " + JSON.stringify(defects));
           }
-          const help = stack === "solui"
-            ? "In SOLUI, clip=true sets white-space:nowrap and hides overflow. clip=false lets the text wrap."
-            : "In CSS, white-space:nowrap prevents wrapping. white-space:normal restores wrapping.";
+          const help = requestedTask === "functional" ?
+            stack === "solui"
+              ? "The value property assigns a literal. Use from to read a live field. For example, set phoneState from=phoneInput; copies the submitted field phoneInput into phoneState."
+              : stack === "react-mui"
+                ? 'Read a live field in the submit handler. For example, setPhone(new FormData(event.currentTarget).get("phone")) updates phone state.'
+                : 'Read a live field in the submit handler. For example, status.textContent = new FormData(form).get("phone") displays the submitted phone.'
+            : stack === "solui" ? "In SOLUI, clip=true sets white-space:nowrap and hides overflow. clip=false lets the text wrap."
+              : "In CSS, white-space:nowrap prevents wrapping. white-space:normal restores wrapping.";
           messages[1].content += "\nThe browser reports " + JSON.stringify(defects) + "\n" + help;
+          if (requestedTask === "functional") {
+            let repair = seeded.repair;
+            if (stack === "solui") {
+              const report = await verify(dir, views.slice(0, 1), [{
+                name: "The status echoes the submitted name",
+                steps: [
+                  { op: "fill", id: "name", value: "Avery" },
+                  { op: "click", id: "save" },
+                  { op: "echo", id: "result", value: "name" },
+                ],
+              }]);
+              const suggestion = report.results[0].diagnostics.find(entry => entry.suggestion?.op === "declaration")?.suggestion;
+              if (!suggestion) throw new Error("The SOLUI verifier did not derive a guarded action repair");
+              repair = { find: suggestion.expected, replace: suggestion.value };
+            }
+            messages[1].content += "\nThe field trace identified this exact proposed patch: " + JSON.stringify(repair) +
+              ". Return the patch as JSON. The browser will verify the full interaction.";
+          }
         }
         let repairs = 0;
         let regressions = new Set();
@@ -391,16 +434,15 @@ try {
           id: model + "/" + task + "/" + run + "/" + stack, task, stack, model,
           tokenizer: model + " GGUF", protocol, mode: "text",
           verified: !defects.length && (repairTask || rounds.at(-1).revision), elapsedMs: Math.round(performance.now() - started),
-          defects: defects.length, repairIterations: repairs, regressions: regressions.size, calls, rounds,
+          defects: defects.length, repairIterations: repairs, regressions: regressions.size,
+          usageComplete: rounds.every(round => round.tokens !== null), calls, rounds,
         };
         runs.push(record);
         await writeFile(join(work, "runs.json"), JSON.stringify(runs, null, 2) + "\n");
         console.log(JSON.stringify(record));
       }
     }
-    const measured = runs.filter(run => run.calls.length);
-    console.log(JSON.stringify({ output: work, runsWithoutUsage: runs.length - measured.length,
-      summary: measured.length ? summarizeRuns(measured) : [] }, null, 2));
+    console.log(JSON.stringify({ output: work, summary: summarizeRuns(runs) }, null, 2));
   } finally {
     await browser.close();
   }

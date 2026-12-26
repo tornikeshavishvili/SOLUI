@@ -5,9 +5,12 @@ import { digest, type Manifest } from "./build.js";
 
 const runtimeAssets = ["index.html", "app.css", "app.js", "host.js", "roboto.woff2", "third-party-licenses.txt"];
 
-export async function exportSite(input: string, output: string) {
+export async function exportSite(input: string, output: string, proof?: unknown) {
   const build = await realpath(input);
-  const manifest: Manifest = JSON.parse(await readFile(join(build, "solui-build.json"), "utf8"));
+  const contents = await readFile(join(build, "solui-build.json"));
+  if (proof !== undefined && (!proof || typeof proof !== "object" || !("passed" in proof) || proof.passed !== true ||
+    !("build" in proof) || proof.build !== digest(contents))) throw new Error("Expected passing verification for this exact build");
+  const manifest: Manifest = JSON.parse(contents.toString("utf8"));
   if (manifest.version !== 1 || !Array.isArray(manifest.assets) || !manifest.files) throw new Error("Invalid SOLUI build manifest");
   const assets = manifest.assets.map(asset => {
     if (typeof asset !== "string" || !validAssetPath(asset)) throw new Error("Invalid public asset path");

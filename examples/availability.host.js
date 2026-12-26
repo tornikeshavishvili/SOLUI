@@ -1,17 +1,10 @@
-let attempts = 0;
-let latestRequest = 0;
-
-document.addEventListener("solui:action", async (event) => {
-  if (event.detail.name !== "availability") return;
-  const request = ++latestRequest;
-  const attempt = ++attempts;
-  await new Promise((resolve) => setTimeout(resolve, 100));
-  if (request !== latestRequest) return;
-  if (attempt === 1) {
-    window.solui.set("message", "تعذر جلب المواعيد. حاول مرة أخرى.");
-    window.solui.set("status", "error");
-  } else {
-    window.solui.set("message", "يتوفر موعد واحد.");
-    window.solui.set("status", "success");
-  }
+window.solui.provide("availability", ["day"], async ({ day }, signal) => {
+  const response = await fetch("/api/availability?" + new URLSearchParams({ day }), { signal });
+  if (!response.ok) throw new Error("Availability lookup failed");
+  const { slots } = await response.json();
+  if (!Array.isArray(slots)) throw new Error("Invalid calendar response");
+  if (!slots.length) return "";
+  if (slots.length === 1) return "يتوفر موعد واحد.";
+  if (slots.length === 2) return "يتوفر موعدان.";
+  return "تتوفر " + new Intl.NumberFormat("ar").format(slots.length) + " مواعيد.";
 });

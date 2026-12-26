@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { buildFile } from "./build.js";
 import { guardedProjectRepair, guardedRepair, parseChange } from "./guarded-repair.js";
 import { exportSite } from "./export.js";
+import { languageGuide } from "./guide.js";
 import { loadProject } from "./project.js";
 import { SourceError } from "./language.js";
 import { watchApp } from "./live.js";
@@ -23,13 +24,23 @@ async function main() {
     api = handler as ApiHandler;
     args.splice(-2);
   }
+  let reportPath: string | undefined;
+  if (command === "verify" && args.at(-2) === "--report") {
+    reportPath = args.at(-1);
+    args.splice(-2);
+  }
   const [output, ...flags] = args;
+  if (command === "guide" && !output) {
+    console.log(JSON.stringify(await languageGuide(input), null, 2));
+    return;
+  }
   if (command === "metrics" && input && !output) {
     console.log(JSON.stringify(summarizeRuns(JSON.parse(await readFile(input, "utf8"))), null, 2));
     return;
   }
-  if (command === "export" && input && output && flags.length === 0) {
-    console.log(JSON.stringify(await exportSite(input, output)));
+  if (command === "export" && input && output && (!flags.length || flags.length === 2 && flags[0] === "--proof")) {
+    const proof = flags[1] ? JSON.parse(await readFile(flags[1], "utf8")) : undefined;
+    console.log(JSON.stringify(await exportSite(input, output, proof)));
     return;
   }
   if (command === "serve" && input && flags.length === 0) {
@@ -44,6 +55,11 @@ async function main() {
     const options = new Map<string, string>();
     for (let index = 0; index < args.length; index += 2) {
       const flag = args[index]!;
+      if (flag === "--aria" && !options.has(flag)) {
+        options.set(flag, "true");
+        index--;
+        continue;
+      }
       const value = args[index + 1];
       if (!["--offset", "--limit", "--after"].includes(flag) || !value || options.has(flag)) throw new Error("Invalid inspection option " + flag);
       options.set(flag, value);
@@ -53,13 +69,15 @@ async function main() {
     if (after && !scenario) throw new Error("Expected an inspection scenario");
     const limit = options.get("--limit");
     console.log(JSON.stringify(await verify(input, [defaultViews[0]!], [], {
-      id, route, offset: Number(options.get("--offset") ?? 0), limit: limit === undefined ? undefined : Number(limit), scenario,
+      id, route, offset: Number(options.get("--offset") ?? 0), limit: limit === undefined ? undefined : Number(limit),
+      scenario, accessibility: options.has("--aria"),
     }), null, 2));
     return;
   }
   if (command === "verify" && input && flags.length === 0) {
     const { views, scenarios, exceptions } = parseSuite(output ? JSON.parse(await readFile(output, "utf8")) : []);
     const report = await verify(input, views, scenarios, undefined, api, exceptions);
+    if (reportPath) await writeFile(reportPath, JSON.stringify(report, null, 2) + "\n", { flag: "wx" });
     console.log(JSON.stringify(report, null, 2));
     process.exitCode = report.passed ? 0 : 1;
     return;
@@ -100,14 +118,15 @@ async function main() {
       "  solui build <source.solui> <output-directory> [--css <trusted.css>] [--host <trusted.js>] [--assets <directory>]",
       "  solui serve <output-directory> [port] [--api <trusted.mjs>]",
       "  solui dev <source.solui> <output-directory> [port] [build options] [--api <trusted.mjs>]",
-      "  solui inspect <output-directory> [element-id] [page-id] [--offset n] [--limit n] [--after scenarios.json]",
-      "  solui verify <output-directory> [scenarios.json] [--api <trusted.mjs>]",
+      "  solui inspect <output-directory> [element-id] [page-id] [--offset n] [--limit n] [--after scenarios.json] [--aria]",
+      "  solui verify <output-directory> [scenarios.json] [--report report.json] [--api <trusted.mjs>]",
       "  solui source <source.solui> <element-id>",
       "  solui patch <source.solui> <change.json> <new-source.solui>",
       "  solui repair <source.solui> <repair.json> <new-source.solui> [build options] [--api <trusted.mjs>]",
       "  solui repair-project <entry.solui> <repair.json> <new-source-directory> [build options] [--api <trusted.mjs>]",
       "  solui metrics <runs.json>",
-      "  solui export <verified-build-directory> <new-public-directory>",
+      "  solui export <build-directory> <new-public-directory> [--proof report.json]",
+      "  solui guide [topic]",
     ].join("\n"));
   }
   console.log(JSON.stringify(await buildFile(input, output, buildOptions(flags))));

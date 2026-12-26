@@ -1,0 +1,24 @@
+:root {
+  --radius: .75rem;
+  --max-content: 76rem;
+}
+
+.brand, h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+
+header {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+[data-solui="boardTitle"] {
+  letter-spacing: -.02em;
+}
+
+@media (min-width: 840px) {
+  .repeat.grid {
+    gap: 2rem;
+  }
+}

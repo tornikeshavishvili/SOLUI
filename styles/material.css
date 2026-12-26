@@ -192,7 +192,12 @@ button.text { padding-inline: .875rem; }
 button.icon-only { padding: .625rem; inline-size: 3rem; border-radius: 50%; }
 button.icon-only .icon { inline-size: 1.5rem; block-size: 1.5rem; }
 :is(button,input,select,textarea):disabled { cursor: default; opacity: .55; }
-button:enabled:hover, nav a:hover, summary:hover { background-image: linear-gradient(#80808017, #80808017); }
+button.filled:enabled:hover { background-color: color-mix(in srgb, var(--on-primary) 8%, var(--primary)); }
+button.tonal:enabled:hover { background-color: color-mix(in srgb, var(--on-secondary-container) 8%, var(--secondary-container)); }
+button.outlined:enabled:hover, button.text:enabled:hover, nav a:hover, summary:hover {
+  background-color: var(--surface-container-high);
+}
+nav a[aria-current=page]:hover { background-color: color-mix(in srgb, var(--on-secondary-container) 8%, var(--secondary-container)); }
 button.filled:enabled:hover { box-shadow: var(--elevation-1); }
 button:enabled:active { transform: scale(.98); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }

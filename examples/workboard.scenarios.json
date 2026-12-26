@@ -24,7 +24,8 @@
       { "op": "visible", "id": "cards--project--item--row_1", "value": false },
       { "op": "focused", "id": "search", "value": true },
       { "op": "click", "id": "report" },
-      { "op": "visible", "id": "roster", "value": true }
+      { "op": "visible", "id": "roster", "value": true },
+      { "op": "text", "id": "roster--name--item--atlas", "value": "Atlas map" }
     ]
   },
   {

@@ -1,0 +1,743 @@
+[
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/1/solui",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 1842,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 150,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 214,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 214,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 214,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 214,
+        "output": 30,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 150,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 214,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 214,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 214,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 214,
+          "output": 30,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/1/html-css-js",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2363,
+    "defects": 0,
+    "repairIterations": 2,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 172,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 283,
+        "output": 56,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 172,
+          "output": 47,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 283,
+          "output": 56,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/1/react-mui",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5789,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 143,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 211,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 211,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 211,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 211,
+        "output": 32,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 143,
+          "output": 32,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 211,
+          "output": 32,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 211,
+          "output": 32,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 211,
+          "output": 32,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 211,
+          "output": 32,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/2/html-css-js",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2225,
+    "defects": 0,
+    "repairIterations": 2,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 172,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 283,
+        "output": 56,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 172,
+          "output": 47,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 283,
+          "output": 56,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/2/react-mui",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5739,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 143,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 211,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 211,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 211,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 211,
+        "output": 32,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 143,
+          "output": 32,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 211,
+          "output": 32,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 211,
+          "output": 32,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 211,
+          "output": 32,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 211,
+          "output": 32,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/2/solui",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 1514,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 150,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 214,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 214,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 214,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 214,
+        "output": 30,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 150,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 214,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 214,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 214,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 214,
+          "output": 30,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/3/react-mui",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5734,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 143,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 211,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 211,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 211,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 211,
+        "output": 32,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 143,
+          "output": 32,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 211,
+          "output": 32,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 211,
+          "output": 32,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 211,
+          "output": 32,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 211,
+          "output": 32,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/3/solui",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 1507,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 150,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 214,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 214,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 214,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 214,
+        "output": 30,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 150,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 214,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 214,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 214,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 214,
+          "output": 30,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-form-state-repair/3/html-css-js",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v8",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2208,
+    "defects": 0,
+    "repairIterations": 2,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 172,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 283,
+        "output": 56,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 172,
+          "output": 47,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 283,
+          "output": 56,
+          "cachedInput": 0
+        }
+      }
+    ]
+  }
+]

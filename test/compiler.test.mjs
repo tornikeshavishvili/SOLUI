@@ -5,6 +5,7 @@ import { compile } from "../dist/compiler.js";
 import { SourceError } from "../dist/language.js";
 import { summarizeRuns } from "../dist/metrics.js";
 import { replaceDeclaration, replaceProperty } from "../dist/repair.js";
+import { languageGuide } from "../dist/guide.js";
 
 const example = await readFile(new URL("../examples/appointment.solui", import.meta.url), "utf8");
 
@@ -40,6 +41,14 @@ test("benchmark accounting includes failed runs and counts cached input once", (
   assert.equal(report.tokensPerVerifiedTask, 100);
   assert.equal(report.cachedInputTokens, 20);
   assert.equal(report.defects, 1);
+  const [withFailure] = summarizeRuns([
+    { ...record, id: "a", verified: true },
+    { ...record, id: "b", verified: false, calls: [] },
+  ]);
+  assert.equal(withFailure.successRate, 0.5);
+  assert.equal(withFailure.incompleteUsage, 1);
+  assert.equal(withFailure.totalTokens, 50);
+  assert.equal(withFailure.tokensPerVerifiedTask, null);
 });
 
 const board = await readFile("examples/workboard.solui", "utf8");
@@ -96,4 +105,28 @@ test("replaces one subtree without altering surrounding source or losing its ID"
   assert.equal(replacement.source, source.replace(before, after));
   assert.throws(() => replaceDeclaration(source, "content", before, 'card renamed {}'), /preserve its ID/);
   assert.throws(() => replaceDeclaration(replacement.source, "content", before, after), /changed since inspection/);
+});
+
+test("exposes the requested guide topic without loading other sections into model context", async () => {
+  const guide = await languageGuide();
+  assert.ok(guide.topics.some(topic => topic.id === "actions"));
+  const actions = await languageGuide("actions");
+  assert.match(actions.text, /append, edit, remove/);
+  assert.doesNotMatch(actions.text, /SOLUI language reference/);
+  await assert.rejects(languageGuide("missing"), /Unknown guide topic/);
+});
+
+test("nested component instances keep independent arguments and a shared editable definition", () => {
+  const source = 'app example version=1 { component headingTemplate { param label; heading title label="$label" level=2; }' +
+    ' component panel { param title; card content { use heading component=headingTemplate label="$title"; } }' +
+    ' page home "Home" { heading mainTitle "Home"; use first component=panel title=North; use second component=panel title=South; } }';
+  const first = "first--content--heading--title";
+  const second = "second--content--heading--title";
+  const app = compile(source);
+  assert.match(app.html, /<h2 data-solui="first--content--heading--title">North<\/h2>/);
+  assert.match(app.html, /<h2 data-solui="second--content--heading--title">South<\/h2>/);
+  assert.equal(app.sourceMap[first].location.start, app.sourceMap[second].location.start);
+  const changed = replaceProperty(source, first, "level", 2, 3);
+  assert.deepEqual(changed.affected, [first, second]);
+  assert.equal((compile(changed.source).html.match(/<h3 /g) ?? []).length, 2);
 });

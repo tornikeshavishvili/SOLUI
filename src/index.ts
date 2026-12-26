@@ -2,6 +2,7 @@ export { buildFile, prepareBuild, publish } from "./build.js";
 export type { BuildOptions, CompiledApp, Manifest } from "./build.js";
 export { compile } from "./compiler.js";
 export { exportSite } from "./export.js";
+export { languageGuide } from "./guide.js";
 export { loadProject } from "./project.js";
 export type { SourceEntry } from "./compiler.js";
 export { parse, SourceError } from "./language.js";
