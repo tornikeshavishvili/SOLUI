@@ -1,4 +1,4 @@
-app studio "Studio" version=1 theme=auto accent="#315e51" {
+app studio "Studio" version=1 theme=auto accent="#315e51" icon=layers {
   message overviewTitle en="Project board" ka="პროექტების დაფა" ar="لوحة المشاريع";
   message addLabel en="Add project" ka="პროექტის დამატება" ar="إضافة مشروع";
   state query value="";
@@ -42,26 +42,28 @@ app studio "Studio" version=1 theme=auto accent="#315e51" {
   }
 
   nav navigation "Workspace" {
-    link overview "Board" to=board;
-    link report "Directory" to=directory;
+    link overview "Board" icon=dashboard to=board;
+    link report "Directory" icon=table_rows to=directory;
   }
   page board "Project board" {
     heading boardTitle message=overviewTitle;
     row tools {
       input search "Find projects" type=search bind=query placeholder="Search by project, team or owner";
-      button create message=addLabel action=start;
+      button create message=addLabel icon=add action=start;
     }
     text update bind=status live=true;
-    repeat cards collection=projects filter=query empty="No projects found" {
-      card project {
+    repeat cards collection=projects filter=query empty="No projects found" grid=true {
+      card project variant=elevated {
+        badge teamName field=group;
         heading title level=2 field=name;
-        row details {
-          text ownerName field=owner;
+        stack details gap=4 {
+          text ownerName field=owner variant=supporting;
           text stageName field=stage;
         }
+        divider border;
         row actions {
-          button done "Mark complete" action=complete variant=outlined;
-          button remove "Remove" action=ask variant=text;
+          button done "Mark complete" action=complete variant=tonal icon=check;
+          button remove "Remove" action=ask variant=text icon=delete_outline iconOnly=true;
         }
       }
     }

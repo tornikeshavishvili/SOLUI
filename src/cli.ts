@@ -1,11 +1,10 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { readFile, writeFile } from "node:fs/promises";
+import { buildFile } from "./build.js";
 import { compile } from "./compiler.js";
 import { SourceError } from "./language.js";
 import { summarizeRuns } from "./metrics.js";
 import { locate, replaceProperty } from "./repair.js";
 import { serve } from "./serve.js";
-import { theme } from "./theme.js";
 import { parseScenarios, verify, type View } from "./verify.js";
 
 async function main() {
@@ -51,7 +50,7 @@ async function main() {
   if (command !== "build" || !input || !output) {
     throw new Error([
       "Usage:",
-      "  solui build <source.solui> <output-directory> [--css <trusted.css>] [--host <trusted.js>]",
+      "  solui build <source.solui> <output-directory> [--css <trusted.css>] [--host <trusted.js>] [--assets <directory>]",
       "  solui serve <output-directory> [port]",
       "  solui inspect <output-directory> [element-id] [page-id]",
       "  solui verify <output-directory> [scenarios.json]",
@@ -64,25 +63,12 @@ async function main() {
   for (let index = 0; index < flags.length; index += 2) {
     const flag = flags[index]!;
     const file = flags[index + 1];
-    if (!["--css", "--host"].includes(flag) || !file || options.has(flag)) throw new Error("Invalid build option " + flag);
+    if (!["--css", "--host", "--assets"].includes(flag) || !file || options.has(flag)) throw new Error("Invalid build option " + flag);
     options.set(flag, file);
   }
-  const source = await readFile(input, "utf8");
-  const { html, js, sourceMap, cssOverrides } = compile(source);
-  const cssPath = options.get("--css");
-  const hostPath = options.get("--host");
-  const customCss = cssPath ? await readFile(cssPath, "utf8") : "";
-  const host = hostPath ? await readFile(hostPath, "utf8") : "";
-  const dir = resolve(output);
-  await mkdir(dir, { recursive: true });
-  await Promise.all([
-    writeFile(resolve(dir, "index.html"), html),
-    writeFile(resolve(dir, "app.css"), theme + cssOverrides + "\n" + customCss),
-    writeFile(resolve(dir, "app.js"), js + (host ? 'await import("./host.js");\n' : "")),
-    writeFile(resolve(dir, "solui-map.json"), JSON.stringify(sourceMap, null, 2) + "\n"),
-    writeFile(resolve(dir, "host.js"), host),
-  ]);
-  console.log(JSON.stringify({ status: "built", output: dir, elements: Object.keys(sourceMap).length }));
+  console.log(JSON.stringify(await buildFile(input, output, {
+    host: options.get("--host"), css: options.get("--css"), assets: options.get("--assets"),
+  })));
 }
 
 function isScalar(value: unknown): value is string | number | boolean {

@@ -53,6 +53,17 @@ function target(page: Page, id: string) {
 }
 
 async function inspectPage(page: Page, id?: string) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    const transitions = document.getAnimations().filter(animation => {
+      const duration = animation.effect?.getComputedTiming().endTime;
+      return animation.playState === "running" && typeof duration === "number" && duration <= 1000;
+    });
+    if (transitions.length) await Promise.race([
+      Promise.allSettled(transitions.map(animation => animation.finished)),
+      new Promise(resolve => setTimeout(resolve, 1000)),
+    ]);
+  });
   const locator = id ? target(page, id).locator("xpath=. | .//*[@data-solui]") : page.locator("[data-solui]");
   return locator.evaluateAll((elements) => {
     const visible = elements.filter((node): node is HTMLElement =>

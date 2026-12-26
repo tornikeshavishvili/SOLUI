@@ -1,6 +1,9 @@
-import { parse, SourceError, type Element, type Location, type Scalar } from "./language.js";
+import { parse, type Element, type Location, type Scalar } from "./language.js";
 import { browserRuntime, type RuntimeConfig } from "./runtime.js";
 import { collectionRenderer } from "./collections.js";
+import { escape, fail, flag, properties, string } from "./values.js";
+import { icon, palette, styleDeclaration } from "./theme.js";
+import { renderMedia } from "./assets.js";
 
 export type SourceEntry = {
   kind: string;
@@ -11,44 +14,15 @@ export type SourceEntry = {
   parent?: string;
   requirement?: string;
 };
-function fail(node: Element, message: string): never {
-  throw new SourceError(message, node.location);
-}
 
-const escape = (value: Scalar) => String(value).replace(/[&<>"']/g, (char) =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
-
-function properties(node: Element, allowed: string, required = "") {
-  const names = allowed.split(" ");
-  for (const key of Object.keys(node.props)) {
-    if (!names.includes(key)) fail(node, "Unknown property " + key + " on " + node.kind);
-  }
-  for (const key of required.split(" ").filter(Boolean)) {
-    if (!Object.hasOwn(node.props, key)) fail(node, "Missing property " + key + " on " + node.kind);
-  }
-}
-
-function string(node: Element, key: string, fallback = "") {
-  const value = node.props[key] ?? fallback;
-  if (typeof value !== "string") fail(node, key + " must be text or an ID");
-  return value;
-}
-
-function flag(node: Element, key: string) {
-  const value = node.props[key] ?? false;
-  if (typeof value !== "boolean") fail(node, key + " must be true or false");
-  return value;
-}
-
-const definitions = new Set(["state", "collection", "action", "component", "message"]);
-const visual = new Set(["page", "nav", "stack", "row", "card", "form", "heading", "text", "input", "textarea", "select", "button", "link", "use", "when", "repeat", "table", "menu", "dialog"]);
-const containers = new Set(["page", "nav", "stack", "row", "card", "form", "when", "repeat", "select", "table", "menu", "dialog"]);
-const layout = new Set(["stack", "row", "card", "form", "text", "repeat"]);
+const containers = new Set(["page", "nav", "stack", "row", "card", "grid", "form", "when", "repeat", "select", "table", "menu", "dialog", "slot"]);
+const visual = new Set([...containers, "heading", "text", "input", "textarea", "button", "link", "use", "badge", "image", "video", "audio", "divider", "progress"]);
+const layout = new Set(["stack", "row", "card", "grid", "form", "text", "repeat"]);
 
 export function compile(source: string) {
   const root = parse(source);
   if (root.kind !== "app") fail(root, "Root must be an app");
-  properties(root, "version title lang dir theme accent", "version title");
+  properties(root, "version title lang dir theme accent icon brand", "version title");
   if (root.props.version !== 1) fail(root, "Supported language version is 1");
   const direction = string(root, "dir", "ltr");
   const theme = string(root, "theme", "light");
@@ -69,6 +43,8 @@ export function compile(source: string) {
   const messages = new Map<string, Element>();
   const sourceMap: Record<string, SourceEntry> = Object.create(null);
   const cssOverrides: string[] = [];
+  const styles = new Map<string, Element>();
+  const assets = new Set<string>();
   const formInputs = new Map<string, Set<string>>();
   const handlers: { node: Element; action: string; form?: string; repeat?: string }[] = [];
   const collectionViews = new Map<string, { node: Element; name: string; fields: Set<string> }>();
@@ -76,7 +52,12 @@ export function compile(source: string) {
   for (const node of root.children) {
     if (globalIds.has(node.id)) fail(node, "Duplicate top-level ID " + node.id);
     globalIds.add(node.id);
-    if (node.kind === "state") {
+    if (node.kind === "style") {
+      styles.set(node.id, node);
+      cssOverrides.push(styleDeclaration(node));
+    } else if (node.kind === "color") {
+      continue;
+    } else if (node.kind === "state") {
       properties(node, "value", "value");
       if (node.children.length) fail(node, "State cannot contain children");
       config.initial[node.id] = node.props.value!;
@@ -205,12 +186,16 @@ export function compile(source: string) {
     if (node.kind === "form" && formId) fail(node, "Forms cannot be nested");
     if (Object.hasOwn(sourceMap, id) || (parent && globalIds.has(id))) fail(node, "Duplicate rendered ID " + id);
     const requirement = string(node, "requirement");
-    if (requirement) {
+    const style = string(node, "style");
+    if (style && !styles.has(style)) fail(node, "Unknown style " + style);
+    if (style || requirement) {
       const rest = Object.assign(Object.create(null), node.props);
       delete rest.requirement;
+      delete rest.style;
       node = { ...node, props: rest };
     }
     sourceMap[id] = { kind: node.kind, location: node.location, values: node.values, instance, repeat: repeatId, parent, requirement: requirement || undefined };
+    const attrs = ' data-solui="' + id + '"' + (style ? ' data-style="' + style + '"' : "");
     if (node.kind === "use") {
       if (node.children.length) fail(node, "Component instances cannot contain children");
       const name = string(node, "component");
@@ -226,11 +211,10 @@ export function compile(source: string) {
         args.set(param.id, value);
       }
       const child = component.children.find((entry) => entry.kind !== "param")!;
-      return '<div data-solui="' + id + '">' +
+      return "<div" + attrs + ">" +
         render(child, id + "--" + child.id, [...path, name], instance ?? node.location, id, formId, repeatId, args) + "</div>";
     }
     if (!containers.has(node.kind) && node.children.length) fail(node, node.kind + " cannot contain children");
-    const attrs = ' data-solui="' + id + '"';
     const action = (property = "action") => {
       const name = string(node, property);
       if (!Object.hasOwn(config.actions, name)) fail(node, "Unknown action " + name);
@@ -295,11 +279,36 @@ export function compile(source: string) {
         properties(node, "label message");
         requireLabel();
         return "<details" + attrs + "><summary>" + label() + '</summary><div class="stack menu">' + inner() + "</div></details>";
+      case "slot": {
+        properties(node, "component value", "component");
+        const name = string(node, "component");
+        if (!/^[a-zA-Z_][\w-]*$/.test(name)) fail(node, "Invalid extension name");
+        return "<div" + attrs + ' data-slot="' + name + '" data-value="' + escape(node.props.value ?? "") + '">' + inner() + "</div>";
+      }
+      case "divider":
+        properties(node, "");
+        return "<hr" + attrs + ">";
+      case "image":
+      case "audio":
+      case "video":
+        return renderMedia(node, attrs, lang, assets);
+      case "progress": {
+        properties(node, "label message value max bind");
+        requireLabel();
+        const bind = string(node, "bind");
+        if (bind) stateExists(node, bind);
+        const value = bind ? config.initial[bind] : node.props.value;
+        const max = node.props.max ?? 100;
+        if (typeof max !== "number" || max <= 0 || (value !== undefined && (typeof value !== "number" || value < 0 || value > max))) fail(node, "Invalid progress range");
+        return "<progress" + attrs + ' aria-label="' + label() + '" max="' + max + '"' +
+          (bind ? ' data-bind="' + bind + '"' : "") + (value === undefined ? "" : ' value="' + value + '"') + "></progress>";
+      }
       case "stack":
       case "row":
+      case "grid":
       case "card":
         properties(node, "variant" + layoutProps);
-        if (!["default", "outlined"].includes(string(node, "variant", "default"))) fail(node, "Unknown variant");
+        if (!["default", "outlined", "tonal", "elevated"].includes(string(node, "variant", "default"))) fail(node, "Unknown variant");
         return '<div class="' + node.kind + " " + string(node, "variant", "default") + '"' + attrs + ">" + inner() + "</div>";
       case "form": {
         properties(node, "action" + layoutProps, "action");
@@ -319,7 +328,7 @@ export function compile(source: string) {
       case "repeat":
       case "table": {
         const table = node.kind === "table";
-        properties(node, "collection filter sort empty" + (table ? " label message" : layoutProps), "collection");
+        properties(node, "collection filter sort empty" + (table ? " label message" : " grid" + layoutProps), "collection");
         if (repeatId || formId || !node.children.length) fail(node, "Repeat requires a template outside forms and other repeats");
         const name = string(node, "collection");
         if (!Object.hasOwn(config.collections, name)) fail(node, "Unknown collection " + name);
@@ -334,7 +343,8 @@ export function compile(source: string) {
         const empty = escape(string(node, "empty"));
         if (!table) {
           const fallback = empty ? "<li data-empty hidden>" + empty + "</li>" : "";
-          return '<ul class="repeat stack"' + attrs + data + "><template><li>" + inner() + "</li></template>" + fallback + "</ul>";
+          return '<ul class="repeat ' + (flag(node, "grid") ? "grid" : "stack") + '"' + attrs + data +
+            "><template><li>" + inner() + "</li></template>" + fallback + "</ul>";
         }
         requireLabel();
         const columnIds = new Set<string>();
@@ -358,13 +368,20 @@ export function compile(source: string) {
         if (typeof level !== "number" || !Number.isInteger(level) || level < 1 || level > 6) fail(node, "Heading level must be 1–6");
         return "<h" + level + attrs + (node.props.field === undefined ? "" : itemField()) + ">" + label() + "</h" + level + ">";
       }
+      case "badge":
       case "text": {
-        properties(node, "label message bind field live" + layoutProps);
+        properties(node, "label message bind field live variant" + layoutProps);
+        const badge = node.kind === "badge";
+        const variant = string(node, "variant", "default");
+        const variants = badge ? ["default", "primary", "tertiary", "error"] : ["default", "display", "supporting", "label"];
+        if (!variants.includes(variant)) fail(node, "Unsupported " + node.kind + " variant " + variant);
+        const tag = badge ? "span" : "p";
+        const classes = ' class="' + (badge ? "badge " : "") + variant + '"';
         const bind = string(node, "bind");
         if (node.props.bind !== undefined) stateExists(node, bind);
         if (bind && (node.props.label !== undefined || node.props.message !== undefined)) fail(node, "Bind is an exclusive content source");
-        return "<p" + attrs + (bind ? ' data-bind="' + bind + '"' : "") + (node.props.field === undefined ? "" : itemField()) + (flag(node, "live") ? ' role="status"' : "") + ">" +
-          (bind ? escape(config.initial[bind]!) : label()) + "</p>";
+        return "<" + tag + attrs + classes + (bind ? ' data-bind="' + bind + '"' : "") + (node.props.field === undefined ? "" : itemField()) + (flag(node, "live") ? ' role="status"' : "") + ">" +
+          (bind ? escape(config.initial[bind]!) : label()) + "</" + tag + ">";
       }
       case "input":
       case "textarea":
@@ -419,24 +436,29 @@ export function compile(source: string) {
         return '<label class="field">' + label() + html + "</label>";
       }
       case "button": {
-        properties(node, "label message action submit disabled disabledWhen variant");
+        properties(node, "label message action submit disabled disabledWhen variant icon iconOnly");
         requireLabel();
         const submit = flag(node, "submit");
         if (submit && (!formId || node.props.action !== undefined)) fail(node, "Submit buttons use their containing form action");
         const variant = string(node, "variant", "filled");
-        if (!["filled", "outlined", "text"].includes(variant)) fail(node, "Unknown button variant");
-        return '<button' + attrs + ' class="' + variant + '" type="' + (submit ? "submit" : "button") + '"' +
-          (submit ? "" : action()) + disabled() + ">" + label() + "</button>";
+        if (!["filled", "outlined", "text", "tonal"].includes(variant)) fail(node, "Unknown button variant");
+        const only = flag(node, "iconOnly");
+        const symbol = icon(node);
+        if (only && !symbol) fail(node, "iconOnly requires an icon");
+        const aria = only ? ' aria-label="' + label() + '" title="' + label() + '"' : "";
+        return '<button' + attrs + ' class="' + variant + (only ? " icon-only" : "") + '" type="' + (submit ? "submit" : "button") + '"' +
+          (submit ? "" : action()) + disabled() + aria + ">" + symbol + (only ? "" : label()) + "</button>";
       }
       case "link":
-        properties(node, "label message to", "to");
+        properties(node, "label message to icon", "to");
         requireLabel();
-        return "<a" + attrs + ' href="#' + page() + '">' + label() + "</a>";
+        return "<a" + attrs + ' href="#' + page() + '">' + icon(node) + label() + "</a>";
       default:
         return fail(node, "Unsupported element " + node.kind);
     }
   }
-  const body = root.children.filter((node) => !definitions.has(node.kind)).map((node) => render(node, node.id, [])).join("\n");
+  const navigation = root.children.filter(node => node.kind === "nav").map(node => render(node, node.id, [])).join("\n");
+  const body = root.children.filter(node => node.kind === "page").map(node => render(node, node.id, [])).join("\n");
   let expanded = 0;
   for (const [id, view] of collectionViews) {
     const items = config.collections[view.name]!;
@@ -474,10 +496,13 @@ export function compile(source: string) {
     }
   }
   const title = escape(string(root, "title"));
+  const brand = root.props.brand === undefined || flag(root, "brand") ? '<div class="brand">' + icon(root) + title + "</div>" : "";
+  const header = brand || navigation ? '<header><div class="app-bar">' + brand + navigation + "</div></header>" : "";
   const html = '<!doctype html>\n<html lang="' + lang + '" dir="' + direction + '" data-theme="' + theme + '">\n' +
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + title + '</title><link rel="stylesheet" href="app.css"><script type="module" src="app.js"></script>\n' +
-    '<body><header><div class="brand">' + title + '</div></header><div role="alert" data-solui-error hidden></div>' + body + "</body>\n</html>\n";
+    "<body>" + header + '<div role="alert" data-solui-error hidden></div>' + body + "</body>\n</html>\n";
   const js = "(" + browserRuntime.toString() + ")(JSON.parse(" + JSON.stringify(JSON.stringify(config)) + "), " + collectionRenderer.toString() + ");\n";
-  return { html, js, sourceMap, cssOverrides: [":root{--primary:" + accent + "}", ...cssOverrides].join("\n") };
+  const colors = palette(accent, root.children.filter(node => node.kind === "color"));
+  return { html, js, sourceMap, assets: [...assets], cssOverrides: [colors, ...cssOverrides].join("\n") };
 }

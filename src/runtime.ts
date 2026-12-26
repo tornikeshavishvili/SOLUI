@@ -29,7 +29,8 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
     const { bind, when, equals, disabledWhen } = node.dataset;
     if (bind) {
       const value = state.get(bind)!;
-      if (node instanceof HTMLInputElement && node.type === "checkbox") node.checked = Boolean(value);
+      if (node instanceof HTMLProgressElement) node.value = Number(value);
+      else if (node instanceof HTMLInputElement && node.type === "checkbox") node.checked = Boolean(value);
       else if (isControl(node)) {
         if (node.value !== String(value)) node.value = String(value);
       } else if (node.textContent !== String(value)) node.textContent = String(value);
@@ -90,6 +91,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
     const active = config.pages.includes(requested) ? requested : config.pages[0];
     for (const node of pages) {
       node.hidden = node.dataset.page !== active;
+      node.toggleAttribute("data-entered", !node.hidden && focus);
       if (!node.hidden && focus) node.focus();
     }
     for (const link of document.querySelectorAll<HTMLAnchorElement>("nav a[href^='#']")) {

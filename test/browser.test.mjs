@@ -113,6 +113,9 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
         page.on("pageerror", error => errors.push(error.message));
         await page.goto(url);
         await page.getByRole("button", { name: "Add project" }).click();
+        await page.evaluate(() => Promise.allSettled(document.getAnimations().map(animation => animation.finished)));
+        const dialog = await page.getByRole("dialog").boundingBox();
+        assert.ok(Math.abs(dialog.y + dialog.height / 2 - 390) < 2, JSON.stringify(dialog));
         await page.getByRole("textbox", { name: "Project name" }).fill("Sample");
         await page.getByRole("textbox", { name: "Owner" }).fill("Emily");
         await page.getByRole("button", { name: "Save project" }).click();

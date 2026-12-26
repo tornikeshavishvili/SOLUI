@@ -1,44 +1,132 @@
-export const theme = [
-  ":root{color-scheme:light;--primary:#6750a4;--on-primary:#fff;--surface:#fffbfe;--card:#f3edf7;--text:#1d1b20;--outline:#79747e;--focus:#4d3185;font-family:system-ui,sans-serif}",
-  ":root[data-theme=dark]{color-scheme:dark;--surface:#141218;--card:#252329;--text:#e6e1e5;--outline:#938f99;--focus:#d0bcff}",
-  "@media(prefers-color-scheme:dark){:root[data-theme=auto]{color-scheme:dark;--surface:#141218;--card:#252329;--text:#e6e1e5;--outline:#938f99;--focus:#d0bcff}}",
-  "*,*::before,*::after{box-sizing:border-box}",
-  "body{margin:0;background:var(--surface);color:var(--text);line-height:1.55;overflow-wrap:anywhere}",
-  "[hidden]{display:none!important}",
-  "header{background:var(--card);padding:1.25rem max(1rem,calc((100% - 64rem)/2));font-weight:650}",
-  "main,nav{max-inline-size:66rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}",
-  "main{padding-block:clamp(1.5rem,5vw,3rem)}",
-  "nav{display:flex;flex-wrap:wrap;gap:.5rem;padding-block:.75rem}",
-  "a{color:inherit;text-underline-offset:.18em;padding:.5rem .75rem;border-radius:1rem;min-block-size:2.75rem}",
-  "nav a[aria-current=page]{background:var(--card);font-weight:650}",
-  "h1,h2,h3,h4,h5,h6,p{margin:0}",
-  "h1{font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.15;font-weight:650;margin-block-end:.65rem}",
-  "h2{font-size:1.35rem;line-height:1.25}",
-  "main>*+*{margin-block-start:1rem}",
-  ".stack,.card{display:grid;gap:1rem;min-inline-size:0}",
-  ".row{display:flex;flex-wrap:wrap;gap:1rem;align-items:start}",
-  ".row>*{flex:1 1 15rem;min-inline-size:0}",
-  ".card{padding:clamp(1rem,4vw,2rem);border-radius:1.5rem;background:var(--card)}",
-  ".card.outlined{background:transparent;border:1px solid var(--outline)}",
-  ".field{display:grid;gap:.35rem;min-inline-size:0;font-weight:550}",
-  "input,select,textarea,button{font:inherit;min-block-size:3rem;max-inline-size:100%}",
-  "input,select,textarea{background:var(--surface);color:var(--text);border:1px solid var(--outline);border-radius:.35rem;padding:.65rem .85rem;inline-size:100%;min-inline-size:0}",
-  "textarea{resize:vertical}",
-  "label:has(input[type=checkbox]){display:flex;align-items:center;gap:.65rem}",
-  "input[type=checkbox]{order:-1;accent-color:var(--primary);inline-size:1.25rem;min-block-size:1.25rem}",
-  "fieldset.condition,.repeat{padding:0;margin:0;border:0;list-style:none}",
-  "dialog{color:var(--text);background:var(--surface);border:0;border-radius:1.5rem;padding:1.5rem;inline-size:min(30rem,calc(100% - 2rem))}",
-  "dialog::backdrop{background:#15101d60}",
-  "summary{cursor:pointer;padding:.75rem}",
-  ".table-scroll{overflow:auto;max-inline-size:100%}",
-  "table{inline-size:100%;border-collapse:collapse;text-align:start}",
-  "th,td,caption{text-align:start;padding:.75rem}",
-  "th{background:var(--card)}",
-  "td{border-block-end:1px solid var(--outline)}",
-  "button{justify-self:start;border:0;border-radius:2rem;background:var(--primary);color:var(--on-primary);padding:.6rem 1.5rem;cursor:pointer;font-weight:650}",
-  "button.outlined,button.text{color:var(--text);background:transparent}",
-  "button.outlined{border:1px solid var(--outline)}",
-  "button:disabled{cursor:default;opacity:.5}",
-  "button:enabled:hover{filter:brightness(.9)}",
-  ":focus-visible{outline:3px solid var(--focus);outline-offset:3px}",
-].join("\n") + "\n";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { argbFromHex, Hct, hexFromArgb, SchemeTonalSpot } from "@material/material-color-utilities";
+import { type Element, type Scalar } from "./language.js";
+import { fail, string } from "./values.js";
+
+export const theme = readFileSync(new URL("../styles/material.css", import.meta.url), "utf8");
+const roles = [
+  "primary", "onPrimary", "primaryContainer", "onPrimaryContainer",
+  "secondary", "onSecondary", "secondaryContainer", "onSecondaryContainer",
+  "tertiary", "onTertiary", "tertiaryContainer", "onTertiaryContainer",
+  "surface", "onSurface", "onSurfaceVariant", "surfaceContainerLowest", "surfaceContainerLow",
+  "surfaceContainer", "surfaceContainerHigh", "surfaceContainerHighest",
+  "outline", "outlineVariant", "error", "onError", "errorContainer", "onErrorContainer",
+  "inverseSurface", "inverseOnSurface",
+] as const;
+const colorNames = new Set<string>(roles);
+const kebab = (key: string) => key.replace(/[A-Z]/g, letter => "-" + letter.toLowerCase());
+const hexColor = /^#[\da-f]{6}$/i;
+const cachedPalettes = new Map<string, string>();
+
+export function palette(source: string, overrides: Element[]) {
+  const seed = Hct.fromInt(argbFromHex(source));
+  const key = source + JSON.stringify(overrides.map(({ id, props }) => [id, props]));
+  const cached = cachedPalettes.get(key);
+  if (cached) return cached;
+  for (const node of overrides) {
+    if (node.children.length || !colorNames.has(node.id) || !Object.keys(node.props).length) fail(node, "Expected a Material color role");
+    for (const [mode, color] of Object.entries(node.props)) {
+      if (!["light", "dark"].includes(mode) || typeof color !== "string" || !hexColor.test(color)) {
+        fail(node, "Color overrides use light or dark and six-digit hex colors");
+      }
+    }
+  }
+  function scheme(mode: "light" | "dark") {
+    const colors = new SchemeTonalSpot(seed, mode === "dark", 0);
+    const tokens = roles.map(role => {
+      const override = overrides.find(node => node.id === role)?.props[mode];
+      return "--" + kebab(role) + ":" + (override ?? hexFromArgb(colors[role]));
+    });
+    return "color-scheme:" + mode + ";" + tokens.join(";");
+  }
+  const dark = scheme("dark");
+  const css = [
+    ":root{" + scheme("light") + "}",
+    ':root[data-theme="dark"]{' + dark + "}",
+    '@media(prefers-color-scheme:dark){:root[data-theme="auto"]{' + dark + "}}",
+  ].join("\n");
+  if (cachedPalettes.size >= 64) cachedPalettes.clear();
+  cachedPalettes.set(key, css);
+  return css;
+}
+
+const dimension = new Map(Object.entries({
+  gap: "gap", padding: "padding", inlinePadding: "padding-inline", blockPadding: "padding-block",
+  margin: "margin", radius: "border-radius", width: "inline-size", height: "block-size",
+  minWidth: "min-inline-size", minHeight: "min-block-size", maxWidth: "max-inline-size", maxHeight: "max-block-size",
+  size: "font-size", lineHeight: "line-height", spacing: "letter-spacing", basis: "flex-basis",
+}));
+const colorProps = new Map(Object.entries({ bg: "background-color", color: "color", border: "border-color" }));
+const enumerations = new Map<string, [string, string[]]>([
+  ["align", ["align-items", ["start", "center", "end", "stretch", "baseline"]]],
+  ["justify", ["justify-content", ["start", "center", "end", "space-between", "space-around", "space-evenly"]]],
+  ["textAlign", ["text-align", ["start", "center", "end", "justify"]]],
+  ["wrap", ["flex-wrap", ["wrap", "nowrap", "wrap-reverse"]]],
+  ["direction", ["flex-direction", ["row", "column", "row-reverse", "column-reverse"]]],
+  ["fit", ["object-fit", ["cover", "contain", "fill", "scale-down"]]],
+  ["display", ["display", ["block", "inline", "flex", "grid", "inline-flex", "none"]]],
+  ["overflow", ["overflow", ["auto", "hidden", "clip", "visible", "scroll"]]],
+]);
+
+function property(node: Element, name: string, value: Scalar): string {
+  if (dimension.has(name)) {
+    const token = typeof value === "number" ? value + "px" : String(value);
+    if (!/^(?:\d{1,4}(?:\.\d+)?(?:px|em|rem|vw|vh|%)|auto|fit-content|max-content|min-content)$/.test(token)) {
+      fail(node, "Invalid length for " + name);
+    }
+    return dimension.get(name) + ":" + token;
+  }
+  if (colorProps.has(name)) {
+    if (typeof value !== "string" || !(colorNames.has(value) || hexColor.test(value) || value === "transparent")) {
+      fail(node, "Expected a color role or six-digit hex color for " + name);
+    }
+    const color = colorNames.has(value) ? "var(--" + kebab(value) + ")" : value;
+    return name === "border" ? "border:1px solid " + color : colorProps.get(name) + ":" + color;
+  }
+  const choices = enumerations.get(name);
+  if (choices && typeof value === "string" && choices[1].includes(value)) return choices[0] + ":" + value;
+  if (name === "font" && typeof value === "string" && /^[\w -]{1,80}$/.test(value)) return 'font-family:"' + value + '",sans-serif';
+  if (name === "weight" && typeof value === "number" && value >= 1 && value <= 1000) return "font-weight:" + value;
+  if (name === "opacity" && typeof value === "number" && value >= 0 && value <= 1) return "opacity:" + value;
+  if (name === "grow" && typeof value === "number" && value >= 0 && value <= 100) return "flex-grow:" + value;
+  if (name === "elevation" && Number.isInteger(value) && Number(value) >= 0 && Number(value) <= 3) return "box-shadow:var(--elevation-" + value + ")";
+  return fail(node, "Unknown style property or invalid value for " + name);
+}
+
+export function styleDeclaration(node: Element) {
+  const selector = '[data-style="' + node.id + '"]';
+  function rules(block: Element) {
+    const declarations = Object.entries(block.props).map(([key, value]) => property(block, key, value));
+    return selector + "{" + declarations.join(";") + "}";
+  }
+  const media = new Map([["compact", "(max-width:599px)"], ["medium", "(min-width:600px) and (max-width:839px)"], ["expanded", "(min-width:840px)"]]);
+  const used = new Set<string>();
+  const variants = node.children.map(variant => {
+    if (variant.kind !== "at" || !media.has(variant.id) || used.has(variant.id) || variant.children.length) {
+      fail(variant, "Expected a unique at compact, at medium or at expanded override");
+    }
+    used.add(variant.id);
+    return "@media" + media.get(variant.id) + "{" + rules(variant) + "}";
+  });
+  return [rules(node), ...variants].join("\n");
+}
+
+const icons = new Map<string, string>();
+export function icon(node: Element, key = "icon") {
+  const name = string(node, key);
+  if (!name) return "";
+  const cached = icons.get(name);
+  if (cached) return cached;
+  if (!/^[a-z0-9_]{1,64}$/.test(name)) fail(node, "Invalid Material icon name");
+  let svg: string;
+  try {
+    const path = fileURLToPath(import.meta.resolve("@material-design-icons/svg/round/" + name + ".svg"));
+    svg = readFileSync(path, "utf8").trim();
+  } catch {
+    return fail(node, "Unknown Material icon " + name);
+  }
+  const html = svg.replace("<svg ", '<svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" ');
+  icons.set(name, html);
+  return html;
+}
