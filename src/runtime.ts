@@ -34,7 +34,8 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
       if (node instanceof HTMLProgressElement) node.value = Number(value);
       else if (node instanceof HTMLInputElement && node.type === "checkbox") node.checked = Boolean(value);
       else if (isControl(node)) {
-        if (node.value !== String(value)) node.value = String(value);
+        const representsNumber = node instanceof HTMLInputElement && node.type === "number" && node.valueAsNumber === value;
+        if (!representsNumber && node.value !== String(value)) node.value = String(value);
       } else if (node.textContent !== String(value)) node.textContent = String(value);
     }
     if (when) setVisibility(node, state.get(when) !== JSON.parse(equals!));
@@ -108,13 +109,17 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
     return control.value;
   }
 
+  function formNumber(control: HTMLInputElement) {
+    return control.validity.valid && Number.isFinite(control.valueAsNumber) ? control.valueAsNumber : undefined;
+  }
+
   function run(name: string, trigger: HTMLElement) {
     if (!Object.hasOwn(config.actions, name)) throw new Error("Unknown action " + name);
     const form = trigger instanceof HTMLFormElement ? trigger : trigger.closest("form");
-    const fields = new Map<string, Scalar>();
+    const fields = new Map<string, Control>();
     if (form) {
       for (const control of form.querySelectorAll<Control>("input,select,textarea")) {
-        if (!control.matches(":disabled")) fields.set(control.name, controlValue(control));
+        if (!control.matches(":disabled")) fields.set(control.name, control);
       }
     }
     const row = trigger.closest<HTMLElement>("[data-owner][data-key]")?.dataset;
@@ -127,7 +132,10 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
       if (typeof raw !== "string" || !raw.startsWith("$")) return raw;
       if (raw.startsWith("$$")) return raw.slice(1);
       let result: Scalar | undefined;
-      if (raw.startsWith("$form.")) result = fields.get(raw.slice(6));
+      if (raw.startsWith("$form.")) {
+        const field = fields.get(raw.slice(6));
+        if (field) result = controlValue(field);
+      }
       else if (raw.startsWith("$state.")) result = value(raw.slice(7));
       else if (row && raw.startsWith("$item.")) {
         const entry = rows(row.owner!).find(item => item.key === row.key);
@@ -141,9 +149,17 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
     for (const step of config.actions[name]!) {
       const { kind, id, props } = step;
       switch (kind) {
-        case "set":
-          values.set(id, props.from === undefined ? resolve(props.value!) : resolve("$form." + props.from));
+        case "set": {
+          const raw = props.from === undefined ? props.value! : "$form." + props.from;
+          const field = typeof config.initial[id] === "number" && typeof raw === "string" && raw.startsWith("$form.")
+            ? fields.get(raw.slice(6)) : undefined;
+          if (field instanceof HTMLInputElement && field.type === "number") {
+            const result = formNumber(field);
+            if (result === undefined) throw new TypeError("Expected a valid number from form field " + field.name);
+            values.set(id, result);
+          } else values.set(id, resolve(raw));
           break;
+        }
         case "toggle":
           values.set(id, !value(id));
           break;
@@ -258,7 +274,11 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
       const control = event.target;
       if (!isControl(control) || control.matches(":disabled")) return;
       const key = control.dataset.bind;
-      if (key) update(key, controlValue(control));
+      if (key) {
+        const value = control instanceof HTMLInputElement && control.type === "number" && typeof config.initial[key] === "number"
+          ? formNumber(control) : controlValue(control);
+        if (value !== undefined) update(key, value);
+      }
       const action = eventName === "change" ? control.dataset.change : control.dataset.input;
       if (action) dispatch(action, control);
     });

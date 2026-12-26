@@ -85,6 +85,8 @@ Dialog uses the browser modal and keyboard behavior. Menu uses native disclosure
 | go | Change the page and focus its main region. |
 | open, close, focus, reset | Control a dialog, focus an element or reset a form. |
 | request | Call a trusted provider with explicit named arguments. |
+
+A native number input keeps a numeric state numeric when binding directly or assigning through a form action. An empty or invalid draft in a bound field leaves the last valid numeric state in place. Native form validation still applies. A form action assigning an empty or invalid number to a numeric state reports an error. Reading the field into a text state or passing it as a request argument uses the input's text.
 | emit | Dispatch a named event for trusted host code. |
 
 Action values can read "$state.name", "$form.field" and "$item.field". The special "$item.key" refers to the enclosing row key. Mutations validate collection rows and keys before committing.

@@ -185,6 +185,47 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
   }
 });
 
+test("native number controls preserve numeric state through editing, validation and actions", async t => {
+  await mkdir(".solui", { recursive: true });
+  const output = await mkdtemp(join(".solui", "number-controls-"));
+  const input = join(output, "count.solui");
+  await writeFile(input, 'app tally "Tally" version=1 { state count value=1; state raw value=""; ' +
+    'action increment { add count by=1; } ' +
+    'action copy { set count from=quantity; set raw from=quantity; add count by=1; } ' +
+    'page counter "Tally" { heading title "Tally"; input current "Current count" type=number min=1 step=0.5 bind=count required=true; ' +
+    'button incrementButton "Increment" action=increment; text result bind=count live=true; ' +
+    'form quantities action=copy { input quantity "New count" type=number min=1 step=0.5 required=true; ' +
+    'button copyButton "Set and increment" submit=true; } } }');
+  await exec(process.execPath, ["dist/cli.js", "build", input, output]);
+  const { server, url } = await serve(output);
+  t.after(() => server.close());
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto(url);
+    const current = page.getByRole("spinbutton", { name: "Current count" });
+    const state = key => page.evaluate(key => window.solui.get(key), key);
+    await current.fill("3.5");
+    assert.equal(await state("count"), 3.5);
+    await current.fill("");
+    assert.equal(await current.inputValue(), "");
+    assert.equal(await state("count"), 3.5);
+    await page.getByRole("button", { name: "Increment", exact: true }).press("Enter");
+    assert.equal(await current.inputValue(), "4.5");
+    const quantity = page.getByRole("spinbutton", { name: "New count" });
+    await quantity.fill("0.5");
+    await quantity.press("Enter");
+    assert.equal(await state("count"), 4.5);
+    await quantity.fill("7.5");
+    await quantity.press("Enter");
+    assert.equal(await state("count"), 8.5);
+    assert.equal(await state("raw"), "7.5");
+    assert.equal(await page.getByRole("status").textContent(), "8.5");
+  } finally {
+    await browser.close();
+  }
+});
+
 test("directory calls its real HTTP API and mounts and removes a supplied component", async t => {
   await mkdir(".solui", { recursive: true });
   const output = await mkdtemp(join(".solui", "directory-"));
