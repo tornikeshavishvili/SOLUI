@@ -9,6 +9,7 @@ import { replaceProperty } from "../dist/repair.js";
 import { parseScenarios, verify } from "../dist/verify.js";
 import { chromium, firefox, webkit } from "playwright";
 import { serve } from "../dist/serve.js";
+import directory from "../examples/directory.api.mjs";
 
 const exec = promisify(execFile);
 const original = await readFile("examples/appointment.solui", "utf8");
@@ -155,5 +156,34 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
         await browser.close();
       }
     });
+  }
+});
+
+test("directory calls its real HTTP API and mounts and removes a supplied component", async t => {
+  await mkdir(".solui", { recursive: true });
+  const output = await mkdtemp(join(".solui", "directory-"));
+  await exec(process.execPath, [
+    "dist/cli.js", "build", "examples/directory.solui", output, "--host", "examples/directory.host.js",
+  ]);
+  const cases = parseScenarios(JSON.parse(await readFile("examples/directory.scenarios.json", "utf8")));
+  const report = await verify(output, views, cases, undefined, directory);
+  assert.equal(report.passed, true, JSON.stringify(report));
+  const { server, url } = await serve(output, 0, directory);
+  t.after(() => server.close());
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto(url);
+    await page.getByRole("searchbox").fill("design");
+    await page.getByRole("button", { name: "Search" }).click();
+    const avatar = page.locator('[data-solui="results--member--mark--item--mia-chen"] [data-mount]');
+    await avatar.getByText("MC").waitFor();
+    assert.equal(await page.locator("[data-fallback]").first().isVisible(), false);
+    await page.getByRole("searchbox").fill("community");
+    await page.getByRole("button", { name: "Search" }).click();
+    await page.getByText("No teammates found.").waitFor();
+    assert.equal(await avatar.count(), 0);
+  } finally {
+    await browser.close();
   }
 });

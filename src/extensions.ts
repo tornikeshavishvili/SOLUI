@@ -1,0 +1,166 @@
+import type { Scalar } from "./language.js";
+import type { Row } from "./collections.js";
+
+export type Service = {
+  status: string;
+  result: string;
+  collection: boolean;
+  error?: string;
+  busy?: string;
+  failure: string;
+};
+export type ComponentContext = { value: string; key?: string; signal: AbortSignal };
+export type Component = (element: HTMLElement, context: ComponentContext) => void | (() => void);
+export type Provider = (params: Readonly<Record<string, Scalar>>, signal: AbortSignal) =>
+  Scalar | Row[] | Promise<Scalar | Row[]>;
+
+export function installExtensions(
+  services: Record<string, Service>,
+  commit: (state: Map<string, Scalar>, collections: Map<string, Row[]>) => void,
+) {
+  const providers = new Map<string, { fields: Set<string>; run: Provider }>();
+  const active = new Map<string, AbortController>();
+  const components = new Map<string, Component>();
+  const mounted = new Map<HTMLElement, { controller: AbortController; cleanup: void | (() => void) }>();
+
+  function provide(name: string, fields: string[], run: Provider) {
+    if (!Object.hasOwn(services, name) || providers.has(name) || !Array.isArray(fields) || typeof run !== "function" ||
+      fields.some(field => typeof field !== "string" || !/^[a-zA-Z_][\w-]*$/.test(field)) || new Set(fields).size !== fields.length) {
+      throw new Error("Invalid or duplicate service provider " + name);
+    }
+    providers.set(name, { fields: new Set(fields), run });
+    return () => {
+      if (providers.get(name)?.run !== run) return;
+      const request = active.get(name);
+      request?.abort();
+      active.delete(name);
+      providers.delete(name);
+      if (request) {
+        const service = services[name]!;
+        const state = new Map<string, Scalar>([[service.status, "idle"]]);
+        if (service.busy) state.set(service.busy, false);
+        commit(state, new Map());
+      }
+    };
+  }
+
+  function prepare(name: string, params: Record<string, Scalar>, values: Map<string, Scalar>) {
+    const service = services[name]!;
+    const provider = providers.get(name);
+    if (!provider) throw new Error("Missing trusted provider for " + name);
+    if (Object.keys(params).length !== provider.fields.size || Object.keys(params).some(key => !provider.fields.has(key))) {
+      throw new Error("Request fields do not match the contract for " + name);
+    }
+    values.set(service.status, "loading");
+    if (service.busy) values.set(service.busy, true);
+    if (service.error) values.set(service.error, "");
+    return async () => {
+      active.get(name)?.abort();
+      const controller = new AbortController();
+      active.set(name, controller);
+      const finish = new Map<string, Scalar>();
+      if (service.busy) finish.set(service.busy, false);
+      try {
+        const value = await provider.run(Object.freeze(params), controller.signal);
+        if (controller.signal.aborted) return;
+        const rows = new Map<string, Row[]>();
+        if (service.collection) {
+          if (!Array.isArray(value)) throw new TypeError("Expected collection result");
+          rows.set(service.result, value);
+        } else {
+          if (Array.isArray(value)) throw new TypeError("Expected scalar result");
+          finish.set(service.result, value);
+        }
+        const empty = Array.isArray(value) ? value.length === 0 : value === "";
+        finish.set(service.status, empty ? "empty" : "success");
+        commit(finish, rows);
+      } catch {
+        if (controller.signal.aborted) return;
+        finish.delete(service.result);
+        finish.set(service.status, "error");
+        if (service.error) finish.set(service.error, service.failure);
+        commit(finish, new Map());
+      } finally {
+        if (active.get(name) === controller) active.delete(name);
+      }
+    };
+  }
+
+  function detach(node: HTMLElement) {
+    const instance = mounted.get(node);
+    if (!instance) return;
+    mounted.delete(node);
+    instance.controller.abort();
+    try {
+      if (typeof instance.cleanup === "function") instance.cleanup();
+    } catch {
+      document.dispatchEvent(new CustomEvent("solui:error", {
+        detail: { id: node.dataset.solui, message: "Component failed to clean up" },
+      }));
+    } finally {
+      node.querySelector(":scope > [data-mount]")?.replaceChildren();
+      const fallback = node.querySelector<HTMLElement>(":scope > [data-fallback]");
+      if (fallback) fallback.hidden = false;
+      delete node.dataset.mounted;
+    }
+  }
+
+  function attach(node: HTMLElement) {
+    if (mounted.has(node)) return;
+    const component = components.get(node.dataset.slot!);
+    const root = node.querySelector<HTMLElement>(":scope > [data-mount]");
+    if (!component || !root) return;
+    const controller = new AbortController();
+    try {
+      const cleanup = component(root, {
+        value: node.dataset.value ?? "",
+        key: node.closest<HTMLElement>("[data-key]")?.dataset.key,
+        signal: controller.signal,
+      });
+      mounted.set(node, { controller, cleanup });
+      node.dataset.mounted = "true";
+      const fallback = node.querySelector<HTMLElement>(":scope > [data-fallback]");
+      if (fallback) fallback.hidden = true;
+    } catch {
+      controller.abort();
+      root.replaceChildren();
+      document.dispatchEvent(new CustomEvent("solui:error", {
+        detail: { id: node.dataset.solui, message: "Component failed to mount" },
+      }));
+    }
+  }
+
+  const observer = new MutationObserver(records => {
+    for (const event of records) {
+      for (const removed of event.removedNodes) {
+        if (!(removed instanceof HTMLElement) || removed.isConnected) continue;
+        detach(removed);
+        removed.querySelectorAll<HTMLElement>("[data-slot]").forEach(detach);
+      }
+      for (const added of event.addedNodes) {
+        if (!(added instanceof HTMLElement) || !added.isConnected) continue;
+        if (added.dataset.slot) attach(added);
+        added.querySelectorAll<HTMLElement>("[data-slot]").forEach(attach);
+      }
+    }
+  });
+
+  function define(name: string, component: Component) {
+    if (!/^[a-zA-Z_][\w-]*$/.test(name) || components.has(name) || typeof component !== "function") {
+      throw new Error("Invalid or duplicate component " + name);
+    }
+    if (!components.size) observer.observe(document.body, { childList: true, subtree: true });
+    components.set(name, component);
+    document.querySelectorAll<HTMLElement>('[data-slot="' + name + '"]').forEach(attach);
+    return () => {
+      if (components.get(name) !== component) return;
+      components.delete(name);
+      for (const node of mounted.keys()) {
+        if (node.dataset.slot === name) detach(node);
+      }
+      if (!components.size) observer.disconnect();
+    };
+  }
+
+  return { provide, prepare, define };
+}

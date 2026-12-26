@@ -1,14 +1,16 @@
 import type { Element as Declaration, Scalar } from "./language.js";
 import type { collectionRenderer, Row } from "./collections.js";
+import type { installExtensions, Service } from "./extensions.js";
 
 export type RuntimeConfig = {
   initial: Record<string, Scalar>;
   actions: Record<string, Pick<Declaration, "kind" | "id" | "props">[]>;
   collections: Record<string, Row[]>;
+  services: Record<string, Service>;
   pages: string[];
 };
 
-export function browserRuntime(config: RuntimeConfig, makeCollections: typeof collectionRenderer) {
+export function browserRuntime(config: RuntimeConfig, makeCollections: typeof collectionRenderer, makeExtensions: typeof installExtensions) {
   type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
   type Effect = () => void;
   const state = new Map(Object.entries(config.initial));
@@ -85,6 +87,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
   function update(key: string, value: Scalar) {
     commit(new Map([[key, value]]), new Map());
   }
+  const extensions = makeExtensions(config.services, commit);
 
   function route(focus: boolean) {
     const requested = location.hash.slice(1);
@@ -180,6 +183,12 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
             else location.hash = id;
           });
           break;
+        case "request": {
+          const params: Record<string, Scalar> = Object.create(null);
+          for (const [key, raw] of Object.entries(props)) params[key] = resolve(raw);
+          effects.push(extensions.prepare(id, params, values));
+          break;
+        }
         case "emit":
           effects.push(() => {
             document.dispatchEvent(new CustomEvent("solui:action", { detail: {
@@ -261,6 +270,8 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
     set: update,
     rows: (key: string) => structuredClone(lists.read(key)),
     replace: (key: string, data: Row[]) => commit(new Map(), new Map([[key, data]])),
+    provide: extensions.provide,
+    define: extensions.define,
     batch: (values: Record<string, Scalar>, rows: Record<string, Row[]> = {}) =>
       commit(new Map(Object.entries(values)), new Map(Object.entries(rows))),
   });

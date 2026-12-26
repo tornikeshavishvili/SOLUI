@@ -4,6 +4,7 @@ import { collectionRenderer } from "./collections.js";
 import { escape, fail, flag, properties, string } from "./values.js";
 import { icon, palette, styleDeclaration } from "./theme.js";
 import { renderMedia } from "./assets.js";
+import { installExtensions } from "./extensions.js";
 
 export type SourceEntry = {
   kind: string;
@@ -37,7 +38,8 @@ export function compile(source: string) {
     fail(root, "Invalid language tag");
   }
   const config: RuntimeConfig = {
-    initial: Object.create(null), collections: Object.create(null), actions: Object.create(null), pages: [],
+    initial: Object.create(null), collections: Object.create(null), actions: Object.create(null),
+    services: Object.create(null), pages: [],
   };
   const components = new Map<string, Element>();
   const messages = new Map<string, Element>();
@@ -95,6 +97,9 @@ export function compile(source: string) {
     } else if (node.kind === "action") {
       properties(node, "");
       if (!node.children.length) fail(node, "Action requires at least one step");
+    } else if (node.kind === "service") {
+      properties(node, "status result error busy failure", "status result");
+      if (node.children.length) fail(node, "Service cannot contain children");
     } else if (node.kind === "page") {
       config.pages.push(node.id);
     } else if (node.kind !== "nav") {
@@ -105,6 +110,23 @@ export function compile(source: string) {
   const stateExists = (node: Element, target: string) => {
     if (!Object.hasOwn(config.initial, target)) fail(node, "Unknown state " + target);
   };
+  const claimed = new Set<string>();
+  for (const node of root.children.filter(entry => entry.kind === "service")) {
+    const status = string(node, "status");
+    const result = string(node, "result");
+    const error = string(node, "error") || undefined;
+    const busy = string(node, "busy") || undefined;
+    const collection = Object.hasOwn(config.collections, result);
+    if (typeof config.initial[status] !== "string" || (error && typeof config.initial[error] !== "string") ||
+      (busy && typeof config.initial[busy] !== "boolean")) fail(node, "Service requires text status and error state and boolean busy state");
+    if (!collection) stateExists(node, result);
+    for (const key of [status, result, error, busy]) {
+      if (!key) continue;
+      if (claimed.has(key)) fail(node, "Service outputs must be distinct: " + key);
+      claimed.add(key);
+    }
+    config.services[node.id] = { status, result, error, busy, collection, failure: string(node, "failure", "Request failed. Please try again.") };
+  }
   const translate = (node: Element, key: string) => {
     const message = messages.get(key);
     if (!message) fail(node, "Unknown message " + key);
@@ -127,6 +149,9 @@ export function compile(source: string) {
         case "go":
           properties(step, "");
           if (!config.pages.includes(step.id)) fail(step, "Unknown page " + step.id);
+          break;
+        case "request":
+          if (!Object.hasOwn(config.services, step.id)) fail(step, "Unknown service " + step.id);
           break;
         case "emit":
         case "open":
@@ -283,7 +308,8 @@ export function compile(source: string) {
         properties(node, "component value", "component");
         const name = string(node, "component");
         if (!/^[a-zA-Z_][\w-]*$/.test(name)) fail(node, "Invalid extension name");
-        return "<div" + attrs + ' data-slot="' + name + '" data-value="' + escape(node.props.value ?? "") + '">' + inner() + "</div>";
+        return "<div" + attrs + ' data-slot="' + name + '" data-value="' + escape(node.props.value ?? "") +
+          '"><div data-mount></div><div data-fallback>' + inner() + "</div></div>";
       }
       case "divider":
         properties(node, "");
@@ -481,7 +507,7 @@ export function compile(source: string) {
           for (const field of view.fields) if (!Object.hasOwn(step.props, field)) fail(step, "Missing field " + field);
         }
       }
-      if (!["set", "append", "edit", "remove"].includes(step.kind)) continue;
+      if (!["set", "append", "edit", "remove", "request"].includes(step.kind)) continue;
       const values = step.kind === "set" && step.props.from !== undefined ? ["$form." + step.props.from] : Object.values(step.props);
       for (const raw of values) {
         if (typeof raw !== "string") continue;
@@ -502,7 +528,8 @@ export function compile(source: string) {
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + title + '</title><link rel="stylesheet" href="app.css"><script type="module" src="app.js"></script>\n' +
     "<body>" + header + '<div role="alert" data-solui-error hidden></div>' + body + "</body>\n</html>\n";
-  const js = "(" + browserRuntime.toString() + ")(JSON.parse(" + JSON.stringify(JSON.stringify(config)) + "), " + collectionRenderer.toString() + ");\n";
+  const js = "(" + browserRuntime.toString() + ")(JSON.parse(" + JSON.stringify(JSON.stringify(config)) + "), " +
+    collectionRenderer.toString() + ", " + installExtensions.toString() + ");\n";
   const colors = palette(accent, root.children.filter(node => node.kind === "color"));
   return { html, js, sourceMap, assets: [...assets], cssOverrides: [colors, ...cssOverrides].join("\n") };
 }

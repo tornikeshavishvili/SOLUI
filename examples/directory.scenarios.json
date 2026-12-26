@@ -1,0 +1,19 @@
+[
+  {
+    "name": "HTTP validation failure, retry, populated result and empty search",
+    "steps": [
+      { "op": "fill", "id": "query", "value": "m" },
+      { "op": "click", "id": "submit" },
+      { "op": "visible", "id": "errorMessage", "value": true },
+      { "op": "fill", "id": "query", "value": "design" },
+      { "op": "click", "id": "submit" },
+      { "op": "visible", "id": "results--member--name--item--mia-chen", "value": true },
+      { "op": "text", "id": "results--member--name--item--mia-chen", "value": "Mia Chen" },
+      { "op": "visible", "id": "errorMessage", "value": false },
+      { "op": "fill", "id": "query", "value": "community" },
+      { "op": "click", "id": "submit" },
+      { "op": "visible", "id": "noMatches", "value": true },
+      { "op": "visible", "id": "results--member--name--item--mia-chen", "value": false }
+    ]
+  }
+]

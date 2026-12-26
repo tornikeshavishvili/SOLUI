@@ -1,14 +1,25 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { buildFile } from "./build.js";
 import { compile } from "./compiler.js";
 import { SourceError } from "./language.js";
 import { summarizeRuns } from "./metrics.js";
 import { locate, replaceProperty } from "./repair.js";
-import { serve } from "./serve.js";
+import { serve, type ApiHandler } from "./serve.js";
 import { parseScenarios, verify, type View } from "./verify.js";
 
 async function main() {
-  const [command, input, output, ...flags] = process.argv.slice(2);
+  const [command, input, ...args] = process.argv.slice(2);
+  const acceptsApi = command === "serve" || command === "verify";
+  let api: ApiHandler | undefined;
+  if (acceptsApi && args.at(-2) === "--api") {
+    const { default: handler } = await import(pathToFileURL(resolve(args.at(-1)!)).href);
+    if (typeof handler !== "function") throw new Error("The API module must export a default request handler");
+    api = handler as ApiHandler;
+    args.splice(-2);
+  }
+  const [output, ...flags] = args;
   if (command === "metrics" && input && !output) {
     console.log(JSON.stringify(summarizeRuns(JSON.parse(await readFile(input, "utf8"))), null, 2));
     return;
@@ -16,7 +27,7 @@ async function main() {
   if (command === "serve" && input && flags.length === 0) {
     const port = Number(output ?? 4173);
     if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error("Invalid preview port");
-    console.log((await serve(input, port)).url);
+    console.log((await serve(input, port, api)).url);
     return;
   }
   if (command === "inspect" && input && flags.length <= 1) {
@@ -26,7 +37,7 @@ async function main() {
   if (command === "verify" && input && flags.length === 0) {
     const views: View[] = [{ width: 390, height: 844 }, { width: 1280, height: 800 }, { width: 844, height: 390, scheme: "dark" }];
     const scenarios = output ? parseScenarios(JSON.parse(await readFile(output, "utf8"))) : [];
-    const report = await verify(input, views, scenarios);
+    const report = await verify(input, views, scenarios, undefined, api);
     console.log(JSON.stringify(report, null, 2));
     process.exitCode = report.passed ? 0 : 1;
     return;
@@ -51,9 +62,9 @@ async function main() {
     throw new Error([
       "Usage:",
       "  solui build <source.solui> <output-directory> [--css <trusted.css>] [--host <trusted.js>] [--assets <directory>]",
-      "  solui serve <output-directory> [port]",
+      "  solui serve <output-directory> [port] [--api <trusted.mjs>]",
       "  solui inspect <output-directory> [element-id] [page-id]",
-      "  solui verify <output-directory> [scenarios.json]",
+      "  solui verify <output-directory> [scenarios.json] [--api <trusted.mjs>]",
       "  solui source <source.solui> <element-id>",
       "  solui patch <source.solui> <change.json> <new-source.solui>",
       "  solui metrics <runs.json>",

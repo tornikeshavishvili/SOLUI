@@ -1,0 +1,31 @@
+app directory "Team directory" version=1 icon=groups theme=auto {
+  state status value=idle;
+  state busy value=false;
+  state issue value="";
+  collection people {}
+  service search status=status result=people busy=busy error=issue failure="Enter at least two letters and try again.";
+
+  action lookup {
+    request search query="$form.q";
+  }
+
+  page main "Team directory" {
+    heading title "Find a teammate";
+    form searchForm action=lookup {
+      input query "Name or team" name=q type=search required=true;
+      button submit "Search" submit=true disabledWhen=busy icon=search;
+    }
+    when pending state=status equals=loading { text loading "Searching…" live=true; }
+    when errorState state=status equals=error { text errorMessage bind=issue live=true; }
+    when emptyState state=status equals=empty { text noMatches "No teammates found." live=true; }
+    when successState state=status equals=success {
+      repeat results collection=people grid=true {
+        card member {
+          slot mark component=avatar { text initial "Team member"; }
+          heading name level=2 field=name;
+          text team field=team;
+        }
+      }
+    }
+  }
+}

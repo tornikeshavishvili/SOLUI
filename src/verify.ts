@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { chromium, type Page } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import type { SourceEntry } from "./compiler.js";
-import { serve } from "./serve.js";
+import { serve, type ApiHandler } from "./serve.js";
 import { locate } from "./repair.js";
 
 export type View = { width: number; height: number; scheme?: "light" | "dark" };
@@ -138,7 +138,7 @@ async function stepThrough(page: Page, step: Step) {
   if (actual !== step.value) throw new Error("Expected " + step.op + "=" + JSON.stringify(step.value) + ", got " + JSON.stringify(actual));
 }
 
-export async function verify(dir: string, views: View[], scenarios: Scenario[] = [], inspect?: { id?: string; route?: string }) {
+export async function verify(dir: string, views: View[], scenarios: Scenario[] = [], inspect?: { id?: string; route?: string }, api?: ApiHandler) {
   const source = await readMap(dir);
   if (inspect?.id) locate(source, inspect.id);
   for (const scenario of scenarios) {
@@ -148,7 +148,7 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
     }
   }
   if (inspect?.route && (!Object.hasOwn(source, inspect.route) || source[inspect.route]?.kind !== "page")) throw new Error("Unknown route " + inspect.route);
-  const { server, url } = await serve(dir);
+  const { server, url } = await serve(dir, 0, api);
   try {
     const browser = await chromium.launch();
     try {

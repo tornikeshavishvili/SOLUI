@@ -66,6 +66,19 @@ The scenario format supports clicks, filling fields, key presses, and assertions
 
 The browser tests use scripted actions. Token and time advantages against React + Material UI + Playwright or an AI-first baseline remain to be measured with version-pinned, equivalent tasks and repeated model runs.
 
+## HTTP services and component integrations
+
+A top-level service declares the state or collection that receives its result. Its status moves through loading, success, empty, or error. An action uses a request declaration to send explicitly named fields. A trusted host registers the provider with the exact list of accepted fields. The provider receives an abort signal and the runtime ignores results from superseded requests. A slot mounts a trusted component. Its renderer receives the mount element, the declared value, the enclosing row key when present, and an abort signal. The renderer can return a cleanup function.
+
+The directory example searches a local dataset through a real HTTP handler. It returns validation errors, matching records or an empty result and displays each matching row with a host-supplied avatar.
+
+~~~sh
+npm run compile
+node dist/cli.js build examples/directory.solui .solui/directory --host examples/directory.host.js
+node dist/cli.js serve .solui/directory --api examples/directory.api.mjs
+node dist/cli.js verify .solui/directory examples/directory.scenarios.json --api examples/directory.api.mjs
+~~~
+
 ## Coverage and limits
 
 | Checklist items | Evidence and remaining scope |
