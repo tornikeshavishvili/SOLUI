@@ -31,6 +31,12 @@ Set SOLUI_BENCH_TASK to functional to repair a form action that leaves the statu
 
 The v9 functional trial supplies a concrete guarded patch for each stack. SOLUI derives its proposal using a browser echo assertion and an action source trace. The baseline fixture supplies equivalent targeted patches. This trial measures applying and verifying a diagnostic proposal. The earlier v7 and v8 runs tested repair with less guidance.
 
+## Multi-page booking
+
+Set SOLUI_BENCH_TASK to booking for the appointment task. The runner verifies each authored reference before testing model output. It checks two routes, keyboard navigation and form submission, rejection of invalid inputs, exact email on the receipt, retained form values, layout at both widths and automated accessibility. It records checks that require manual accessibility review separately.
+
+After a successful build, the model receives a one-line wording change. The harness applies the same exact-substring JSON patch contract for every stack and repeats the original browser checks. It retains the accepted artifact and gives the model the two descriptions for this edit. The protocol allows up to five model calls and 3,000 output tokens per call. The v11 trial sets SOLUI_BENCH_GUIDE to focused to test an expanded task-specific SOLUI guide. Native and React instructions and the browser rubric stay the same between v10 and v11.
+
 The runtime benchmark measures build preparation, browser load, collection mutation and bundle size on generated tables. It checks row identity and the displayed result after every update.
 
 ~~~sh

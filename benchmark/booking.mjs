@@ -1,0 +1,111 @@
+import { AxeBuilder } from "@axe-core/playwright";
+
+export async function assessBooking(page, viewport, expected, manualChecks) {
+  const failures = new Set();
+  const main = page.getByRole("main");
+  const navigation = page.getByRole("navigation");
+  const link = name => navigation.getByRole("link", { name, exact: true });
+  const heading = name => main.getByRole("heading", { name, level: 1, exact: true });
+  const date = main.getByLabel(/^Appointment date\b/i);
+  const email = main.getByLabel(/^Email address\b/i);
+  const status = main.getByRole("status");
+  const button = main.getByRole("button", { name: "Confirm appointment", exact: true });
+  const booking = "Book an appointment";
+  const receipt = "Appointment receipt";
+
+  async function screen(name) {
+    await heading(name).waitFor({ state: "visible" });
+    if (await main.count() !== 1) failures.add("Expected one visible main landmark on " + name + ".");
+  }
+
+  async function audit(name) {
+    const clipped = await main.evaluate(region => {
+      const root = document.documentElement;
+      if (root.scrollWidth > root.clientWidth + 1) return "document";
+      for (const element of region.querySelectorAll("h1, p, label, button, input, a, [role=status]")) {
+        if (!element.getClientRects().length) continue;
+        const box = element.getBoundingClientRect();
+        if (box.left < -1 || box.right > root.clientWidth + 1) {
+          return (element.textContent.trim() || element.getAttribute("name") || element.tagName).slice(0, 100);
+        }
+        if (element instanceof HTMLInputElement) continue;
+        const style = getComputedStyle(element);
+        const horizontal = ["clip", "hidden"].includes(style.overflowX) && element.scrollWidth > element.clientWidth + 1;
+        const vertical = ["clip", "hidden"].includes(style.overflowY) && element.scrollHeight > element.clientHeight + 1;
+        if (horizontal || vertical) return element.textContent.trim().slice(0, 100) || element.tagName;
+      }
+      return "";
+    });
+    if (clipped) failures.add(name + " clips or overflows at " + viewport.width + "px near " + clipped + ".");
+    const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    for (const finding of result.violations) failures.add(name + " accessibility " + finding.id + ": " + finding.help);
+    for (const finding of result.incomplete) {
+      manualChecks.add(name + " at " + viewport.width + "px: " + finding.id + " for " +
+        finding.nodes.map(node => node.target.join(" ")).join(", "));
+    }
+  }
+
+  try {
+    await screen(booking);
+  } catch {
+    return ["Start on Booking with one visible main and a level-one heading " + booking + "."];
+  }
+  if (!await main.getByText(expected, { exact: true }).isVisible()) {
+    failures.add("The description does not show the required text on Booking.");
+  }
+  await audit(booking);
+  if (await navigation.count() !== 1 || !await link("Booking").isVisible() || !await link("Receipt").isVisible()) {
+    failures.add("Use one navigation landmark with visible Booking and Receipt links.");
+    return [...failures];
+  }
+  try {
+    await link("Receipt").press("Enter");
+    await screen(receipt);
+    const receiptHash = new URL(page.url()).hash;
+    if (!receiptHash) failures.add("Receipt must have its own URL fragment.");
+    if (await status.count() !== 1 || (await status.textContent()).trim()) {
+      failures.add("Receipt must have an initially empty status region.");
+    }
+    await link("Booking").press("Enter");
+    await screen(booking);
+    const bookingHash = new URL(page.url()).hash;
+    if (!bookingHash || bookingHash === receiptHash) failures.add("Booking must have a different URL fragment from Receipt.");
+  } catch {
+    failures.add("Use working keyboard navigation between Booking and Receipt with the requested headings.");
+    return [...failures];
+  }
+  const nativeField = async (field, type) => await field.count() === 1 &&
+    await field.evaluate((element, type) => element instanceof HTMLInputElement && element.type === type && element.required, type);
+  if (!await nativeField(date, "date") || !await nativeField(email, "email") || !await button.isVisible()) {
+    failures.add("Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button.");
+    return [...failures];
+  }
+  try {
+    await button.press("Enter");
+    if (!await heading(booking).isVisible() || await date.evaluate(field => field.validity.valid)) {
+      failures.add("Empty submission must stay on Booking and fail native required validation.");
+    }
+    await date.fill("2027-02-15");
+    await email.fill("invalid-email");
+    await button.press("Enter");
+    if (!await heading(booking).isVisible() || await email.evaluate(field => field.validity.valid)) {
+      failures.add("Invalid email submission must stay on Booking and fail native email validation.");
+    }
+    const submittedEmail = "avery+desk@example.test";
+    await email.fill(submittedEmail);
+    await email.press("Enter");
+    await screen(receipt);
+    if (await status.count() !== 1 || (await status.textContent()).trim() !== submittedEmail) {
+      failures.add("Keyboard submission must display the exact submitted email in the Receipt status.");
+    }
+    await audit(receipt);
+    await main.getByRole("link", { name: "Back to booking", exact: true }).press("Enter");
+    await screen(booking);
+    if (await date.inputValue() !== "2027-02-15" || await email.inputValue() !== submittedEmail) {
+      failures.add("Returning to Booking must preserve both entered values.");
+    }
+  } catch {
+    failures.add("Complete keyboard submission, show the Receipt status and return with the Back to booking link.");
+  }
+  return [...failures];
+}

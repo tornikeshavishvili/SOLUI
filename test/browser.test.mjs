@@ -244,6 +244,89 @@ test("directory calls its real HTTP API and mounts and removes a supplied compon
   }
 });
 
+test("service and component re-registration preserve the latest live instance and request", async t => {
+  await mkdir(".solui", { recursive: true });
+  const output = await mkdtemp(join(".solui", "directory-restart-"));
+  const directory = openDirectory(join(output, "directory.sqlite"));
+  const delayed = Promise.withResolvers();
+  const entered = Promise.withResolvers();
+  const completed = Promise.withResolvers();
+  const host = join(output, "registration.js");
+  const source = join(output, "directory.solui");
+  const example = await readFile("examples/directory.solui", "utf8");
+  await writeFile(source, example.replace("submit=true disabledWhen=busy", "submit=true"));
+  await writeFile(host, [
+    'const get = async ({ query }, signal) => {',
+    '  const response = await fetch("/api/directory?" + new URLSearchParams({ q: query }), { signal });',
+    '  if (!response.ok) throw new Error("Search rejected");',
+    '  return response.json();',
+    '};',
+    'const firstSearch = window.solui.provide("search", ["query"], get);',
+    'firstSearch();',
+    'window.solui.provide("search", ["query"], get);',
+    'firstSearch();',
+    'function avatar(root, { key }) {',
+    '  root.textContent = window.solui.rows("people").find(row => row.key === key).fields.name.split(" ").map(word => word[0]).join("");',
+    '}',
+    'const firstAvatar = window.solui.define("avatar", avatar);',
+    'firstAvatar();',
+    'window.solui.define("avatar", avatar);',
+    'firstAvatar();',
+  ].join("\n"));
+  await exec(process.execPath, ["dist/cli.js", "build", source, output, "--host", host]);
+  const { server, url } = await serve(output, 0, async (request, response) => {
+    if (new URL(request.url, url).searchParams.get("q") !== "design") {
+      await directory.handler(request, response);
+      return;
+    }
+    entered.resolve();
+    await delayed.promise;
+    try {
+      await directory.handler(request, response);
+    } finally {
+      completed.resolve();
+    }
+  });
+  t.after(async () => {
+    delayed.resolve();
+    await new Promise(resolve => server.close(resolve));
+    directory.close();
+  });
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(url);
+    await page.getByRole("searchbox").fill("design");
+    await Promise.all([
+      page.waitForRequest(request => request.url().endsWith("?q=design"), { timeout: 3000 }),
+      page.getByRole("button", { name: "Search" }).click(),
+    ]);
+    await entered.promise;
+    await page.getByRole("searchbox").fill("editorial");
+    await Promise.all([
+      page.waitForEvent("requestfailed", {
+        predicate: request => request.url().endsWith("?q=design"),
+        timeout: 3000,
+      }),
+      page.getByRole("button", { name: "Search" }).click(),
+    ]);
+    await page.getByRole("heading", { name: "Alex Reed" }).waitFor();
+    await page.locator("[data-mount]").getByText("AR", { exact: true }).waitFor();
+    delayed.resolve();
+    await completed.promise;
+    assert.deepEqual(await page.evaluate(() => ({
+      status: window.solui.get("status"),
+      busy: window.solui.get("busy"),
+      names: window.solui.rows("people").map(row => row.fields.name),
+    })), { status: "success", busy: false, names: ["Alex Reed", "Nina West"] });
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
 test("audits otherwise unvisited pages and reports scoped geometry exceptions", async () => {
   await mkdir(".solui", { recursive: true });
   const work = await mkdtemp(join(".solui", "verify-pages-"));
@@ -292,6 +375,7 @@ test("publishes a repaired source only after the supplied browser checks pass", 
   const protectedLayout = { name: "Keep native form controls and padding", requirement: "BOOK-STYLE-1", steps: [
     { op: "css", id: "email", property: "padding-inline-start", value: "16px" },
     { op: "size", id: "email", height: 52, tolerance: 1 },
+    { op: "preserve", id: "email", properties: ["visible", "value", "width", "style:padding-inline-start"] },
   ] };
   await writeFile(spec, JSON.stringify({ changes: [...changes, {
     id: "confirmationResult", property: "bind", expected: "confirmation", value: "missing",
@@ -303,9 +387,20 @@ test("publishes a repaired source only after the supplied browser checks pass", 
   ] } }));
   await assert.rejects(exec(...command), error => error.code === 1 && JSON.parse(error.stdout).saved === false);
   await assert.rejects(readFile(output), { code: "ENOENT" });
-  await writeFile(spec, JSON.stringify({ changes, verify: { ...verify, scenarios: [...scenarios, protectedLayout] } }));
+  const guarded = { ...verify, scenarios: [...scenarios, protectedLayout] };
+  await writeFile(spec, JSON.stringify({ changes: [...changes, {
+    id: "email", property: "value", expected: null, value: "unexpected@example.test",
+  }], verify: guarded }));
+  await assert.rejects(exec(...command), error => {
+    const result = JSON.parse(error.stdout);
+    return error.code === 1 && !result.saved && result.report.results[0].diagnostics.some(finding =>
+      finding.code === "regression" && finding.id === "email" && finding.requirement === "BOOK-STYLE-1" &&
+      finding.message.includes("Previously rendered properties changed: value"));
+  });
+  await assert.rejects(readFile(output), { code: "ENOENT" });
+  await writeFile(spec, JSON.stringify({ changes, verify: guarded }));
   const { stdout } = await exec(...command);
-  assert.equal(JSON.parse(stdout).report.passed, true);
+  assert.equal(JSON.parse(stdout).report.results[0].preserved, 1);
   assert.equal(await readFile(output, "utf8"), seed.replace("clip=true", "clip=false"));
   assert.equal(await readFile(input, "utf8"), seed);
 });
@@ -480,10 +575,17 @@ test("checks and saves cross-module repairs without editing the original project
       { id: "description", property: "clip", expected: true, value: false },
       { id: "heading", op: "declaration", expected: 'heading heading "Old label";', value: 'heading heading "Saved";' },
     ],
-    verify: { views: [views[0]], scenarios: [{ name: "Home still loads", steps: [{ op: "visible", id: "title", value: true }] }] },
+    verify: { views: [views[0], { ...views[1], engine: "firefox" }], scenarios: [
+      { name: "Home still loads", steps: [
+        { op: "visible", id: "title", value: true },
+        { op: "preserve", id: "title", properties: ["text", "style:font-size"] },
+      ] },
+    ] },
   }));
   const result = await exec(process.execPath, ["dist/cli.js", "repair-project", entry, recipe, target]);
-  assert.deepEqual(JSON.parse(result.stdout).files, ["intro.solui", "status.solui"]);
+  const repaired = JSON.parse(result.stdout);
+  assert.deepEqual(repaired.files, ["intro.solui", "status.solui"]);
+  assert.deepEqual(repaired.report.results.map(view => view.preserved), [1, 1]);
   assert.equal(await readFile(join(target, "intro.solui"), "utf8"), intro.replace("clip=true", "clip=false"));
   assert.equal(await readFile(join(target, "status.solui"), "utf8"), status.replace("Old label", "Saved"));
   assert.equal(await readFile(one, "utf8"), intro);

@@ -96,6 +96,18 @@ test("builds nested modules and reports source locations in their original files
   assert.equal(title.location.line, 2);
   assert.equal(card.slice(title.location.start, title.location.end), 'heading title "A heading";');
   await buildFile(input, join(work, "output"));
+  const duplicate = 'module components version=1 {\n  page duplicate "Next" { heading overview "Duplicate"; }\n' +
+    '  component box { heading title "A heading"; }\n}';
+  await writeFile(join(work, "components", "card.solui"), duplicate);
+  await assert.rejects(loadProject(input), error => {
+    const sources = { "views/home.solui": page, "components/card.solui": duplicate };
+    const [first] = error.detail?.related ?? [];
+    const position = error.location;
+    return /Duplicate rendered ID overview/.test(error.message) && first && error.file !== first.file &&
+      sources[error.file].slice(position.start, position.end) === "overview" &&
+      sources[first.file].slice(first.location.start, first.location.end).includes("overview") &&
+      error.detail.hint.includes("different pages");
+  });
   await writeFile(join(work, "components", "card.solui"), card.replace("heading title", "bad title"));
   await assert.rejects(loadProject(input), error => error.file === "components/card.solui" && /Unknown visual element/.test(error.message));
   await writeFile(join(work, "views", "home.solui"), 'module views version=1 { include cycle file="../app.solui"; }');

@@ -12,7 +12,10 @@ export type Element = {
 };
 
 export class SourceError extends Error {
-  constructor(message: string, readonly location: Location, public file?: string) {
+  constructor(message: string, readonly location: Location, public file?: string, readonly detail?: {
+    hint: string;
+    related: { location: Location; file?: string }[];
+  }) {
     super(message);
   }
 }

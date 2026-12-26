@@ -1,4 +1,4 @@
-import { parse, type Element, type Location, type Scalar } from "./language.js";
+import { parse, SourceError, type Element, type Location, type Scalar } from "./language.js";
 import { browserRuntime, type RuntimeConfig } from "./runtime.js";
 import { collectionRenderer } from "./collections.js";
 import { escape, fail, flag, properties, string } from "./values.js";
@@ -245,7 +245,13 @@ export function compile(source: string) {
     if (!visual.has(node.kind)) fail(node, "Unknown visual element " + node.kind);
     if (node.kind === "page" && parent) fail(node, "Pages must be top-level");
     if (node.kind === "form" && formId) fail(node, "Forms cannot be nested");
-    if (Object.hasOwn(sourceMap, id)) fail(node, "Duplicate rendered ID " + id);
+    const previous = sourceMap[id];
+    if (previous) {
+      throw new SourceError("Duplicate rendered ID " + id, node.identifier, undefined, {
+        hint: "Every rendered element needs a distinct ID, including on different pages. Rename one declaration and update its references.",
+        related: [{ location: previous.instance ?? previous.location }],
+      });
+    }
     const requirement = string(node, "requirement");
     const style = string(node, "style");
     const privateContent = flag(node, "private");

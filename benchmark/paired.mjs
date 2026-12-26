@@ -1,8 +1,9 @@
-import { execFileSync, spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { createServer as createHttpServer } from "node:http";
 import { createServer } from "node:net";
+import { arch, cpus, platform } from "node:os";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -11,7 +12,8 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { prepareBuild, publish } from "../dist/build.js";
 import { summarizeRuns } from "../dist/metrics.js";
 import { verify } from "../dist/verify.js";
-import { references } from "./references.mjs";
+import { bookingReferences, references } from "./references.mjs";
+import { assessBooking } from "./booking.mjs";
 
 const [binary, modelPath, model, repeatInput = "3"] = process.argv.slice(2);
 const repeats = Number(repeatInput);
@@ -22,23 +24,37 @@ if (!binary || !modelPath || !model || !Number.isInteger(repeats) || repeats < 1
 const views = [{ width: 360, height: 780 }, { width: 1200, height: 800 }];
 const device = process.env.SOLUI_BENCH_DEVICE ?? "Vulkan1";
 const requestedTask = process.env.SOLUI_BENCH_TASK;
-if (requestedTask !== undefined && !["repair", "functional"].includes(requestedTask)) {
-  throw new Error("SOLUI_BENCH_TASK must be repair or functional when set");
+if (requestedTask !== undefined && !["repair", "functional", "booking"].includes(requestedTask)) {
+  throw new Error("SOLUI_BENCH_TASK must be repair, functional or booking when set");
 }
-const repairTask = requestedTask !== undefined;
+const bookingTask = requestedTask === "booking";
+const focusedGuide = bookingTask && process.env.SOLUI_BENCH_GUIDE === "focused";
+const repairTask = requestedTask === "repair" || requestedTask === "functional";
 const task = requestedTask === "repair" ? "seeded-mobile-clipping-repair" :
-  requestedTask === "functional" ? "seeded-form-state-repair" : "preferences-generation-and-revision";
-const protocol = requestedTask === "functional" ? "paired-v9" : "paired-v7";
-const original = "Save your preferred name. You can change it again any time.";
-const revision = "Set the name you want us to use. Saving a new name replaces the previous preference.";
-const prompt = [
+  requestedTask === "functional" ? "seeded-form-state-repair" :
+    bookingTask ? "booking-generation-and-targeted-revision" : "preferences-generation-and-revision";
+const protocol = bookingTask ? focusedGuide ? "paired-v11" : "paired-v10" :
+  requestedTask === "functional" ? "paired-v9" : "paired-v7";
+const original = bookingTask ? "Choose a date and enter your email to book." :
+  "Save your preferred name. You can change it again any time.";
+const revision = bookingTask ? "Choose a date first, then enter the email address to show on your receipt." :
+  "Set the name you want us to use. Saving a new name replaces the previous preference.";
+const maxOutputTokens = bookingTask ? 3000 : 2000;
+const prompt = bookingTask ? [
+  "Build a working accessible two-screen Appointment desk with a Booking and Receipt navigation landmark and two links, Booking and Receipt. Start on Booking.",
+  "Booking has a single visible main landmark with a level-one heading Book an appointment, description " + JSON.stringify(original) +
+    " as a literal string exactly once in the source, two labeled native required inputs Appointment date (type=date) and Email address (type=email), and a Confirm appointment submit button.",
+  "Native validation must prevent empty or invalid submission. Submitting by keyboard opens Receipt and displays the exact submitted email in a role=status region.",
+  "Receipt has a level-one heading Appointment receipt and a Back to booking link. Receipt is reachable before submitting and shows an empty status. Returning to Booking keeps both entered values.",
+  "Each navigated screen must have its own URL fragment and visible main landmark. Both screens work without horizontal overflow or clipped text at 360px and 1200px.",
+].join("\n") : [
   "Build a working accessible Preferences screen. Add a level-one heading Preferences, description " + JSON.stringify(original) +
     ", required Name field, Save button, and an initially blank live status with role=status.",
   "Submitting by keyboard must display the exact entered name as plain text in the status, with no navigation. Empty names must be rejected by the browser.",
   "Put the heading, description, form, and status inside one main landmark.",
   "Support 360px portrait and 1200px desktop without horizontal overflow or clipping. Prefer native HTML components.",
 ].join("\n");
-const soluiSyntax = [
+const syntax = [
   'Reply with one JSON object whose only property, "source", is a string containing literal SOLUI code. The value is a DSL program, including braces and semicolons.',
   'SOLUI declarations use kind ID then properties name=value. Quoted positional text is a title for app/page and a label elsewhere.',
   'Leaves end in ; and containers use braces. Common declarations are app, page, state, action, set, heading, text, card, form, input and button.',
@@ -48,7 +64,26 @@ const soluiSyntax = [
   "Example in a different domain: " + JSON.stringify({
     source: 'app demo "Feedback" version=1 { state message value=""; action send { set message from=comment; } page feedback "Feedback" { heading headingId "Leave feedback"; form feedbackForm action=send { input comment "Comment" required=true; button sendButton "Send" submit=true; } text receipt bind=message live=true; } }',
   }),
-].join("\n");
+];
+const bookingSyntax = [
+  "Use two page declarations inside the app, with the default page first. For shared navigation, use nav navId label=\"Pages\" { link linkId \"Other\" to=other; } where other is a page ID.",
+  "A form action can have multiple ordered steps. After set saved from=email; use go receipt; where receipt is the other page's ID. Use input fieldId \"Field label\" type=date required=true; for a native date field.",
+];
+const focusedSyntax = [
+  syntax[0], syntax[1],
+  "Every rendered ID must be distinct across pages. Each link, heading, input and button needs a different ID. The first page is the initial screen.",
+  "Plan the runtime as one state for the displayed response, an action to copy that input and go to the second page, one shared nav, and two pages. Native inputs retain their values when going back.",
+  "Here is a valid example for a museum pass. Use the requested names, labels, input types and description for your app.",
+  JSON.stringify({
+    source: 'app passes "Museum pass" version=1 { state member value=""; action registerPass { set member from=guest; go details; } ' +
+      'nav passMenu label="Pass pages" { link requestLink "Request" to=request; link detailsLink "Details" to=details; } ' +
+      'page request "Request" { heading requestHeading "Get a museum pass"; text intro "Enter your first name."; ' +
+      'form passForm action=registerPass { input guest "First name" required=true; button registerButton "Get pass" submit=true; } } ' +
+      'page details "Details" { heading detailsHeading "Your pass"; text passStatus bind=member live=true; link requestAgain "Return" to=request; } }',
+  }),
+  'For native input types, write input visitDay "Visit day" type=date required=true; and input guestEmail "Guest email" type=email required=true; inside the form.',
+];
+const soluiSyntax = (focusedGuide ? focusedSyntax : [...syntax, ...(bookingTask ? bookingSyntax : [])]).join("\n");
 const webSyntax = [
   'Reply with one JSON object with string fields html, css, js. Include a whole HTML document with linked ./app.css and ./app.js.',
   'Place styles and scripts in their separate fields. Use semantic HTML, normal CSS and native browser APIs. Use system fonts and a small coherent layout.',
@@ -137,7 +172,7 @@ const port = runner.address().port;
 await new Promise((resolve, reject) => runner.close(error => error ? reject(error) : resolve()));
 const origin = "http://127.0.0.1:" + port;
 const server = spawn(binary, ["-m", modelPath, "--host", "127.0.0.1", "--port", String(port), "--no-webui",
-  "--device", device, "-ngl", "99", "-c", "8192", "-np", "1", "--reasoning", "off"], { windowsHide: true });
+  "--device", device, "-ngl", "99", "-c", bookingTask ? "12288" : "8192", "-np", "1", "--reasoning", "off"], { windowsHide: true });
 let tail = "";
 let startupError;
 server.on("error", error => { startupError = error; });
@@ -160,7 +195,7 @@ async function ask(messages, calls, seed) {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
-      messages, max_tokens: 2000, temperature: 0.15, seed, cache_prompt: false, response_format: { type: "json_object" },
+      messages, max_tokens: maxOutputTokens, temperature: 0.15, seed, cache_prompt: false, response_format: { type: "json_object" },
     }),
     signal: AbortSignal.timeout(180000),
   });
@@ -201,7 +236,8 @@ async function build(dir, stack, artifact) {
       }],
     });
     await writeFile(join(dir, "app.js"), result.outputFiles[0].contents);
-    await writeFile(join(dir, "index.html"), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preferences</title><body><div id="root"></div><script src="./app.js" defer></script></body></html>');
+    const title = bookingTask ? "Appointment desk" : "Preferences";
+    await writeFile(join(dir, "index.html"), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title + '</title><body><div id="root"></div><script src="./app.js" defer></script></body></html>');
     return;
   }
   for (const [name, field] of [["index.html", "html"], ["app.css", "css"], ["app.js", "js"]]) {
@@ -210,7 +246,7 @@ async function build(dir, stack, artifact) {
   }
 }
 
-async function assess(browser, dir, expected) {
+async function assess(browser, dir, expected, manualChecks = new Set()) {
   const preview = await previewArtifact(dir);
   try {
     const failures = new Set();
@@ -225,6 +261,10 @@ async function assess(browser, dir, expected) {
         page.setDefaultTimeout(1500);
         page.on("pageerror", () => failures.add("Browser JavaScript produced an uncaught error."));
         await page.goto(preview.url, { timeout: 2500 });
+        if (bookingTask) {
+          for (const defect of await assessBooking(page, viewport, expected, manualChecks)) failures.add(defect);
+          continue;
+        }
         const main = page.getByRole("main");
         const title = main.getByRole("heading", { name: "Preferences", level: 1, exact: true });
         const description = main.getByText(expected, { exact: true });
@@ -291,6 +331,19 @@ function artifactFrom(answer) {
   return JSON.parse(answer.trim().replace(/^\x60{3}(?:json)?\s*|\s*\x60{3}$/g, ""));
 }
 
+function replaceDescription(artifact, patch) {
+  const fields = Object.keys(artifact).filter(field =>
+    typeof artifact[field] === "string" && artifact[field].includes(original));
+  const [field] = fields;
+  if (fields.length !== 1 || artifact[field].split(original).length !== 2) {
+    throw new Error("The initial artifact must contain the description literally in exactly one place.");
+  }
+  if (patch.find !== original || patch.replace !== revision) {
+    throw new Error("Return only the exact description as find and its new wording as replace.");
+  }
+  return { ...artifact, [field]: artifact[field].replace(original, () => revision) };
+}
+
 await mkdir(".solui", { recursive: true });
 const work = await mkdtemp(join(".solui", "paired-"));
 try {
@@ -304,21 +357,38 @@ try {
       compiler.update(await readFile(new URL("../dist/" + file + ".js", import.meta.url)));
     }
     compiler.update(await readFile(new URL("../styles/material.css", import.meta.url)));
+    const runner = createHash("sha256");
+    for (const file of ["paired.mjs", "references.mjs", "booking.mjs"]) {
+      runner.update(await readFile(new URL(file, import.meta.url)));
+    }
+    const version = spawnSync(binary, ["--version"], { encoding: "utf8", windowsHide: true });
+    if (version.status !== 0) throw version.error ?? new Error("Could not identify the inference server version.");
     const metadata = {
       protocol, model, device, modelSha256: weights.digest("hex"),
-      compilerSha256: compiler.digest("hex"), browser: browser.version(), node: process.version,
-      inference: execFileSync(binary, ["--version"], { encoding: "utf8", windowsHide: true }).trim(),
+      compilerSha256: compiler.digest("hex"), runnerSha256: runner.digest("hex"), browser: browser.version(), node: process.version,
+      host: { platform: platform(), arch: arch(), cpu: cpus()[0]?.model },
+      inference: [version.stdout.trim(), version.stderr.trim()].filter(Boolean).join("\n"),
       repeats, task, stackVersions: JSON.parse(await readFile(new URL("./package.json", import.meta.url), "utf8")).dependencies,
-      views, maxCalls: 5, temperature: 0.15, maxOutputTokens: 2000,
+      views, maxCalls: 5, temperature: 0.15, maxOutputTokens,
     };
-    await writeFile(join(work, "metadata.json"), JSON.stringify(metadata, null, 2) + "\n");
-    const originals = references(original);
+    const originals = bookingTask ? bookingReferences(original) : references(original);
+    const referenceManualChecks = {};
     for (const [stack, reference] of Object.entries(originals)) {
       const directory = await mkdtemp(join(work, "reference-" + stack + "-"));
       await build(directory, stack, reference);
-      const defects = await assess(browser, directory, original);
+      const manualChecks = new Set();
+      const defects = await assess(browser, directory, original, manualChecks);
       if (defects.length) throw new Error("Benchmark reference failed for " + stack + ": " + JSON.stringify(defects));
+      if (bookingTask) {
+        await build(directory, stack, replaceDescription(reference, { find: original, replace: revision }));
+        const revisedDefects = await assess(browser, directory, revision, manualChecks);
+        if (revisedDefects.length) throw new Error("Revised reference failed for " + stack + ": " + JSON.stringify(revisedDefects));
+        referenceManualChecks[stack] = [...manualChecks];
+      }
     }
+    await writeFile(join(work, "metadata.json"), JSON.stringify({
+      ...metadata, ...(bookingTask ? { referenceManualChecks } : {}),
+    }, null, 2) + "\n");
     const runs = [];
     for (let run = 1; run <= repeats; run++) {
       const candidates = Object.keys(stacks);
@@ -382,6 +452,7 @@ try {
         let regressions = new Set();
         for (let attempt = 0; attempt < 5; attempt++) {
           let answer;
+          const manualChecks = new Set();
           try {
             answer = await ask(messages, calls, run);
           } catch (error) {
@@ -400,14 +471,23 @@ try {
               working = { ...working, [seeded.field]: working[seeded.field].replace(candidate.find, () => candidate.replace) };
               candidate = working;
             }
+            if (bookingTask && expected === revision) candidate = replaceDescription(working, candidate);
             await build(dir, stack, candidate);
-            defects = await assess(browser, dir, expected);
+            defects = await assess(browser, dir, expected, manualChecks);
+            if (bookingTask && expected === original && !defects.length) {
+              replaceDescription(candidate, { find: original, replace: revision });
+              working = candidate;
+            }
           } catch (error) {
             const location = error.location ? " at " + error.location.line + ":" + error.location.column : "";
-            defects = [error.message.split("\n")[0].slice(0, 300) + location];
+            const hint = focusedGuide && error.detail?.hint ? " " + error.detail.hint : "";
+            defects = [error.message.split("\n")[0].slice(0, 300) + location + hint];
           }
           await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
-          rounds.push({ revision: expected === revision, defects, tokens: calls.at(-1) });
+          rounds.push({
+            revision: expected === revision, defects, tokens: calls.at(-1),
+            ...(bookingTask ? { manualChecks: [...manualChecks] } : {}),
+          });
           messages.splice(2, messages.length - 2, { role: "assistant", content: answer ?? "" });
           if (seeded) {
             repairs++;
@@ -419,15 +499,27 @@ try {
           if (!defects.length && expected === revision) break;
           if (!defects.length) {
             expected = revision;
-            messages.push({ role: "user", content: "The browser checks passed. Change only the description to " +
-              JSON.stringify(expected) + ". Preserve every other requirement. Return the updated JSON artifact." });
+            const content = bookingTask ? "The browser checks passed. Change only the description to " +
+              JSON.stringify(expected) + '. Return only a JSON patch {"find":"current description","replace":"new description"}. ' +
+              "The current description is " + JSON.stringify(original) + ". The patch applies to the previously verified artifact." :
+              "The browser checks passed. Change only the description to " + JSON.stringify(expected) +
+                ". Preserve every other requirement. Return the updated JSON artifact.";
+            if (bookingTask) messages.splice(0, messages.length,
+              { role: "system", content: "Apply localized text edits through an exact-substring JSON patch." });
+            messages.push({ role: "user", content });
           } else {
             if (expected === revision) {
-              for (const defect of defects) if (!defect.startsWith("The description ")) regressions.add(defect);
+              for (const defect of defects) {
+                if (!defect.startsWith("The description ") && !defect.startsWith("Return only the exact description")) {
+                  regressions.add(defect);
+                }
+              }
             }
             if (attempt < 4) repairs++;
             messages.push({ role: "user", content: "Browser or build diagnostics: " + JSON.stringify(defects) +
-              ". Current required description: " + JSON.stringify(expected) + ". Repair the artifact and return JSON." });
+              ". Current required description: " + JSON.stringify(expected) +
+              (bookingTask && expected === revision ? ". Return an exact JSON patch for " + JSON.stringify(original) + "." :
+                ". Repair the artifact and return JSON.") });
           }
         }
         const record = {

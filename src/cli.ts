@@ -147,7 +147,7 @@ function buildOptions(flags: string[]) {
 
 main().catch((error: unknown) => {
   const diagnostic = error instanceof SourceError
-    ? { error: error.message, location: error.location, file: error.file }
+    ? { error: error.message, location: error.location, file: error.file, ...error.detail }
     : { error: error instanceof Error ? error.message : String(error) };
   console.error(JSON.stringify(diagnostic));
   process.exitCode = 1;

@@ -20,7 +20,7 @@ export function installExtensions(
 ) {
   const providers = new Map<string, { fields: Set<string>; run: Provider }>();
   const active = new Map<string, AbortController>();
-  const components = new Map<string, Component>();
+  const components = new Map<string, { mount: Component }>();
   const mounted = new Map<HTMLElement, { controller: AbortController; cleanup: void | (() => void) }>();
 
   function provide(name: string, fields: string[], run: Provider) {
@@ -28,9 +28,10 @@ export function installExtensions(
       fields.some(field => typeof field !== "string" || !/^[a-zA-Z_][\w-]*$/.test(field)) || new Set(fields).size !== fields.length) {
       throw new Error("Invalid or duplicate service provider " + name);
     }
-    providers.set(name, { fields: new Set(fields), run });
+    const registration = { fields: new Set(fields), run };
+    providers.set(name, registration);
     return () => {
-      if (providers.get(name)?.run !== run) return;
+      if (providers.get(name) !== registration) return;
       const request = active.get(name);
       request?.abort();
       active.delete(name);
@@ -107,7 +108,7 @@ export function installExtensions(
 
   function attach(node: HTMLElement) {
     if (mounted.has(node)) return;
-    const component = components.get(node.dataset.slot!);
+    const component = components.get(node.dataset.slot!)?.mount;
     const root = node.querySelector<HTMLElement>(":scope > [data-mount]");
     if (!component || !root) return;
     const controller = new AbortController();
@@ -150,10 +151,11 @@ export function installExtensions(
       throw new Error("Invalid or duplicate component " + name);
     }
     if (!components.size) observer.observe(document.body, { childList: true, subtree: true });
-    components.set(name, component);
+    const registration = { mount: component };
+    components.set(name, registration);
     document.querySelectorAll<HTMLElement>('[data-slot="' + name + '"]').forEach(attach);
     return () => {
-      if (components.get(name) !== component) return;
+      if (components.get(name) !== registration) return;
       components.delete(name);
       for (const node of mounted.keys()) {
         if (node.dataset.slot === name) detach(node);

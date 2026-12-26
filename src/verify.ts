@@ -14,6 +14,7 @@ export type Step =
   | { op: "checkpoint"; id: string; value: string }
   | { op: "css"; id: string; property: string; value: string }
   | { op: "size"; id: string; width?: number; height?: number; tolerance: number }
+  | { op: "preserve"; id: string; properties: string[] }
   | { op: "select"; id: string; value: string }
   | { op: "check" | "checked" | "disabled"; id: string; value: boolean }
   | { op: "noOverlap"; id: string; value: string }
@@ -25,13 +26,22 @@ export type Exception = { id: string; code: string; reason: string; page?: strin
 export type InspectOptions = { id?: string; route?: string; offset?: number; limit?: number; scenario?: Scenario; accessibility?: boolean };
 type Diagnostic = { code: string; id?: string; message: string; page?: string; checkpoint?: string; requirement?: string;
   formField?: { name: string; action?: string } };
+type Measurement = Record<string, string | number | boolean>;
+export type Preservation = { mode: "capture" | "compare"; readings: Map<string, Measurement> };
 class EchoMismatch extends Error {
   constructor(readonly field: { name: string; action?: string }) {
     super("Rendered text differs from the referenced form field.");
   }
 }
 
+class PreservationMismatch extends Error {
+  constructor(properties: string[]) {
+    super("Previously rendered properties changed: " + properties.join(", "));
+  }
+}
+
 const idPattern = /^[a-zA-Z_][\w-]*$/;
+const preserveProperty = /^(width|height|visible|text|value|style:-?[a-z][a-z-]*)$/;
 
 export const defaultViews: View[] = [{ width: 390, height: 844 }, { width: 1280, height: 800 }, { width: 844, height: 390, scheme: "dark" }];
 
@@ -70,6 +80,12 @@ export function parseScenarios(input: unknown): Scenario[] {
       const value = "value" in step ? step.value : undefined;
       if (op === "css" && typeof value === "string" && "property" in step &&
         typeof step.property === "string" && /^-?[a-z][a-z-]*$/.test(step.property)) return { id, op, property: step.property, value };
+      if (op === "preserve" && "properties" in step && Array.isArray(step.properties)) {
+        const { properties } = step;
+        if (properties.length && properties.length <= 16 && new Set(properties).size === properties.length &&
+          properties.every(property => typeof property === "string" && preserveProperty.test(property))) return { id, op, properties };
+        throw new Error("Preserve requires 1–16 distinct supported properties");
+      }
       if (op === "size") {
         const size = step as Record<string, unknown>;
         const width = typeof size.width === "number" && Number.isFinite(size.width) && size.width >= 0 ? size.width : undefined;
@@ -200,7 +216,35 @@ async function inspectPage(page: Page, inspect?: InspectOptions) {
   }, { enabled: Boolean(inspect), offset: inspect?.offset ?? 0, limit: inspect?.limit ?? 60, scope });
 }
 
-async function stepThrough(page: Page, step: Step) {
+async function preserve(page: Page, step: Extract<Step, { op: "preserve" }>) {
+  return target(page, step.id).evaluate((node, properties) => {
+    const box = node.getBoundingClientRect();
+    const style = getComputedStyle(node);
+    const control = node instanceof HTMLInputElement || node instanceof HTMLSelectElement || node instanceof HTMLTextAreaElement;
+    const observed: Measurement = {};
+    for (const property of properties) {
+      switch (property) {
+        case "width": observed.width = Math.round(box.width); break;
+        case "height": observed.height = Math.round(box.height); break;
+        case "visible": observed.visible = Boolean(node.getClientRects().length && style.visibility === "visible"); break;
+        case "text": observed.text = node.textContent?.trim() ?? ""; break;
+        case "value":
+          if (!control) throw new Error("Preserving a value requires a form control");
+          observed.value = node instanceof HTMLInputElement && node.type === "checkbox" ? node.checked : node.value;
+          break;
+        default: {
+          const value = style.getPropertyValue(property.slice(6)).trim();
+          if (!value) throw new Error("No computed value for " + property);
+          observed[property] = value;
+          break;
+        }
+      }
+    }
+    return observed;
+  }, step.properties);
+}
+
+async function stepThrough(page: Page, step: Exclude<Step, { op: "preserve" }>) {
   const element = target(page, step.id);
   if (step.op === "click") return element.click();
   if (step.op === "checkpoint") return element.waitFor({ state: "visible" });
@@ -261,7 +305,7 @@ async function stepThrough(page: Page, step: Step) {
   if (actual !== step.value) throw new Error("Expected " + step.op + "=" + JSON.stringify(step.value) + ", got " + JSON.stringify(actual));
 }
 
-export async function verify(dir: string, views: View[], scenarios: Scenario[] = [], inspect?: InspectOptions, api?: ApiHandler, exceptions: Exception[] = []) {
+export async function verify(dir: string, views: View[], scenarios: Scenario[] = [], inspect?: InspectOptions, api?: ApiHandler, exceptions: Exception[] = [], preservation?: Preservation) {
   const manifestPath = join(dir, "solui-build.json");
   const manifest = await readFile(manifestPath).catch(error => {
     if (error.code !== "ENOENT") throw error;
@@ -289,10 +333,13 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
     throw new Error("Invalid inspection range");
   }
   if (inspect?.id) locate(source, inspect.id);
-  for (const scenario of scenarios) {
-    for (const step of scenario.steps) {
+  const scenarioSteps = scenarios.map(({ steps }) => preservation?.mode === "capture"
+    ? steps.slice(0, steps.findLastIndex(step => step.op === "preserve") + 1) : steps);
+  for (const steps of scenarioSteps) {
+    for (const step of steps) {
       locate(source, step.id);
       if (step.op === "noOverlap" || step.op === "echo") locate(source, step.value);
+      if (step.op === "preserve" && !preservation) throw new Error("Preserve steps require guarded repair");
     }
   }
   if (inspect?.route && (!Object.hasOwn(source, inspect.route) || source[inspect.route]?.kind !== "page")) throw new Error("Unknown route " + inspect.route);
@@ -309,7 +356,7 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
   const browsers = new Map<string, Browser>();
   try {
       const results = [];
-      for (const view of views) {
+      for (const [viewIndex, view] of views.entries()) {
         const engine = view.engine ?? "chromium";
         const browser = browsers.get(engine) ?? await { chromium, firefox, webkit }[engine].launch();
         browsers.set(engine, browser);
@@ -387,18 +434,33 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
           }
         }
         const scenariosRun = [];
-        for (const scenario of scenarios) {
+        let preserved = 0;
+        for (const [scenarioIndex, scenario] of scenarios.entries()) {
+          const steps = scenarioSteps[scenarioIndex]!;
+          if (!steps.length) continue;
           await page.goto("about:blank");
           await page.goto(entryUrl);
           let passed = true;
           const visited = new Set<string>([page.url()]);
-          for (const step of scenario.steps) {
+          for (const [stepIndex, step] of steps.entries()) {
             try {
-              await stepThrough(page, step);
+              if (step.op === "preserve" && preservation) {
+                const key = [viewIndex, scenarioIndex, stepIndex].join("/");
+                const reading = await preserve(page, step);
+                if (preservation.mode === "capture") preservation.readings.set(key, reading);
+                else {
+                  const original = preservation.readings.get(key);
+                  if (!original) throw new Error("The original inspection did not reach this step");
+                  const changed = step.properties.filter(property => reading[property] !== original[property]);
+                  if (changed.length) throw new PreservationMismatch(changed);
+                }
+                preserved++;
+              } else if (step.op !== "preserve") await stepThrough(page, step);
             } catch (error) {
               const message = error instanceof Error ? error.message.split("\n")[0]! : String(error);
               const node = await target(page, step.id).and(page.locator("[data-private], [data-private] *")).count() > 0;
-              diagnostics.push({ code: "scenario", id: step.id, requirement: scenario.requirement,
+              diagnostics.push({ code: error instanceof PreservationMismatch ? "regression" : "scenario",
+                id: step.id, requirement: scenario.requirement,
                 message: scenario.name + " / " + step.op + ": " + (node ? "Assertion failed for private content" : message),
                 ...(!node && error instanceof EchoMismatch && { formField: error.field }) });
               passed = false;
@@ -460,6 +522,7 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
           ...(inspect ? { elements: state.snapshot.map((node) => ({ ...node, source: details(node.id)?.location, file: details(node.id)?.file })),
             total: state.total, offset: inspect.offset ?? 0, page: state.page, accessibility } : {}),
           ...(!inspect && { manualAccessibility: [...manualAccessibility], accessibilityReview: [...accessibilityReview.values()] }),
+          ...(preservation && { preserved }),
           scenarios: scenariosRun,
           diagnostics: findings,
         });

@@ -120,7 +120,10 @@ export async function loadProject(input: string, changes: ReadonlyMap<string, st
     } catch (error) {
       if (error instanceof SourceError) {
         const base = origin(error.location);
-        if (base) throw new SourceError(error.message, base.location, base.file);
+        if (base) throw new SourceError(error.message, base.location, base.file, error.detail && {
+          hint: error.detail.hint,
+          related: error.detail.related.map(item => origin(item.location) ?? item),
+        });
       }
       throw error;
     }

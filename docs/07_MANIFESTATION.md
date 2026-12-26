@@ -76,6 +76,8 @@ The inspector accepts an offset and limit for large render trees and can run a s
 
 The repair command takes a JSON object with a changes array and a verify suite. Each change supplies the same ID, property, expected and value fields as a single patch. The command compiles the candidate and runs the full supplied browser suite in a temporary build. It creates the requested output source file only if the suite passes.
 
+Use preserve steps to compare selected computed styles, dimensions, visibility, text or form values with the original browser render. The verifier measures them at the same interaction step and viewport before and after the repair. A regression blocks saving even when the change fixes the original defect.
+
 ~~~sh
 node dist/cli.js inspect .solui/appointment bookingForm --limit 8
 node dist/cli.js repair seeded.solui repair.json fixed.solui
@@ -117,6 +119,8 @@ npm run test:release
 ## HTTP services and component integrations
 
 A top-level service declares the state or collection that receives its result. Its status moves through loading, success, empty, or error. An action uses a request declaration to send explicitly named fields. A trusted host registers the provider with the exact list of accepted fields. The provider receives an abort signal and the runtime ignores results from superseded requests. A slot mounts a trusted component. Its renderer receives the mount element, the declared value, the enclosing row key when present, and an abort signal. The renderer can return a cleanup function.
+
+Provider and component registration return a cleanup function tied to that registration. Calling an earlier cleanup after re-registering the same function leaves the current registration active.
 
 The directory uses Node's SQLite module and persists contacts in .solui/directory.sqlite by default. It searches and adds contacts over HTTP, reports input and duplicate errors, and displays matching rows with a host-supplied avatar. Use SOLUI_DIRECTORY_DATABASE to point the local preview at another database file. Application deployments supply their own authorization for changing shared data.
 
