@@ -15,11 +15,11 @@ SOLUI is an AI-first UI description language **and** its execution environment. 
 
 ## Current work gate
 
-Requirements and high-level competitor research are the current baseline. The owner has not approved any architecture, syntax, algorithms, stack or MVP implementation.
+Requirements and high-level competitor research remain the baseline. D-015 establishes HTML, CSS and JavaScript as the compiler targets. D-016 authorizes the first vertical slice under delegated authority. See the decision log and prototype guide for the scope of that work.
 
 - First establish shared understanding of the requirements and research. Identify missing information, ambiguity, trade-offs, contradictions and unrealistic assumptions.
 - Discuss and compare architecture options without assuming a final solution.
-- Obtain the owner's agreement before starting implementation or committing to a final architecture, syntax, technology stack or MVP scope.
+- Obtain the owner's agreement before committing to a final architecture, syntax, technology stack or MVP scope. Carry out implementation within the scope the owner authorizes.
 - Do not silently narrow the project to a chatbot component protocol, a static design tool, a markup abbreviation, or a one-shot HTML generator.
 
 ## Non-negotiable product direction

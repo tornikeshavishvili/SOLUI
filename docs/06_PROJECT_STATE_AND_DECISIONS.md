@@ -47,7 +47,7 @@ The detailed 99-ID specification includes both explicit owner decisions and requ
 
 See [03_COMPETITIVE_RESEARCH.md](03_COMPETITIVE_RESEARCH.md) and [04_COMPETITIVE_MATRIX.md](04_COMPETITIVE_MATRIX.md).
 
-## 4. Current stage
+## 4. Stage at the original handoff
 
 Completed during the conversation:
 
@@ -61,12 +61,16 @@ Completed during the conversation:
 
 Not yet completed:
 
-- Any code or prototype for SOLUI as of the original handoff.
+- Any code or prototype for SOLUI.
 - A technology stack, final architecture, grammar, runtime model, layout algorithm or internal representation.
 - A frozen MVP, component inventory or scoped delivery schedule.
 - Independent source-code review and practical version-pinned competitor tests.
 - Quantitative acceptance thresholds or validated performance results.
 - Exhaustive prior-art/patent search.
+
+## Update on 2026-12-27
+
+D-015 established the web compiler outputs. D-016 authorized the first implementation. The shipped prototype uses a versioned declarative language, TypeScript compiler and CLI, native browser runtime, and Chromium verification. The [prototype guide](07_MANIFESTATION.md) records what was tested and what still needs design or measurement.
 
 ## 5. Open design questions for the next stage
 

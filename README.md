@@ -3,7 +3,7 @@
 **BLACK-SON — AI-first UI Language & Runtime**  
 Project owner: Tornike Shavishvili  
 Handoff snapshot: 2026-12-26  
-Status: requirements and preliminary competitive research completed; architecture not decided; implementation not started.
+Status: first working vertical slice. SOLUI compiles to HTML, CSS, and JavaScript and can inspect, diagnose, and patch the rendered result.
 
 ## What we are building
 
@@ -11,7 +11,29 @@ SOLUI is a language for describing user interfaces, together with its own execut
 
 Our goal is to let AI produce, inspect, verify, debug and safely modify complete modern interactive UIs with minimal total token consumption. A text-only model should be able to reason about objectively measurable properties of the real rendered interface without being required to interpret screenshots. High-quality Material Design principles should apply by default, while custom designs remain possible.
 
-The principal research hypothesis is that combining the strongest features of existing AI-oriented UI languages, design systems, inspection tools and verification workflows—and improving their interaction—can reduce the full development-cycle cost while maintaining or improving final quality. This is a proposed advantage, not a demonstrated result.
+The research hypothesis is that integrating language, design defaults, inspection, and verification can lower full-cycle cost while preserving quality. Comparative performance is still unmeasured.
+
+## Run the prototype
+
+Use Node.js 24 or newer.
+
+~~~sh
+npm ci
+npx playwright install chromium
+npm run build
+node dist/cli.js serve .solui/appointment
+~~~
+
+Open the URL printed by the preview server. In another terminal, inspect the rendered form or run the browser checks.
+
+~~~sh
+node dist/cli.js inspect .solui/appointment bookingForm
+node dist/cli.js verify .solui/appointment examples/appointment.scenarios.json
+npm test
+npm run test:browser
+~~~
+
+[Prototype guide](docs/07_MANIFESTATION.md) covers the language, source lookup, targeted repair, the localized example, benchmark accounting, and current limits.
 
 ## Read in this order
 
@@ -24,11 +46,6 @@ The principal research hypothesis is that combining the strongest features of ex
 | [04_COMPETITIVE_MATRIX.md](docs/04_COMPETITIVE_MATRIX.md) | All 25 requirements evaluated against six direct competitors, including justifications and evidence links. |
 | [05_EVALUATION_PLAN.md](docs/05_EVALUATION_PLAN.md) | Proposed research and benchmarking plan; not a completed benchmark. |
 | [06_PROJECT_STATE_AND_DECISIONS.md](docs/06_PROJECT_STATE_AND_DECISIONS.md) | Decisions made, project history, assumptions, unresolved questions and next steps. |
+| [07_MANIFESTATION.md](docs/07_MANIFESTATION.md) | Prototype architecture, verification results, usage, and remaining requirements. |
 
-## Start with Codex
-
-Open this directory as the Codex workspace. Use the following starter prompt:
-
-> Read AGENTS.md, README.md and all documents in docs/. Understand the project as a whole, preserve the requirements and evidence limitations, and identify ambiguities or potential contradictions. Present a short critical assessment and a proposed plan for the architecture discussion. Do not implement code or select a final architecture, language syntax or technology stack until we agree on them.
-
-This is an English handoff of the accumulated project discussion and three Georgian v1.0 research/specification documents. The additional checklist mapping, evaluation organization and agent workflow are documentation aids, not approved implementation decisions. All original requirement IDs, matrix assessments and important reported benchmarks are retained. No source code, patent conclusion or SOLUI test results are included.
+The first six documents preserve the original English handoff and decision log. The prototype guide records implementation evidence separately.

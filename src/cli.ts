@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { compile } from "./compiler.js";
 import { SourceError } from "./language.js";
+import { summarizeRuns } from "./metrics.js";
 import { locate, replaceProperty } from "./repair.js";
 import { serve } from "./serve.js";
 import { theme } from "./theme.js";
@@ -9,6 +10,10 @@ import { parseScenarios, verify, type View } from "./verify.js";
 
 async function main() {
   const [command, input, output, ...flags] = process.argv.slice(2);
+  if (command === "metrics" && input && !output) {
+    console.log(JSON.stringify(summarizeRuns(JSON.parse(await readFile(input, "utf8"))), null, 2));
+    return;
+  }
   if (command === "serve" && input && flags.length === 0) {
     const port = Number(output ?? 4173);
     if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error("Invalid preview port");
@@ -52,6 +57,7 @@ async function main() {
       "  solui verify <output-directory> [scenarios.json]",
       "  solui source <source.solui> <element-id>",
       "  solui patch <source.solui> <change.json> <new-source.solui>",
+      "  solui metrics <runs.json>",
     ].join("\n"));
   }
   const options = new Map<string, string>();

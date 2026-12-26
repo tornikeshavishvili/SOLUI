@@ -67,3 +67,19 @@ test("renders an RTL app with a trusted asynchronous host, then recovers from an
   const report = await verify(output, views, cases);
   assert.equal(report.passed, true, JSON.stringify(report));
 });
+
+test("reports a functional regression when confirmation binds the wrong form field", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "regression-"));
+  const input = join(work, "broken.solui");
+  const output = join(work, "output");
+  await writeFile(input, original.replace("set confirmation from=email", "set confirmation from=date"));
+  await exec(process.execPath, ["dist/cli.js", "build", input, output]);
+  const report = await verify(output, [views[0]], scenarios);
+  assert.equal(report.passed, false);
+  const failures = report.results[0].diagnostics;
+  assert.equal(failures.length, 1, JSON.stringify(failures));
+  assert.equal(failures[0].code, "scenario");
+  assert.equal(failures[0].id, "confirmationResult");
+  assert.match(failures[0].message, /case@example\.test.*2027-01-15/);
+});

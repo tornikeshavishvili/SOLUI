@@ -1,6 +1,5 @@
-import { compile } from "./compiler.js";
+import { compile, type SourceEntry } from "./compiler.js";
 import { parse, type Scalar } from "./language.js";
-import type { SourceEntry } from "./compiler.js";
 
 export function locate(sourceMap: Record<string, SourceEntry>, id: string) {
   if (!Object.hasOwn(sourceMap, id)) throw new Error("Unknown rendered ID " + id);
