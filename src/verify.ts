@@ -4,11 +4,14 @@ import { chromium, type Page } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import type { SourceEntry } from "./compiler.js";
 import { serve } from "./serve.js";
+import { locate } from "./repair.js";
 
 export type View = { width: number; height: number; scheme?: "light" | "dark" };
 export type Step =
   | { op: "fill" | "press"; id: string; value: string }
   | { op: "click"; id: string }
+  | { op: "select"; id: string; value: string }
+  | { op: "check" | "checked" | "disabled"; id: string; value: boolean }
   | { op: "noOverlap"; id: string; value: string }
   | { op: "visible" | "valid" | "focused"; id: string; value: boolean }
   | { op: "text" | "value"; id: string; value: string };
@@ -30,7 +33,8 @@ export function parseScenarios(input: unknown): Scenario[] {
       const { id, op } = step;
       if (op === "click") return { id, op };
       const value = "value" in step ? step.value : undefined;
-      if ((op === "fill" || op === "press" || op === "text" || op === "value") && typeof value === "string") return { id, op, value };
+      if ((op === "fill" || op === "press" || op === "text" || op === "value" || op === "select") && typeof value === "string") return { id, op, value };
+      if ((op === "check" || op === "checked" || op === "disabled") && typeof value === "boolean") return { id, op, value };
       if (op === "noOverlap" && typeof value === "string" && idPattern.test(value) && id !== value) return { id, op, value };
       if ((op === "visible" || op === "valid" || op === "focused") && typeof value === "boolean") return { id, op, value };
       throw new Error("Unknown operation or invalid value in scenario " + scenario.name);
@@ -95,6 +99,8 @@ async function stepThrough(page: Page, step: Step) {
   if (step.op === "click") return element.click();
   if (step.op === "fill") return element.fill(step.value);
   if (step.op === "press") return element.press(step.value);
+  if (step.op === "select") return element.selectOption(step.value);
+  if (step.op === "check") return element.setChecked(step.value);
   if (step.op === "noOverlap") {
     const [first, second] = await Promise.all([element.boundingBox(), target(page, step.value).boundingBox()]);
     if (!first || !second) throw new Error("Both elements must be visible to check overlap");
@@ -110,8 +116,10 @@ async function stepThrough(page: Page, step: Step) {
     case "visible": actual = await element.isVisible(); break;
     case "text": actual = (await element.textContent())?.trim() ?? ""; break;
     case "value": actual = await element.inputValue(); break;
+    case "checked": actual = await element.isChecked(); break;
+    case "disabled": actual = await element.isDisabled(); break;
     case "valid": actual = await element.evaluate((node) => {
-      if (!(node instanceof HTMLInputElement || node instanceof HTMLFormElement)) throw new Error("Validity requires an input or form");
+      if (!node.matches("input,select,textarea,form")) throw new Error("Validity requires a form control or form");
       return node.matches(":valid");
     }); break;
     case "focused": actual = await element.evaluate((node) => node === document.activeElement); break;
@@ -121,7 +129,13 @@ async function stepThrough(page: Page, step: Step) {
 
 export async function verify(dir: string, views: View[], scenarios: Scenario[] = [], inspect?: { id?: string; route?: string }) {
   const source = await readMap(dir);
-  if (inspect?.id && !Object.hasOwn(source, inspect.id)) throw new Error("Unknown rendered ID " + inspect.id);
+  if (inspect?.id) locate(source, inspect.id);
+  for (const scenario of scenarios) {
+    for (const step of scenario.steps) {
+      locate(source, step.id);
+      if (step.op === "noOverlap") locate(source, step.value);
+    }
+  }
   if (inspect?.route && (!Object.hasOwn(source, inspect.route) || source[inspect.route]?.kind !== "page")) throw new Error("Unknown route " + inspect.route);
   const { server, url } = await serve(dir);
   try {
@@ -137,6 +151,15 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
         const page = await context.newPage();
         page.setDefaultTimeout(2500);
         const diagnostics: Diagnostic[] = [];
+        await page.exposeFunction("__reportSoluiError", (detail: { id?: string; message: string }) => {
+          diagnostics.push({ code: "action-error", id: detail.id, message: detail.message });
+        });
+        await page.addInitScript(() => {
+          document.addEventListener("solui:error", event => {
+            const api = window as unknown as { __reportSoluiError: (detail: unknown) => void };
+            api.__reportSoluiError((event as CustomEvent).detail);
+          });
+        });
         const manualAccessibility = new Set<string>();
         page.on("pageerror", (error) => diagnostics.push({ code: "runtime-error", message: error.message }));
         const capture = async () => {

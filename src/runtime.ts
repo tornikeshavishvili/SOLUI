@@ -1,36 +1,90 @@
-import type { Element, Scalar } from "./language.js";
+import type { Element as Declaration, Scalar } from "./language.js";
+import type { collectionRenderer, Row } from "./collections.js";
 
-export function browserRuntime(config: {
+export type RuntimeConfig = {
   initial: Record<string, Scalar>;
-  actions: Record<string, Pick<Element, "kind" | "id" | "props">[]>;
+  actions: Record<string, Pick<Declaration, "kind" | "id" | "props">[]>;
+  collections: Record<string, Row[]>;
   pages: string[];
-}) {
+};
+
+export function browserRuntime(config: RuntimeConfig, makeCollections: typeof collectionRenderer) {
+  type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+  type Effect = () => void;
   const state = new Map(Object.entries(config.initial));
   const pages = [...document.querySelectorAll<HTMLElement>("[data-page]")];
-  const bindings = new Map<string, HTMLElement[]>();
-  const conditions = new Map<string, { node: HTMLElement; expected: Scalar }[]>();
-  for (const node of document.querySelectorAll<HTMLElement>("[data-bind]")) {
-    const key = node.dataset.bind!;
-    const group = bindings.get(key) ?? [];
-    group.push(node);
-    bindings.set(key, group);
+  const bindings = new Map<string, Set<HTMLElement>>();
+  let nextKey = 0;
+
+  function isControl(node: unknown): node is Control {
+    return node instanceof HTMLInputElement || node instanceof HTMLSelectElement || node instanceof HTMLTextAreaElement;
   }
-  for (const node of document.querySelectorAll<HTMLElement>("[data-when]")) {
-    const key = node.dataset.when!;
-    const group = conditions.get(key) ?? [];
-    group.push({ node, expected: JSON.parse(node.dataset.equals!) as Scalar });
-    conditions.set(key, group);
+
+  function setVisibility(node: HTMLElement, hidden: boolean) {
+    node.hidden = hidden;
+    if (node instanceof HTMLFieldSetElement) node.disabled = hidden;
   }
-  function update(key: string, value: Scalar) {
-    if (!state.has(key) || !["string", "number", "boolean"].includes(typeof value) ||
-      (typeof value === "number" && !Number.isFinite(value))) {
-      throw new TypeError("Invalid SOLUI state update");
+
+  function refresh(node: HTMLElement) {
+    const { bind, when, equals, disabledWhen } = node.dataset;
+    if (bind) {
+      const value = state.get(bind)!;
+      if (node instanceof HTMLInputElement && node.type === "checkbox") node.checked = Boolean(value);
+      else if (isControl(node)) {
+        if (node.value !== String(value)) node.value = String(value);
+      } else if (node.textContent !== String(value)) node.textContent = String(value);
     }
-    if (state.get(key) === value) return;
-    state.set(key, value);
-    for (const node of bindings.get(key) ?? []) node.textContent = String(value);
-    for (const { node, expected } of conditions.get(key) ?? []) node.hidden = value !== expected;
+    if (when) setVisibility(node, state.get(when) !== JSON.parse(equals!));
+    if (disabledWhen && (isControl(node) || node instanceof HTMLButtonElement)) {
+      node.disabled = Boolean(state.get(disabledWhen));
+    }
   }
+
+  function register(root: ParentNode, attach: boolean) {
+    for (const node of root.querySelectorAll<HTMLElement>("[data-bind],[data-when],[data-disabled-when]")) {
+      for (const key of [node.dataset.bind, node.dataset.when, node.dataset.disabledWhen]) {
+        if (!key) continue;
+        if (attach) {
+          const group = bindings.get(key) ?? new Set();
+          group.add(node);
+          bindings.set(key, group);
+        } else bindings.get(key)?.delete(node);
+      }
+      if (attach) refresh(node);
+    }
+  }
+
+  register(document, true);
+  const lists = makeCollections(config.collections, state, root => register(root, true), root => register(root, false));
+
+  function commit(values: ReadonlyMap<string, Scalar>, changes: ReadonlyMap<string, Row[]>) {
+    const changed = new Set<string>();
+    for (const [key, value] of values) {
+      if (!state.has(key) || !["string", "number", "boolean"].includes(typeof value) ||
+        (typeof value === "number" && !Number.isFinite(value))) {
+        throw new TypeError("Invalid state update for " + key);
+      }
+      if (!Object.is(state.get(key), value)) changed.add(key);
+    }
+    const rows = new Map<string, Row[]>();
+    for (const [name, data] of changes) rows.set(name, lists.copy(name, data));
+    lists.checkSize(rows);
+    for (const key of changed) state.set(key, values.get(key)!);
+    for (const key of changed) {
+      for (const node of bindings.get(key) ?? []) refresh(node);
+    }
+    lists.commit(rows, changed);
+    if (changed.size || rows.size) {
+      document.dispatchEvent(new CustomEvent("solui:change", {
+        detail: { state: [...changed], collections: [...rows.keys()] },
+      }));
+    }
+  }
+
+  function update(key: string, value: Scalar) {
+    commit(new Map([[key, value]]), new Map());
+  }
+
   function route(focus: boolean) {
     const requested = location.hash.slice(1);
     const active = config.pages.includes(requested) ? requested : config.pages[0];
@@ -43,32 +97,171 @@ export function browserRuntime(config: {
       else link.removeAttribute("aria-current");
     }
   }
-  function run(name: string, form?: HTMLFormElement) {
-    if (!Object.hasOwn(config.actions, name)) return;
-    const fields = form && new FormData(form);
+
+  function controlValue(control: Control): Scalar {
+    if (control instanceof HTMLInputElement && control.type === "checkbox") return control.checked;
+    return control.value;
+  }
+
+  function run(name: string, trigger: HTMLElement) {
+    if (!Object.hasOwn(config.actions, name)) throw new Error("Unknown action " + name);
+    const form = trigger instanceof HTMLFormElement ? trigger : trigger.closest("form");
+    const fields = new Map<string, Scalar>();
+    if (form) {
+      for (const control of form.querySelectorAll<Control>("input,select,textarea")) {
+        if (!control.matches(":disabled")) fields.set(control.name, controlValue(control));
+      }
+    }
+    const row = trigger.closest<HTMLElement>("[data-owner][data-key]")?.dataset;
+    const changes = new Map<string, Row[]>();
+    const values = new Map<string, Scalar>();
+    const effects: Effect[] = [];
+    const rows = (key: string) => changes.get(key) ?? lists.read(key);
+    const value = (key: string) => values.get(key) ?? state.get(key);
+    const resolve = (raw: Scalar): Scalar => {
+      if (typeof raw !== "string" || !raw.startsWith("$")) return raw;
+      if (raw.startsWith("$$")) return raw.slice(1);
+      let result: Scalar | undefined;
+      if (raw.startsWith("$form.")) result = fields.get(raw.slice(6));
+      else if (raw.startsWith("$state.")) result = value(raw.slice(7));
+      else if (row && raw.startsWith("$item.")) {
+        const entry = rows(row.owner!).find(item => item.key === row.key);
+        if (entry) result = raw === "$item.key" ? entry.key : entry.fields[raw.slice(6)];
+      } else return raw;
+      if (result === undefined) throw new Error("Missing action value " + raw);
+      return result;
+    };
+
+    let sequence = nextKey;
     for (const step of config.actions[name]!) {
-      if (step.kind === "set") {
-        const value = step.props.value ?? fields?.get(String(step.props.from));
-        if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") update(step.id, value);
-      } else if (step.kind === "go") {
-        if (location.hash === "#" + step.id) route(true);
-        else location.hash = step.id;
-      } else if (step.kind === "emit") {
-        document.dispatchEvent(new CustomEvent("solui:action", { detail: { name: step.id } }));
+      const { kind, id, props } = step;
+      switch (kind) {
+        case "set":
+          values.set(id, props.from === undefined ? resolve(props.value!) : resolve("$form." + props.from));
+          break;
+        case "toggle":
+          values.set(id, !value(id));
+          break;
+        case "add": {
+          const current = value(id);
+          if (typeof current !== "number") throw new TypeError("Numeric state expected for " + id);
+          values.set(id, current + Number(props.by ?? 1));
+          break;
+        }
+        case "append":
+        case "edit":
+        case "remove": {
+          const previous = rows(id);
+          let key: string;
+          if (props.key === undefined) {
+            do { key = "row_" + ++sequence; } while (previous.some(item => item.key === key));
+          } else key = String(resolve(props.key));
+          const index = previous.findIndex(item => item.key === key);
+          if (kind !== "append" && index === -1) throw new Error("Unknown collection row " + id + "." + key);
+          if (kind === "append" && index !== -1) throw new Error("Duplicate collection row " + id + "." + key);
+          const next = previous.slice();
+          if (kind === "remove") next.splice(index, 1);
+          else {
+            const data = Object.create(null) as Row["fields"];
+            for (const [field, raw] of Object.entries(props)) {
+              if (field !== "key") data[field] = resolve(raw);
+            }
+            if (kind === "append") next.push({ key, fields: data });
+            else next[index] = { key, fields: { ...previous[index]!.fields, ...data } };
+          }
+          changes.set(id, next);
+          break;
+        }
+        case "go":
+          effects.push(() => {
+            if (location.hash === "#" + id) route(true);
+            else location.hash = id;
+          });
+          break;
+        case "emit":
+          effects.push(() => {
+            document.dispatchEvent(new CustomEvent("solui:action", { detail: {
+              name: id, trigger: trigger.dataset.solui, key: row?.key, collection: row?.owner,
+            } }));
+          });
+          break;
+        case "focus":
+        case "open":
+        case "close":
+        case "reset": {
+          const target = document.querySelector<HTMLElement>('[data-solui="' + id + '"]');
+          if (!target) throw new Error("Missing action target " + id);
+          effects.push(() => {
+            if (kind === "focus") target.focus();
+            if (target instanceof HTMLDialogElement) {
+              if (kind === "open" && !target.open) target.showModal();
+              if (kind === "close") target.close();
+            }
+            if (kind === "reset" && target instanceof HTMLFormElement) {
+              HTMLFormElement.prototype.reset.call(target);
+              for (const node of target.querySelectorAll<Control>("[data-bind]")) refresh(node);
+            }
+          });
+          break;
+        }
+      }
+    }
+    nextKey = sequence;
+    commit(values, changes);
+    for (const effect of effects) effect();
+  }
+
+  function dispatch(name: string, trigger: HTMLElement) {
+    try {
+      run(name, trigger);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      const event = new CustomEvent("solui:error", {
+        detail: { id: trigger.dataset.solui, action: name, message }, cancelable: true,
+      });
+      if (document.dispatchEvent(event)) {
+        const status = document.querySelector<HTMLElement>("[data-solui-error]");
+        if (status) {
+          status.hidden = false;
+          status.textContent = message;
+        }
       }
     }
   }
+
   window.addEventListener("hashchange", () => route(true));
-  document.addEventListener("click", (event) => {
-    const button = event.target instanceof HTMLElement && event.target.closest<HTMLButtonElement>("button[data-action]");
-    if (button && !button.disabled) run(button.dataset.action!);
+  document.addEventListener("click", event => {
+    const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>("button[data-action]");
+    if (button && !button.matches(":disabled")) dispatch(button.dataset.action!, button);
   });
-  document.addEventListener("submit", (event) => {
-    if (!(event.target instanceof HTMLFormElement) || !event.target.dataset.action) return;
+  document.addEventListener("submit", event => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    const action = Element.prototype.getAttribute.call(form, "data-action");
+    if (!action) return;
     event.preventDefault();
-    run(event.target.dataset.action, event.target);
+    dispatch(action, form);
   });
-  // Trusted host modules can update declared state without granting descriptions code execution.
-  Object.defineProperty(window, "solui", { value: Object.freeze({ set: update }) });
+  for (const eventName of ["input", "change"]) {
+    document.addEventListener(eventName, event => {
+      const control = event.target;
+      if (!isControl(control) || control.matches(":disabled")) return;
+      const key = control.dataset.bind;
+      if (key) update(key, controlValue(control));
+      const action = eventName === "change" ? control.dataset.change : control.dataset.input;
+      if (action) dispatch(action, control);
+    });
+  }
+
+  const api = Object.freeze({
+    version: 1,
+    get: (key: string) => state.get(key),
+    set: update,
+    rows: (key: string) => structuredClone(lists.read(key)),
+    replace: (key: string, data: Row[]) => commit(new Map(), new Map([[key, data]])),
+    batch: (values: Record<string, Scalar>, rows: Record<string, Row[]> = {}) =>
+      commit(new Map(Object.entries(values)), new Map(Object.entries(rows))),
+  });
+  Object.defineProperty(window, "solui", { value: api });
   route(false);
 }

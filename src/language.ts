@@ -16,7 +16,8 @@ export class SourceError extends Error {
 }
 
 export function parse(source: string): Element {
-  const pattern = /\s+|#[^\r\n]*|"(?:[^"\\\r\n]|\\.)*"|-?(?:0|[1-9]\d*)(?:\.\d+)?|[a-zA-Z_][\w-]*|[{}=;]/y;
+  if (source.length > 4_000_000) throw new SourceError("Source exceeds four million characters", { line: 1, column: 1, start: 0, end: 0 });
+  const pattern = /\s+|#[^\r\n]*|"(?:[^"\\\r\n]|\\.)*"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|[a-zA-Z_][\w-]*|[{}=;]/y;
   const identifier = /^[a-zA-Z_][\w-]*$/;
   let offset = 0;
   let line = 1;
@@ -48,42 +49,54 @@ export function parse(source: string): Element {
     advance();
     return value;
   };
+  const readValue = () => {
+    const valueLocation = location;
+    const value = take(/^(?:"|[a-zA-Z_]|-?\d)/, "a value");
+    if (value.startsWith('"')) {
+      try {
+        return JSON.parse(value) as string;
+      } catch {
+        throw new SourceError("Invalid string escape", valueLocation);
+      }
+    }
+    if (value === "true" || value === "false") return value === "true";
+    if (identifier.test(value)) return value;
+    const number = Number(value);
+    if (!Number.isFinite(number)) throw new SourceError("Number must be finite", valueLocation);
+    return number;
+  };
+  let declarations = 0;
   const readElement = (depth: number): Element => {
     if (depth > 64) throw new SourceError("Maximum nesting depth is 64", location);
+    if (++declarations > 50000) throw new SourceError("More than 50000 declarations", location);
     const start = location;
     const kind = take(identifier, "an element type");
+    const idLocation = location;
     const id = take(identifier, "an element ID");
+    if (id.length > 128) throw new SourceError("An ID can contain up to 128 characters", idLocation);
     const props: Record<string, Scalar> = Object.create(null);
     const values: Record<string, Location> = Object.create(null);
     const children: Element[] = [];
+    if (token.startsWith('"')) {
+      const key = kind === "app" || kind === "page" ? "title" : "label";
+      values[key] = location;
+      props[key] = readValue();
+    }
     while (identifier.test(token)) {
       const propertyLocation = location;
       const key = take(identifier, "a property");
       if (Object.hasOwn(props, key)) throw new SourceError("Duplicate property " + key, propertyLocation);
       take(/^=$/, "=");
-      const valueLocation = location;
-      const value = take(/^(?:"|[a-zA-Z_]|-?\d)/, "a value");
-      values[key] = valueLocation;
-      if (value.startsWith('"')) {
-        try {
-          props[key] = JSON.parse(value) as string;
-        } catch {
-          throw new SourceError("Invalid string escape", valueLocation);
-        }
-      } else if (value === "true" || value === "false") {
-        props[key] = value === "true";
-      } else if (identifier.test(value)) {
-        props[key] = value;
-      } else {
-        const number = Number(value);
-        if (!Number.isFinite(number)) throw new SourceError("Number must be finite", valueLocation);
-        props[key] = number;
-      }
+      values[key] = location;
+      props[key] = readValue();
     }
     let end = location.start;
     if (token === "{") {
       advance();
-      while (token !== "}" as string) children.push(readElement(depth + 1));
+      while (!/^}$/.test(token)) {
+        if (!token) throw new SourceError("Expected } to close " + kind + " " + id, location);
+        children.push(readElement(depth + 1));
+      }
       end = location.end;
       advance();
     } else {

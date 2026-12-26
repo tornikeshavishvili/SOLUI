@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Filter, create, complete and remove a project",
+    "steps": [
+      { "op": "fill", "id": "search", "value": "habitat" },
+      { "op": "visible", "id": "cards--project--item--atlas", "value": false },
+      { "op": "visible", "id": "cards--project--item--habitat", "value": true },
+      { "op": "click", "id": "create" },
+      { "op": "visible", "id": "composer", "value": true },
+      { "op": "click", "id": "submitProject" },
+      { "op": "valid", "id": "name", "value": false },
+      { "op": "fill", "id": "name", "value": "Fieldwork" },
+      { "op": "fill", "id": "owner", "value": "Lea" },
+      { "op": "select", "id": "group", "value": "Editorial" },
+      { "op": "click", "id": "submitProject" },
+      { "op": "visible", "id": "composer", "value": false },
+      { "op": "value", "id": "search", "value": "" },
+      { "op": "text", "id": "cards--project--title--item--row_1", "value": "Fieldwork" },
+      { "op": "click", "id": "cards--project--actions--done--item--row_1" },
+      { "op": "text", "id": "cards--project--details--stageName--item--row_1", "value": "Complete" },
+      { "op": "click", "id": "cards--project--actions--remove--item--row_1" },
+      { "op": "visible", "id": "confirmRemove", "value": true },
+      { "op": "click", "id": "deleteProject" },
+      { "op": "visible", "id": "cards--project--item--row_1", "value": false },
+      { "op": "focused", "id": "search", "value": true },
+      { "op": "click", "id": "report" },
+      { "op": "visible", "id": "roster", "value": true }
+    ]
+  },
+  {
+    "name": "Cancel a dialog with Escape and return keyboard focus",
+    "steps": [
+      { "op": "press", "id": "create", "value": "Enter" },
+      { "op": "visible", "id": "composer", "value": true },
+      { "op": "press", "id": "name", "value": "Escape" },
+      { "op": "visible", "id": "composer", "value": false },
+      { "op": "focused", "id": "create", "value": true }
+    ]
+  }
+]

@@ -2,8 +2,12 @@ import { compile, type SourceEntry } from "./compiler.js";
 import { parse, type Scalar } from "./language.js";
 
 export function locate(sourceMap: Record<string, SourceEntry>, id: string) {
-  if (!Object.hasOwn(sourceMap, id)) throw new Error("Unknown rendered ID " + id);
-  return sourceMap[id]!;
+  const [base, key, ...extra] = id.split("--item--");
+  if (base && Object.hasOwn(sourceMap, base)) {
+    const entry = sourceMap[base]!;
+    if (key === undefined || (entry.repeat && /^[\w-]{1,128}$/.test(key) && !extra.length)) return entry;
+  }
+  throw new Error("Unknown rendered ID " + id);
 }
 
 export function replaceProperty(source: string, id: string, key: string, expected: Scalar, replacement: Scalar) {

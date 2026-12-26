@@ -1,0 +1,101 @@
+app studio "Studio" version=1 theme=auto accent="#315e51" {
+  message overviewTitle en="Project board" ka="პროექტების დაფა" ar="لوحة المشاريع";
+  message addLabel en="Add project" ka="პროექტის დამატება" ar="إضافة مشروع";
+  state query value="";
+  state selected value="";
+  state status value="";
+  collection projects {
+    item atlas name="Atlas map" group=Design owner="Mia Chen" stage="In review";
+    item habitat name="Habitat field guide" group=Editorial owner="Alex Reed" stage="In progress";
+    item dispatch name="Dispatch newsletter" group=Editorial owner="Nina West" stage="Planned";
+  }
+
+  component section {
+    param title;
+    param level type=number default=2;
+    heading titleText label="$title" level="$level";
+  }
+
+  action start { open composer; }
+  action cancel { close composer; }
+  action save {
+    append projects name="$form.name" group="$form.group" owner="$form.owner" stage=Planned;
+    set query value="";
+    set status value="Project added";
+    close composer;
+    reset projectForm;
+  }
+  action complete {
+    edit projects key="$item.key" stage=Complete;
+    set status value="Project completed";
+  }
+  action ask {
+    set selected value="$item.key";
+    open confirmRemove;
+  }
+  action keep { close confirmRemove; }
+  action discard {
+    remove projects key="$state.selected";
+    set status value="Project removed";
+    close confirmRemove;
+    focus search;
+  }
+
+  nav navigation "Workspace" {
+    link overview "Board" to=board;
+    link report "Directory" to=directory;
+  }
+  page board "Project board" {
+    heading boardTitle message=overviewTitle;
+    row tools {
+      input search "Find projects" type=search bind=query placeholder="Search by project, team or owner";
+      button create message=addLabel action=start;
+    }
+    text update bind=status live=true;
+    repeat cards collection=projects filter=query empty="No projects found" {
+      card project {
+        heading title level=2 field=name;
+        row details {
+          text ownerName field=owner;
+          text stageName field=stage;
+        }
+        row actions {
+          button done "Mark complete" action=complete variant=outlined;
+          button remove "Remove" action=ask variant=text;
+        }
+      }
+    }
+    dialog composer "New project" {
+      use createTitle component=section title="New project";
+      form projectForm action=save {
+        input name "Project name" required=true minLength=2 maxLength=64;
+        input owner "Owner" required=true;
+        select group "Team" {
+          option design "Design" value=Design;
+          option editorial "Editorial" value=Editorial;
+        }
+        row controls {
+          button submitProject "Save project" submit=true;
+          button dismiss "Cancel" variant=text action=cancel;
+        }
+      }
+    }
+    dialog confirmRemove "Remove project" {
+      use deleteTitle component=section title="Remove project?";
+      text reason "The project will be removed from the board and directory.";
+      row decision {
+        button keepProject "Cancel" variant=outlined action=keep;
+        button deleteProject "Remove project" action=discard;
+      }
+    }
+  }
+  page directory "Project directory" {
+    use directoryTitle component=section title="Project directory" level=1;
+    table roster "Projects by name" collection=projects sort=name empty="No projects yet" {
+      column name "Project";
+      column group "Team";
+      column owner "Owner";
+      column stage "Stage";
+    }
+  }
+}

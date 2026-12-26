@@ -4,6 +4,7 @@ import test from "node:test";
 import { compile } from "../dist/compiler.js";
 import { SourceError } from "../dist/language.js";
 import { summarizeRuns } from "../dist/metrics.js";
+import { replaceProperty } from "../dist/repair.js";
 
 const example = await readFile(new URL("../examples/appointment.solui", import.meta.url), "utf8");
 
@@ -39,4 +40,30 @@ test("benchmark accounting includes failed runs and counts cached input once", (
   assert.equal(report.tokensPerVerifiedTask, 100);
   assert.equal(report.cachedInputTokens, 20);
   assert.equal(report.defects, 1);
+});
+
+const board = await readFile("examples/workboard.solui", "utf8");
+
+test("resolves translated labels, typed instances, form fields and dynamic row locations", () => {
+  const app = compile(board.replace("version=1", "version=1 lang=ka"));
+  assert.match(app.html, /პროექტების დაფა/);
+  assert.match(app.html, /<h1 data-solui="directoryTitle--titleText">Project directory/);
+  assert.match(app.html, /<h2 data-solui="createTitle--titleText">New project/);
+  assert.throws(() => compile(board.replace("version=1", "version=1 lang=de")), /Missing translation/);
+  assert.throws(() => compile(board.replace('title="Project directory" level=1', 'title="Project directory" level="1"')), /parameter level/);
+  assert.throws(() => compile(board.replace("$form.owner", "$form.missing")), /form input missing/);
+  assert.throws(() => compile(board.replace("field=owner", "field=unknown")), /Missing collection field/);
+  const repair = replaceProperty(board, "cards--project--actions--done--item--atlas", "label", "Mark complete", "Finish");
+  assert.match(repair.source, /button done "Finish"/);
+  assert.deepEqual(repair.affected, ["cards--project--actions--done"]);
+  assert.throws(() => replaceProperty(board, "search--item--atlas", "label", "Find projects", "Search"), /Unknown rendered ID/);
+});
+
+test("rejects ambiguous declarations and invalid references before producing an app", () => {
+  assert.throws(() => compile(board.replace("item atlas", "item habitat")), /Duplicate collection key/);
+  assert.throws(() => compile(board.replace("open composer", "open missing")), /Unknown dialog/);
+  assert.throws(() => compile(board.replace('input name "Project name"', 'input name "Project name" label=Another')), /Duplicate property/);
+  assert.throws(() => compile(board.replace("type=search", "type=search name=dataset")), /reserved form field/);
+  assert.throws(() => compile(board.replace("level=2 field=name", "level=2 field=name label=redundant")), /exclusive content/);
+  assert.throws(() => compile(board.replace("version=1", "version=1 lang=abcd")), /Invalid language tag/);
 });

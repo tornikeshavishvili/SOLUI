@@ -7,6 +7,8 @@ import { promisify } from "node:util";
 import test from "node:test";
 import { replaceProperty } from "../dist/repair.js";
 import { parseScenarios, verify } from "../dist/verify.js";
+import { chromium, firefox, webkit } from "playwright";
+import { serve } from "../dist/serve.js";
 
 const exec = promisify(execFile);
 const original = await readFile("examples/appointment.solui", "utf8");
@@ -82,4 +84,73 @@ test("reports a functional regression when confirmation binds the wrong form fie
   assert.equal(failures[0].code, "scenario");
   assert.equal(failures[0].id, "confirmationResult");
   assert.match(failures[0].message, /case@example\.test.*2027-01-15/);
+});
+
+test("exercises filtered collections, form validation, dialog focus and keyboard cancel", async () => {
+  await mkdir(".solui", { recursive: true });
+  const output = await mkdtemp(join(".solui", "workboard-"));
+  await exec(process.execPath, ["dist/cli.js", "build", "examples/workboard.solui", output]);
+  const cases = parseScenarios(JSON.parse(await readFile("examples/workboard.scenarios.json", "utf8")));
+  const report = await verify(output, views, cases);
+  assert.equal(report.passed, true, JSON.stringify(report));
+  await assert.rejects(verify(output, views, [{ name: "Typo", steps: [
+    { op: "visible", id: "misspelled", value: false },
+  ] }]), /Unknown rendered ID/);
+});
+
+test("keyed rendering and atomic host updates work across browser engines", async t => {
+  await mkdir(".solui", { recursive: true });
+  const output = await mkdtemp(join(".solui", "engines-"));
+  await exec(process.execPath, ["dist/cli.js", "build", "examples/workboard.solui", output]);
+  const { server, url } = await serve(output);
+  t.after(() => server.close());
+  for (const engine of [chromium, firefox, webkit]) {
+    await t.test(engine.name(), async () => {
+      const browser = await engine.launch();
+      try {
+        const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
+        const errors = [];
+        page.on("pageerror", error => errors.push(error.message));
+        await page.goto(url);
+        await page.getByRole("button", { name: "Add project" }).click();
+        await page.getByRole("textbox", { name: "Project name" }).fill("Sample");
+        await page.getByRole("textbox", { name: "Owner" }).fill("Emily");
+        await page.getByRole("button", { name: "Save project" }).click();
+        await page.getByRole("heading", { name: "Sample" }).waitFor();
+        const result = await page.evaluate(() => {
+          const api = window.solui;
+          const board = api.rows("projects");
+          const first = document.querySelector('[data-key="atlas"]');
+          const focused = first.querySelector("button");
+          focused.focus();
+          board[0].fields.name = "<img src=x>";
+          api.replace("projects", board);
+          const retained = first === document.querySelector('[data-key="atlas"]') && document.activeElement === focused;
+          const rejected = [];
+          for (const bad of [[board[0], board[0]], [{ key: "missing", fields: {} }], [{ key: "bad key", fields: {} }]]) {
+            try {
+              api.batch({ status: "invalid" }, { projects: bad });
+            } catch {
+              rejected.push(api.get("status") === "Project added" && api.rows("projects").length === 4);
+            }
+          }
+          return {
+            retained, rejected, escaped: !first.querySelector("img"),
+            title: first.querySelector("h2").textContent,
+            values: [...document.querySelectorAll("tbody tr[data-key] td:first-child")].map(cell => cell.textContent),
+          };
+        });
+        assert.deepEqual(result.rejected, [true, true, true]);
+        assert.ok(result.retained);
+        assert.ok(result.escaped);
+        assert.equal(result.title, "<img src=x>");
+        assert.deepEqual(result.values, ["<img src=x>", "Dispatch newsletter", "Habitat field guide", "Sample"]);
+        await page.getByRole("link", { name: "Directory" }).click();
+        await page.getByRole("table").waitFor();
+        assert.deepEqual(errors, []);
+      } finally {
+        await browser.close();
+      }
+    });
+  }
 });

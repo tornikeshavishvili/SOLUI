@@ -1,18 +1,16 @@
 import { parse, SourceError, type Element, type Location, type Scalar } from "./language.js";
-import { browserRuntime } from "./runtime.js";
+import { browserRuntime, type RuntimeConfig } from "./runtime.js";
+import { collectionRenderer } from "./collections.js";
 
 export type SourceEntry = {
   kind: string;
   location: Location;
   values: Record<string, Location>;
   instance?: Location;
+  repeat?: string;
+  parent?: string;
+  requirement?: string;
 };
-type Config = {
-  initial: Record<string, Scalar>;
-  actions: Record<string, Pick<Element, "kind" | "id" | "props">[]>;
-  pages: string[];
-};
-
 function fail(node: Element, message: string): never {
   throw new SourceError(message, node.location);
 }
@@ -42,10 +40,10 @@ function flag(node: Element, key: string) {
   return value;
 }
 
-const definitions = new Set(["state", "action", "component"]);
-const visual = new Set(["page", "nav", "stack", "row", "card", "form", "heading", "text", "input", "button", "link", "use", "when"]);
-const containers = new Set(["page", "nav", "stack", "row", "card", "form", "when"]);
-const layout = new Set(["stack", "row", "card", "form", "text"]);
+const definitions = new Set(["state", "collection", "action", "component", "message"]);
+const visual = new Set(["page", "nav", "stack", "row", "card", "form", "heading", "text", "input", "textarea", "select", "button", "link", "use", "when", "repeat", "table", "menu", "dialog"]);
+const containers = new Set(["page", "nav", "stack", "row", "card", "form", "when", "repeat", "select", "table", "menu", "dialog"]);
+const layout = new Set(["stack", "row", "card", "form", "text", "repeat"]);
 
 export function compile(source: string) {
   const root = parse(source);
@@ -59,12 +57,21 @@ export function compile(source: string) {
   if (!["ltr", "rtl", "auto"].includes(direction)) fail(root, "Invalid text direction");
   if (!["light", "dark", "auto"].includes(theme)) fail(root, "Invalid theme");
   if (!/^#[0-9a-f]{6}$/i.test(accent)) fail(root, "Accent must be a six-digit hex color");
-  if (!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(lang)) fail(root, "Invalid language tag");
-  const config: Config = { initial: Object.create(null), actions: Object.create(null), pages: [] };
+  try {
+    new Intl.Locale(lang);
+  } catch {
+    fail(root, "Invalid language tag");
+  }
+  const config: RuntimeConfig = {
+    initial: Object.create(null), collections: Object.create(null), actions: Object.create(null), pages: [],
+  };
   const components = new Map<string, Element>();
+  const messages = new Map<string, Element>();
   const sourceMap: Record<string, SourceEntry> = Object.create(null);
   const cssOverrides: string[] = [];
   const formInputs = new Map<string, Set<string>>();
+  const handlers: { node: Element; action: string; form?: string; repeat?: string }[] = [];
+  const collectionViews = new Map<string, { node: Element; name: string; fields: Set<string> }>();
   const globalIds = new Set([root.id]);
   for (const node of root.children) {
     if (globalIds.has(node.id)) fail(node, "Duplicate top-level ID " + node.id);
@@ -73,23 +80,58 @@ export function compile(source: string) {
       properties(node, "value", "value");
       if (node.children.length) fail(node, "State cannot contain children");
       config.initial[node.id] = node.props.value!;
+    } else if (node.kind === "collection") {
+      properties(node, "");
+      if (node.children.length > 10000) fail(node, "Collection exceeds 10000 items");
+      const keys = new Set<string>();
+      config.collections[node.id] = node.children.map((item) => {
+        if (item.kind !== "item" || item.children.length) fail(item, "Collection expects item declarations");
+        if (item.id.includes("--item--")) fail(item, "Reserved row key separator");
+        if (keys.has(item.id)) fail(item, "Duplicate collection key " + item.id);
+        keys.add(item.id);
+        return { key: item.id, fields: item.props };
+      });
+    } else if (node.kind === "message") {
+      if (node.children.length || !Object.keys(node.props).length) fail(node, "Message requires translations");
+      for (const [tag, value] of Object.entries(node.props)) {
+        if (!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(tag) || typeof value !== "string") fail(node, "Invalid translation for " + tag);
+      }
+      messages.set(node.id, node);
     } else if (node.kind === "component") {
       properties(node, "");
-      if (node.children.length !== 1 || node.children[0]?.kind === "page") fail(node, "Component requires one visual root");
+      const content = node.children.filter((child) => child.kind !== "param");
+      if (content.length !== 1 || content[0]?.kind === "page") fail(node, "Component requires one visual root");
+      const params = new Set<string>();
+      for (const param of node.children.filter((child) => child.kind === "param")) {
+        properties(param, "type default");
+        const type = string(param, "type", "string");
+        if (param.children.length || params.has(param.id) || param.id === "component" ||
+          !["string", "number", "boolean"].includes(type) ||
+          (Object.hasOwn(param.props, "default") && typeof param.props.default !== type)) fail(param, "Invalid parameter " + param.id);
+        params.add(param.id);
+      }
       components.set(node.id, node);
     } else if (node.kind === "action") {
       properties(node, "");
       if (!node.children.length) fail(node, "Action requires at least one step");
-      config.actions[node.id] = node.children;
     } else if (node.kind === "page") {
       config.pages.push(node.id);
     } else if (node.kind !== "nav") {
-      fail(node, "App children must be pages, navigation, state, actions or components");
+      fail(node, "Invalid top-level declaration " + node.kind);
     }
   }
   if (!config.pages.length) fail(root, "App requires at least one page");
   const stateExists = (node: Element, target: string) => {
     if (!Object.hasOwn(config.initial, target)) fail(node, "Unknown state " + target);
+  };
+  const translate = (node: Element, key: string) => {
+    const message = messages.get(key);
+    if (!message) fail(node, "Unknown message " + key);
+    const wanted = lang.toLowerCase();
+    const translations = new Map(Object.entries(message.props).map(([tag, value]) => [tag.toLowerCase(), value]));
+    const value = translations.get(wanted) ?? translations.get(wanted.split("-")[0]!);
+    if (value === undefined) fail(node, "Missing translation " + lang + " for " + key);
+    return value;
   };
   for (const action of root.children.filter((node) => node.kind === "action")) {
     for (const step of action.children) {
@@ -106,7 +148,29 @@ export function compile(source: string) {
           if (!config.pages.includes(step.id)) fail(step, "Unknown page " + step.id);
           break;
         case "emit":
+        case "open":
+        case "close":
+        case "reset":
+        case "focus":
           properties(step, "");
+          break;
+        case "add":
+        case "toggle":
+          properties(step, step.kind === "add" ? "by" : "");
+          stateExists(step, step.id);
+          if (step.kind === "add" && (typeof config.initial[step.id] !== "number" || typeof (step.props.by ?? 1) !== "number")) fail(step, "Add requires numeric state and amount");
+          if (step.kind === "toggle" && typeof config.initial[step.id] !== "boolean") fail(step, "Toggle requires boolean state");
+          break;
+        case "append":
+        case "edit":
+        case "remove":
+          if (!Object.hasOwn(config.collections, step.id)) fail(step, "Unknown collection " + step.id);
+          if (step.kind === "remove") properties(step, "key", "key");
+          if (step.kind !== "append" && !Object.hasOwn(step.props, "key")) fail(step, "Missing row key");
+          if (step.props.key !== undefined) {
+            const key = string(step, "key");
+            if ((!/^[\w-]{1,128}$/.test(key) && !/^\$(form|state|item)\.[\w-]+$/.test(key)) || key.includes("--item--")) fail(step, "Invalid row key");
+          }
           break;
         default:
           fail(step, "Unknown action step " + step.kind);
@@ -117,33 +181,61 @@ export function compile(source: string) {
   }
 
   let renderedCount = 0;
-  function render(node: Element, id: string, path: string[], instance?: Location, parent?: string, formId?: string): string {
+  function render(
+    node: Element, id: string, path: string[], instance?: Location, parent?: string,
+    formId?: string, repeatId?: string, params?: ReadonlyMap<string, Scalar>,
+  ): string {
     if (++renderedCount > 10000) fail(node, "Maximum expanded element count is 10000");
+    if (id.includes("--item--")) fail(node, "The --item-- separator is reserved");
+    if (params) {
+      const resolved: Record<string, Scalar> = Object.create(null);
+      for (const [key, value] of Object.entries(node.props)) {
+        if (typeof value !== "string" || !/^\$[a-zA-Z_][\w-]*$/.test(value)) {
+          resolved[key] = typeof value === "string" && value.startsWith("$$") ? value.slice(1) : value;
+          continue;
+        }
+        const name = value.slice(1);
+        if (!params.has(name)) fail(node, "Unknown parameter " + name);
+        resolved[key] = params.get(name)!;
+      }
+      node = { ...node, props: resolved };
+    }
     if (!visual.has(node.kind)) fail(node, "Unknown visual element " + node.kind);
     if (node.kind === "page" && parent) fail(node, "Pages must be top-level");
     if (node.kind === "form" && formId) fail(node, "Forms cannot be nested");
     if (Object.hasOwn(sourceMap, id) || (parent && globalIds.has(id))) fail(node, "Duplicate rendered ID " + id);
-    sourceMap[id] = { kind: node.kind, location: node.location, values: node.values, ...(instance && { instance }) };
+    const requirement = string(node, "requirement");
+    if (requirement) {
+      const rest = Object.assign(Object.create(null), node.props);
+      delete rest.requirement;
+      node = { ...node, props: rest };
+    }
+    sourceMap[id] = { kind: node.kind, location: node.location, values: node.values, instance, repeat: repeatId, parent, requirement: requirement || undefined };
     if (node.kind === "use") {
-      properties(node, "component", "component");
       if (node.children.length) fail(node, "Component instances cannot contain children");
       const name = string(node, "component");
       const component = components.get(name);
       if (!component) fail(node, "Unknown component " + name);
       if (path.includes(name) || path.length >= 16) fail(node, "Recursive or excessively nested component " + name);
-      const child = component.children[0]!;
-      return '<div data-solui="' + id + '">' + render(child, id + "--" + child.id, [...path, name], instance ?? node.location, "use", formId) + "</div>";
+      const declared = component.children.filter((child) => child.kind === "param");
+      properties(node, ["component", ...declared.map((param) => param.id)].join(" "), "component");
+      const args = new Map<string, Scalar>();
+      for (const param of declared) {
+        const value = node.props[param.id] ?? param.props.default;
+        if (value === undefined || typeof value !== string(param, "type", "string")) fail(node, "Invalid or missing parameter " + param.id);
+        args.set(param.id, value);
+      }
+      const child = component.children.find((entry) => entry.kind !== "param")!;
+      return '<div data-solui="' + id + '">' +
+        render(child, id + "--" + child.id, [...path, name], instance ?? node.location, id, formId, repeatId, args) + "</div>";
     }
     if (!containers.has(node.kind) && node.children.length) fail(node, node.kind + " cannot contain children");
     const attrs = ' data-solui="' + id + '"';
-    const action = () => {
-      const name = string(node, "action");
+    const action = (property = "action") => {
+      const name = string(node, property);
       if (!Object.hasOwn(config.actions, name)) fail(node, "Unknown action " + name);
-      for (const step of config.actions[name]!) {
-        if (step.kind === "set" && typeof step.props.from === "string" &&
-          !formInputs.get(id)?.has(step.props.from)) fail(node, "Action " + name + " requires form input " + step.props.from);
-      }
-      return ' data-action="' + name + '"';
+      handlers.push({ node, action: name, form: node.kind === "form" ? id : formId, repeat: repeatId });
+      return " data-" + property + '="' + name + '"';
     };
     const page = () => {
       const name = string(node, "to");
@@ -151,8 +243,26 @@ export function compile(source: string) {
       return name;
     };
     const inner = () => node.children.map((child) =>
-      render(child, path.length ? id + "--" + child.id : child.id, path, instance, node.kind, node.kind === "form" ? id : formId)).join("\n");
-    const label = () => escape(string(node, "label"));
+      render(child, path.length || repeatId || node.kind === "repeat" ? id + "--" + child.id : child.id,
+        path, instance, id, node.kind === "form" ? id : formId, node.kind === "repeat" ? id : repeatId, params)).join("\n");
+    const label = () => escape(node.props.message === undefined ? string(node, "label") : translate(node, string(node, "message")));
+    const requireLabel = () => {
+      if (Object.hasOwn(node.props, "label") === Object.hasOwn(node.props, "message")) fail(node, "Specify exactly one of label or message");
+      if (!label().trim()) fail(node, "Label must contain text");
+    };
+    const itemField = () => {
+      const field = string(node, "field");
+      if (!repeatId || !/^[a-zA-Z_][\w-]*$/.test(field)) fail(node, "Field requires a repeat and a field name");
+      collectionViews.get(repeatId)!.fields.add(field);
+      if (node.props.bind !== undefined || node.props.message !== undefined || node.props.label !== undefined) fail(node, "Field is an exclusive content source");
+      return ' data-field="' + field + '"';
+    };
+    const disabled = () => {
+      if (node.props.disabledWhen === undefined) return flag(node, "disabled") ? " disabled" : "";
+      const key = string(node, "disabledWhen");
+      if (node.props.disabled !== undefined || typeof config.initial[key] !== "boolean") fail(node, "disabledWhen requires boolean state and excludes disabled");
+      return ' data-disabled-when="' + key + '"' + (config.initial[key] ? " disabled" : "");
+    };
     const layoutProps = layout.has(node.kind) ? " gap maxWidth clip" : "";
     if (layoutProps) {
       const rules: string[] = [];
@@ -163,15 +273,28 @@ export function compile(source: string) {
         rules.push(css + ":" + value + "px");
       }
       if (flag(node, "clip")) rules.push("white-space:nowrap", "overflow:hidden");
-      if (rules.length) cssOverrides.push('[data-solui="' + id + '"]{' + rules.join(";") + "}");
+      if (rules.length) {
+        const selector = '[data-solui="' + id + '"]' + (repeatId ? ',[data-solui-origin="' + id + '"]' : "");
+        cssOverrides.push(selector + "{" + rules.join(";") + "}");
+      }
     }
     switch (node.kind) {
       case "page":
         properties(node, "title", "title");
         return "<main" + attrs + ' data-page="' + id + '" tabindex="-1"' + (id === config.pages[0] ? "" : " hidden") + ' aria-label="' + escape(string(node, "title")) + '">' + inner() + "</main>";
       case "nav":
-        properties(node, "label", "label");
+        properties(node, "label message");
+        requireLabel();
         return "<nav" + attrs + ' aria-label="' + label() + '">' + inner() + "</nav>";
+      case "dialog":
+        properties(node, "label message");
+        requireLabel();
+        if (repeatId) fail(node, "Dialogs must be outside repeated templates");
+        return "<dialog" + attrs + ' aria-label="' + label() + '"><div class="stack">' + inner() + "</div></dialog>";
+      case "menu":
+        properties(node, "label message");
+        requireLabel();
+        return "<details" + attrs + "><summary>" + label() + '</summary><div class="stack menu">' + inner() + "</div></details>";
       case "stack":
       case "row":
       case "card":
@@ -189,53 +312,172 @@ export function compile(source: string) {
         const state = string(node, "state");
         stateExists(node, state);
         const expected = node.props.equals!;
-        return '<div class="stack"' + attrs + ' data-when="' + state + '" data-equals="' +
-          escape(JSON.stringify(expected)) + '"' + (config.initial[state] === expected ? "" : " hidden") + ">" + inner() + "</div>";
+        const tag = formId ? "fieldset" : "div";
+        return "<" + tag + ' class="stack condition"' + attrs + ' data-when="' + state + '" data-equals="' +
+          escape(JSON.stringify(expected)) + '"' + (config.initial[state] === expected ? "" : formId ? " hidden disabled" : " hidden") + ">" + inner() + "</" + tag + ">";
+      }
+      case "repeat":
+      case "table": {
+        const table = node.kind === "table";
+        properties(node, "collection filter sort empty" + (table ? " label message" : layoutProps), "collection");
+        if (repeatId || formId || !node.children.length) fail(node, "Repeat requires a template outside forms and other repeats");
+        const name = string(node, "collection");
+        if (!Object.hasOwn(config.collections, name)) fail(node, "Unknown collection " + name);
+        const fields = new Set<string>();
+        collectionViews.set(id, { node, name, fields });
+        const filter = string(node, "filter");
+        const sort = string(node, "sort");
+        if (filter) stateExists(node, filter);
+        if (sort) fields.add(sort);
+        const data = ' data-collection="' + name + '"' + (filter ? ' data-filter="' + filter + '"' : "") +
+          (sort ? ' data-sort="' + escape(sort) + '"' : "");
+        const empty = escape(string(node, "empty"));
+        if (!table) {
+          const fallback = empty ? "<li data-empty hidden>" + empty + "</li>" : "";
+          return '<ul class="repeat stack"' + attrs + data + "><template><li>" + inner() + "</li></template>" + fallback + "</ul>";
+        }
+        requireLabel();
+        const columnIds = new Set<string>();
+        const columns = node.children.map(column => {
+          if (column.kind !== "column" || column.children.length || columnIds.has(column.id)) fail(column, "Expected a unique table column");
+          properties(column, "label", "label");
+          columnIds.add(column.id);
+          fields.add(column.id);
+          return '<th scope="col">' + escape(string(column, "label")) + "</th>";
+        });
+        const cells = node.children.map(column => '<td data-field="' + column.id + '"></td>');
+        const fallback = empty ? '<tr data-empty hidden><td colspan="' + columns.length + '">' + empty + "</td></tr>" : "";
+        return '<div class="table-scroll" role="region" tabindex="0" aria-label="' + label() + '"' + attrs + '><table><caption>' +
+          label() + "</caption><thead><tr>" + columns.join("") + "</tr></thead><tbody" + data +
+          "><template><tr>" + cells.join("") + "</tr></template>" + fallback + "</tbody></table></div>";
       }
       case "heading": {
-        properties(node, "label level", "label");
+        properties(node, "label message field level");
+        if (node.props.field === undefined) requireLabel();
         const level = node.props.level ?? 1;
         if (typeof level !== "number" || !Number.isInteger(level) || level < 1 || level > 6) fail(node, "Heading level must be 1–6");
-        return "<h" + level + attrs + ">" + label() + "</h" + level + ">";
+        return "<h" + level + attrs + (node.props.field === undefined ? "" : itemField()) + ">" + label() + "</h" + level + ">";
       }
       case "text": {
-        properties(node, "label bind live" + layoutProps);
+        properties(node, "label message bind field live" + layoutProps);
         const bind = string(node, "bind");
         if (node.props.bind !== undefined) stateExists(node, bind);
-        return "<p" + attrs + (bind ? ' data-bind="' + bind + '"' : "") + (flag(node, "live") ? ' role="status"' : "") + ">" +
+        if (bind && (node.props.label !== undefined || node.props.message !== undefined)) fail(node, "Bind is an exclusive content source");
+        return "<p" + attrs + (bind ? ' data-bind="' + bind + '"' : "") + (node.props.field === undefined ? "" : itemField()) + (flag(node, "live") ? ' role="status"' : "") + ">" +
           (bind ? escape(config.initial[bind]!) : label()) + "</p>";
       }
-      case "input": {
-        properties(node, "label type required name", "label");
-        const type = string(node, "type", "text");
-        if (!["text", "email", "tel", "date", "number", "search"].includes(type)) fail(node, "Unsupported input type " + type);
+      case "input":
+      case "textarea":
+      case "select": {
+        const common = "label message required name value disabled disabledWhen autocomplete bind input change";
+        properties(node, common + (node.kind === "input" ? " type pattern min max step minLength maxLength placeholder" :
+          node.kind === "textarea" ? " rows minLength maxLength placeholder" : ""));
+        requireLabel();
         const name = string(node, "name", id);
+        if (!name || ["dataset", "querySelectorAll", "attributes", "getAttribute", "matches", "closest", "__proto__", "prototype", "constructor"].includes(name)) fail(node, "Invalid or reserved form field name " + name);
         const form = formId && formInputs.get(formId);
         if (form) {
           if (form.has(name)) fail(node, "Duplicate form field name " + name);
           form.add(name);
         }
-        return '<label class="field">' + label() + '<input' + attrs + ' name="' + escape(name) + '" type="' + type + '"' + (flag(node, "required") ? " required" : "") + "></label>";
+        const bind = string(node, "bind");
+        if (bind) {
+          stateExists(node, bind);
+          if (node.props.value !== undefined) fail(node, "A bound control gets its initial value from state");
+        }
+        const flags = (flag(node, "required") ? " required" : "") + disabled();
+        const control = attrs + ' name="' + escape(name) + '"' + flags + (bind ? ' data-bind="' + bind + '"' : "") +
+          (node.props.input !== undefined ? action("input") : "") + (node.props.change !== undefined ? action("change") : "");
+        const value = bind ? config.initial[bind] : node.props.value;
+        const extra = (["autocomplete", "pattern", "min", "max", "step", "minLength", "maxLength", "placeholder", "rows"] as const)
+          .filter((key) => Object.hasOwn(node.props, key)).map((key) => " " + key.toLowerCase() + '="' + escape(node.props[key]!) + '"').join("");
+        let html: string;
+        if (node.kind === "select") {
+          if (!node.children.length) fail(node, "Select requires options");
+          const values = new Set<Scalar>();
+          const options = node.children.map((option) => {
+            if (option.kind !== "option" || option.children.length) fail(option, "Select expects option declarations");
+            properties(option, "label value disabled", "label value");
+            const optionValue = String(option.props.value!);
+            if (values.has(optionValue)) fail(option, "Duplicate option value " + optionValue);
+            values.add(optionValue);
+            return '<option value="' + escape(optionValue) + '"' + (String(value ?? "") === optionValue ? " selected" : "") +
+              (flag(option, "disabled") ? " disabled" : "") + ">" + escape(string(option, "label")) + "</option>";
+          });
+          if (value !== undefined && !values.has(String(value))) fail(node, "Select value has no matching option");
+          html = "<select" + control + extra + ">" + options.join("") + "</select>";
+        } else if (node.kind === "textarea") {
+          html = "<textarea" + control + extra + ">" + escape(value ?? "") + "</textarea>";
+        } else {
+          const type = string(node, "type", "text");
+          if (!["text", "email", "tel", "date", "number", "search", "url", "time", "checkbox", "password"].includes(type)) fail(node, "Unsupported input type " + type);
+          if (type === "checkbox" && value !== undefined && typeof value !== "boolean") fail(node, "Checkbox value must be true or false");
+          if (type === "password" && value !== undefined) fail(node, "Password inputs cannot contain a source value");
+          html = "<input" + control + ' type="' + type + '"' + extra +
+            (type === "checkbox" ? (value === true ? " checked" : "") : value === undefined ? "" : ' value="' + escape(value) + '"') + ">";
+        }
+        return '<label class="field">' + label() + html + "</label>";
       }
       case "button": {
-        properties(node, "label action submit", "label");
+        properties(node, "label message action submit disabled disabledWhen variant");
+        requireLabel();
         const submit = flag(node, "submit");
         if (submit && (!formId || node.props.action !== undefined)) fail(node, "Submit buttons use their containing form action");
-        return '<button' + attrs + ' type="' + (submit ? "submit" : "button") + '"' + (submit ? "" : action()) + ">" + label() + "</button>";
+        const variant = string(node, "variant", "filled");
+        if (!["filled", "outlined", "text"].includes(variant)) fail(node, "Unknown button variant");
+        return '<button' + attrs + ' class="' + variant + '" type="' + (submit ? "submit" : "button") + '"' +
+          (submit ? "" : action()) + disabled() + ">" + label() + "</button>";
       }
       case "link":
-        properties(node, "label to", "label to");
+        properties(node, "label message to", "to");
+        requireLabel();
         return "<a" + attrs + ' href="#' + page() + '">' + label() + "</a>";
       default:
         return fail(node, "Unsupported element " + node.kind);
     }
   }
   const body = root.children.filter((node) => !definitions.has(node.kind)).map((node) => render(node, node.id, [])).join("\n");
+  let expanded = 0;
+  for (const [id, view] of collectionViews) {
+    const items = config.collections[view.name]!;
+    expanded += items.length * (1 + (view.node.kind === "table" ? view.node.children.length :
+      Object.values(sourceMap).filter(entry => entry.repeat === id).length));
+    if (expanded > 100000) fail(view.node, "Collection templates exceed 100000 DOM elements");
+    for (const field of view.fields) {
+      if (items.some(item => !Object.hasOwn(item.fields, field))) fail(view.node, "Missing collection field " + view.name + "." + field);
+    }
+  }
+  for (const action of root.children.filter(node => node.kind === "action")) {
+    for (const step of action.children) {
+      const kind = sourceMap[step.id]?.kind;
+      if ((step.kind === "open" || step.kind === "close") && kind !== "dialog") fail(step, "Unknown dialog " + step.id);
+      if (step.kind === "reset" && kind !== "form") fail(step, "Unknown form " + step.id);
+      if (step.kind === "focus" && !kind) fail(step, "Unknown focus target " + step.id);
+      if (step.kind === "append") {
+        for (const view of collectionViews.values()) {
+          if (view.name !== step.id) continue;
+          for (const field of view.fields) if (!Object.hasOwn(step.props, field)) fail(step, "Missing field " + field);
+        }
+      }
+      if (!["set", "append", "edit", "remove"].includes(step.kind)) continue;
+      const values = step.kind === "set" && step.props.from !== undefined ? ["$form." + step.props.from] : Object.values(step.props);
+      for (const raw of values) {
+        if (typeof raw !== "string") continue;
+        if (raw.startsWith("$state.")) stateExists(step, raw.slice(7));
+        for (const handler of handlers.filter(entry => entry.action === action.id)) {
+          if (raw.startsWith("$form.") && (!handler.form || !formInputs.get(handler.form)?.has(raw.slice(6)))) {
+            fail(handler.node, "Action " + action.id + " requires form input " + raw.slice(6));
+          }
+          if (raw.startsWith("$item.") && !handler.repeat) fail(handler.node, "Action " + action.id + " requires a repeated row");
+        }
+      }
+    }
+  }
   const title = escape(string(root, "title"));
   const html = '<!doctype html>\n<html lang="' + lang + '" dir="' + direction + '" data-theme="' + theme + '">\n' +
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + title + '</title><link rel="stylesheet" href="app.css"><script type="module" src="app.js"></script>\n' +
-    '<body><header><div class="brand">' + title + "</div></header>" + body + "</body>\n</html>\n";
-  const js = "(" + browserRuntime.toString() + ")(JSON.parse(" + JSON.stringify(JSON.stringify(config)) + "));\n";
+    '<body><header><div class="brand">' + title + '</div></header><div role="alert" data-solui-error hidden></div>' + body + "</body>\n</html>\n";
+  const js = "(" + browserRuntime.toString() + ")(JSON.parse(" + JSON.stringify(JSON.stringify(config)) + "), " + collectionRenderer.toString() + ");\n";
   return { html, js, sourceMap, cssOverrides: [":root{--primary:" + accent + "}", ...cssOverrides].join("\n") };
 }
