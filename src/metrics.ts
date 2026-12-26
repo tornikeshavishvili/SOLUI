@@ -62,8 +62,9 @@ export function summarizeRuns(json: unknown) {
   const seen = new Set<string>();
   for (const row of json) {
     const run = readRun(row);
-    if (seen.has(run.id)) throw new Error("Duplicate run ID " + run.id);
-    seen.add(run.id);
+    const identity = JSON.stringify([run.protocol, run.id]);
+    if (seen.has(identity)) throw new Error("Duplicate run ID " + run.id + " in " + run.protocol);
+    seen.add(identity);
     const key = JSON.stringify([run.task, run.stack, run.model, run.tokenizer, run.protocol, run.mode]);
     const group = groups.get(key) ?? [];
     group.push(run);

@@ -49,6 +49,10 @@ test("benchmark accounting includes failed runs and counts cached input once", (
   assert.equal(withFailure.incompleteUsage, 1);
   assert.equal(withFailure.totalTokens, 50);
   assert.equal(withFailure.tokensPerVerifiedTask, null);
+  const first = { ...record, id: "a", verified: true };
+  const next = { ...first, protocol: "revised-trial", calls: [{ input: 20, output: 10 }] };
+  assert.deepEqual(summarizeRuns([first, next]).map(group => group.totalTokens), [50, 30]);
+  assert.throws(() => summarizeRuns([first, first]), /Duplicate run ID a in trial/);
 });
 
 const board = await readFile("examples/workboard.solui", "utf8");

@@ -6,11 +6,12 @@ import { buildFile, parseScenarios, verify } from "../dist/index.js";
 import availability from "../examples/availability.api.mjs";
 import { openDirectory } from "../examples/directory-store.mjs";
 
-const views = [
-  { width: 390, height: 844, engine: "chromium" },
-  { width: 1280, height: 800, engine: "firefox" },
-  { width: 844, height: 390, scheme: "dark", engine: "webkit" },
+const layouts = [
+  { width: 390, height: 844 },
+  { width: 1280, height: 800 },
+  { width: 844, height: 390, scheme: "dark" },
 ];
+const views = ["chromium", "firefox", "webkit"].flatMap(engine => layouts.map(view => ({ ...view, engine })));
 
 test("release examples pass their supplied scenarios on three browser engines", async t => {
   await mkdir(".solui", { recursive: true });
@@ -33,9 +34,11 @@ test("release examples pass their supplied scenarios on three browser engines", 
       await writeFile(report, JSON.stringify(result, null, 2) + "\n");
       assert.equal(result.passed, true, JSON.stringify(result, null, 2));
       assert.ok(result.results.every(view => !view.manualAccessibility?.includes("color-contrast")), JSON.stringify(result, null, 2));
+      const passedScenarios = result.results.reduce((count, view) => count + view.scenarios.filter(scenario => scenario.passed).length, 0);
+      assert.equal(passedScenarios, views.length * cases.length);
       selected.diagnostic(JSON.stringify({
         report,
-        passedScenarios: result.results.reduce((count, view) => count + view.scenarios.filter(scenario => scenario.passed).length, 0),
+        passedScenarios,
         manualAccessibility: [...new Set(result.results.flatMap(view => view.manualAccessibility ?? []))],
       }));
     });
