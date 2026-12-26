@@ -1,0 +1,890 @@
+[
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/1/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v5",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 6801,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 134,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 227,
+        "output": 31,
+        "cachedInput": 0
+      },
+      {
+        "input": 242,
+        "output": 31,
+        "cachedInput": 0
+      },
+      {
+        "input": 228,
+        "output": 31,
+        "cachedInput": 0
+      },
+      {
+        "input": 242,
+        "output": 31,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px."
+        ],
+        "tokens": {
+          "input": 134,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px.",
+          "Rendered content clips or overflows at 1200px."
+        ],
+        "tokens": {
+          "input": 227,
+          "output": 31,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px."
+        ],
+        "tokens": {
+          "input": 242,
+          "output": 31,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px.",
+          "Rendered content clips or overflows at 1200px."
+        ],
+        "tokens": {
+          "input": 228,
+          "output": 31,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px."
+        ],
+        "tokens": {
+          "input": 242,
+          "output": 31,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/1/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v5",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3504,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 133,
+        "output": 60,
+        "cachedInput": 0
+      },
+      {
+        "input": 253,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 220,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 220,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 220,
+        "output": 30,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px."
+        ],
+        "tokens": {
+          "input": 133,
+          "output": 60,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 253,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 220,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 220,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 220,
+          "output": 30,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/1/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v5",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 8340,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 150,
+        "output": 43,
+        "cachedInput": 0
+      },
+      {
+        "input": 266,
+        "output": 44,
+        "cachedInput": 0
+      },
+      {
+        "input": 267,
+        "output": 44,
+        "cachedInput": 0
+      },
+      {
+        "input": 267,
+        "output": 44,
+        "cachedInput": 0
+      },
+      {
+        "input": 267,
+        "output": 44,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 150,
+          "output": 43,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 266,
+          "output": 44,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 267,
+          "output": 44,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 267,
+          "output": 44,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 267,
+          "output": 44,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/2/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v5",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3369,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 133,
+        "output": 60,
+        "cachedInput": 0
+      },
+      {
+        "input": 253,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 220,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 220,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 220,
+        "output": 30,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px."
+        ],
+        "tokens": {
+          "input": 133,
+          "output": 60,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 253,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 220,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 220,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 220,
+          "output": 30,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/2/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v5",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 8462,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 150,
+        "output": 40,
+        "cachedInput": 0
+      },
+      {
+        "input": 260,
+        "output": 39,
+        "cachedInput": 0
+      },
+      {
+        "input": 260,
+        "output": 42,
+        "cachedInput": 0
+      },
+      {
+        "input": 265,
+        "output": 44,
+        "cachedInput": 0
+      },
+      {
+        "input": 267,
+        "output": 44,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 150,
+          "output": 40,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 260,
+          "output": 39,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 260,
+          "output": 42,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 265,
+          "output": 44,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 267,
+          "output": 44,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/2/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v5",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 6414,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 134,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 227,
+        "output": 31,
+        "cachedInput": 0
+      },
+      {
+        "input": 242,
+        "output": 31,
+        "cachedInput": 0
+      },
+      {
+        "input": 228,
+        "output": 31,
+        "cachedInput": 0
+      },
+      {
+        "input": 242,
+        "output": 31,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px."
+        ],
+        "tokens": {
+          "input": 134,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px.",
+          "Rendered content clips or overflows at 1200px."
+        ],
+        "tokens": {
+          "input": 227,
+          "output": 31,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px."
+        ],
+        "tokens": {
+          "input": 242,
+          "output": 31,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px.",
+          "Rendered content clips or overflows at 1200px."
+        ],
+        "tokens": {
+          "input": 228,
+          "output": 31,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px."
+        ],
+        "tokens": {
+          "input": 242,
+          "output": 31,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/3/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v5",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 8576,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 150,
+        "output": 43,
+        "cachedInput": 0
+      },
+      {
+        "input": 266,
+        "output": 44,
+        "cachedInput": 0
+      },
+      {
+        "input": 267,
+        "output": 44,
+        "cachedInput": 0
+      },
+      {
+        "input": 267,
+        "output": 53,
+        "cachedInput": 0
+      },
+      {
+        "input": 285,
+        "output": 53,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 150,
+          "output": 43,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 266,
+          "output": 44,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 267,
+          "output": 44,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 267,
+          "output": 53,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 285,
+          "output": 53,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/3/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v5",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 6427,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 134,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 227,
+        "output": 31,
+        "cachedInput": 0
+      },
+      {
+        "input": 242,
+        "output": 31,
+        "cachedInput": 0
+      },
+      {
+        "input": 228,
+        "output": 31,
+        "cachedInput": 0
+      },
+      {
+        "input": 242,
+        "output": 31,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px."
+        ],
+        "tokens": {
+          "input": 134,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px.",
+          "Rendered content clips or overflows at 1200px."
+        ],
+        "tokens": {
+          "input": 227,
+          "output": 31,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px."
+        ],
+        "tokens": {
+          "input": 242,
+          "output": 31,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px.",
+          "Rendered content clips or overflows at 1200px."
+        ],
+        "tokens": {
+          "input": 228,
+          "output": 31,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px."
+        ],
+        "tokens": {
+          "input": 242,
+          "output": 31,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/3/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v5",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3367,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 133,
+        "output": 60,
+        "cachedInput": 0
+      },
+      {
+        "input": 253,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 220,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 220,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 220,
+        "output": 30,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px."
+        ],
+        "tokens": {
+          "input": 133,
+          "output": 60,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 253,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 220,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 220,
+          "output": 30,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 220,
+          "output": 30,
+          "cachedInput": 0
+        }
+      }
+    ]
+  }
+]

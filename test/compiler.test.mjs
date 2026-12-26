@@ -4,7 +4,7 @@ import test from "node:test";
 import { compile } from "../dist/compiler.js";
 import { SourceError } from "../dist/language.js";
 import { summarizeRuns } from "../dist/metrics.js";
-import { replaceProperty } from "../dist/repair.js";
+import { replaceDeclaration, replaceProperty } from "../dist/repair.js";
 
 const example = await readFile(new URL("../examples/appointment.solui", import.meta.url), "utf8");
 
@@ -85,4 +85,15 @@ test("adds and removes explicit properties while preserving comments and neighbo
   assert.equal(compile(removed.source).html, compile(input).html);
   assert.match(removed.source, /# this comment stays/);
   assert.throws(() => replaceProperty(added.source, "intro", "maxWidth", null, 300), /changed since inspection/);
+});
+
+test("replaces one subtree without altering surrounding source or losing its ID", () => {
+  const source = 'app example version=1 { page home "Home" { stack content { text intro "Hello"; } text other "Keep"; } }';
+  const before = 'stack content { text intro "Hello"; }';
+  const after = 'card content { text intro "Hello"; text detail "More"; }';
+  const replacement = replaceDeclaration(source, "content", before, after);
+  assert.deepEqual(replacement.affected, ["content", "intro"]);
+  assert.equal(replacement.source, source.replace(before, after));
+  assert.throws(() => replaceDeclaration(source, "content", before, 'card renamed {}'), /preserve its ID/);
+  assert.throws(() => replaceDeclaration(replacement.source, "content", before, after), /changed since inspection/);
 });

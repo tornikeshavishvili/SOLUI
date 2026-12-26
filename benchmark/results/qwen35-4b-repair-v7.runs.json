@@ -1,0 +1,290 @@
+[
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/1/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2195,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 225,
+        "output": 22,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 225,
+          "output": 22,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/1/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1688,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 218,
+        "output": 25,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 218,
+          "output": 25,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/1/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2309,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 235,
+        "output": 26,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 235,
+          "output": 26,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/2/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1670,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 218,
+        "output": 25,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 218,
+          "output": 25,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/2/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2296,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 235,
+        "output": 26,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 235,
+          "output": 26,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/2/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1720,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 225,
+        "output": 22,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 225,
+          "output": 22,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/3/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2324,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 235,
+        "output": 26,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 235,
+          "output": 26,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/3/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1806,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 225,
+        "output": 22,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 225,
+          "output": 22,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/3/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1717,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 218,
+        "output": 25,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 218,
+          "output": 25,
+          "cachedInput": 0
+        }
+      }
+    ]
+  }
+]

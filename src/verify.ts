@@ -131,6 +131,29 @@ async function inspectPage(page: Page, inspect?: InspectOptions) {
       }
       return results;
     });
+    const visibleNodes = new Set(visible);
+    const candidates = new Map<Element, { id: string; box: DOMRect }[]>();
+    for (const node of visible) {
+      const parent = node.parentElement;
+      if (!parent || !visibleNodes.has(parent) || !node.matches("button,a,input,select,textarea,.card,[data-solui] > [data-solui].row")) continue;
+      const box = node.getBoundingClientRect();
+      if (box.width <= 1 || box.height <= 1) continue;
+      const siblings = candidates.get(parent) ?? [];
+      siblings.push({ id: node.dataset.solui!, box });
+      candidates.set(parent, siblings);
+    }
+    for (const siblings of candidates.values()) {
+      siblings.sort((a, b) => a.box.top - b.box.top);
+      let active: typeof siblings = [];
+      for (const item of siblings) {
+        active = active.filter(other => other.box.bottom > item.box.top + 1);
+        const neighbor = active.find(other =>
+          Math.min(other.box.right, item.box.right) - Math.max(other.box.left, item.box.left) > 1 &&
+          Math.min(other.box.bottom, item.box.bottom) - Math.max(other.box.top, item.box.top) > 1);
+        if (neighbor) checks.push({ code: "sibling-overlap", id: item.id, message: "Rendered bounds intersect " + neighbor.id });
+        active.push(item);
+      }
+    }
     const snapshot = options.enabled ? visible.slice(options.offset, options.offset + options.limit).map((node) => {
       const box = node.getBoundingClientRect();
       const control = node instanceof HTMLInputElement || node instanceof HTMLSelectElement || node instanceof HTMLTextAreaElement;
@@ -229,7 +252,7 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
   if (inspect?.route && (!Object.hasOwn(source, inspect.route) || source[inspect.route]?.kind !== "page")) throw new Error("Unknown route " + inspect.route);
   for (const exception of exceptions) {
     locate(source, exception.id);
-    if (!["horizontal-clipping", "vertical-clipping", "viewport-overflow"].includes(exception.code) ||
+    if (!["horizontal-clipping", "vertical-clipping", "viewport-overflow", "sibling-overlap"].includes(exception.code) ||
       typeof exception.reason !== "string" || !exception.reason.trim() ||
       (exception.page && locate(source, exception.page).kind !== "page") ||
       (exception.maxWidth !== undefined && (!Number.isSafeInteger(exception.maxWidth) || exception.maxWidth < 1))) {
@@ -337,13 +360,19 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
           const sourceEntry = details(entry.id);
           const exception = exceptions.find(rule => rule.id === entry.id && rule.code === entry.code &&
             (!rule.page || rule.page === entry.page) && (rule.maxWidth === undefined || view.width <= rule.maxWidth));
-          return { ...entry, source: sourceEntry?.location, requirement: entry.requirement ?? sourceEntry?.requirement,
+          const suggestion = !exception && entry.code === "horizontal-clipping" && sourceEntry?.kind === "text" && sourceEntry.explicitClip && entry.id
+            ? { id: entry.id, property: "clip", expected: true, value: false,
+              reason: "clip=true prevents wrapping and hides overflow. Setting it to false lets text wrap." }
+            : undefined;
+          return { ...entry, source: sourceEntry?.location, file: sourceEntry?.file, requirement: entry.requirement ?? sourceEntry?.requirement,
             writes: entry.code === "scenario" ? sourceEntry?.writes : undefined,
-            severity: exception ? "intentional" : "error", ...(exception && { reason: exception.reason }) };
+            suggestion,
+            severity: exception ? "intentional" : entry.code === "sibling-overlap" ? "warning" : "error",
+            ...(exception && { reason: exception.reason }) };
         });
         results.push({
           view,
-          ...(inspect ? { elements: state.snapshot.map((node) => ({ ...node, source: details(node.id)?.location })),
+          ...(inspect ? { elements: state.snapshot.map((node) => ({ ...node, source: details(node.id)?.location, file: details(node.id)?.file })),
             total: state.total, offset: inspect.offset ?? 0, page: state.page } : {}),
           ...(!inspect && { manualAccessibility: [...manualAccessibility] }),
           scenarios: scenariosRun,

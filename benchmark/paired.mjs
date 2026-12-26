@@ -22,6 +22,7 @@ const views = [{ width: 360, height: 780 }, { width: 1200, height: 800 }];
 const device = process.env.SOLUI_BENCH_DEVICE ?? "Vulkan1";
 const repairTask = process.env.SOLUI_BENCH_TASK === "repair";
 const task = repairTask ? "seeded-mobile-clipping-repair" : "preferences-generation-and-revision";
+const protocol = "paired-v7";
 const original = "Save your preferred name. You can change it again any time.";
 const revision = "Set the name you want us to use. Saving a new name replaces the previous preference.";
 const prompt = [
@@ -146,7 +147,7 @@ async function ask(messages, calls, seed) {
     }),
     signal: AbortSignal.timeout(180000),
   });
-  if (!response.ok) throw new Error("Inference failed with status " + response.status);
+  if (!response.ok) throw new Error("Inference failed with status " + response.status + ": " + (await response.text()).slice(0, 500));
   const body = await response.json();
   if (!Number.isInteger(body.usage?.prompt_tokens) || !Number.isInteger(body.usage?.completion_tokens)) {
     throw new Error("The local inference server did not provide token counts.");
@@ -231,11 +232,17 @@ async function assess(browser, dir, expected) {
           const root = document.documentElement;
           return root.scrollWidth > root.clientWidth + 1;
         });
-        const descriptionClips = await description.count() === 1 && await description.evaluate(element => {
+        const descriptionClip = await description.count() === 1 && await description.evaluate(element => {
           const style = getComputedStyle(element);
-          return ["hidden", "clip"].includes(style.overflowX) && element.scrollWidth > element.clientWidth + 1;
+          if (!["hidden", "clip"].includes(style.overflowX) || element.scrollWidth <= element.clientWidth + 1) return;
+          return { content: element.scrollWidth, available: element.clientWidth, whiteSpace: style.whiteSpace, overflow: style.overflowX };
         });
-        if (pageOverflow || descriptionClips) failures.add("Rendered content clips or overflows at " + viewport.width + "px.");
+        if (pageOverflow) failures.add("Rendered content clips or overflows at " + viewport.width + "px across the document.");
+        if (descriptionClip) {
+          failures.add("Rendered content clips or overflows at " + viewport.width + "px. Description needs " +
+            descriptionClip.content + "px in a " + descriptionClip.available + "px box. Computed white-space=" +
+            descriptionClip.whiteSpace + ", overflow-x=" + descriptionClip.overflow + ".");
+        }
         const audit = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
         for (const finding of audit.violations) failures.add("Accessibility " + finding.id + ": " + finding.help);
         try {
@@ -281,7 +288,7 @@ try {
     }
     compiler.update(await readFile(new URL("../styles/material.css", import.meta.url)));
     const metadata = {
-      protocol: "paired-v4", model, device, modelSha256: weights.digest("hex"),
+      protocol, model, device, modelSha256: weights.digest("hex"),
       compilerSha256: compiler.digest("hex"), browser: browser.version(), node: process.version,
       inference: execFileSync(binary, ["--version"], { encoding: "utf8", windowsHide: true }).trim(),
       repeats, task, stackVersions: JSON.parse(await readFile(new URL("./package.json", import.meta.url), "utf8")).dependencies,
@@ -308,7 +315,7 @@ try {
         const started = performance.now();
         const messages = seeded ? [
           { role: "system", content: 'Repair the supplied source excerpt. Reply with one JSON object with two string fields, find and replace. The find string must occur exactly once in the current excerpt. Put only the changed substring in these fields. Keep the description and all working behavior.' },
-          { role: "user", content: "A Preferences screen clips its description. The source excerpt is " + seeded.excerpt },
+          { role: "user", content: "A Preferences screen clips its description. Let the full description wrap on narrow screens while retaining its exact wording. The source excerpt is " + seeded.excerpt },
         ] : [
           { role: "system", content: stacks[stack] },
           { role: "user", content: prompt },
@@ -323,12 +330,22 @@ try {
           if (!defects.length || defects.some(defect => !defect.startsWith("Rendered content clips"))) {
             throw new Error("Seed for " + stack + " did not isolate clipping: " + JSON.stringify(defects));
           }
-          messages[1].content += "\nThe browser reports " + JSON.stringify(defects);
+          const help = stack === "solui"
+            ? "In SOLUI, clip=true sets white-space:nowrap and hides overflow. clip=false lets the text wrap."
+            : "In CSS, white-space:nowrap prevents wrapping. white-space:normal restores wrapping.";
+          messages[1].content += "\nThe browser reports " + JSON.stringify(defects) + "\n" + help;
         }
         let repairs = 0;
         let regressions = new Set();
         for (let attempt = 0; attempt < 5; attempt++) {
-          const answer = await ask(messages, calls, run);
+          let answer;
+          try {
+            answer = await ask(messages, calls, run);
+          } catch (error) {
+            defects = ["Inference transport failed: " + error.message];
+            rounds.push({ revision: expected === revision, defects, tokens: null });
+            break;
+          }
           try {
             let candidate = artifactFrom(answer);
             if (seeded) {
@@ -348,7 +365,7 @@ try {
           }
           await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
           rounds.push({ revision: expected === revision, defects, tokens: calls.at(-1) });
-          messages.push({ role: "assistant", content: answer ?? "" });
+          messages.splice(2, messages.length - 2, { role: "assistant", content: answer ?? "" });
           if (seeded) {
             repairs++;
             if (!defects.length) break;
@@ -372,7 +389,7 @@ try {
         }
         const record = {
           id: model + "/" + task + "/" + run + "/" + stack, task, stack, model,
-          tokenizer: model + " GGUF", protocol: "paired-v4", mode: "text",
+          tokenizer: model + " GGUF", protocol, mode: "text",
           verified: !defects.length && (repairTask || rounds.at(-1).revision), elapsedMs: Math.round(performance.now() - started),
           defects: defects.length, repairIterations: repairs, regressions: regressions.size, calls, rounds,
         };
@@ -381,7 +398,9 @@ try {
         console.log(JSON.stringify(record));
       }
     }
-    console.log(JSON.stringify({ output: work, summary: summarizeRuns(runs) }, null, 2));
+    const measured = runs.filter(run => run.calls.length);
+    console.log(JSON.stringify({ output: work, runsWithoutUsage: runs.length - measured.length,
+      summary: measured.length ? summarizeRuns(measured) : [] }, null, 2));
   } finally {
     await browser.close();
   }

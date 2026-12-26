@@ -1,0 +1,27 @@
+{
+  "node": "v24.21.0",
+  "browser": "161.0.8219.4",
+  "results": [
+    {
+      "rows": 200,
+      "compile": { "samples": 10, "p50Ms": 1.54, "p95Ms": 8.45 },
+      "load": { "samples": 10, "p50Ms": 23.18, "p95Ms": 49.53 },
+      "update": { "samples": 25, "p50Ms": 0.2, "p95Ms": 0.4 },
+      "appBytes": 94481
+    },
+    {
+      "rows": 1000,
+      "compile": { "samples": 10, "p50Ms": 2.85, "p95Ms": 5.08 },
+      "load": { "samples": 10, "p50Ms": 29.14, "p95Ms": 49.04 },
+      "update": { "samples": 25, "p50Ms": 0.7, "p95Ms": 1.4 },
+      "appBytes": 139281
+    },
+    {
+      "rows": 5000,
+      "compile": { "samples": 10, "p50Ms": 11.73, "p95Ms": 14.93 },
+      "load": { "samples": 10, "p50Ms": 66.84, "p95Ms": 106.6 },
+      "update": { "samples": 25, "p50Ms": 3, "p95Ms": 4.7 },
+      "appBytes": 371281
+    }
+  ]
+}

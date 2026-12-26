@@ -1,0 +1,338 @@
+[
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/1/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1964,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 230,
+        "output": 29,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 230,
+          "output": 29,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/1/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1684,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 229,
+        "output": 34,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 229,
+          "output": 34,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/1/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2606,
+    "defects": 0,
+    "repairIterations": 2,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 238,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 339,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 238,
+          "output": 34,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 339,
+          "output": 35,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/2/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1606,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 229,
+        "output": 34,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 229,
+          "output": 34,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/2/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2429,
+    "defects": 0,
+    "repairIterations": 2,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 238,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 339,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 238,
+          "output": 34,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 339,
+          "output": 35,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/2/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1666,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 230,
+        "output": 29,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 230,
+          "output": 29,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/3/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2481,
+    "defects": 0,
+    "repairIterations": 2,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 238,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 339,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 238,
+          "output": 34,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 339,
+          "output": 35,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/3/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1721,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 230,
+        "output": 29,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 230,
+          "output": 29,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/3/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1578,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 229,
+        "output": 34,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 229,
+          "output": 34,
+          "cachedInput": 0
+        }
+      }
+    ]
+  }
+]

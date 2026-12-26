@@ -69,10 +69,23 @@ node dist/cli.js inspect .solui/appointment bookingForm --limit 8
 node dist/cli.js repair seeded.solui repair.json fixed.solui
 ~~~
 
-The development preview watches the source and applies compatible text and CSS edits to the page in place. Form values, keyboard focus, collection contents, and browser state survive those edits. Structural or behavioral changes display a reload prompt. Use the regular build and serve commands for distribution checks, which omit the development script.
+For an app split into modules, pass its entry file to repair-project. The command verifies the combined result and writes the edited project sources into a fresh directory, keeping each declaration in its original module.
+
+~~~sh
+node dist/cli.js repair-project app.solui repair.json .solui/repaired-sources
+~~~
+
+The development preview watches the source and applies compatible text, CSS and action edits to the page in place. Form values, keyboard focus, collection contents, and browser state survive those edits. Structural or state schema changes display a reload prompt. Use the regular build and serve commands for distribution checks, which omit the development script.
 
 ~~~sh
 node dist/cli.js dev examples/appointment.solui .solui/appointment
+~~~
+
+Use export after verifying a build to create a directory for static hosting. Export checks the build fingerprints and copies the browser assets and their notices to a fresh directory. The exported directory contains neither the source map nor the development build manifest.
+
+~~~sh
+node dist/cli.js verify .solui/appointment examples/appointment.scenarios.json
+node dist/cli.js export .solui/appointment .solui/appointment-public
 ~~~
 
 ## Measurements
@@ -81,7 +94,7 @@ node dist/cli.js dev examples/appointment.solui .solui/appointment
 
 `node dist/cli.js metrics runs.json` summarizes measured model runs grouped by task, stack, model, tokenizer, protocol, and input mode. Each run record requires a unique `id`, the grouping fields above, `mode` (`text` or `multimodal`), `verified`, `elapsedMs`, `repairIterations`, `defects`, `regressions`, and a `calls` array. Each call records total `input` tokens, `output` tokens, and optionally `cachedInput` as a subset. Use the provider totals for every call in the cycle, including prompts containing tool output and retries. Apply the same independent rubric across stacks and count failed attempts. Record versions, fixtures, and provider accounting conventions under the protocol identifier.
 
-The browser tests use scripted actions. Token and time advantages against React + Material UI + Playwright or an AI-first baseline remain to be measured with version-pinned, equivalent tasks and repeated model runs.
+The browser tests use scripted actions. The separate paired evaluations record real text-only model runs against native HTML/CSS/JS and React + Material UI. [Benchmark protocol and results](../benchmark/README.md)
 
 ## HTTP services and component integrations
 
@@ -96,14 +109,6 @@ node dist/cli.js serve .solui/directory --api examples/directory.api.mjs
 node dist/cli.js verify .solui/directory examples/directory.scenarios.json --api examples/directory.api.mjs
 ~~~
 
-## Coverage and limits
+## Current coverage
 
-| Checklist items | Evidence and remaining scope |
-| --- | --- |
-| 1–4 | Versioned, declarative syntax compiles to the agreed browser targets. The runtime executes browser events. Language compactness and model usability still need benchmarking. |
-| 5–7 | Material-inspired defaults, theme controls, inline layout properties, and a trusted CSS hook. Full component coverage and independent design review are pending. |
-| 8–11 | Forms, navigation, state, reusable component instances, responsive layout, and localized direction are exercised. Structured collections, component parameters, broader data handling, and wider browser and accessibility coverage are future work. |
-| 12–17 | Rendered IDs, property patches, geometry diagnostics, axe checks, and authored scenarios cover the tested paths. A patch avoids reauthoring the page. Compilation currently rebuilds the output, and a new deployment does not migrate live browser state. Arbitrary intent and exhaustive regressions remain unverified. |
-| 18–20 | The tool workflow uses textual output. Its browser-backed test is scripted. Model-agnostic CLI and AI-independent browser execution are implemented. Multi-model workflow success remains unmeasured. |
-| 21–24 | Static web outputs and trusted CSS/JS integration are exercised. This slice limits source nesting and rendered expansion. Performance at scale, production security, migration policy, and cross-browser support remain to be validated. |
-| 25 | The metrics command accounts for failed runs and repeated context. No comparative model trial or full-cycle advantage has been demonstrated. |
+The verification matrix records implementation evidence and open work for each checklist item. The architecture review log records decisions and trade-offs separately. [Verification matrix](08_VERIFICATION_MATRIX.md) · [Architecture review log](10_ARCHITECTURE_REVIEW.md)

@@ -20,6 +20,20 @@ export function sourceEntry(source: string, id: string, sourceMap = compile(sour
   return { kind: step.kind, location: step.location, values: step.values, binding: step.id };
 }
 
+export function replaceDeclaration(source: string, id: string, expected: string, replacement: string | null) {
+  const { sourceMap } = compile(source);
+  const entry = sourceEntry(source, id, sourceMap);
+  const { start, end } = entry.location;
+  const original = source.slice(start, end);
+  if (original !== expected) throw new Error("Declaration changed since inspection");
+  if (replacement !== null && parse(replacement).id !== parse(original).id) throw new Error("Declaration replacement must preserve its ID");
+  const next = source.slice(0, start) + (replacement ?? "") + source.slice(end);
+  compile(next);
+  const affected = Object.entries(sourceMap).filter(([, node]) => node.location.start >= start && node.location.end <= end).map(([target]) => target);
+  if (id.startsWith("action/")) affected.unshift(id);
+  return { source: next, affected, edit: { start, end, text: replacement ?? "" } };
+}
+
 export function replaceProperty(source: string, id: string, key: string, expected: Scalar | null, replacement: Scalar | null) {
   const { sourceMap } = compile(source);
   const entry = sourceEntry(source, id, sourceMap);
@@ -51,5 +65,5 @@ export function replaceProperty(source: string, id: string, key: string, expecte
   const affected = Object.entries(sourceMap).filter(([, node]) =>
     node.location.start === entry.location.start || node.writes?.some(write => write.id === id)).map(([target]) => target);
   if (id.startsWith("action/")) affected.unshift(id);
-  return { source: next, affected };
+  return { source: next, affected, edit: { start, end, text } };
 }

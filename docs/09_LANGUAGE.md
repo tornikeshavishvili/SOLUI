@@ -51,6 +51,18 @@ app feedback "Feedback" version=1 theme=auto {
 
 Top-level declarations and rendered elements have separate ID namespaces. Instances prefix rendered descendants with their instance path. Repeated children append the row key after the reserved separator --item--. Inspection and repair resolve repeated IDs to their template declarations.
 
+## Projects and modules
+
+Put reusable declarations in a .solui file with a module root and version=1. In the app or another module, an include declaration names a relative file. Imports stay within the app entry file's directory tree, including when files are linked. A module contributes its children to the application's shared declaration namespace. The compiler reports duplicate includes and cycles.
+
+~~~solui
+app dashboard "Dashboard" version=1 {
+  include screens file="views/dashboard.solui";
+}
+~~~
+
+The source command and verification reports give the original filename and location. Use repair-project with the entry file, repair JSON and a fresh destination directory to apply changes across modules. It verifies the combined candidate and writes the project source files with their original layout. Continue to supply custom CSS, media and host modules through the corresponding build options.
+
 A param accepts type string, number, or boolean and can declare a default. To reference an argument in a template property, write the exact string "$paramName". Two leading dollar signs keep a literal dollar sign. A use declaration names the component and supplies its arguments.
 
 ## Components
@@ -82,5 +94,7 @@ Material colors follow the accent seed. Theme can be light, dark or auto. Style 
 A requirement property associates a rendered element with an externally defined requirement. Mark a declaration private to omit its content from inspection text. Repair uses source IDs and expected values. A null expected value inserts a property. A null replacement removes a property. Every edited candidate must compile, and guarded repair also requires the supplied browser checks to pass.
 
 For a failed assertion on bound text, the verifier lists the action steps that write the value. Use their addresses in the source and repair commands. For example, action/book/0 refers to the first step in the book action. Guard the present property value before editing a step.
+
+Guarded repair also accepts a declaration operation. Give it a rendered ID or action step address, the exact expected declaration text and the replacement declaration with the same ID. Supply null to remove the declaration. The compiler validates references and the browser suite checks the resulting app before the command saves the source.
 
 Version 1 remains the source format for all current examples. Unsupported version numbers produce a compile error. Incompatible language changes require a new version and migration instructions.

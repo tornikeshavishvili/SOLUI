@@ -44,8 +44,14 @@ export async function serve(dir: string, port = 0, api?: ApiHandler, live?: Live
       let asset = assets.get(path);
       if (path.startsWith("/assets/")) {
         const file = path.slice(8);
-        const manifest: Manifest = JSON.parse(await readFile(join(dir, "solui-build.json"), "utf8"));
-        if (validAssetPath(file) && manifest.assets.includes(file)) asset = ["assets/" + file, mediaType(file)!];
+        const allowed = await readFile(join(dir, "solui-build.json"), "utf8").then(
+          text => (JSON.parse(text) as Manifest).assets,
+          async error => {
+            if (error.code !== "ENOENT") throw error;
+            return JSON.parse(await readFile(join(dir, "solui-assets.json"), "utf8")) as string[];
+          },
+        );
+        if (validAssetPath(file) && allowed.includes(file)) asset = ["assets/" + file, mediaType(file)!];
       }
       if (!asset || request.method !== "GET") {
         response.writeHead(404).end();

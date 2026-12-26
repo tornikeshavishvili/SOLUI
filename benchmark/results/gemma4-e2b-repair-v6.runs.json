@@ -1,0 +1,578 @@
+[
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/1/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2156,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 203,
+        "output": 29,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 203,
+          "output": 29,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/1/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3364,
+    "defects": 0,
+    "repairIterations": 3,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 208,
+        "output": 38,
+        "cachedInput": 0
+      },
+      {
+        "input": 337,
+        "output": 45,
+        "cachedInput": 0
+      },
+      {
+        "input": 312,
+        "output": 80,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 426px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 208,
+          "output": 38,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 337,
+          "output": 45,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 312,
+          "output": 80,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/1/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 7848,
+    "defects": 2,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 217,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 406,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 406,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 406,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 406,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 217,
+          "output": 47,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 406,
+          "output": 47,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 406,
+          "output": 47,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 406,
+          "output": 47,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 406,
+          "output": 47,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/2/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3082,
+    "defects": 0,
+    "repairIterations": 3,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 208,
+        "output": 38,
+        "cachedInput": 0
+      },
+      {
+        "input": 337,
+        "output": 45,
+        "cachedInput": 0
+      },
+      {
+        "input": 312,
+        "output": 80,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 426px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 208,
+          "output": 38,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 337,
+          "output": 45,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 312,
+          "output": 80,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/2/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 6299,
+    "defects": 0,
+    "repairIterations": 4,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 217,
+        "output": 45,
+        "cachedInput": 0
+      },
+      {
+        "input": 325,
+        "output": 45,
+        "cachedInput": 0
+      },
+      {
+        "input": 404,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 406,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text."
+        ],
+        "tokens": {
+          "input": 217,
+          "output": 45,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 325,
+          "output": 45,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 404,
+          "output": 47,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 406,
+          "output": 35,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/2/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1731,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 203,
+        "output": 29,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 203,
+          "output": 29,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/3/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 7597,
+    "defects": 2,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 217,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 406,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 406,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 406,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 406,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 217,
+          "output": 47,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 406,
+          "output": 47,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 406,
+          "output": 47,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 406,
+          "output": 47,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 390px in a 80px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 406,
+          "output": 47,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/3/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1662,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 203,
+        "output": 29,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 203,
+          "output": 29,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/seeded-mobile-clipping-repair/3/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3084,
+    "defects": 0,
+    "repairIterations": 3,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 208,
+        "output": 38,
+        "cachedInput": 0
+      },
+      {
+        "input": 337,
+        "output": 45,
+        "cachedInput": 0
+      },
+      {
+        "input": 312,
+        "output": 80,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 426px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 208,
+          "output": 38,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 337,
+          "output": 45,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 312,
+          "output": 80,
+          "cachedInput": 0
+        }
+      }
+    ]
+  }
+]

@@ -3,6 +3,7 @@ import { dirname, join, resolve } from "node:path";
 import { lstat, mkdir, open, readFile, readdir, rename, unlink, writeFile } from "node:fs/promises";
 import { validAssetPath } from "./assets.js";
 import { compile } from "./compiler.js";
+import { loadProject } from "./project.js";
 import { theme } from "./theme.js";
 
 export type BuildOptions = { css?: string; host?: string; assets?: string };
@@ -134,6 +135,6 @@ export async function publish(directory: string, build: Awaited<ReturnType<typeo
 }
 
 export async function buildFile(input: string, output: string, options: BuildOptions = {}) {
-  const source = await readFile(input, "utf8");
-  return publish(output, await prepareBuild(source, options));
+  const project = await loadProject(input);
+  return publish(output, await prepareBuild(project.source, options, project.app));
 }

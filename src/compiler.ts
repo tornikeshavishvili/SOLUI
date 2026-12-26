@@ -11,11 +11,14 @@ export type SourceEntry = {
   location: Location;
   values: Record<string, Location>;
   instance?: Location;
+  file?: string;
+  instanceFile?: string;
   repeat?: string;
   parent?: string;
   requirement?: string;
   binding?: string;
-  writes?: { id: string; location: Location }[];
+  writes?: { id: string; location: Location; file?: string }[];
+  explicitClip?: true;
 };
 
 const containers = new Set(["page", "nav", "stack", "row", "card", "grid", "form", "when", "repeat", "select", "table", "menu", "dialog", "slot"]);
@@ -106,6 +109,8 @@ export function compile(source: string) {
       if (node.children.length) fail(node, "Service cannot contain children");
     } else if (node.kind === "page") {
       config.pages.push(node.id);
+    } else if (node.kind === "include") {
+      fail(node, "Includes require a file-based SOLUI build");
     } else if (node.kind !== "nav") {
       fail(node, "Invalid top-level declaration " + node.kind);
     }
@@ -203,6 +208,7 @@ export function compile(source: string) {
   ): string {
     if (++renderedCount > 10000) fail(node, "Maximum expanded element count is 10000");
     if (id.includes("--item--")) fail(node, "The --item-- separator is reserved");
+    const explicitClip = node.props.clip === true;
     if (params) {
       const resolved: Record<string, Scalar> = Object.create(null);
       for (const [key, value] of Object.entries(node.props)) {
@@ -234,7 +240,8 @@ export function compile(source: string) {
     }
     const binding = typeof node.props.bind === "string" ? node.props.bind : undefined;
     sourceMap[id] = { kind: node.kind, location: node.location, values: node.values, instance, repeat: repeatId, parent,
-      requirement: requirement || undefined, binding, writes: binding ? writes.get(binding) : undefined };
+      requirement: requirement || undefined, binding, writes: binding ? writes.get(binding) : undefined,
+      explicitClip: explicitClip || undefined };
     const attrs = ' data-solui="' + id + '"' + (style ? ' data-style="' + style + '"' : "") + (privateContent ? " data-private" : "");
     if (node.kind === "use") {
       if (node.children.length) fail(node, "Component instances cannot contain children");
@@ -560,5 +567,7 @@ export function compile(source: string) {
   const colors = palette(accent, root.children.filter(node => node.kind === "color"));
   const compatibleHtml = html.replace(/(<(?:p|span|h[1-6]) data-solui="([^"]+)"[^>]*>)[^<]*/g, (markup, start: string, id: string) =>
     Object.hasOwn(hotLabels, id) ? start : markup);
-  return { html, js, sourceMap, assets: [...assets], hotLabels, compatibleHtml, cssOverrides: [colors, ...cssOverrides].join("\n") };
+  const { actions: hotActions, ...runtimeShape } = config;
+  return { html, js, sourceMap, assets: [...assets], hotLabels, compatibleHtml, hotActions, runtimeShape,
+    cssOverrides: [colors, ...cssOverrides].join("\n") };
 }

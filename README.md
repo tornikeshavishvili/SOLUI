@@ -3,7 +3,7 @@
 **BLACK-SON — AI-first UI Language & Runtime**  
 Project owner: Tornike Shavishvili  
 Handoff snapshot: 2026-12-26  
-Status: first working vertical slice. SOLUI compiles to HTML, CSS, and JavaScript and can inspect, diagnose, and patch the rendered result.
+Status: web implementation under verification. SOLUI compiles to HTML, CSS, and JavaScript and can inspect, diagnose, and repair the rendered result.
 
 ## What we are building
 
@@ -11,15 +11,15 @@ SOLUI is a language for describing user interfaces, together with its own execut
 
 Our goal is to let AI produce, inspect, verify, debug and safely modify complete modern interactive UIs with minimal total token consumption. A text-only model should be able to reason about objectively measurable properties of the real rendered interface without being required to interpret screenshots. High-quality Material Design principles should apply by default, while custom designs remain possible.
 
-The research hypothesis is that integrating language, design defaults, inspection, and verification can lower full-cycle cost while preserving quality. Comparative performance is still unmeasured.
+The research hypothesis is that integrating language, design defaults, inspection, and verification can lower full-cycle cost while preserving quality. The benchmark records early paired trials and their results. [Benchmark protocol and results](benchmark/README.md)
 
-## Run the prototype
+## Run SOLUI
 
 Use Node.js 24 or newer.
 
 ~~~sh
 npm ci
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run build
 node dist/cli.js serve .solui/appointment
 ~~~

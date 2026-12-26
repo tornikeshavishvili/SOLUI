@@ -1,13 +1,16 @@
 import { readFile } from "node:fs/promises";
 import { setInterval } from "node:timers";
 import { digest, prepareBuild, publish, type BuildOptions } from "./build.js";
+import { loadProject } from "./project.js";
 import { serve, type ApiHandler } from "./serve.js";
+import type { RuntimeConfig } from "./runtime.js";
 
 type Revision = {
   version: string;
   compatibility: string;
   style: string;
   labels: Record<string, string>;
+  actions: RuntimeConfig["actions"];
 };
 
 function browserLive() {
@@ -32,7 +35,7 @@ function browserLive() {
         return;
       }
       if (revision.compatibility !== current.compatibility) {
-        status.textContent = "The app structure or behavior changed. Reload the preview to apply this build.";
+        status.textContent = "The app structure changed. Reload the preview to apply this build.";
         status.hidden = false;
         return;
       }
@@ -58,6 +61,7 @@ function browserLive() {
         previous.remove();
       }
       for (const [node, label] of updates) node.textContent = label;
+      document.dispatchEvent(new CustomEvent("solui:dev-actions", { detail: revision.actions }));
       current = revision;
       status.hidden = true;
     } catch {
@@ -79,21 +83,21 @@ export async function watchApp(input: string, output: string, port: number, opti
   let building = false;
 
   async function rebuild() {
-    const source = await readFile(input, "utf8");
+    const project = await loadProject(input);
     const externalFiles = await Promise.all([options.css, options.host].map(path => path ? readFile(path) : Buffer.alloc(0)));
-    const version = digest(JSON.stringify([source, ...externalFiles.map(file => digest(file))]));
+    const version = digest(JSON.stringify([project.fingerprint, ...externalFiles.map(file => digest(file))]));
     if (version === observed) {
       if (revision.version === version) buildError = undefined;
       return;
     }
     observed = version;
-    const build = await prepareBuild(source, options);
+    const build = await prepareBuild(project.source, options, project.app);
     await publish(output, build);
     const { files } = build.manifest;
     html = build.app.html;
     revision = {
-      version, style: files["app.css"]!, labels: build.app.hotLabels,
-      compatibility: digest(JSON.stringify([build.app.compatibleHtml, files["app.js"], files["host.js"],
+      version, style: files["app.css"]!, labels: build.app.hotLabels, actions: build.app.hotActions,
+      compatibility: digest(JSON.stringify([build.app.compatibleHtml, build.app.runtimeShape, files["host.js"],
         Object.entries(files).filter(([name]) => name.startsWith("assets/"))])),
     };
     buildError = undefined;

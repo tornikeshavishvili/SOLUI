@@ -275,6 +275,11 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
     batch: (values: Record<string, Scalar>, rows: Record<string, Row[]> = {}) =>
       commit(new Map(Object.entries(values)), new Map(Object.entries(rows))),
   });
+  if (document.querySelector("[data-solui-dev-revision]")) {
+    document.addEventListener("solui:dev-actions", event => {
+      config.actions = (event as CustomEvent<RuntimeConfig["actions"]>).detail;
+    });
+  }
   Object.defineProperty(window, "solui", { value: api });
   route(false);
 }

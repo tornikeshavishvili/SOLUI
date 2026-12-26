@@ -3,7 +3,9 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { buildFile } from "./build.js";
-import { guardedRepair, parseChange } from "./guarded-repair.js";
+import { guardedProjectRepair, guardedRepair, parseChange } from "./guarded-repair.js";
+import { exportSite } from "./export.js";
+import { loadProject } from "./project.js";
 import { SourceError } from "./language.js";
 import { watchApp } from "./live.js";
 import { summarizeRuns } from "./metrics.js";
@@ -13,7 +15,7 @@ import { defaultViews, parseScenarios, parseSuite, verify } from "./verify.js";
 
 async function main() {
   const [command, input, ...args] = process.argv.slice(2);
-  const acceptsApi = command === "serve" || command === "verify" || command === "repair" || command === "dev";
+  const acceptsApi = command === "serve" || command === "verify" || command === "repair" || command === "repair-project" || command === "dev";
   let api: ApiHandler | undefined;
   if (acceptsApi && args.at(-2) === "--api") {
     const { default: handler } = await import(pathToFileURL(resolve(args.at(-1)!)).href);
@@ -24,6 +26,10 @@ async function main() {
   const [output, ...flags] = args;
   if (command === "metrics" && input && !output) {
     console.log(JSON.stringify(summarizeRuns(JSON.parse(await readFile(input, "utf8"))), null, 2));
+    return;
+  }
+  if (command === "export" && input && output && flags.length === 0) {
+    console.log(JSON.stringify(await exportSite(input, output)));
     return;
   }
   if (command === "serve" && input && flags.length === 0) {
@@ -59,10 +65,11 @@ async function main() {
     return;
   }
   if (command === "source" && input && output && flags.length === 0) {
-    const source = await readFile(input, "utf8");
-    const entry = sourceEntry(source, output);
+    const project = await loadProject(input);
+    const entry = project.materialize(sourceEntry(project.source, output, project.map));
     const { start, end } = entry.location;
-    console.log(JSON.stringify({ id: output, kind: entry.kind, location: entry.location, source: source.slice(start, end) }));
+    const source = project.documents.get(entry.file ?? project.entry)!.source;
+    console.log(JSON.stringify({ id: output, kind: entry.kind, file: entry.file, location: entry.location, source: source.slice(start, end) }));
     return;
   }
   if (command === "patch" && input && output && flags.length === 1) {
@@ -72,9 +79,10 @@ async function main() {
     console.log(JSON.stringify({ status: "patched", affected: result.affected }));
     return;
   }
-  if (command === "repair" && input && output && flags.length >= 1) {
+  if ((command === "repair" || command === "repair-project") && input && output && flags.length >= 1) {
     const [target, ...options] = flags;
-    const repaired = await guardedRepair(input, target!, JSON.parse(await readFile(output, "utf8")), buildOptions(options), api);
+    const repair = command === "repair-project" ? guardedProjectRepair : guardedRepair;
+    const repaired = await repair(input, target!, JSON.parse(await readFile(output, "utf8")), buildOptions(options), api);
     console.log(JSON.stringify(repaired, null, 2));
     process.exitCode = repaired.saved ? 0 : 1;
     return;
@@ -97,7 +105,9 @@ async function main() {
       "  solui source <source.solui> <element-id>",
       "  solui patch <source.solui> <change.json> <new-source.solui>",
       "  solui repair <source.solui> <repair.json> <new-source.solui> [build options] [--api <trusted.mjs>]",
+      "  solui repair-project <entry.solui> <repair.json> <new-source-directory> [build options] [--api <trusted.mjs>]",
       "  solui metrics <runs.json>",
+      "  solui export <verified-build-directory> <new-public-directory>",
     ].join("\n"));
   }
   console.log(JSON.stringify(await buildFile(input, output, buildOptions(flags))));
@@ -118,7 +128,7 @@ function buildOptions(flags: string[]) {
 
 main().catch((error: unknown) => {
   const diagnostic = error instanceof SourceError
-    ? { error: error.message, location: error.location }
+    ? { error: error.message, location: error.location, file: error.file }
     : { error: error instanceof Error ? error.message : String(error) };
   console.error(JSON.stringify(diagnostic));
   process.exitCode = 1;

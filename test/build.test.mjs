@@ -5,6 +5,8 @@ import { mkdir, mkdtemp, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { compile } from "../dist/compiler.js";
 import { buildFile } from "../dist/build.js";
+import { loadProject } from "../dist/project.js";
+import { exportSite } from "../dist/export.js";
 import { serve } from "../dist/serve.js";
 
 const example = 'app media "Gallery" version=1 { page home "Home" { heading title "Gallery"; image photo alt="Tile" src="tile.png"; } }';
@@ -49,6 +51,17 @@ test("a build publishes declared assets, bundled type and licenses and skips ide
   await writeFile(input, "broken input");
   await assert.rejects(buildFile(input, output, { assets }));
   assert.match(await (await fetch(url)).text(), /Mosaic/);
+  const exported = join(dir, "public");
+  await exportSite(output, exported);
+  await assert.rejects(readFile(join(exported, "solui-map.json")), { code: "ENOENT" });
+  await assert.rejects(readFile(join(exported, "solui-build.json")), { code: "ENOENT" });
+  const publicPreview = await serve(exported);
+  t.after(() => publicPreview.server.close());
+  assert.equal((await fetch(publicPreview.url + "assets/tile.png")).status, 200);
+  assert.match(await (await fetch(publicPreview.url)).text(), /Mosaic/);
+  await writeFile(join(output, "app.css"), "/* unexpected change */");
+  await assert.rejects(exportSite(output, join(dir, "stale")), /changed since compilation/);
+  await assert.rejects(stat(join(dir, "stale")), { code: "ENOENT" });
 });
 
 test("limits source-controlled paths and CSS to declared values", () => {
@@ -62,4 +75,31 @@ test("limits source-controlled paths and CSS to declared values", () => {
   assert.throws(() => compile(content.replace("bg=primary", 'bg="url(https://example.invalid)"')), /color role/);
   assert.throws(() => compile(content.replace("radius=8", 'radius="8px;position:fixed"')), /Invalid length/);
   assert.throws(() => compile(content.replace("version=1", 'version=1 icon="../other"')), /icon name/);
+});
+
+test("builds nested modules and reports source locations in their original files", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "modules-"));
+  const input = join(work, "app.solui");
+  await mkdir(join(work, "views"));
+  await mkdir(join(work, "components"));
+  const app = 'app example "Modules" version=1 { include views file="views/home.solui"; }';
+  const page = 'module views version=1 { include card file="../components/card.solui"; page home "Home" { use overview component=box; } }';
+  const card = 'module components version=1 {\n  component box { heading title "A heading"; }\n}';
+  await writeFile(input, app);
+  await writeFile(join(work, "views", "home.solui"), page);
+  await writeFile(join(work, "components", "card.solui"), card);
+  const project = await loadProject(input);
+  const title = project.app.sourceMap["overview--title"];
+  assert.equal(title.file, "components/card.solui");
+  assert.equal(title.instanceFile, "views/home.solui");
+  assert.equal(title.location.line, 2);
+  assert.equal(card.slice(title.location.start, title.location.end), 'heading title "A heading";');
+  await buildFile(input, join(work, "output"));
+  await writeFile(join(work, "components", "card.solui"), card.replace("heading title", "bad title"));
+  await assert.rejects(loadProject(input), error => error.file === "components/card.solui" && /Unknown visual element/.test(error.message));
+  await writeFile(join(work, "views", "home.solui"), 'module views version=1 { include cycle file="../app.solui"; }');
+  await assert.rejects(loadProject(input), /include cycle/i);
+  await writeFile(input, 'app example "Modules" version=1 { include bad file="../outside.solui"; }');
+  await assert.rejects(loadProject(input), /leaves the project directory/);
 });

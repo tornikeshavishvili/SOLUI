@@ -1,0 +1,494 @@
+[
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/1/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 7100,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 202,
+        "output": 33,
+        "cachedInput": 0
+      },
+      {
+        "input": 325,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 369,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 326,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 369,
+        "output": 34,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 202,
+          "output": 33,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 325,
+          "output": 34,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 369,
+          "output": 34,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 326,
+          "output": 34,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 369,
+          "output": 34,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/1/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1762,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 201,
+        "output": 27,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 201,
+          "output": 27,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/1/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2313,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 218,
+        "output": 26,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 218,
+          "output": 26,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/2/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1682,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 201,
+        "output": 27,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 201,
+          "output": 27,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/2/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2320,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 218,
+        "output": 26,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 218,
+          "output": 26,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/2/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 6576,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 202,
+        "output": 33,
+        "cachedInput": 0
+      },
+      {
+        "input": 325,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 369,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 326,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 369,
+        "output": 34,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 202,
+          "output": 33,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 325,
+          "output": 34,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 369,
+          "output": 34,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 326,
+          "output": 34,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 369,
+          "output": 34,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/3/react-mui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2334,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 218,
+        "output": 26,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 218,
+          "output": 26,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/3/solui",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 6573,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 202,
+        "output": 33,
+        "cachedInput": 0
+      },
+      {
+        "input": 325,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 369,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 326,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 369,
+        "output": 34,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 202,
+          "output": 33,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 325,
+          "output": 34,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 369,
+          "output": 34,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden.",
+          "Rendered content clips or overflows at 1200px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 326,
+          "output": 34,
+          "cachedInput": 0
+        }
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px. Description needs 455px in a 328px box. Computed white-space=nowrap, overflow-x=hidden."
+        ],
+        "tokens": {
+          "input": 369,
+          "output": 34,
+          "cachedInput": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/seeded-mobile-clipping-repair/3/html-css-js",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v6",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1745,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "calls": [
+      {
+        "input": 201,
+        "output": 27,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 201,
+          "output": 27,
+          "cachedInput": 0
+        }
+      }
+    ]
+  }
+]

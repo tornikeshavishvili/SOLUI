@@ -10,6 +10,7 @@ import { parseScenarios, verify } from "../dist/verify.js";
 import { chromium, firefox, webkit } from "playwright";
 import { serve } from "../dist/serve.js";
 import { watchApp } from "../dist/live.js";
+import { exportSite } from "../dist/export.js";
 import { openDirectory } from "../examples/directory-store.mjs";
 
 const exec = promisify(execFile);
@@ -34,6 +35,8 @@ test("finds a live clipping defect, patches one property, and rechecks browser b
   const defect = before.results[0].diagnostics.find((entry) => entry.code === "horizontal-clipping");
   assert.equal(before.passed, false);
   assert.equal(defect?.id, "intro");
+  assert.equal(defect.suggestion.property, "clip");
+  assert.equal(defect.suggestion.value, false);
   assert.match(seeded.slice(defect.source.start, defect.source.end), /clip=true/);
   assert.ok(before.results[0].scenarios.every(({ passed }) => passed));
 
@@ -44,7 +47,7 @@ test("finds a live clipping defect, patches one property, and rechecks browser b
   const fixedPath = join(work, "fixed.solui");
   const fixedOutput = join(work, "fixed");
   const changePath = join(work, "change.json");
-  await writeFile(changePath, JSON.stringify({ id: defect.id, property: "clip", expected: true, value: false }));
+  await writeFile(changePath, JSON.stringify(defect.suggestion));
   const result = await exec(process.execPath, ["dist/cli.js", "patch", seedPath, changePath, fixedPath]);
   assert.deepEqual(JSON.parse(result.stdout).affected, ["intro"]);
   assert.equal(await readFile(fixedPath, "utf8"), patched.source);
@@ -297,7 +300,7 @@ test("publishes a repaired source only after the supplied browser checks pass", 
   assert.equal(await readFile(input, "utf8"), seed);
 });
 
-test("live preview applies text and CSS locally, preserving the browser and focused input", async t => {
+test("live preview applies text, CSS, and action edits while preserving browser state", async t => {
   await mkdir(".solui", { recursive: true });
   const work = await mkdtemp(join(".solui", "live-"));
   const input = join(work, "appointment.solui");
@@ -325,9 +328,20 @@ test("live preview applies text and CSS locally, preserving the browser and focu
     await writeFile(input, "invalid source");
     await page.getByText("Build failed. The preview still shows the last successful build.").waitFor();
     assert.equal(await intro.textContent(), "Select a date to book.");
-    await writeFile(input, edited.replace("set confirmation from=email", "set confirmation from=date"));
-    await page.getByText("The app structure or behavior changed. Reload the preview to apply this build.").waitFor();
+    const changed = edited.replace("set confirmation from=email", "set confirmation from=date");
+    await page.evaluate(() => {
+      document.addEventListener("solui:dev-actions", () => { window.actionUpdated = true; }, { once: true });
+    });
+    await writeFile(input, changed);
+    await page.waitForFunction(() => window.actionUpdated);
+    assert.equal(await field.evaluate(element => window.testNode === element && document.activeElement === element), true);
     assert.equal(await field.inputValue(), "keep@example.test");
+    await page.getByLabel("Appointment date").fill("2027-01-15");
+    await page.getByRole("button", { name: "Confirm appointment" }).click();
+    await page.getByText("2027-01-15", { exact: true }).waitFor();
+    await writeFile(input, changed.replace("state confirmation value=", "state additional value=0; state confirmation value="));
+    await page.getByText("The app structure changed. Reload the preview to apply this build.").waitFor();
+    await page.getByText("2027-01-15", { exact: true }).waitFor();
   } finally {
     await browser.close();
   }
@@ -342,7 +356,9 @@ test("a packaged app works with external traffic disabled and enlarged text", as
     { width: 390, height: 844, engine: "webkit", scheme: "dark", textScale: 2 },
   ], scenarios);
   assert.equal(result.passed, true, JSON.stringify(result));
-  const preview = await serve(output);
+  const exported = join(output, "public");
+  await exportSite(output, exported);
+  const preview = await serve(exported);
   t.after(() => preview.server.close());
   const browser = await chromium.launch();
   try {
@@ -423,4 +439,59 @@ test("long German copy and a regional Arabic locale render without horizontal re
     ]);
     assert.equal(report.passed, true, JSON.stringify(report));
   }
+});
+
+test("checks and saves cross-module repairs without editing the original project", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "project-repair-"));
+  const entry = join(work, "app.solui");
+  const one = join(work, "intro.solui");
+  const two = join(work, "status.solui");
+  const target = join(work, "fixed");
+  const recipe = join(work, "repair.json");
+  await writeFile(entry, 'app sample "Modules" version=1 { include intro file="intro.solui"; include status file="status.solui"; }');
+  const intro = 'module intro version=1 { page entry "Home" { heading title "Title"; text description "A sentence too wide to fit" maxWidth=20 clip=true; } }';
+  const status = 'module status version=1 { page receipt "Receipt" { heading heading "Old label"; } }';
+  await writeFile(one, intro);
+  await writeFile(two, status);
+  await writeFile(recipe, JSON.stringify({
+    changes: [
+      { id: "description", property: "clip", expected: true, value: false },
+      { id: "heading", op: "declaration", expected: 'heading heading "Old label";', value: 'heading heading "Saved";' },
+    ],
+    verify: { views: [views[0]], scenarios: [{ name: "Home still loads", steps: [{ op: "visible", id: "title", value: true }] }] },
+  }));
+  const result = await exec(process.execPath, ["dist/cli.js", "repair-project", entry, recipe, target]);
+  assert.deepEqual(JSON.parse(result.stdout).files, ["intro.solui", "status.solui"]);
+  assert.equal(await readFile(join(target, "intro.solui"), "utf8"), intro.replace("clip=true", "clip=false"));
+  assert.equal(await readFile(join(target, "status.solui"), "utf8"), status.replace("Old label", "Saved"));
+  assert.equal(await readFile(one, "utf8"), intro);
+  assert.equal(await readFile(two, "utf8"), status);
+  const detail = await exec(process.execPath, ["dist/cli.js", "source", join(target, "app.solui"), "heading"]);
+  const entryDetail = JSON.parse(detail.stdout);
+  assert.equal(entryDetail.file, "status.solui");
+  assert.equal(entryDetail.source, 'heading heading "Saved";');
+});
+
+test("reports measured sibling intersections and confirms unintended overlap with an authored check", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "overlap-"));
+  const source = join(work, "app.solui");
+  const stylesheet = join(work, "custom.css");
+  const built = join(work, "site");
+  await writeFile(source, 'app sample "Overlap" version=1 { page home "Home" { heading title "Home"; ' +
+    'stack group { card first { text a "First card"; } card second { text b "Second card"; } } } }');
+  await writeFile(stylesheet, '[data-solui="second"]{position:relative;top:-40px}');
+  await exec(process.execPath, ["dist/cli.js", "build", source, built, "--css", stylesheet]);
+  const viewsToCheck = [views[0]];
+  const detection = await verify(built, viewsToCheck);
+  const warning = detection.results[0].diagnostics.find(entry => entry.code === "sibling-overlap");
+  assert.equal(warning?.id, "second");
+  assert.equal(warning?.severity, "warning");
+  assert.equal(detection.passed, true);
+  const confirmed = await verify(built, viewsToCheck, [
+    { name: "Cards must be separate", steps: [{ op: "noOverlap", id: "first", value: "second" }] },
+  ]);
+  assert.equal(confirmed.passed, false);
+  assert.ok(confirmed.results[0].diagnostics.some(entry => entry.code === "scenario" && entry.severity === "error"));
 });
