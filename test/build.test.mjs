@@ -4,10 +4,11 @@ import { get } from "node:http";
 import { mkdir, mkdtemp, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { compile } from "../dist/compiler.js";
-import { buildFile } from "../dist/build.js";
+import { buildFile, readPublishedFiles } from "../dist/build.js";
 import { loadProject } from "../dist/project.js";
 import { exportSite } from "../dist/export.js";
 import { serve } from "../dist/serve.js";
+import { verify } from "../dist/verify.js";
 
 const example = 'app media "Gallery" version=1 { page home "Home" { heading title "Gallery"; image photo alt="Tile" src="tile.png"; } }';
 
@@ -59,7 +60,12 @@ test("a build publishes declared assets, bundled type and licenses and skips ide
   t.after(() => publicPreview.server.close());
   assert.equal((await fetch(publicPreview.url + "assets/tile.png")).status, 200);
   assert.match(await (await fetch(publicPreview.url)).text(), /Mosaic/);
+  const snapshot = await readPublishedFiles(output, await readFile(join(output, "solui-build.json")));
+  const verifiedPreview = await serve(output, 0, undefined, undefined, snapshot);
+  t.after(() => verifiedPreview.server.close());
   await writeFile(join(output, "app.css"), "/* unexpected change */");
+  assert.deepEqual(Buffer.from(await (await fetch(verifiedPreview.url + "app.css")).arrayBuffer()), snapshot.files.get("app.css"));
+  await assert.rejects(verify(output, [{ width: 390, height: 844 }]), /Build changed since compilation: app.css/);
   await assert.rejects(exportSite(output, join(dir, "stale")), /changed since compilation/);
   await assert.rejects(stat(join(dir, "stale")), { code: "ENOENT" });
 });

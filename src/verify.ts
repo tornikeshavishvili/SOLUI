@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { digest } from "./build.js";
+import { digest, readPublishedFiles } from "./build.js";
 import { chromium, firefox, webkit, type Browser, type Page } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import type { SourceEntry } from "./compiler.js";
@@ -312,7 +312,10 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
     return undefined;
   });
   const build = manifest && digest(manifest);
-  const source = await readMap(dir);
+  const snapshot = manifest && await readPublishedFiles(dir, manifest, true);
+  const source = snapshot
+    ? JSON.parse(snapshot.files.get("solui-map.json")!.toString("utf8")) as Record<string, SourceEntry>
+    : await readMap(dir);
   if (!views.length || views.some(view => !Number.isSafeInteger(view.width) || view.width < 1 ||
     !Number.isSafeInteger(view.height) || view.height < 1 || (view.engine && !["chromium", "firefox", "webkit"].includes(view.engine)) ||
     (view.textScale !== undefined && (!Number.isFinite(view.textScale) || view.textScale < 1 || view.textScale > 4)))) {
@@ -352,7 +355,7 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
       throw new Error("Invalid geometry exception");
     }
   }
-  const { server, url } = await serve(dir, 0, api);
+  const { server, url } = await serve(dir, 0, api, undefined, snapshot);
   const browsers = new Map<string, Browser>();
   try {
       const results = [];
@@ -527,7 +530,10 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
           diagnostics: findings,
         });
       }
-      if (build && digest(await readFile(manifestPath)) !== build) throw new Error("The build changed during browser verification");
+      if (manifest) {
+        if (!(await readFile(manifestPath)).equals(manifest)) throw new Error("The build changed during browser verification");
+        await readPublishedFiles(dir, manifest, true);
+      }
       return {
         passed: results.every(result => result.diagnostics.every(entry => entry.severity !== "error")),
         ...(build && !inspect && { build }),

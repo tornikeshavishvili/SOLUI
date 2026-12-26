@@ -2,7 +2,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { readFile, realpath } from "node:fs/promises";
 import { join, relative, isAbsolute } from "node:path";
 import { validAssetPath, mediaType } from "./assets.js";
-import type { Manifest } from "./build.js";
+import type { Manifest, readPublishedFiles } from "./build.js";
 
 export type ApiHandler = (request: IncomingMessage, response: ServerResponse) => void | Promise<void>;
 type Live = { script: string; get: () => object; html: () => string };
@@ -16,7 +16,7 @@ const assets = new Map<string, [string, string]>([
   ["/third-party-licenses.txt", ["third-party-licenses.txt", "text/plain; charset=utf-8"]],
 ]);
 
-export async function serve(dir: string, port = 0, api?: ApiHandler, live?: Live) {
+export async function serve(dir: string, port = 0, api?: ApiHandler, live?: Live, snapshot?: Awaited<ReturnType<typeof readPublishedFiles>>) {
   dir = await realpath(dir);
   await readFile(join(dir, "index.html"));
   const server = createServer(async (request, response) => {
@@ -44,7 +44,7 @@ export async function serve(dir: string, port = 0, api?: ApiHandler, live?: Live
       let asset = assets.get(path);
       if (path.startsWith("/assets/")) {
         const file = path.slice(8);
-        const allowed = await readFile(join(dir, "solui-build.json"), "utf8").then(
+        const allowed = snapshot?.assets ?? await readFile(join(dir, "solui-build.json"), "utf8").then(
           text => (JSON.parse(text) as Manifest).assets,
           async error => {
             if (error.code !== "ENOENT") throw error;
@@ -58,10 +58,17 @@ export async function serve(dir: string, port = 0, api?: ApiHandler, live?: Live
         return;
       }
       const [name, type] = asset;
-      const resolved = await realpath(join(dir, name));
-      const local = relative(dir, resolved);
-      if (isAbsolute(local) || local.startsWith("..")) throw new Error("Unexpected output path");
-      let body: Buffer | string = await readFile(resolved);
+      let body: Buffer | string;
+      if (snapshot) {
+        const asset = snapshot.files.get(name);
+        if (!asset) throw new Error("Asset is missing from the verified build");
+        body = asset;
+      } else {
+        const resolved = await realpath(join(dir, name));
+        const local = relative(dir, resolved);
+        if (isAbsolute(local) || local.startsWith("..")) throw new Error("Unexpected output path");
+        body = await readFile(resolved);
+      }
       if (live && path === "/") {
         const revision = JSON.stringify(live.get()).replaceAll("&", "&amp;").replaceAll('"', "&quot;")
           .replaceAll("<", "&lt;").replaceAll(">", "&gt;");

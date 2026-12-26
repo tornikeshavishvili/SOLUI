@@ -95,7 +95,7 @@ The development preview applies compatible text, CSS and action edits in place. 
 node dist/cli.js dev examples/appointment.solui .solui/appointment
 ~~~
 
-Use export after verification to create a directory for static hosting. Export checks the build fingerprints and copies the browser assets and their notices to a fresh directory. The proof option requires a passing verifier report for the same build manifest. The exported directory contains neither source maps nor the development build manifest.
+Use export after verification to create a directory for static hosting. Browser verification checks the files against their build manifest and serves a fixed copy of those bytes. Export checks the build fingerprints again and copies the browser assets and their notices to a fresh directory. The proof option requires a passing verifier report for the same build manifest. The exported directory contains neither source maps nor the development build manifest.
 
 ~~~sh
 node dist/cli.js verify .solui/appointment examples/appointment.scenarios.json --report .solui/appointment-report.json

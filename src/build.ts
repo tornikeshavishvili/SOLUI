@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
-import { dirname, join, resolve } from "node:path";
-import { lstat, mkdir, open, readFile, readdir, rename, unlink, writeFile } from "node:fs/promises";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { lstat, mkdir, open, readFile, readdir, realpath, rename, unlink, writeFile } from "node:fs/promises";
 import { validAssetPath } from "./assets.js";
 import { compile } from "./compiler.js";
 import { loadProject } from "./project.js";
@@ -15,8 +15,38 @@ export type Manifest = {
   files: Record<string, string>;
 };
 
+const runtimeFiles = ["index.html", "app.css", "app.js", "host.js", "roboto.woff2", "third-party-licenses.txt"];
+
 export function digest(data: string | Buffer) {
   return createHash("sha256").update(data).digest("hex");
+}
+
+export async function readPublishedFiles(directory: string, manifest: Buffer, includeMap = false) {
+  const root = await realpath(directory);
+  const record: Manifest = JSON.parse(manifest.toString("utf8"));
+  if (!record || record.version !== 1 || !Array.isArray(record.assets) || !record.files ||
+    typeof record.files !== "object" || Array.isArray(record.files)) throw new Error("Invalid SOLUI build manifest");
+  const assets = record.assets.map(asset => {
+    if (typeof asset !== "string" || !validAssetPath(asset)) throw new Error("Invalid public asset path");
+    return asset;
+  });
+  const names = [...runtimeFiles, ...assets.map(asset => "assets/" + asset)];
+  if (includeMap) names.push("solui-map.json");
+  const files = new Map<string, Buffer>();
+  for (const name of names) {
+    const path = join(root, name);
+    const filename = await realpath(path);
+    const child = relative(root, filename);
+    if (isAbsolute(child) || child === ".." || child.startsWith(".." + sep) || !(await lstat(path)).isFile()) {
+      throw new Error("Invalid file in build " + name);
+    }
+    const bytes = await readFile(filename);
+    if (!Object.hasOwn(record.files, name) || digest(bytes) !== record.files[name]) {
+      throw new Error("Build changed since compilation: " + name);
+    }
+    files.set(name, bytes);
+  }
+  return { files, assets };
 }
 
 async function collectAssets(root: string, dir = "", assets = new Map<string, Buffer>()) {
