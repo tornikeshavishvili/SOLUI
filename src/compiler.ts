@@ -43,8 +43,8 @@ function flag(node: Element, key: string) {
 }
 
 const definitions = new Set(["state", "action", "component"]);
-const visual = new Set(["page", "nav", "stack", "row", "card", "form", "heading", "text", "input", "button", "link", "use"]);
-const containers = new Set(["page", "nav", "stack", "row", "card", "form"]);
+const visual = new Set(["page", "nav", "stack", "row", "card", "form", "heading", "text", "input", "button", "link", "use", "when"]);
+const containers = new Set(["page", "nav", "stack", "row", "card", "form", "when"]);
 const layout = new Set(["stack", "row", "card", "form", "text"]);
 
 export function compile(source: string) {
@@ -64,6 +64,7 @@ export function compile(source: string) {
   const components = new Map<string, Element>();
   const sourceMap: Record<string, SourceEntry> = Object.create(null);
   const cssOverrides: string[] = [];
+  const formInputs = new Map<string, Set<string>>();
   const globalIds = new Set([root.id]);
   for (const node of root.children) {
     if (globalIds.has(node.id)) fail(node, "Duplicate top-level ID " + node.id);
@@ -90,9 +91,7 @@ export function compile(source: string) {
   const stateExists = (node: Element, target: string) => {
     if (!Object.hasOwn(config.initial, target)) fail(node, "Unknown state " + target);
   };
-  for (const [name, steps] of Object.entries(config.actions)) {
-    const action = root.children.find((node) => node.id === name)!;
-    config.actions[name] = steps.map(({ kind, id, props }) => ({ kind, id, props }));
+  for (const action of root.children.filter((node) => node.kind === "action")) {
     for (const step of action.children) {
       if (step.children.length) fail(step, "Action step cannot contain children");
       switch (step.kind) {
@@ -114,14 +113,15 @@ export function compile(source: string) {
           break;
       }
     }
+    config.actions[action.id] = action.children.map(({ kind, id, props }) => ({ kind, id, props }));
   }
 
   let renderedCount = 0;
-  function render(node: Element, id: string, path: string[], instance?: Location, parent?: string, inForm = false): string {
+  function render(node: Element, id: string, path: string[], instance?: Location, parent?: string, formId?: string): string {
     if (++renderedCount > 10000) fail(node, "Maximum expanded element count is 10000");
     if (!visual.has(node.kind)) fail(node, "Unknown visual element " + node.kind);
     if (node.kind === "page" && parent) fail(node, "Pages must be top-level");
-    if (node.kind === "form" && inForm) fail(node, "Forms cannot be nested");
+    if (node.kind === "form" && formId) fail(node, "Forms cannot be nested");
     if (Object.hasOwn(sourceMap, id) || (parent && globalIds.has(id))) fail(node, "Duplicate rendered ID " + id);
     sourceMap[id] = { kind: node.kind, location: node.location, values: node.values, ...(instance && { instance }) };
     if (node.kind === "use") {
@@ -132,13 +132,17 @@ export function compile(source: string) {
       if (!component) fail(node, "Unknown component " + name);
       if (path.includes(name) || path.length >= 16) fail(node, "Recursive or excessively nested component " + name);
       const child = component.children[0]!;
-      return '<div data-solui="' + id + '">' + render(child, id + "--" + child.id, [...path, name], instance ?? node.location, "use", inForm) + "</div>";
+      return '<div data-solui="' + id + '">' + render(child, id + "--" + child.id, [...path, name], instance ?? node.location, "use", formId) + "</div>";
     }
     if (!containers.has(node.kind) && node.children.length) fail(node, node.kind + " cannot contain children");
     const attrs = ' data-solui="' + id + '"';
     const action = () => {
       const name = string(node, "action");
       if (!Object.hasOwn(config.actions, name)) fail(node, "Unknown action " + name);
+      for (const step of config.actions[name]!) {
+        if (step.kind === "set" && typeof step.props.from === "string" &&
+          !formInputs.get(id)?.has(step.props.from)) fail(node, "Action " + name + " requires form input " + step.props.from);
+      }
       return ' data-action="' + name + '"';
     };
     const page = () => {
@@ -147,7 +151,7 @@ export function compile(source: string) {
       return name;
     };
     const inner = () => node.children.map((child) =>
-      render(child, path.length ? id + "--" + child.id : child.id, path, instance, node.kind, inForm || node.kind === "form")).join("\n");
+      render(child, path.length ? id + "--" + child.id : child.id, path, instance, node.kind, node.kind === "form" ? id : formId)).join("\n");
     const label = () => escape(string(node, "label"));
     const layoutProps = layout.has(node.kind) ? " gap maxWidth clip" : "";
     if (layoutProps) {
@@ -174,9 +178,20 @@ export function compile(source: string) {
         properties(node, "variant" + layoutProps);
         if (!["default", "outlined"].includes(string(node, "variant", "default"))) fail(node, "Unknown variant");
         return '<div class="' + node.kind + " " + string(node, "variant", "default") + '"' + attrs + ">" + inner() + "</div>";
-      case "form":
+      case "form": {
         properties(node, "action" + layoutProps, "action");
-        return '<form class="stack"' + attrs + action() + ">" + inner() + "</form>";
+        formInputs.set(id, new Set());
+        const children = inner();
+        return '<form class="stack"' + attrs + action() + ">" + children + "</form>";
+      }
+      case "when": {
+        properties(node, "state equals", "state equals");
+        const state = string(node, "state");
+        stateExists(node, state);
+        const expected = node.props.equals!;
+        return '<div class="stack"' + attrs + ' data-when="' + state + '" data-equals="' +
+          escape(JSON.stringify(expected)) + '"' + (config.initial[state] === expected ? "" : " hidden") + ">" + inner() + "</div>";
+      }
       case "heading": {
         properties(node, "label level", "label");
         const level = node.props.level ?? 1;
@@ -191,15 +206,21 @@ export function compile(source: string) {
           (bind ? escape(config.initial[bind]!) : label()) + "</p>";
       }
       case "input": {
-        properties(node, "label type required", "label");
+        properties(node, "label type required name", "label");
         const type = string(node, "type", "text");
         if (!["text", "email", "tel", "date", "number", "search"].includes(type)) fail(node, "Unsupported input type " + type);
-        return '<label class="field">' + label() + '<input' + attrs + ' name="' + id + '" type="' + type + '"' + (flag(node, "required") ? " required" : "") + "></label>";
+        const name = string(node, "name", id);
+        const form = formId && formInputs.get(formId);
+        if (form) {
+          if (form.has(name)) fail(node, "Duplicate form field name " + name);
+          form.add(name);
+        }
+        return '<label class="field">' + label() + '<input' + attrs + ' name="' + escape(name) + '" type="' + type + '"' + (flag(node, "required") ? " required" : "") + "></label>";
       }
       case "button": {
         properties(node, "label action submit", "label");
         const submit = flag(node, "submit");
-        if (submit && (!inForm || node.props.action !== undefined)) fail(node, "Submit buttons use their containing form action");
+        if (submit && (!formId || node.props.action !== undefined)) fail(node, "Submit buttons use their containing form action");
         return '<button' + attrs + ' type="' + (submit ? "submit" : "button") + '"' + (submit ? "" : action()) + ">" + label() + "</button>";
       }
       case "link":

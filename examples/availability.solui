@@ -1,0 +1,26 @@
+app availability version=1 title="مواعيد الاستشارة" lang=ar dir=rtl theme=auto accent="#51418a" {
+  state status value=idle;
+  state message value="";
+
+  action search {
+    set status value=loading;
+    emit availability;
+  }
+
+  page lookup title="المواعيد المتاحة" {
+    heading title label="المواعيد المتاحة";
+    card panel {
+      text intro label="تحقق من توفر مواعيد الاستشارة.";
+      button lookupButton label="تحقق من المواعيد" action=search;
+      when pending state=status equals=loading {
+        text loading label="جارٍ التحقق…" live=true;
+      }
+      when ready state=status equals=success {
+        text result bind=message live=true;
+      }
+      when failed state=status equals=error {
+        text error bind=message live=true;
+      }
+    }
+  }
+}

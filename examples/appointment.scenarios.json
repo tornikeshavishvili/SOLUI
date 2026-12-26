@@ -2,6 +2,7 @@
   {
     "name": "Required fields prevent submission",
     "steps": [
+      { "op": "noOverlap", "id": "bookingCard", "value": "bookingHelp" },
       { "op": "click", "id": "confirm" },
       { "op": "visible", "id": "booking", "value": true },
       { "op": "valid", "id": "date", "value": false },

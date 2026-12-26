@@ -8,11 +8,18 @@ export function browserRuntime(config: {
   const state = new Map(Object.entries(config.initial));
   const pages = [...document.querySelectorAll<HTMLElement>("[data-page]")];
   const bindings = new Map<string, HTMLElement[]>();
+  const conditions = new Map<string, { node: HTMLElement; expected: Scalar }[]>();
   for (const node of document.querySelectorAll<HTMLElement>("[data-bind]")) {
     const key = node.dataset.bind!;
     const group = bindings.get(key) ?? [];
     group.push(node);
     bindings.set(key, group);
+  }
+  for (const node of document.querySelectorAll<HTMLElement>("[data-when]")) {
+    const key = node.dataset.when!;
+    const group = conditions.get(key) ?? [];
+    group.push({ node, expected: JSON.parse(node.dataset.equals!) as Scalar });
+    conditions.set(key, group);
   }
   function update(key: string, value: Scalar) {
     if (!state.has(key) || !["string", "number", "boolean"].includes(typeof value) ||
@@ -22,6 +29,7 @@ export function browserRuntime(config: {
     if (state.get(key) === value) return;
     state.set(key, value);
     for (const node of bindings.get(key) ?? []) node.textContent = String(value);
+    for (const { node, expected } of conditions.get(key) ?? []) node.hidden = value !== expected;
   }
   function route(focus: boolean) {
     const requested = location.hash.slice(1);

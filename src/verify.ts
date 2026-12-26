@@ -9,6 +9,7 @@ export type View = { width: number; height: number; scheme?: "light" | "dark" };
 export type Step =
   | { op: "fill" | "press"; id: string; value: string }
   | { op: "click"; id: string }
+  | { op: "noOverlap"; id: string; value: string }
   | { op: "visible" | "valid" | "focused"; id: string; value: boolean }
   | { op: "text" | "value"; id: string; value: string };
 export type Scenario = { name: string; steps: Step[] };
@@ -30,6 +31,7 @@ export function parseScenarios(input: unknown): Scenario[] {
       if (op === "click") return { id, op };
       const value = "value" in step ? step.value : undefined;
       if ((op === "fill" || op === "press" || op === "text" || op === "value") && typeof value === "string") return { id, op, value };
+      if (op === "noOverlap" && typeof value === "string" && idPattern.test(value) && id !== value) return { id, op, value };
       if ((op === "visible" || op === "valid" || op === "focused") && typeof value === "boolean") return { id, op, value };
       throw new Error("Unknown operation or invalid value in scenario " + scenario.name);
     });
@@ -93,6 +95,14 @@ async function stepThrough(page: Page, step: Step) {
   if (step.op === "click") return element.click();
   if (step.op === "fill") return element.fill(step.value);
   if (step.op === "press") return element.press(step.value);
+  if (step.op === "noOverlap") {
+    const [first, second] = await Promise.all([element.boundingBox(), target(page, step.value).boundingBox()]);
+    if (!first || !second) throw new Error("Both elements must be visible to check overlap");
+    const horizontal = Math.min(first.x + first.width, second.x + second.width) - Math.max(first.x, second.x);
+    const vertical = Math.min(first.y + first.height, second.y + second.height) - Math.max(first.y, second.y);
+    if (horizontal > 1 && vertical > 1) throw new Error("Rendered box overlaps " + step.value);
+    return;
+  }
   // Navigation and focus may settle after the interaction's event handler returns.
   if (step.op === "visible") await element.waitFor({ state: step.value ? "visible" : "hidden" });
   let actual: string | boolean;
@@ -127,12 +137,14 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
         const page = await context.newPage();
         page.setDefaultTimeout(2500);
         const diagnostics: Diagnostic[] = [];
+        const manualAccessibility = new Set<string>();
         page.on("pageerror", (error) => diagnostics.push({ code: "runtime-error", message: error.message }));
         const capture = async () => {
           const result = await inspectPage(page, inspect?.id);
           diagnostics.push(...result.checks);
           if (!inspect) {
             const axe = await new AxeBuilder({ page }).analyze();
+            for (const rule of axe.incomplete) manualAccessibility.add(rule.id);
             for (const rule of axe.violations) {
               for (const node of rule.nodes) {
                 const selector = node.target[0];
@@ -142,7 +154,6 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
                 diagnostics.push({ code: "axe:" + rule.id, id, message: rule.help });
               }
             }
-            return { ...result, manualAccessibility: axe.incomplete.map((rule) => rule.id) };
           }
           return result;
         };
@@ -151,6 +162,7 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
         const initial = await capture();
         const scenariosRun = [];
         for (const scenario of scenarios) {
+          await page.goto("about:blank");
           await page.goto(entryUrl);
           let passed = true;
           const visited = new Set<string>([page.url()]);
@@ -176,7 +188,7 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
         results.push({
           view,
           ...(inspect ? { elements: initial.snapshot.map((node) => ({ ...node, source: node.id ? source[node.id]?.location : undefined })), total: initial.total } : {}),
-          ...("manualAccessibility" in initial && { manualAccessibility: initial.manualAccessibility }),
+          ...(!inspect && { manualAccessibility: [...manualAccessibility] }),
           scenarios: scenariosRun,
           diagnostics: unique.map((entry) => ({ ...entry, source: entry.id ? source[entry.id]?.location : undefined })),
         });

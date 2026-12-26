@@ -1,10 +1,15 @@
 import { compile } from "./compiler.js";
 import { parse, type Scalar } from "./language.js";
+import type { SourceEntry } from "./compiler.js";
+
+export function locate(sourceMap: Record<string, SourceEntry>, id: string) {
+  if (!Object.hasOwn(sourceMap, id)) throw new Error("Unknown rendered ID " + id);
+  return sourceMap[id]!;
+}
 
 export function replaceProperty(source: string, id: string, key: string, expected: Scalar, replacement: Scalar) {
   const { sourceMap } = compile(source);
-  if (!Object.hasOwn(sourceMap, id)) throw new Error("Unknown rendered ID " + id);
-  const entry = sourceMap[id]!;
+  const entry = locate(sourceMap, id);
   const location = entry.values[key];
   if (!location) throw new Error("No explicit property " + key + " on " + id);
   const declaration = parse(source.slice(entry.location.start, entry.location.end));

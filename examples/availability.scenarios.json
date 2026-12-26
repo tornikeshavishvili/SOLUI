@@ -1,0 +1,15 @@
+[
+  {
+    "name": "An asynchronous failure is visible and retry succeeds",
+    "steps": [
+      { "op": "visible", "id": "ready", "value": false },
+      { "op": "click", "id": "lookupButton" },
+      { "op": "visible", "id": "failed", "value": true },
+      { "op": "text", "id": "error", "value": "تعذر جلب المواعيد. حاول مرة أخرى." },
+      { "op": "click", "id": "lookupButton" },
+      { "op": "visible", "id": "ready", "value": true },
+      { "op": "text", "id": "result", "value": "يتوفر موعد واحد." },
+      { "op": "visible", "id": "failed", "value": false }
+    ]
+  }
+]

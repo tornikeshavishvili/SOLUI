@@ -39,7 +39,11 @@ test("finds a live clipping defect, patches one property, and rechecks browser b
   assert.throws(() => replaceProperty(patched.source, defect.id, "clip", true, false), /changed since inspection/);
   const fixedPath = join(work, "fixed.solui");
   const fixedOutput = join(work, "fixed");
-  await writeFile(fixedPath, patched.source);
+  const changePath = join(work, "change.json");
+  await writeFile(changePath, JSON.stringify({ id: defect.id, property: "clip", expected: true, value: false }));
+  const result = await exec(process.execPath, ["dist/cli.js", "patch", seedPath, changePath, fixedPath]);
+  assert.deepEqual(JSON.parse(result.stdout).affected, ["intro"]);
+  assert.equal(await readFile(fixedPath, "utf8"), patched.source);
   await exec(process.execPath, ["dist/cli.js", "build", fixedPath, fixedOutput]);
   const after = await verify(fixedOutput, views, scenarios);
   assert.equal(after.passed, true, JSON.stringify(after));
@@ -51,4 +55,15 @@ test("finds a live clipping defect, patches one property, and rechecks browser b
     detectedDefects: before.results[0].diagnostics.length,
     verifiedScenarioRuns: after.results.reduce((count, result) => count + result.scenarios.length, 0),
   }));
+});
+
+test("renders an RTL app with a trusted asynchronous host, then recovers from an error", async () => {
+  await mkdir(".solui", { recursive: true });
+  const output = await mkdtemp(join(".solui", "availability-"));
+  await exec(process.execPath, ["dist/cli.js", "build", "examples/availability.solui", output, "--host", "examples/availability.host.js"]);
+  const html = await readFile(join(output, "index.html"), "utf8");
+  assert.match(html, /<html lang="ar" dir="rtl"/);
+  const cases = parseScenarios(JSON.parse(await readFile("examples/availability.scenarios.json", "utf8")));
+  const report = await verify(output, views, cases);
+  assert.equal(report.passed, true, JSON.stringify(report));
 });
