@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Required fields prevent submission",
+    "steps": [
+      { "op": "click", "id": "confirm" },
+      { "op": "visible", "id": "booking", "value": true },
+      { "op": "valid", "id": "date", "value": false },
+      { "op": "focused", "id": "date", "value": true }
+    ]
+  },
+  {
+    "name": "Keyboard submission confirms email and preserves fields on return",
+    "steps": [
+      { "op": "fill", "id": "date", "value": "2027-01-15" },
+      { "op": "fill", "id": "email", "value": "invalid" },
+      { "op": "valid", "id": "email", "value": false },
+      { "op": "fill", "id": "email", "value": "case@example.test" },
+      { "op": "press", "id": "email", "value": "Enter" },
+      { "op": "visible", "id": "receipt", "value": true },
+      { "op": "focused", "id": "receipt", "value": true },
+      { "op": "text", "id": "confirmationResult", "value": "case@example.test" },
+      { "op": "click", "id": "back" },
+      { "op": "visible", "id": "booking", "value": true },
+      { "op": "value", "id": "email", "value": "case@example.test" }
+    ]
+  }
+]

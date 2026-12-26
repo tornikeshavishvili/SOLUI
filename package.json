@@ -9,7 +9,8 @@
   "scripts": {
     "compile": "tsc",
     "build": "npm run compile && node dist/cli.js build examples/appointment.solui .solui/appointment",
-    "test": "npm run compile && node --test"
+    "test": "npm run compile && node --test test/compiler.test.mjs",
+    "test:browser": "npm run compile && node --test test/browser.test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

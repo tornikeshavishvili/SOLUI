@@ -4,6 +4,7 @@ export type Element = {
   kind: string;
   id: string;
   props: Record<string, Scalar>;
+  values: Record<string, Location>;
   children: Element[];
   location: Location;
 };
@@ -53,6 +54,7 @@ export function parse(source: string): Element {
     const kind = take(identifier, "an element type");
     const id = take(identifier, "an element ID");
     const props: Record<string, Scalar> = Object.create(null);
+    const values: Record<string, Location> = Object.create(null);
     const children: Element[] = [];
     while (identifier.test(token)) {
       const propertyLocation = location;
@@ -61,6 +63,7 @@ export function parse(source: string): Element {
       take(/^=$/, "=");
       const valueLocation = location;
       const value = take(/^(?:"|[a-zA-Z_]|-?\d)/, "a value");
+      values[key] = valueLocation;
       if (value.startsWith('"')) {
         try {
           props[key] = JSON.parse(value) as string;
@@ -87,7 +90,7 @@ export function parse(source: string): Element {
       end = location.end;
       take(/^;$/, "; or {");
     }
-    return { kind, id, props, children, location: { ...start, end } };
+    return { kind, id, props, values, children, location: { ...start, end } };
   };
   advance();
   const root = readElement(0);

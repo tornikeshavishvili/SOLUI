@@ -4,11 +4,12 @@ import { browserRuntime } from "./runtime.js";
 export type SourceEntry = {
   kind: string;
   location: Location;
+  values: Record<string, Location>;
   instance?: Location;
 };
 type Config = {
   initial: Record<string, Scalar>;
-  actions: Record<string, Element[]>;
+  actions: Record<string, Pick<Element, "kind" | "id" | "props">[]>;
   pages: string[];
 };
 
@@ -89,8 +90,10 @@ export function compile(source: string) {
   const stateExists = (node: Element, target: string) => {
     if (!Object.hasOwn(config.initial, target)) fail(node, "Unknown state " + target);
   };
-  for (const steps of Object.values(config.actions)) {
-    for (const step of steps) {
+  for (const [name, steps] of Object.entries(config.actions)) {
+    const action = root.children.find((node) => node.id === name)!;
+    config.actions[name] = steps.map(({ kind, id, props }) => ({ kind, id, props }));
+    for (const step of action.children) {
       if (step.children.length) fail(step, "Action step cannot contain children");
       switch (step.kind) {
         case "set":
@@ -120,7 +123,7 @@ export function compile(source: string) {
     if (node.kind === "page" && parent) fail(node, "Pages must be top-level");
     if (node.kind === "form" && inForm) fail(node, "Forms cannot be nested");
     if (Object.hasOwn(sourceMap, id) || (parent && globalIds.has(id))) fail(node, "Duplicate rendered ID " + id);
-    sourceMap[id] = { kind: node.kind, location: node.location, ...(instance && { instance }) };
+    sourceMap[id] = { kind: node.kind, location: node.location, values: node.values, ...(instance && { instance }) };
     if (node.kind === "use") {
       properties(node, "component", "component");
       if (node.children.length) fail(node, "Component instances cannot contain children");

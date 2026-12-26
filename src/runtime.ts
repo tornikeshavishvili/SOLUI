@@ -2,7 +2,7 @@ import type { Element, Scalar } from "./language.js";
 
 export function browserRuntime(config: {
   initial: Record<string, Scalar>;
-  actions: Record<string, Element[]>;
+  actions: Record<string, Pick<Element, "kind" | "id" | "props">[]>;
   pages: string[];
 }) {
   const state = new Map(Object.entries(config.initial));
