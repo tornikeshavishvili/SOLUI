@@ -1,0 +1,47 @@
+{
+  "protocol": "paired-v11",
+  "model": "Gemma4-E2B-local",
+  "device": "Vulkan1",
+  "modelSha256": "6dd7ac24fe13a238898e16e253ebc7a72fa27fb83f2658c2f6c241df3af5937d",
+  "compilerSha256": "c103319973fb4e32ecb0633bea25771a79774958093cd689b064465acef3a860",
+  "runnerSha256": "0def0c10fa5f6c37962cd967f2b1974227e80620714cc5ae0b48a82fb700c318",
+  "browser": "161.0.8219.4",
+  "node": "v24.21.0",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX"
+  },
+  "inference": "version: 1.2.0-dev (build 13723, commit a08d6ab72)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "repeats": 3,
+  "task": "booking-generation-and-targeted-revision",
+  "stackVersions": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 780
+    },
+    {
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "maxCalls": 5,
+  "temperature": 0.15,
+  "maxOutputTokens": 3000,
+  "referenceManualChecks": {
+    "solui": [],
+    "html-css-js": [],
+    "react-mui": [
+      "Book an appointment at 360px: color-contrast for #date, #email",
+      "Book an appointment at 1200px: color-contrast for #date, #email"
+    ]
+  }
+}

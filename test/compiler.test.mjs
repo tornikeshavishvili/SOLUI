@@ -24,6 +24,8 @@ test("escapes content and reports unsupported operations", () => {
   assert.throws(() => compile(source.replace("text t", "script t")), SourceError);
   assert.throws(() => compile(example.replace("go receipt", "go missing")), /Unknown page missing/);
   assert.throws(() => compile(example.replace("version=1", "version=2")), /Supported language version/);
+  assert.throws(() => compile(example.replace("app appointment", "app appointment desk")), error =>
+    /Expected = after property desk/.test(error.message) && error.detail.hint.includes("one identifier after app"));
 });
 
 test("benchmark accounting includes failed runs and counts cached input once", () => {

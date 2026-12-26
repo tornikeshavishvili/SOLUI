@@ -93,7 +93,13 @@ export function parse(source: string): Element {
       const propertyLocation = location;
       const key = take(identifier, "a property");
       if (Object.hasOwn(props, key)) throw new SourceError("Duplicate property " + key, propertyLocation);
-      take(/^=$/, "=");
+      if (token !== "=") {
+        throw new SourceError("Expected = after property " + key, location, undefined, {
+          hint: "Use one identifier after " + kind + ". Put any quoted title or label directly after the ID. Write each property as name=value.",
+          related: [{ location: idLocation }, { location: propertyLocation }],
+        });
+      }
+      advance();
       values[key] = location;
       assignments[key] = { ...propertyLocation, end: location.end };
       props[key] = readValue();

@@ -15,7 +15,7 @@ node --test benchmark/integration.test.mjs
 node benchmark/paired.mjs /path/to/llama-server /path/to/model.gguf model-label 3
 ~~~
 
-The runner writes provider token usage, defect reports, model artifacts, runtime versions, and model and compiler fingerprints under .solui. A run passes when it creates the screen, then completes the requested revision and passes the browser checks again. The runner rotates the stack order between seeds and retains only the latest artifact and feedback for a retry. Transport failures remain in the success-rate denominator. The metrics command reports observed token counts and withholds tokens per verified task for groups with missing usage.
+The runner writes provider token usage, defect reports, model artifacts, runtime versions, and model and compiler fingerprints under .solui. A run passes when it creates the screen, then completes the requested revision and passes the browser checks again. The runner rotates the stack order between seeds and retains only the latest artifact and feedback for a retry. Transport failures remain in the success-rate denominator. The metrics command reports observed token counts and withholds tokens per verified task for groups with missing usage. Elapsed time covers each run's model calls, builds and browser checks. Model loading and authored-reference preflight run outside this interval. These local timings can vary with other machine activity.
 
 ~~~sh
 node dist/cli.js metrics .solui/paired-example/runs.json
@@ -38,6 +38,8 @@ Set SOLUI_BENCH_TASK to booking for the appointment task. The runner verifies ea
 After a successful build, the model receives a one-line wording change. The harness applies the same exact-substring JSON patch contract for every stack and repeats the original browser checks. It retains the accepted artifact and gives the model the two descriptions for this edit. The protocol allows up to five model calls and 3,000 output tokens per call. The v11 trial sets SOLUI_BENCH_GUIDE to focused to test an expanded task-specific SOLUI guide. Native and React instructions and the browser rubric stay the same between v10 and v11.
 
 The Qwen v10 cohort completed none of the nine runs. SOLUI retried duplicate IDs. Native builds encountered truncated JSON, navigation or contrast failures. React + MUI builds encountered navigation and layout failures. Since none passed, this cohort cannot establish savings at equivalent quality. [Per-run evidence](results/qwen35-4b-booking-v10.runs.json) · [Configuration](results/qwen35-4b-booking-v10.metadata.json)
+
+Both v11 cohorts completed zero verified runs out of 18 attempts. The focused guide changed Qwen's SOLUI failure from reused IDs to invalid declarations. Gemma's SOLUI attempts failed on declarations, state binding or form field references. Some React retries received only the esbuild error count. In v12, SOLUI receives a more explicit declaration guide, stack diagnostics include available build details and truncation feedback, and retries change the sampling seed. [Qwen v11 runs](results/qwen35-4b-booking-v11.runs.json) · [Qwen v11 configuration](results/qwen35-4b-booking-v11.metadata.json) · [Gemma v11 runs](results/gemma4-e2b-booking-v11.runs.json) · [Gemma v11 configuration](results/gemma4-e2b-booking-v11.metadata.json)
 
 ## Runtime scale
 

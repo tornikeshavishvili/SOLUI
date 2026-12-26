@@ -28,12 +28,13 @@ if (requestedTask !== undefined && !["repair", "functional", "booking"].includes
   throw new Error("SOLUI_BENCH_TASK must be repair, functional or booking when set");
 }
 const bookingTask = requestedTask === "booking";
-const focusedGuide = bookingTask && process.env.SOLUI_BENCH_GUIDE === "focused";
+const preciseFeedback = bookingTask && process.env.SOLUI_BENCH_GUIDE === "diagnostic";
+const focusedGuide = bookingTask && (preciseFeedback || process.env.SOLUI_BENCH_GUIDE === "focused");
 const repairTask = requestedTask === "repair" || requestedTask === "functional";
 const task = requestedTask === "repair" ? "seeded-mobile-clipping-repair" :
   requestedTask === "functional" ? "seeded-form-state-repair" :
     bookingTask ? "booking-generation-and-targeted-revision" : "preferences-generation-and-revision";
-const protocol = bookingTask ? focusedGuide ? "paired-v11" : "paired-v10" :
+const protocol = bookingTask ? preciseFeedback ? "paired-v12" : focusedGuide ? "paired-v11" : "paired-v10" :
   requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = bookingTask ? "Choose a date and enter your email to book." :
   "Save your preferred name. You can change it again any time.";
@@ -54,6 +55,8 @@ const prompt = bookingTask ? [
   "Put the heading, description, form, and status inside one main landmark.",
   "Support 360px portrait and 1200px desktop without horizontal overflow or clipping. Prefer native HTML components.",
 ].join("\n");
+const bookingConstraints = preciseFeedback ? "\nKeep the application compact. Use only the two required pages and controls. " +
+  "Preserve native validation and use real links for the navigation." : "";
 const syntax = [
   'Reply with one JSON object whose only property, "source", is a string containing literal SOLUI code. The value is a DSL program, including braces and semicolons.',
   'SOLUI declarations use kind ID then properties name=value. Quoted positional text is a title for app/page and a label elsewhere.',
@@ -83,6 +86,11 @@ const focusedSyntax = [
   }),
   'For native input types, write input visitDay "Visit day" type=date required=true; and input guestEmail "Guest email" type=email required=true; inside the form.',
 ];
+if (preciseFeedback) focusedSyntax.push(
+  'Use one unquoted ID with no spaces for each element. A state declaration example is: state receiptText value="";',
+  'The form action can contain these two steps: set receiptText from=guestEmail; go receiptDetails; Substitute the actual input and page IDs.',
+  "SOLUI supplies native required and email validation. The form action only runs after validation. SOLUI actions use declarations, with no JavaScript statements inside.",
+);
 const soluiSyntax = (focusedGuide ? focusedSyntax : [...syntax, ...(bookingTask ? bookingSyntax : [])]).join("\n");
 const webSyntax = [
   'Reply with one JSON object with string fields html, css, js. Include a whole HTML document with linked ./app.css and ./app.js.',
@@ -208,7 +216,8 @@ async function ask(messages, calls, seed) {
     input: body.usage.prompt_tokens, output: body.usage.completion_tokens,
     cachedInput: body.usage.prompt_tokens_details?.cached_tokens ?? 0,
   });
-  return body.choices[0].message.content;
+  const choice = body.choices[0];
+  return { answer: choice.message.content, finish: choice.finish_reason };
 }
 
 async function build(dir, stack, artifact) {
@@ -331,6 +340,18 @@ function artifactFrom(answer) {
   return JSON.parse(answer.trim().replace(/^\x60{3}(?:json)?\s*|\s*\x60{3}$/g, ""));
 }
 
+function buildFeedback(error, finish) {
+  if (preciseFeedback && error.errors?.length) {
+    return error.errors.slice(0, 3).map(({ text, location }) =>
+      text + (location ? " at " + location.line + ":" + (location.column + 1) : ""));
+  }
+  const location = error.location ? " at " + error.location.line + ":" + error.location.column : "";
+  const hint = focusedGuide && error.detail?.hint ? " " + error.detail.hint : "";
+  const outputLimit = preciseFeedback && finish === "length"
+    ? " Output reached the token budget. Return a smaller complete artifact with all required fields." : "";
+  return [error.message.split("\n")[0].slice(0, 300) + location + hint + outputLimit];
+}
+
 function replaceDescription(artifact, patch) {
   const fields = Object.keys(artifact).filter(field =>
     typeof artifact[field] === "string" && artifact[field].includes(original));
@@ -407,7 +428,7 @@ try {
             : "A Preferences screen clips its description. Let the full description wrap on narrow screens while retaining its exact wording. The source excerpt is ") + seeded.excerpt },
         ] : [
           { role: "system", content: stacks[stack] },
-          { role: "user", content: prompt },
+          { role: "user", content: prompt + bookingConstraints },
         ];
         const calls = [];
         const rounds = [];
@@ -452,9 +473,11 @@ try {
         let regressions = new Set();
         for (let attempt = 0; attempt < 5; attempt++) {
           let answer;
+          let finish;
           const manualChecks = new Set();
           try {
-            answer = await ask(messages, calls, run);
+            const seed = preciseFeedback && attempt ? run * 100 + attempt : run;
+            ({ answer, finish } = await ask(messages, calls, seed));
           } catch (error) {
             defects = ["Inference transport failed: " + error.message];
             rounds.push({ revision: expected === revision, defects, tokens: null });
@@ -479,9 +502,7 @@ try {
               working = candidate;
             }
           } catch (error) {
-            const location = error.location ? " at " + error.location.line + ":" + error.location.column : "";
-            const hint = focusedGuide && error.detail?.hint ? " " + error.detail.hint : "";
-            defects = [error.message.split("\n")[0].slice(0, 300) + location + hint];
+            defects = buildFeedback(error, finish);
           }
           await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
           rounds.push({
