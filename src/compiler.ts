@@ -553,7 +553,7 @@ export function compile(source: string) {
       case "link":
         properties(node, "label message to icon", "to");
         requireLabel();
-        return "<a" + attrs + ' href="#' + page() + '">' + icon(node) + label() + "</a>";
+        return "<a" + attrs + ' href="#' + page() + '" tabindex="0">' + icon(node) + label() + "</a>";
       default:
         return fail(node, "Unsupported element " + node.kind);
     }

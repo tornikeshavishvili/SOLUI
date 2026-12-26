@@ -389,10 +389,13 @@ test("audits otherwise unvisited pages and reports scoped geometry exceptions", 
   ]);
   assert.equal(accepted.passed, true);
   assert.equal(accepted.results[0].diagnostics[0].severity, "intentional");
+  const bookingSteps = scenarios[1].steps;
+  const confirmation = bookingSteps.findIndex(step => step.op === "text" && step.id === "confirmationResult");
+  assert.ok(confirmation > 0);
   const inspection = await verify(output, config, [], {
     id: "confirmationResult", accessibility: true,
     limit: 1,
-    scenario: { name: "Submit and inspect", steps: scenarios[1].steps.slice(0, 7) },
+    scenario: { name: "Submit and inspect", steps: bookingSteps.slice(0, confirmation) },
   });
   assert.equal(inspection.results[0].elements[0].id, "confirmationResult");
   assert.equal(inspection.results[0].elements[0].label, undefined);
