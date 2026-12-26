@@ -10,17 +10,33 @@ export function locate(sourceMap: Record<string, SourceEntry>, id: string) {
   throw new Error("Unknown rendered ID " + id);
 }
 
-export function replaceProperty(source: string, id: string, key: string, expected: Scalar, replacement: Scalar) {
+export function replaceProperty(source: string, id: string, key: string, expected: Scalar | null, replacement: Scalar | null) {
   const { sourceMap } = compile(source);
   const entry = locate(sourceMap, id);
   const location = entry.values[key];
-  if (!location) throw new Error("No explicit property " + key + " on " + id);
   const declaration = parse(source.slice(entry.location.start, entry.location.end));
-  if (!Object.is(declaration.props[key], expected)) throw new Error("Property value changed since inspection");
-  if (typeof replacement !== typeof expected || (typeof replacement === "number" && !Number.isFinite(replacement))) {
-    throw new Error("Replacement must have the same scalar type");
+  if (!/^[a-zA-Z_][\w-]*$/.test(key)) throw new Error("Invalid property name");
+  if (!Object.is(declaration.props[key] ?? null, expected)) throw new Error("Property value changed since inspection");
+  if (replacement === null && expected === null) throw new Error("Patch cannot remove an absent property");
+  if (typeof replacement === "number" && !Number.isFinite(replacement)) throw new Error("Expected a finite number");
+  let start: number;
+  let end: number;
+  let text: string;
+  if (replacement === null) {
+    const assignment = declaration.assignments[key]!;
+    start = entry.location.start + assignment.start;
+    end = entry.location.start + assignment.end;
+    text = "";
+  } else if (location) {
+    start = location.start;
+    end = location.end;
+    text = JSON.stringify(replacement);
+  } else {
+    const headerEnd = Math.max(declaration.identifier.end, ...Object.values(declaration.values).map(value => value.end));
+    start = end = entry.location.start + headerEnd;
+    text = " " + key + "=" + JSON.stringify(replacement);
   }
-  const next = source.slice(0, location.start) + JSON.stringify(replacement) + source.slice(location.end);
+  const next = source.slice(0, start) + text + source.slice(end);
   compile(next);
   const affected = Object.entries(sourceMap).filter(([, node]) => node.location.start === entry.location.start).map(([target]) => target);
   return { source: next, affected };

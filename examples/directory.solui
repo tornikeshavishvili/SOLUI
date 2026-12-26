@@ -2,11 +2,19 @@ app directory "Team directory" version=1 icon=groups theme=auto {
   state status value=idle;
   state busy value=false;
   state issue value="";
+  state saveStatus value=idle;
+  state saving value=false;
+  state savedName value="";
+  state saveIssue value="";
   collection people {}
   service search status=status result=people busy=busy error=issue failure="Enter at least two letters and try again.";
+  service create status=saveStatus result=savedName busy=saving error=saveIssue failure="Could not add this contact. Check the details and try again.";
 
   action lookup {
     request search query="$form.q";
+  }
+  action addContact {
+    request create name="$form.contact" team="$form.team";
   }
 
   page main "Team directory" {
@@ -26,6 +34,17 @@ app directory "Team directory" version=1 icon=groups theme=auto {
           text team field=team;
         }
       }
+    }
+    card addPanel variant=outlined {
+      heading addHeading "Add a teammate" level=2;
+      form addForm action=addContact {
+        input contactName "Full name" name=contact required=true minLength=2 maxLength=80;
+        input contactTeam "Team" name=team required=true minLength=2 maxLength=80;
+        button add "Add teammate" submit=true disabledWhen=saving variant=tonal;
+      }
+      when savingState state=saveStatus equals=loading { text adding "Adding teammate…" live=true; }
+      when savedState state=saveStatus equals=success { text saved bind=savedName live=true; }
+      when saveFailed state=saveStatus equals=error { text saveError bind=saveIssue live=true; }
     }
   }
 }

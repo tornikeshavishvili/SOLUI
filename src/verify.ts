@@ -11,6 +11,8 @@ export type Step =
   | { op: "fill" | "press"; id: string; value: string }
   | { op: "click"; id: string }
   | { op: "checkpoint"; id: string; value: string }
+  | { op: "css"; id: string; property: string; value: string }
+  | { op: "size"; id: string; width?: number; height?: number; tolerance: number }
   | { op: "select"; id: string; value: string }
   | { op: "check" | "checked" | "disabled"; id: string; value: boolean }
   | { op: "noOverlap"; id: string; value: string }
@@ -58,6 +60,18 @@ export function parseScenarios(input: unknown): Scenario[] {
       const { id, op } = step;
       if (op === "click") return { id, op };
       const value = "value" in step ? step.value : undefined;
+      if (op === "css" && typeof value === "string" && "property" in step &&
+        typeof step.property === "string" && /^-?[a-z][a-z-]*$/.test(step.property)) return { id, op, property: step.property, value };
+      if (op === "size") {
+        const size = step as Record<string, unknown>;
+        const width = typeof size.width === "number" && Number.isFinite(size.width) && size.width >= 0 ? size.width : undefined;
+        const height = typeof size.height === "number" && Number.isFinite(size.height) && size.height >= 0 ? size.height : undefined;
+        const tolerance = size.tolerance ?? 1;
+        if ((width === undefined && height === undefined) || typeof tolerance !== "number" || !Number.isFinite(tolerance) || tolerance < 0) {
+          throw new Error("Size requires a width or height and a nonnegative tolerance");
+        }
+        return { id, op, width, height, tolerance };
+      }
       if ((op === "fill" || op === "press" || op === "text" || op === "value" || op === "select" || op === "checkpoint") && typeof value === "string") return { id, op, value };
       if ((op === "check" || op === "checked" || op === "disabled") && typeof value === "boolean") return { id, op, value };
       if (op === "noOverlap" && typeof value === "string" && idPattern.test(value) && id !== value) return { id, op, value };
@@ -154,6 +168,19 @@ async function stepThrough(page: Page, step: Step) {
   if (step.op === "press") return element.press(step.value);
   if (step.op === "select") return element.selectOption(step.value);
   if (step.op === "check") return element.setChecked(step.value);
+  if (step.op === "css") {
+    const actual = await element.evaluate((node, property) => getComputedStyle(node).getPropertyValue(property).trim(), step.property);
+    if (actual !== step.value) throw new Error("Expected " + step.property + " " + step.value + ", got " + actual);
+    return;
+  }
+  if (step.op === "size") {
+    const box = await element.boundingBox();
+    if (!box || (step.width !== undefined && Math.abs(box.width - step.width) > step.tolerance) ||
+      (step.height !== undefined && Math.abs(box.height - step.height) > step.tolerance)) {
+      throw new Error("Rendered size differs from the recorded width or height");
+    }
+    return;
+  }
   if (step.op === "noOverlap") {
     const [first, second] = await Promise.all([element.boundingBox(), target(page, step.value).boundingBox()]);
     if (!first || !second) throw new Error("Both elements must be visible to check overlap");

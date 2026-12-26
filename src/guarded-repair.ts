@@ -7,10 +7,10 @@ import type { Scalar } from "./language.js";
 import type { ApiHandler } from "./serve.js";
 import { parseSuite, verify } from "./verify.js";
 
-type Change = { id: string; property: string; expected: Scalar; value: Scalar };
+type Change = { id: string; property: string; expected: Scalar | null; value: Scalar | null };
 
-function scalar(value: unknown): value is Scalar {
-  return typeof value === "string" || typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value));
+function scalar(value: unknown): value is Scalar | null {
+  return value === null || typeof value === "string" || typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value));
 }
 
 export function parseChange(json: unknown): Change {

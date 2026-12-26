@@ -58,7 +58,7 @@ node dist/cli.js verify .solui/fixed examples/appointment.scenarios.json
 
 The scenario format supports clicks, filling fields, key presses, and assertions for visibility, text, value, validity, focus, and overlap between named elements. Geometry diagnostics describe measurable conditions. The verifier reports visual intent, manual accessibility, and unsupplied states as unverified.
 
-Pass a suite object with views, scenarios and exceptions to choose browser engines, viewport dimensions, color schemes and text enlargement. Each scenario can name a requirement. A checkpoint step runs checks while the specified element is visible. An intentional geometry exception names its rendered ID and diagnostic code and gives a reason. It can also restrict the exception to a page and maximum viewport width.
+Pass a suite object with views, scenarios and exceptions to choose browser engines, viewport dimensions, color schemes and text enlargement. Each scenario can name a requirement. A checkpoint step runs checks while the specified element is visible. CSS and size assertions enforce a computed property or measured dimension that a repair needs to preserve. An intentional geometry exception names its rendered ID and diagnostic code and gives a reason. It can also restrict the exception to a page and maximum viewport width.
 
 The inspector accepts an offset and limit for large render trees and can run a scenario before capturing its final state with the after option. Mark a declaration private to suppress its content and descendant labels in snapshots. Keep source files and verification scenarios private where they contain sensitive values.
 
@@ -87,7 +87,7 @@ The browser tests use scripted actions. Token and time advantages against React 
 
 A top-level service declares the state or collection that receives its result. Its status moves through loading, success, empty, or error. An action uses a request declaration to send explicitly named fields. A trusted host registers the provider with the exact list of accepted fields. The provider receives an abort signal and the runtime ignores results from superseded requests. A slot mounts a trusted component. Its renderer receives the mount element, the declared value, the enclosing row key when present, and an abort signal. The renderer can return a cleanup function.
 
-The directory example searches a local dataset through a real HTTP handler. It returns validation errors, matching records or an empty result and displays each matching row with a host-supplied avatar.
+The directory uses Node's SQLite module and persists contacts in .solui/directory.sqlite by default. It searches and adds contacts over HTTP, reports input and duplicate errors, and displays matching rows with a host-supplied avatar. Use SOLUI_DIRECTORY_DATABASE to point the local preview at another database file. Application deployments supply their own authorization for changing shared data.
 
 ~~~sh
 npm run compile

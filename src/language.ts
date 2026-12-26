@@ -3,8 +3,10 @@ export type Location = { line: number; column: number; start: number; end: numbe
 export type Element = {
   kind: string;
   id: string;
+  identifier: Location;
   props: Record<string, Scalar>;
   values: Record<string, Location>;
+  assignments: Record<string, Location>;
   children: Element[];
   location: Location;
 };
@@ -76,10 +78,12 @@ export function parse(source: string): Element {
     if (id.length > 128) throw new SourceError("An ID can contain up to 128 characters", idLocation);
     const props: Record<string, Scalar> = Object.create(null);
     const values: Record<string, Location> = Object.create(null);
+    const assignments: Record<string, Location> = Object.create(null);
     const children: Element[] = [];
     if (token.startsWith('"')) {
       const key = kind === "app" || kind === "page" ? "title" : "label";
       values[key] = location;
+      assignments[key] = location;
       props[key] = readValue();
     }
     while (identifier.test(token)) {
@@ -88,6 +92,7 @@ export function parse(source: string): Element {
       if (Object.hasOwn(props, key)) throw new SourceError("Duplicate property " + key, propertyLocation);
       take(/^=$/, "=");
       values[key] = location;
+      assignments[key] = { ...propertyLocation, end: location.end };
       props[key] = readValue();
     }
     let end = location.start;
@@ -103,7 +108,7 @@ export function parse(source: string): Element {
       end = location.end;
       take(/^;$/, "; or {");
     }
-    return { kind, id, props, values, children, location: { ...start, end } };
+    return { kind, id, identifier: idLocation, props, values, assignments, children, location: { ...start, end } };
   };
   advance();
   const root = readElement(0);

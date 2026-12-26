@@ -65,12 +65,15 @@ export function collectionRenderer(
       const compare = new Intl.Collator(document.documentElement.lang, { numeric: true }).compare;
       items = [...items].sort((a, b) => compare(String(a.fields[sort]), String(b.fields[sort])));
     }
-    const keep = new Set(items.map(row => row.key));
+    const keep = new Set(records.get(name)!.map(row => row.key));
+    const shown = new Set(items.map(row => row.key));
     for (const [key, row] of rows) {
-      if (keep.has(key)) continue;
-      unmount(row);
-      row.remove();
-      rows.delete(key);
+      if (keep.has(key)) row.hidden = !shown.has(key);
+      else {
+        unmount(row);
+        row.remove();
+        rows.delete(key);
+      }
     }
     if (view.empty) view.empty.hidden = items.length !== 0;
     let previous: Element = template;

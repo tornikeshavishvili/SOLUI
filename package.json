@@ -3,24 +3,39 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "solui": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "styles",
+    "docs/09_LANGUAGE.md"
+  ],
   "engines": {
     "node": ">=24"
   },
   "scripts": {
     "compile": "tsc",
+    "prepack": "npm run compile",
     "build": "npm run compile && node dist/cli.js build examples/appointment.solui .solui/appointment",
     "test": "npm run compile && node --test test/compiler.test.mjs test/build.test.mjs",
     "test:browser": "npm run compile && node --test test/browser.test.mjs"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.1",
     "@types/node": "26.6.12",
-    "playwright": "1.66.1",
     "typescript": "7.1.2"
   },
   "dependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@fontsource-variable/roboto": "6.0.0",
     "@material-design-icons/svg": "0.14.15",
-    "@material/material-color-utilities": "0.3.0"
+    "@material/material-color-utilities": "0.3.0",
+    "playwright": "1.66.1"
   }
 }

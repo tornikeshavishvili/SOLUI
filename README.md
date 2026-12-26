@@ -48,5 +48,6 @@ npm run test:browser
 | [06_PROJECT_STATE_AND_DECISIONS.md](docs/06_PROJECT_STATE_AND_DECISIONS.md) | Decisions made, project history, assumptions, unresolved questions and next steps. |
 | [07_MANIFESTATION.md](docs/07_MANIFESTATION.md) | Prototype architecture, verification results, usage, and remaining requirements. |
 | [08_VERIFICATION_MATRIX.md](docs/08_VERIFICATION_MATRIX.md) | Evidence and open acceptance criteria for all 25 requirements. |
+| [09_LANGUAGE.md](docs/09_LANGUAGE.md) | Language grammar, declarations, runtime semantics and editing. |
 
 The first six documents preserve the original English handoff and decision log. The prototype guide records implementation evidence separately.

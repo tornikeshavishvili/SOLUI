@@ -1,0 +1,84 @@
+# SOLUI language reference
+
+SOLUI v1 describes web interfaces, state, and actions. The compiler emits HTML, CSS, and a browser module. Trusted application JavaScript supplies external services and custom components.
+
+## Grammar
+
+~~~ebnf
+source      = declaration ;
+declaration = identifier identifier [ string ] { property }
+              ( ";" | "{" { declaration } "}" ) ;
+property    = identifier "=" value ;
+value       = string | number | boolean | identifier ;
+boolean     = "true" | "false" ;
+identifier  = ( letter | "_" ) { letter | digit | "_" | "-" } ;
+~~~
+
+Identifiers use ASCII letters. Strings use JSON quoting and escapes. Put Unicode content inside strings. Numbers are finite decimal literals and can use fractions or exponents. Bare identifiers denote text except for the two booleans. A hash begins a line comment outside strings. Source locations count lines and columns from one and UTF-16 offsets from zero.
+
+A positional string immediately after an ID sets title on an app or page and label elsewhere. The equivalent named property is also available. Use a semicolon to end a leaf and braces to enclose children. Duplicate properties and invalid references produce compile errors.
+
+~~~solui
+app feedback "Feedback" version=1 theme=auto {
+  state response value="";
+  action record { set response from=comment; }
+  page home "Feedback" {
+    heading title "Send feedback";
+    form feedbackForm action=record {
+      textarea comment "Comment" required=true;
+      button submit "Send" submit=true;
+    }
+    text response bind=response live=true;
+  }
+}
+~~~
+
+## Application declarations
+
+| Declaration | Meaning |
+|---|---|
+| app | Root with version 1. The title defaults to the first page's title. Accepts lang, dir, theme, accent, icon and brand. |
+| page | A route with a title. The first page is the entry route. |
+| nav | Labeled header navigation containing links to pages. |
+| state | One scalar value. It can be edited and bound to the view. |
+| collection | Keyed item declarations with named scalar fields. |
+| message | Strings keyed by language. A regional tag can fall back to its primary language. |
+| component | A reusable subtree with one visual root and optional typed parameters. |
+| action | Ordered steps that update data or perform effects. |
+| service | A request contract with status, result and optional error, busy and failure properties. |
+| color | A color role with a light or dark six-digit hex override. |
+| style | Reusable styling. Child at declarations override it for compact, medium and expanded widths. |
+
+Top-level declarations and rendered elements have separate ID namespaces. Instances prefix rendered descendants with their instance path. Repeated children append the row key after the reserved separator --item--. Inspection and repair resolve repeated IDs to their template declarations.
+
+A param accepts type string, number, or boolean and can declare a default. To reference an argument in a template property, write the exact string "$paramName". Two leading dollar signs keep a literal dollar sign. A use declaration names the component and supplies its arguments.
+
+## Components
+
+Stack arranges elements vertically, row wraps elements, grid creates responsive columns and card groups related content. Cards support default, outlined, elevated and tonal variants. Headings accept levels one through six. Text can show a literal, message, state binding or repeated field. Set live=true or use a supported live role to announce status. A repeat shows keyed rows and supports filtering, sorting, an empty state and a grid layout. A table displays the selected collection columns through native table semantics.
+
+Forms support input, textarea and select. Inputs accept text, date, time, email, number, URL, telephone, search, checkbox and password. Use required, min, max, step, minLength, maxLength and pattern where supported by the control. Select requires option children. Input and change properties bind actions to their browser events. Bind synchronizes a control with state. Buttons support submit, action, disabled, disabledWhen, variants and icons.
+
+Dialog uses the browser modal and keyboard behavior. Menu uses native disclosure. Image, audio and video load packaged local assets. Supply alt text for meaningful images and captions for video with speech. When toggles a subtree based on scalar equality. It disables hidden form fields. Slot names a trusted renderer and can display fallback content. Progress can show a fixed or bound value. Badge and divider provide emphasis and separation.
+
+## Actions
+
+| Step | Operation |
+|---|---|
+| set | Assign a scalar literal or a named form field to state. |
+| toggle, add | Toggle a boolean or add a number to numeric state. |
+| append, edit, remove | Create, change or remove collection rows. Edit and remove need a key. Append can generate one. |
+| go | Change the page and focus its main region. |
+| open, close, focus, reset | Control a dialog, focus an element or reset a form. |
+| request | Call a trusted provider with explicit named arguments. |
+| emit | Dispatch a named event for trusted host code. |
+
+Action values can read "$state.name", "$form.field" and "$item.field". The special "$item.key" refers to the enclosing row key. Mutations validate collection rows and keys before committing.
+
+## Styles, localization, and edits
+
+Material colors follow the accent seed. Theme can be light, dark or auto. Style declarations can override colors, typography, spacing, alignment, sizing and layout. A trusted CSS file can define additional styles, fonts and animations. Use the assets build option to package an approved local asset directory. The browser layout uses logical sizing and spacing in right-to-left and left-to-right directions.
+
+A requirement property associates a rendered element with an externally defined requirement. Mark a declaration private to omit its content from inspection text. Repair uses source IDs and expected values. A null expected value inserts a property. A null replacement removes a property. Every edited candidate must compile, and guarded repair also requires the supplied browser checks to pass.
+
+Version 1 remains the source format for all current examples. Unsupported version numbers produce a compile error. Incompatible language changes require a new version and migration instructions.

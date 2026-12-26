@@ -76,3 +76,13 @@ test("allows state and DOM IDs to use the same meaningful name without making lo
   assert.throws(() => compile(source.replace("role=status", "role=button")), /Unsupported text role/);
   assert.throws(() => compile(source.replace('role=status;', 'role=status; text result "Repeated";')), /Duplicate rendered ID/);
 });
+
+test("adds and removes explicit properties while preserving comments and neighboring declarations", () => {
+  const input = 'app example version=1 { page home "Home" { text intro "Hello" # this comment stays\n; } }';
+  const added = replaceProperty(input, "intro", "maxWidth", null, 320);
+  assert.match(added.source, /"Hello" maxWidth=320 # this comment stays/);
+  const removed = replaceProperty(added.source, "intro", "maxWidth", 320, null);
+  assert.equal(compile(removed.source).html, compile(input).html);
+  assert.match(removed.source, /# this comment stays/);
+  assert.throws(() => replaceProperty(added.source, "intro", "maxWidth", null, 300), /changed since inspection/);
+});

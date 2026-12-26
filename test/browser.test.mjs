@@ -10,7 +10,7 @@ import { parseScenarios, verify } from "../dist/verify.js";
 import { chromium, firefox, webkit } from "playwright";
 import { serve } from "../dist/serve.js";
 import { watchApp } from "../dist/live.js";
-import directory from "../examples/directory.api.mjs";
+import { openDirectory } from "../examples/directory-store.mjs";
 
 const exec = promisify(execFile);
 const original = await readFile("examples/appointment.solui", "utf8");
@@ -126,6 +126,10 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
           const api = window.solui;
           const board = api.rows("projects");
           const first = document.querySelector('[data-key="atlas"]');
+          api.set("query", "Habitat");
+          const filtered = first.hidden;
+          api.set("query", "");
+          const restored = !first.hidden && first === document.querySelector('[data-key="atlas"]');
           const focused = first.querySelector("button");
           focused.focus();
           board[0].fields.name = "<img src=x>";
@@ -140,13 +144,14 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
             }
           }
           return {
-            retained, rejected, escaped: !first.querySelector("img"),
+            retained, restored, filtered, rejected, escaped: !first.querySelector("img"),
             title: first.querySelector("h2").textContent,
             values: [...document.querySelectorAll("tbody tr[data-key] td:first-child")].map(cell => cell.textContent),
           };
         });
         assert.deepEqual(result.rejected, [true, true, true]);
         assert.ok(result.retained);
+        assert.ok(result.filtered && result.restored);
         assert.ok(result.escaped);
         assert.equal(result.title, "<img src=x>");
         assert.deepEqual(result.values, ["<img src=x>", "Dispatch newsletter", "Habitat field guide", "Sample"]);
@@ -163,6 +168,9 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
 test("directory calls its real HTTP API and mounts and removes a supplied component", async t => {
   await mkdir(".solui", { recursive: true });
   const output = await mkdtemp(join(".solui", "directory-"));
+  const filename = join(output, "directory.sqlite");
+  const store = openDirectory(filename);
+  const directory = store.handler;
   await exec(process.execPath, [
     "dist/cli.js", "build", "examples/directory.solui", output, "--host", "examples/directory.host.js",
   ]);
@@ -170,7 +178,10 @@ test("directory calls its real HTTP API and mounts and removes a supplied compon
   const report = await verify(output, views, cases, undefined, directory);
   assert.equal(report.passed, true, JSON.stringify(report));
   const { server, url } = await serve(output, 0, directory);
-  t.after(() => server.close());
+  t.after(async () => {
+    await new Promise(resolve => server.close(resolve));
+    store.close();
+  });
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
@@ -184,6 +195,24 @@ test("directory calls its real HTTP API and mounts and removes a supplied compon
     await page.getByRole("button", { name: "Search" }).click();
     await page.getByText("No teammates found.").waitFor();
     assert.equal(await avatar.count(), 0);
+    await page.getByRole("textbox", { name: "Full name" }).fill("Élodie Martin");
+    await page.getByRole("textbox", { name: "Team" }).fill("Operations");
+    await page.getByRole("button", { name: "Add teammate" }).click();
+    await page.getByRole("status").getByText("Élodie Martin").waitFor();
+    await page.reload();
+    await page.getByRole("searchbox").fill("ÉLODIE");
+    await page.getByRole("button", { name: "Search" }).click();
+    await page.getByRole("heading", { name: "Élodie Martin" }).waitFor();
+    const second = openDirectory(filename);
+    const restarted = await serve(output, 0, second.handler);
+    try {
+      const result = await fetch(restarted.url + "api/directory?q=" + encodeURIComponent("élodie"));
+      assert.equal(result.status, 200);
+      assert.deepEqual((await result.json()).map(row => row.fields.name), ["Élodie Martin"]);
+    } finally {
+      await new Promise(resolve => restarted.server.close(resolve));
+      second.close();
+    }
   } finally {
     await browser.close();
   }
@@ -231,6 +260,10 @@ test("publishes a repaired source only after the supplied browser checks pass", 
   const command = [process.execPath, ["dist/cli.js", "repair", input, spec, output]];
   const verify = { views: [views[0]], scenarios };
   const changes = [{ id: "intro", property: "clip", expected: true, value: false }];
+  const protectedLayout = { name: "Keep native form controls and padding", requirement: "BOOK-STYLE-1", steps: [
+    { op: "css", id: "email", property: "padding-inline-start", value: "16px" },
+    { op: "size", id: "email", height: 52, tolerance: 1 },
+  ] };
   await writeFile(spec, JSON.stringify({ changes: [...changes, {
     id: "confirmationResult", property: "bind", expected: "confirmation", value: "missing",
   }], verify }));
@@ -241,7 +274,7 @@ test("publishes a repaired source only after the supplied browser checks pass", 
   ] } }));
   await assert.rejects(exec(...command), error => error.code === 1 && JSON.parse(error.stdout).saved === false);
   await assert.rejects(readFile(output), { code: "ENOENT" });
-  await writeFile(spec, JSON.stringify({ changes, verify }));
+  await writeFile(spec, JSON.stringify({ changes, verify: { ...verify, scenarios: [...scenarios, protectedLayout] } }));
   const { stdout } = await exec(...command);
   assert.equal(JSON.parse(stdout).report.passed, true);
   assert.equal(await readFile(output, "utf8"), seed.replace("clip=true", "clip=false"));
