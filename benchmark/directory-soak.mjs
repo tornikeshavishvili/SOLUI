@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile } from "node:fs/promises";
 import { cpus } from "node:os";
 import { join, resolve } from "node:path";
+import { backup, DatabaseSync } from "node:sqlite";
 import { chromium } from "playwright";
 import { buildFile, exportSite, serve } from "../dist/index.js";
 import { openDirectory } from "../examples/directory-store.mjs";
@@ -67,6 +68,24 @@ function observePage(page, client) {
 const contactName = (client, cycle) => "Soak contact " + client + "-" + String(cycle).padStart(3, "0");
 const contactTeam = client => "Soak browser " + client;
 const fixtureName = index => "Fixture " + String(index).padStart(4, "0");
+async function namesFrom(site, query) {
+  const endpoint = new URL("/api/directory", site.url);
+  endpoint.searchParams.set("q", query);
+  const response = await site.request(endpoint.pathname + endpoint.search);
+  assert.equal(response.status, 200);
+  const rows = await response.json();
+  assert.equal(new Set(rows.map(row => row.key)).size, rows.length);
+  return rows.map(row => row.fields.name).sort();
+}
+
+async function verifyPersisted(site) {
+  for (let client = 0; client < clients; client++) {
+    assert.deepEqual(await namesFrom(site, contactTeam(client)),
+      Array.from({ length: cycles }, (_, index) => contactName(client, index + 1)).sort());
+  }
+  assert.deepEqual(await namesFrom(site, "Soak fixture"), Array.from({ length: fixtureCount }, (_, index) => fixtureName(index)));
+}
+
 await mkdir(".solui", { recursive: true });
 const work = await mkdtemp(join(".solui", "directory-soak-"));
 const site = builtSite ? resolve(builtSite) : join(work, "site");
@@ -95,6 +114,7 @@ const transportChecks = [];
 const proof = async (name, task) => { await task(); transportChecks.push(name); };
 let chromiumVersion;
 let elapsedMs;
+let recovery;
 try {
   if (caddy) {
     await proof("authorization required for application and API", async () => {
@@ -201,6 +221,55 @@ try {
     const rejected = outcomes.find(result => result.status === "rejected");
     if (rejected) throw rejected.reason;
     elapsedMs = Math.round(performance.now() - started);
+    if (caddy) {
+      await proof("an online SQLite snapshot restores read and write access behind the same HTTPS gateway", async () => {
+        const restored = join(work, "restored.sqlite");
+        const source = new DatabaseSync(databasePath, { readOnly: true });
+        const beforeBackup = performance.now();
+        let pages;
+        try {
+          const name = contactName(0, cycles);
+          const [copy, read] = await Promise.allSettled([backup(source, restored), namesFrom(deployed, name)]);
+          if (copy.status === "rejected") throw copy.reason;
+          if (read.status === "rejected") throw read.reason;
+          assert.deepEqual(read.value, [name]);
+          pages = copy.value;
+        } finally {
+          source.close();
+        }
+        const backupMs = Math.round(performance.now() - beforeBackup);
+        const snapshot = new DatabaseSync(restored, { readOnly: true });
+        try {
+          assert.equal(snapshot.prepare("PRAGMA integrity_check").get().integrity_check, "ok");
+        } finally {
+          snapshot.close();
+        }
+        assert.equal((await deployed.request("/restored.sqlite")).status, 404);
+        const context = await connectBrowser();
+        try {
+          const page = await context.newPage();
+          await observePage(page, "restore");
+          await page.goto(url);
+          await page.getByRole("searchbox").waitFor();
+          const restoreStarted = performance.now();
+          await deployed.stopService();
+          await deployed.startService(restored);
+          await search(page, contactName(0, cycles), "search-exact", 1, contactName(0, cycles), false);
+          const restoreMs = Math.round(performance.now() - restoreStarted);
+          await verifyPersisted(deployed);
+          const restoredContact = "Restored fixture write";
+          await page.getByRole("textbox", { name: "Full name" }).fill(restoredContact);
+          await page.getByRole("textbox", { name: "Team" }).fill("Restore verification");
+          await page.getByRole("button", { name: "Add teammate" }).click();
+          await page.getByRole("status").getByText(restoredContact, { exact: true }).waitFor();
+          await search(page, restoredContact, "search-exact", 1, restoredContact, false);
+          assert.deepEqual(await page.evaluate(() => window.soakErrors), []);
+          recovery = { pages, backupMs, restoreMs, recoveredWorkloadContacts: clients * cycles + fixtureCount };
+        } finally {
+          await context.close();
+        }
+      });
+    }
     assert.deepEqual(browserErrors, []);
   } finally { await browser.close(); }
 } finally {
@@ -209,26 +278,14 @@ try {
 
 const second = await startSite();
 try {
-  const namesFrom = async query => {
-    const endpoint = new URL("/api/directory", second.url);
-    endpoint.searchParams.set("q", query);
-    const response = await second.request(endpoint.pathname + endpoint.search);
-    assert.equal(response.status, 200);
-    const rows = await response.json();
-    assert.equal(new Set(rows.map(row => row.key)).size, rows.length);
-    return rows.map(row => row.fields.name).sort();
-  };
-  for (let client = 0; client < clients; client++) {
-    assert.deepEqual(await namesFrom(contactTeam(client)),
-      Array.from({ length: cycles }, (_, index) => contactName(client, index + 1)).sort());
-  }
-  assert.deepEqual(await namesFrom("Soak fixture"), Array.from({ length: fixtureCount }, (_, index) => fixtureName(index)));
+  await verifyPersisted(second);
+  if (recovery) assert.deepEqual(await namesFrom(second, "Restored fixture write"), []);
 } finally {
   await second.close();
 }
 assert.deepEqual(await readFile(manifestPath), manifest, "Build changed during the workload");
 console.log(JSON.stringify({
-  protocol: caddy ? "directory-https-soak-v1" : "directory-soak-v1",
+  protocol: caddy ? "directory-https-soak-v2" : "directory-soak-v1",
   ...(caddy && { gateway: deployed.version, transportChecks, browserCertificateMode: "Isolated browser accepts the local test issuer. The Node client verifies TLS and the server name using the generated root." }),
   node: process.version,
   chromium: chromiumVersion,
@@ -236,6 +293,7 @@ console.log(JSON.stringify({
   buildManifestSha256: createHash("sha256").update(manifest).digest("hex"),
   clients, cyclesPerClient: cycles, fixtureCount, elapsedMs,
   persistedContactCount: clients * cycles + fixtureCount,
+  ...(recovery && { recovery }),
   browserErrors: browserErrors.length,
   navigation: summarize(navigation),
   measurements: Object.fromEntries(Object.entries(bins).map(([name, values]) => [name, summarize(values)])),

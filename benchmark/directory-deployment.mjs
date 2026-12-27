@@ -83,13 +83,13 @@ export async function launchDirectoryDeployment({ caddy, site, database, workspa
       ...options, headers: { ...(anonymous ? {} : { authorization }), ...headers },
     });
   };
-  async function startService() {
+  async function startService(databaseFile = database) {
     if (backend) throw new Error("Directory service is already running.");
     backend = fork(example("directory-service.mjs"), [], {
       execArgv: [],
       windowsHide: true,
       stdio: ["ignore", "ignore", "inherit", "ipc"],
-      env: { ...process.env, SOLUI_DIRECTORY_DATABASE: resolve(database), SOLUI_DIRECTORY_ORIGIN: origin,
+      env: { ...process.env, SOLUI_DIRECTORY_DATABASE: resolve(databaseFile), SOLUI_DIRECTORY_ORIGIN: origin,
         SOLUI_DIRECTORY_PORT: String(backendPort), SOLUI_DIRECTORY_SERVICE_TOKEN: token },
     });
     backendPort = (await message(backend, "ready")).port;

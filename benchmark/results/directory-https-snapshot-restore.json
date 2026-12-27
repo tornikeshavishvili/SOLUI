@@ -1,0 +1,630 @@
+{
+  "protocol": "directory-https-soak-v2",
+  "gateway": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+  "transportChecks": [
+    "authorization required for application and API",
+    "HTTPS certificate validated by the Node client and security headers present",
+    "deployment paths exclude source and SQLite data",
+    "upstream requires gateway credentials",
+    "write requires the site origin",
+    "same browser recovers after the separate service restarts",
+    "an online SQLite snapshot restores read and write access behind the same HTTPS gateway"
+  ],
+  "browserCertificateMode": "Isolated browser accepts the local test issuer. The Node client verifies TLS and the server name using the generated root.",
+  "node": "v24.21.0",
+  "chromium": "161.0.8219.4",
+  "cpu": "Intel(R) Core(TM) Ultra 9 285HX",
+  "buildManifestSha256": "643630b406b29639574d570dc76cb23aecfd7150667b0b0f0277f96200749fb3",
+  "clients": 4,
+  "cyclesPerClient": 500,
+  "fixtureCount": 512,
+  "elapsedMs": 136636,
+  "persistedContactCount": 2512,
+  "recovery": {
+    "pages": 108,
+    "backupMs": 21,
+    "restoreMs": 156,
+    "recoveredWorkloadContacts": 2512
+  },
+  "browserErrors": 0,
+  "navigation": {
+    "samples": 4,
+    "p50Ms": 49.27,
+    "p95Ms": 51.02,
+    "maxMs": 51.02
+  },
+  "measurements": {
+    "create": {
+      "samples": 2000,
+      "p50Ms": 57.69,
+      "p95Ms": 71.96,
+      "maxMs": 117.17
+    },
+    "search-exact": {
+      "samples": 2000,
+      "p50Ms": 60.11,
+      "p95Ms": 72.57,
+      "maxMs": 121.93
+    },
+    "search-empty": {
+      "samples": 2000,
+      "p50Ms": 57.88,
+      "p95Ms": 70.02,
+      "maxMs": 121.36
+    },
+    "search-invalid": {
+      "samples": 2000,
+      "p50Ms": 58.5,
+      "p95Ms": 72.49,
+      "maxMs": 79.42
+    },
+    "search-full": {
+      "samples": 404,
+      "p50Ms": 77.99,
+      "p95Ms": 92.95,
+      "maxMs": 125.95
+    }
+  },
+  "checkpoints": [
+    {
+      "client": 0,
+      "cycle": 25,
+      "browserNodes": 4645,
+      "nodeRssBytes": 178229248,
+      "serviceRssBytes": 64913408
+    },
+    {
+      "client": 1,
+      "cycle": 25,
+      "browserNodes": 4645,
+      "nodeRssBytes": 177573888,
+      "serviceRssBytes": 64913408
+    },
+    {
+      "client": 2,
+      "cycle": 25,
+      "browserNodes": 4645,
+      "nodeRssBytes": 178241536,
+      "serviceRssBytes": 64913408
+    },
+    {
+      "client": 3,
+      "cycle": 25,
+      "browserNodes": 4645,
+      "nodeRssBytes": 177577984,
+      "serviceRssBytes": 64913408
+    },
+    {
+      "client": 0,
+      "cycle": 50,
+      "browserNodes": 4645,
+      "nodeRssBytes": 243380224,
+      "serviceRssBytes": 66248704
+    },
+    {
+      "client": 1,
+      "cycle": 50,
+      "browserNodes": 4645,
+      "nodeRssBytes": 245407744,
+      "serviceRssBytes": 66379776
+    },
+    {
+      "client": 2,
+      "cycle": 50,
+      "browserNodes": 4645,
+      "nodeRssBytes": 245379072,
+      "serviceRssBytes": 66379776
+    },
+    {
+      "client": 3,
+      "cycle": 50,
+      "browserNodes": 4645,
+      "nodeRssBytes": 245379072,
+      "serviceRssBytes": 66379776
+    },
+    {
+      "client": 0,
+      "cycle": 75,
+      "browserNodes": 4645,
+      "nodeRssBytes": 256634880,
+      "serviceRssBytes": 67903488
+    },
+    {
+      "client": 1,
+      "cycle": 75,
+      "browserNodes": 4645,
+      "nodeRssBytes": 259067904,
+      "serviceRssBytes": 68608000
+    },
+    {
+      "client": 2,
+      "cycle": 75,
+      "browserNodes": 4645,
+      "nodeRssBytes": 259014656,
+      "serviceRssBytes": 68538368
+    },
+    {
+      "client": 3,
+      "cycle": 75,
+      "browserNodes": 4645,
+      "nodeRssBytes": 259063808,
+      "serviceRssBytes": 68608000
+    },
+    {
+      "client": 0,
+      "cycle": 100,
+      "browserNodes": 4645,
+      "nodeRssBytes": 278327296,
+      "serviceRssBytes": 71942144
+    },
+    {
+      "client": 1,
+      "cycle": 100,
+      "browserNodes": 4645,
+      "nodeRssBytes": 278609920,
+      "serviceRssBytes": 72019968
+    },
+    {
+      "client": 2,
+      "cycle": 100,
+      "browserNodes": 4645,
+      "nodeRssBytes": 278605824,
+      "serviceRssBytes": 72019968
+    },
+    {
+      "client": 3,
+      "cycle": 100,
+      "browserNodes": 4645,
+      "nodeRssBytes": 278605824,
+      "serviceRssBytes": 72019968
+    },
+    {
+      "client": 0,
+      "cycle": 125,
+      "browserNodes": 4645,
+      "nodeRssBytes": 287817728,
+      "serviceRssBytes": 72622080
+    },
+    {
+      "client": 1,
+      "cycle": 125,
+      "browserNodes": 4645,
+      "nodeRssBytes": 288124928,
+      "serviceRssBytes": 72482816
+    },
+    {
+      "client": 2,
+      "cycle": 125,
+      "browserNodes": 4645,
+      "nodeRssBytes": 288124928,
+      "serviceRssBytes": 72482816
+    },
+    {
+      "client": 3,
+      "cycle": 125,
+      "browserNodes": 4645,
+      "nodeRssBytes": 288124928,
+      "serviceRssBytes": 72482816
+    },
+    {
+      "client": 0,
+      "cycle": 150,
+      "browserNodes": 4645,
+      "nodeRssBytes": 304447488,
+      "serviceRssBytes": 72888320
+    },
+    {
+      "client": 1,
+      "cycle": 150,
+      "browserNodes": 4645,
+      "nodeRssBytes": 306606080,
+      "serviceRssBytes": 72945664
+    },
+    {
+      "client": 2,
+      "cycle": 150,
+      "browserNodes": 4645,
+      "nodeRssBytes": 306606080,
+      "serviceRssBytes": 72945664
+    },
+    {
+      "client": 3,
+      "cycle": 150,
+      "browserNodes": 4645,
+      "nodeRssBytes": 306606080,
+      "serviceRssBytes": 72945664
+    },
+    {
+      "client": 0,
+      "cycle": 175,
+      "browserNodes": 4645,
+      "nodeRssBytes": 310841344,
+      "serviceRssBytes": 73068544
+    },
+    {
+      "client": 1,
+      "cycle": 175,
+      "browserNodes": 4645,
+      "nodeRssBytes": 311132160,
+      "serviceRssBytes": 73068544
+    },
+    {
+      "client": 2,
+      "cycle": 175,
+      "browserNodes": 4645,
+      "nodeRssBytes": 311169024,
+      "serviceRssBytes": 73068544
+    },
+    {
+      "client": 3,
+      "cycle": 175,
+      "browserNodes": 4645,
+      "nodeRssBytes": 311132160,
+      "serviceRssBytes": 73068544
+    },
+    {
+      "client": 0,
+      "cycle": 200,
+      "browserNodes": 4645,
+      "nodeRssBytes": 326361088,
+      "serviceRssBytes": 72916992
+    },
+    {
+      "client": 1,
+      "cycle": 200,
+      "browserNodes": 4645,
+      "nodeRssBytes": 331161600,
+      "serviceRssBytes": 73068544
+    },
+    {
+      "client": 2,
+      "cycle": 200,
+      "browserNodes": 4645,
+      "nodeRssBytes": 331161600,
+      "serviceRssBytes": 73068544
+    },
+    {
+      "client": 3,
+      "cycle": 200,
+      "browserNodes": 4645,
+      "nodeRssBytes": 331161600,
+      "serviceRssBytes": 73068544
+    },
+    {
+      "client": 0,
+      "cycle": 225,
+      "browserNodes": 4645,
+      "nodeRssBytes": 349130752,
+      "serviceRssBytes": 73474048
+    },
+    {
+      "client": 1,
+      "cycle": 225,
+      "browserNodes": 4645,
+      "nodeRssBytes": 351506432,
+      "serviceRssBytes": 73363456
+    },
+    {
+      "client": 2,
+      "cycle": 225,
+      "browserNodes": 4645,
+      "nodeRssBytes": 351453184,
+      "serviceRssBytes": 73363456
+    },
+    {
+      "client": 3,
+      "cycle": 225,
+      "browserNodes": 4645,
+      "nodeRssBytes": 351453184,
+      "serviceRssBytes": 73363456
+    },
+    {
+      "client": 0,
+      "cycle": 250,
+      "browserNodes": 4645,
+      "nodeRssBytes": 359264256,
+      "serviceRssBytes": 74600448
+    },
+    {
+      "client": 1,
+      "cycle": 250,
+      "browserNodes": 4645,
+      "nodeRssBytes": 360144896,
+      "serviceRssBytes": 74035200
+    },
+    {
+      "client": 2,
+      "cycle": 250,
+      "browserNodes": 4645,
+      "nodeRssBytes": 360148992,
+      "serviceRssBytes": 74035200
+    },
+    {
+      "client": 3,
+      "cycle": 250,
+      "browserNodes": 4645,
+      "nodeRssBytes": 360222720,
+      "serviceRssBytes": 74383360
+    },
+    {
+      "client": 0,
+      "cycle": 275,
+      "browserNodes": 4645,
+      "nodeRssBytes": 371924992,
+      "serviceRssBytes": 74821632
+    },
+    {
+      "client": 1,
+      "cycle": 275,
+      "browserNodes": 4645,
+      "nodeRssBytes": 375005184,
+      "serviceRssBytes": 75022336
+    },
+    {
+      "client": 2,
+      "cycle": 275,
+      "browserNodes": 4645,
+      "nodeRssBytes": 375005184,
+      "serviceRssBytes": 75022336
+    },
+    {
+      "client": 3,
+      "cycle": 275,
+      "browserNodes": 4645,
+      "nodeRssBytes": 375017472,
+      "serviceRssBytes": 75022336
+    },
+    {
+      "client": 0,
+      "cycle": 300,
+      "browserNodes": 4645,
+      "nodeRssBytes": 393654272,
+      "serviceRssBytes": 75825152
+    },
+    {
+      "client": 1,
+      "cycle": 300,
+      "browserNodes": 4645,
+      "nodeRssBytes": 398069760,
+      "serviceRssBytes": 75902976
+    },
+    {
+      "client": 2,
+      "cycle": 300,
+      "browserNodes": 4645,
+      "nodeRssBytes": 398135296,
+      "serviceRssBytes": 75898880
+    },
+    {
+      "client": 3,
+      "cycle": 300,
+      "browserNodes": 4645,
+      "nodeRssBytes": 398135296,
+      "serviceRssBytes": 75898880
+    },
+    {
+      "client": 0,
+      "cycle": 325,
+      "browserNodes": 4645,
+      "nodeRssBytes": 401739776,
+      "serviceRssBytes": 76738560
+    },
+    {
+      "client": 1,
+      "cycle": 325,
+      "browserNodes": 4645,
+      "nodeRssBytes": 402509824,
+      "serviceRssBytes": 76767232
+    },
+    {
+      "client": 2,
+      "cycle": 325,
+      "browserNodes": 4645,
+      "nodeRssBytes": 402604032,
+      "serviceRssBytes": 76853248
+    },
+    {
+      "client": 3,
+      "cycle": 325,
+      "browserNodes": 4645,
+      "nodeRssBytes": 402632704,
+      "serviceRssBytes": 77066240
+    },
+    {
+      "client": 0,
+      "cycle": 350,
+      "browserNodes": 4645,
+      "nodeRssBytes": 410992640,
+      "serviceRssBytes": 77561856
+    },
+    {
+      "client": 1,
+      "cycle": 350,
+      "browserNodes": 4645,
+      "nodeRssBytes": 415948800,
+      "serviceRssBytes": 77414400
+    },
+    {
+      "client": 2,
+      "cycle": 350,
+      "browserNodes": 4645,
+      "nodeRssBytes": 415948800,
+      "serviceRssBytes": 77414400
+    },
+    {
+      "client": 3,
+      "cycle": 350,
+      "browserNodes": 4645,
+      "nodeRssBytes": 416030720,
+      "serviceRssBytes": 77451264
+    },
+    {
+      "client": 0,
+      "cycle": 375,
+      "browserNodes": 4645,
+      "nodeRssBytes": 431534080,
+      "serviceRssBytes": 77479936
+    },
+    {
+      "client": 1,
+      "cycle": 375,
+      "browserNodes": 4645,
+      "nodeRssBytes": 434950144,
+      "serviceRssBytes": 77410304
+    },
+    {
+      "client": 2,
+      "cycle": 375,
+      "browserNodes": 4645,
+      "nodeRssBytes": 436498432,
+      "serviceRssBytes": 77578240
+    },
+    {
+      "client": 3,
+      "cycle": 375,
+      "browserNodes": 4645,
+      "nodeRssBytes": 436498432,
+      "serviceRssBytes": 77578240
+    },
+    {
+      "client": 0,
+      "cycle": 400,
+      "browserNodes": 4645,
+      "nodeRssBytes": 450838528,
+      "serviceRssBytes": 77631488
+    },
+    {
+      "client": 1,
+      "cycle": 400,
+      "browserNodes": 4645,
+      "nodeRssBytes": 453107712,
+      "serviceRssBytes": 77377536
+    },
+    {
+      "client": 2,
+      "cycle": 400,
+      "browserNodes": 4645,
+      "nodeRssBytes": 453685248,
+      "serviceRssBytes": 77627392
+    },
+    {
+      "client": 3,
+      "cycle": 400,
+      "browserNodes": 4645,
+      "nodeRssBytes": 453685248,
+      "serviceRssBytes": 77627392
+    },
+    {
+      "client": 0,
+      "cycle": 425,
+      "browserNodes": 4645,
+      "nodeRssBytes": 456261632,
+      "serviceRssBytes": 77680640
+    },
+    {
+      "client": 1,
+      "cycle": 425,
+      "browserNodes": 4645,
+      "nodeRssBytes": 456851456,
+      "serviceRssBytes": 77680640
+    },
+    {
+      "client": 2,
+      "cycle": 425,
+      "browserNodes": 4645,
+      "nodeRssBytes": 457125888,
+      "serviceRssBytes": 77688832
+    },
+    {
+      "client": 3,
+      "cycle": 425,
+      "browserNodes": 4645,
+      "nodeRssBytes": 457125888,
+      "serviceRssBytes": 77688832
+    },
+    {
+      "client": 0,
+      "cycle": 450,
+      "browserNodes": 4645,
+      "nodeRssBytes": 463134720,
+      "serviceRssBytes": 77791232
+    },
+    {
+      "client": 1,
+      "cycle": 450,
+      "browserNodes": 4645,
+      "nodeRssBytes": 467394560,
+      "serviceRssBytes": 77791232
+    },
+    {
+      "client": 2,
+      "cycle": 450,
+      "browserNodes": 4645,
+      "nodeRssBytes": 467681280,
+      "serviceRssBytes": 77795328
+    },
+    {
+      "client": 3,
+      "cycle": 450,
+      "browserNodes": 4645,
+      "nodeRssBytes": 467640320,
+      "serviceRssBytes": 77795328
+    },
+    {
+      "client": 0,
+      "cycle": 475,
+      "browserNodes": 4645,
+      "nodeRssBytes": 483979264,
+      "serviceRssBytes": 77938688
+    },
+    {
+      "client": 1,
+      "cycle": 475,
+      "browserNodes": 4645,
+      "nodeRssBytes": 486531072,
+      "serviceRssBytes": 77692928
+    },
+    {
+      "client": 2,
+      "cycle": 475,
+      "browserNodes": 4645,
+      "nodeRssBytes": 488431616,
+      "serviceRssBytes": 77930496
+    },
+    {
+      "client": 3,
+      "cycle": 475,
+      "browserNodes": 4645,
+      "nodeRssBytes": 488353792,
+      "serviceRssBytes": 77930496
+    },
+    {
+      "client": 0,
+      "cycle": 500,
+      "browserNodes": 4645,
+      "nodeRssBytes": 507338752,
+      "serviceRssBytes": 77778944
+    },
+    {
+      "client": 1,
+      "cycle": 500,
+      "browserNodes": 4645,
+      "nodeRssBytes": 504156160,
+      "serviceRssBytes": 77778944
+    },
+    {
+      "client": 2,
+      "cycle": 500,
+      "browserNodes": 4645,
+      "nodeRssBytes": 505151488,
+      "serviceRssBytes": 77778944
+    },
+    {
+      "client": 3,
+      "cycle": 500,
+      "browserNodes": 4645,
+      "nodeRssBytes": 507314176,
+      "serviceRssBytes": 77783040
+    }
+  ]
+}

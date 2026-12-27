@@ -1,0 +1,409 @@
+{
+  "commit": "c4e7a38",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52048450641",
+  "platform": "linux",
+  "distribution": "Ubuntu 26.04.1 LTS",
+  "engine": "firefox",
+  "browser": "162.0.1",
+  "screenReader": "Orca 50.3-0ubuntu0.1",
+  "pageLoads": [
+    {
+      "title": "Native accessibility reference",
+      "finishedAnnounced": true,
+      "heard": [
+        "Nightly",
+        "Search with Google or enter address",
+        "editable combo box.",
+        "opens popup",
+        "Native accessibility reference",
+        "read only document web",
+        "Browse mode",
+        "Finished loading Native accessibility reference."
+      ]
+    },
+    {
+      "title": "Appointment desk",
+      "finishedAnnounced": true,
+      "heard": [
+        "read only document web",
+        "Appointment desk",
+        "read only document web",
+        "Finished loading Appointment desk."
+      ]
+    },
+    {
+      "title": "Studio",
+      "finishedAnnounced": true,
+      "heard": [
+        "Studio",
+        "read only document web",
+        "Finished loading Studio."
+      ]
+    },
+    {
+      "title": "مواعيد الاستشارة",
+      "finishedAnnounced": true,
+      "heard": [
+        "document web",
+        "مواعيد الاستشارة",
+        "read only document web",
+        "Finished loading مواعيد الاستشارة."
+      ]
+    },
+    {
+      "title": "Team directory",
+      "finishedAnnounced": true,
+      "heard": [
+        "leaving form.",
+        "document web",
+        "Team directory",
+        "read only document web",
+        "Finished loading Team directory."
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "check": "Grouped native date label",
+      "expected": "تاريخ الموعد",
+      "attemptedAt": "2026-12-27T03:08:48.629Z",
+      "announced": true,
+      "latencyMs": 122,
+      "heard": [
+        "تاريخ الموعد",
+        "panel",
+        "تاريخ الموعد",
+        "panel",
+        "Month",
+        "spin button",
+        "mm."
+      ],
+      "browserEvidence": "- textbox \"تاريخ الموعد\" [required]"
+    },
+    {
+      "check": "Native live region polite",
+      "expected": "polite control updated",
+      "attemptedAt": "2026-12-27T03:08:49.667Z",
+      "announced": true,
+      "latencyMs": 253,
+      "heard": [
+        "return",
+        "polite control updated."
+      ],
+      "browserEvidence": "- paragraph: polite control updated."
+    },
+    {
+      "check": "Native live region child",
+      "expected": "child control updated",
+      "attemptedAt": "2026-12-27T03:08:50.430Z",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "03:08:50.457467 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fc554f95500)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'child control updated.' (0x7fc554f95440)])",
+        "03:08:50.458047 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar (0x7fc554f95480)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'child control updated.' (0x7fc55c08d540)])",
+        "03:08:50.458675 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fc554f95700)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'child control updated.' (0x7fc554f956c0)]) has priority level: 6",
+        "03:08:50.458847 - EVENT MANAGER: Queued object:children-changed:add:system for [status bar (0x7fc554f95740)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'child control updated.' (0x7fc554f956c0)]) priority: 6, counter: 41",
+        "03:08:50.459178 - CLIPBOARD PRESENTER: Possible change event object:text-changed:insert:system for [status bar (0x7fc554f95740)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.)",
+        "03:08:50.460616 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fc554f95680)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.)",
+        "03:08:50.461175 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar (0x7fc554f95780)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.)",
+        "03:08:50.462117 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fc554f95840)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.) has priority level: 4",
+        "03:08:50.462432 - EVENT MANAGER: Queued object:text-changed:insert:system for [status bar (0x7fc554f2d700)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.) priority: 4, counter: 42",
+        "03:08:50.462679 - EVENT MANAGER: Dequeueing object:text-changed:insert:system for [status bar (0x7fc554f95700)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.)",
+        "03:08:50.463077 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar (0x7fc554f95880)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.) priority: 4, counter: 42",
+        "vvvvv START PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM (queue size: 1) vvvvv",
+        "03:08:50.467083 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "03:08:50.467268 - AXUtilitiesEvent: Reason for object:text-changed:insert:system for [status bar (0x7fc55c2fda40)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.): TextEventReason.UI_UPDATE",
+        "^^^^^ FINISHED PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM ^^^^^",
+        "03:08:50.475894 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [status bar (0x7fc554f955c0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'child control updated.' (0x7fc554f95640)])",
+        "03:08:50.476332 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar (0x7fc554f95a40)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'child control updated.' (0x7fc554f95340)]) priority: 6, counter: 41",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 0) vvvvv",
+        "03:08:50.487990 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "03:08:50.489527 - WEB: Ignoring event from live region.",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^"
+      ],
+      "browserEvidence": "- text: child control updated."
+    },
+    {
+      "check": "Native live region isolated",
+      "expected": "isolated control updated",
+      "attemptedAt": "2026-12-27T03:08:59.941Z",
+      "announced": true,
+      "latencyMs": 253,
+      "heard": [
+        "return",
+        "isolated control updated."
+      ],
+      "browserEvidence": "- paragraph: isolated control updated."
+    },
+    {
+      "check": "Native live region inline",
+      "expected": "inline control updated",
+      "attemptedAt": "2026-12-27T03:09:00.703Z",
+      "announced": true,
+      "latencyMs": 250,
+      "heard": [
+        "return",
+        "inline control updated."
+      ],
+      "browserEvidence": "- text: inline control updated."
+    }
+  ],
+  "controls": [
+    {
+      "check": "Native implicit status",
+      "expected": "implicit control updated",
+      "attemptedAt": "2026-12-27T03:08:20.213Z",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "03:08:20.260881 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fc55c1610c0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'implicit control updated.' (0x7fc55c2ff700)])",
+        "03:08:20.261825 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar (0x7fc55c9b91c0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'implicit control updated.' (0x7fc55c1611c0)])",
+        "03:08:20.265836 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fc55c9c92c0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'implicit control updated.' (0x7fc55c1612c0)]) has priority level: 6",
+        "03:08:20.266003 - EVENT MANAGER: Queued object:children-changed:add:system for [status bar (0x7fc55c9c9280)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'implicit control updated.' (0x7fc55c161280)]) priority: 6, counter: 30",
+        "03:08:20.266229 - CLIPBOARD PRESENTER: Possible change event object:text-changed:insert:system for [status bar (0x7fc55c2ffe80)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.)",
+        "03:08:20.266658 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fc55c9c9280)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.)",
+        "03:08:20.267168 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar (0x7fc55c161380)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.)",
+        "03:08:20.267729 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fc55c161280)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.) has priority level: 4",
+        "03:08:20.267908 - EVENT MANAGER: Queued object:text-changed:insert:system for [status bar (0x7fc55c341380)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.) priority: 4, counter: 31",
+        "03:08:20.268109 - EVENT MANAGER: Dequeueing object:text-changed:insert:system for [status bar (0x7fc55c9c9280)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.)",
+        "03:08:20.268283 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar (0x7fc55c341380)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.) priority: 4, counter: 31",
+        "vvvvv START PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM (queue size: 1) vvvvv",
+        "03:08:20.275768 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "03:08:20.275985 - AXUtilitiesEvent: Reason for object:text-changed:insert:system for [status bar (0x7fc55c1b8e40)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.): TextEventReason.UI_UPDATE",
+        "^^^^^ FINISHED PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM ^^^^^",
+        "03:08:20.280271 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [status bar (0x7fc55c829a40)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'implicit control updated.' (0x7fc55c9c9a40)])",
+        "03:08:20.280394 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar (0x7fc55c1b8e40)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'implicit control updated.' (0x7fc55c0d0e40)]) priority: 6, counter: 30",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 0) vvvvv",
+        "03:08:20.285991 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "03:08:20.287522 - WEB: Ignoring event from live region.",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^"
+      ],
+      "browserEvidence": "- status: implicit control updated."
+    },
+    {
+      "check": "Native explicit status",
+      "expected": "explicit control updated",
+      "attemptedAt": "2026-12-27T03:08:29.742Z",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "03:08:29.774578 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fc55c163240)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'explicit control updated.' (0x7fc55c163240)])",
+        "03:08:29.775368 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar (0x7fc55c1b8e40)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'explicit control updated.' (0x7fc55c8cf0c0)])",
+        "03:08:29.775945 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fc554f10100)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'explicit control updated.' (0x7fc554f10040)]) has priority level: 6",
+        "03:08:29.776075 - EVENT MANAGER: Queued object:children-changed:add:system for [status bar (0x7fc554f10140)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'explicit control updated.' (0x7fc554f100c0)]) priority: 6, counter: 33",
+        "03:08:29.776280 - CLIPBOARD PRESENTER: Possible change event object:text-changed:insert:system for [status bar (0x7fc554f10180)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.)",
+        "03:08:29.776505 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fc554f101c0)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.)",
+        "03:08:29.776800 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar (0x7fc554f10200)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.)",
+        "03:08:29.777697 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fc554f10100)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.) has priority level: 4",
+        "03:08:29.777833 - EVENT MANAGER: Queued object:text-changed:insert:system for [status bar (0x7fc554f10180)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.) priority: 4, counter: 34",
+        "03:08:29.777953 - EVENT MANAGER: Dequeueing object:text-changed:insert:system for [status bar (0x7fc554f10300)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.)",
+        "03:08:29.778037 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar (0x7fc554f10180)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.) priority: 4, counter: 34",
+        "vvvvv START PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM (queue size: 1) vvvvv",
+        "03:08:29.786440 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "03:08:29.786611 - AXUtilitiesEvent: Reason for object:text-changed:insert:system for [status bar (0x7fc554f102c0)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.): TextEventReason.UI_UPDATE",
+        "^^^^^ FINISHED PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM ^^^^^",
+        "03:08:29.793021 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [status bar (0x7fc554f10080)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'explicit control updated.' (0x7fc554f00e40)])",
+        "03:08:29.793135 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar (0x7fc55c0ed300)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'explicit control updated.' (0x7fc554f03fc0)]) priority: 6, counter: 33",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 0) vvvvv",
+        "03:08:29.802859 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "03:08:29.804311 - WEB: Ignoring event from live region.",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^"
+      ],
+      "browserEvidence": "- status: explicit control updated."
+    },
+    {
+      "check": "Native Arabic date label",
+      "expected": "تاريخ الزيارة",
+      "attemptedAt": "2026-12-27T03:08:39.152Z",
+      "announced": false,
+      "heard": [
+        "Month",
+        "spin button",
+        "mm.",
+        "Focus mode"
+      ],
+      "events": [
+        "03:08:39.165591 - EVENT MANAGER: object:state-changed:focused for [spin button: 'Month' (0x7fc554f02900)]  in Firefox (Gecko 162.0.1) (1, 0, 0)",
+        "03:08:39.166103 - EVENT_MANAGER: Not ignoring object:state-changed:focused due to source being focused",
+        "03:08:39.166304 - EVENT MANAGER: Queueing object:state-changed:focused for [spin button: 'Month' (0x7fc55c1b97c0)]  in Firefox (Gecko 162.0.1) (1, 0, 0)",
+        "03:08:39.167679 - EVENT MANAGER: object:state-changed:focused for [spin button: 'Month' (0x7fc554f02740)]  in Firefox (Gecko 162.0.1) (1, 0, 0) has priority level: 3",
+        "03:08:39.167957 - EVENT MANAGER: Queued object:state-changed:focused for [spin button: 'Month' (0x7fc55c3425c0)]  in Firefox (Gecko 162.0.1) (1, 0, 0) priority: 3, counter: 35",
+        "03:08:39.168186 - EVENT MANAGER: Dequeueing object:state-changed:focused for [spin button: 'Month' (0x7fc554f01cc0)]  in Firefox (Gecko 162.0.1) (1, 0, 0)",
+        "03:08:39.168898 - EVENT MANAGER: Dequeued object:state-changed:focused for [spin button: 'Month' (0x7fc554f01cc0)]  in Firefox (Gecko 162.0.1) (1, 0, 0) priority: 3, counter: 35",
+        "vvvvv START PRIORITY-3 OBJECT EVENT OBJECT:STATE-CHANGED:FOCUSED (queue size: 0) vvvvv",
+        "03:08:39.176618 - EVENT MANAGER: Processing object:state-changed:focused: script for event is active",
+        "^^^^^ FINISHED PRIORITY-3 OBJECT EVENT OBJECT:STATE-CHANGED:FOCUSED ^^^^^"
+      ],
+      "browserEvidence": "- textbox \"تاريخ الزيارة\" [required]"
+    }
+  ],
+  "findings": [
+    {
+      "check": "Booking email label",
+      "expected": "email address",
+      "attemptedAt": "2026-12-27T03:09:02.229Z",
+      "announced": true,
+      "latencyMs": 209,
+      "heard": [
+        "main content",
+        "Book an appointment",
+        "Email address",
+        "entry required.",
+        "invalid entry.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Booking route focus",
+      "expected": "main content confirmation",
+      "attemptedAt": "2026-12-27T03:09:03.049Z",
+      "announced": true,
+      "latencyMs": 157,
+      "heard": [
+        "return",
+        "main content",
+        "Confirmation."
+      ]
+    },
+    {
+      "check": "Workboard dialog opening",
+      "expected": "new project|project name",
+      "attemptedAt": "2026-12-27T03:09:07.669Z",
+      "announced": true,
+      "latencyMs": 242,
+      "heard": [
+        "return",
+        "New project Project nameOwnerTeam",
+        "Project name",
+        "entry required.",
+        "invalid entry.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Workboard restored trigger focus",
+      "expected": "add project",
+      "attemptedAt": "2026-12-27T03:09:08.413Z",
+      "announced": true,
+      "latencyMs": 250,
+      "heard": [
+        "escape",
+        "leaving form.",
+        "main content",
+        "Project board",
+        "Add project",
+        "button.",
+        "Browse mode"
+      ]
+    },
+    {
+      "check": "Workboard save status",
+      "expected": "project added",
+      "attemptedAt": "2026-12-27T03:09:09.756Z",
+      "announced": true,
+      "latencyMs": 408,
+      "heard": [
+        "return",
+        "leaving form.",
+        "main content",
+        "Project board",
+        "Add project",
+        "button.",
+        "Project added"
+      ],
+      "browserEvidence": "- status: Project added"
+    },
+    {
+      "check": "Arabic date label",
+      "expected": "تاريخ الاستشارة",
+      "attemptedAt": "2026-12-27T03:09:11.670Z",
+      "announced": true,
+      "latencyMs": 221,
+      "heard": [
+        "main content",
+        "المواعيد المتاحة",
+        "تاريخ الاستشارة",
+        "panel",
+        "main content",
+        "المواعيد المتاحة",
+        "تاريخ الاستشارة",
+        "panel",
+        "Month",
+        "spin button",
+        "mm.",
+        "Focus mode"
+      ],
+      "browserEvidence": "- textbox \"تاريخ الاستشارة\" [required]"
+    },
+    {
+      "check": "Arabic out-of-range status",
+      "expected": "التاريخ خارج نطاق الحجز",
+      "attemptedAt": "2026-12-27T03:09:12.707Z",
+      "announced": true,
+      "latencyMs": 264,
+      "heard": [
+        "return",
+        "التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+      ],
+      "browserEvidence": "- status: التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+    },
+    {
+      "check": "Arabic success status",
+      "expected": "يتوفر موعد واحد",
+      "attemptedAt": "2026-12-27T03:09:13.894Z",
+      "announced": true,
+      "latencyMs": 271,
+      "heard": [
+        "return",
+        "يتوفر موعد واحد."
+      ],
+      "browserEvidence": "- status: يتوفر موعد واحد."
+    },
+    {
+      "check": "Directory search label",
+      "expected": "name or team",
+      "attemptedAt": "2026-12-27T03:09:15.628Z",
+      "announced": true,
+      "latencyMs": 210,
+      "heard": [
+        "main content",
+        "Team directory",
+        "Name or team",
+        "entry required.",
+        "invalid entry.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Directory invalid search status",
+      "expected": "enter at least two letters",
+      "attemptedAt": "2026-12-27T03:09:16.556Z",
+      "announced": true,
+      "latencyMs": 277,
+      "heard": [
+        "return",
+        "Enter at least two letters and try again."
+      ],
+      "browserEvidence": "- status: Enter at least two letters and try again."
+    },
+    {
+      "check": "Directory empty search status",
+      "expected": "no teammates found",
+      "attemptedAt": "2026-12-27T03:09:17.652Z",
+      "announced": true,
+      "latencyMs": 271,
+      "heard": [
+        "return",
+        "No teammates found."
+      ],
+      "browserEvidence": "- status: No teammates found."
+    }
+  ],
+  "failures": []
+}
