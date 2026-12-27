@@ -34,6 +34,8 @@ Using the owner's grouping, 20 of the 25 items are verified and 5 remain open. O
 
 ## Release evidence still needed
 
+Twenty of the 25 owner requirements are verified. The five open owner items are 5 and 25 for broader efficiency at comparable quality, 7 for independent design review, 11 for manual accessibility and 22 for the intended deployment.
+
 The [release review guide](12_RELEASE_REVIEW.md) gives the reviewer steps and production inputs for the checks below.
 
 On Windows, commit `7b4da27` passed all 96 compiler, build, browser, release, repair and benchmark integration tests. The release suite passed 63 scenario runs, the guarded repair suite passed 33, and the fresh package passed 12. A four-session authenticated HTTPS smoke test recovered all 28 fixture and workload records and all four writes across a restart, with zero browser errors. The same commit passed full Linux verification. All five screen-reader jobs passed on the compact verifier commit `93a06c5`. [Linux verification](https://github.com/tornikeshavishvili/SOLUI/actions/runs/52079523266) · [Screen-reader verification](https://github.com/tornikeshavishvili/SOLUI/actions/runs/52078433968)

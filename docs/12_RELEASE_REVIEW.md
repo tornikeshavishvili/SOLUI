@@ -14,6 +14,8 @@ Record the commit, reviewer, date and any failed or unverified check. Include th
 2. Check hierarchy, readable labels, visible focus, separation between controls, and whether feedback makes the next step clear. Review the invalid, busy, empty and recovery states in the index. Use the live app for focus or browser validation messages that a screenshot cannot show.
 3. For the blinded benchmark review, use the booking, directory and Preferences screenshot indexes and the same criteria for each variant. Record issues and whether they hinder task completion before opening the key or capture manifest. The results apply to the reviewed artifacts. [Preferences review evidence](../benchmark/README.md#reproduce) · [Directory review](../benchmark/README.md#arabic-directory) · [Booking review](../benchmark/README.md#mixed-language-booking)
 
+For each app or blinded variant, mark hierarchy, legibility, focus cues and feedback as **Pass**, **Minor issue**, **Blocking issue** or **Unverified**. A blocking issue obscures a required control, label or status, or prevents the reviewer from completing the task. Record issues with the screenshot filename and visible effect. Use **Unverified** where the capture lacks the necessary state, such as a browser validation popup. Keep the variant letters in the first set of results so they can be matched to the capture manifest after review.
+
 ## Screen-reader review
 
 Listen to the five Orca excerpts per session and record whether each expected phrase is complete, intelligible and spoken with appropriate Arabic pronunciation. [Current Orca recordings](https://github.com/tornikeshavishvili/SOLUI/actions/runs/52075986240) · [Earlier clip manifest](../benchmark/results/orca-arabic-playback-clips.json)
