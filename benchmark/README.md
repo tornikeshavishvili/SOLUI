@@ -67,6 +67,12 @@ Qwen v22 passed all three SOLUI and all three React + MUI runs under the overlap
 
 A separate keyboard audit checked whether focus moved into the newly visible main landmark after four route transitions at both widths. All three SOLUI artifacts and one React + MUI artifact passed all transitions. Focus fell back to the page body for at least one transition in the other two React + MUI artifacts. V22 did not include this focus criterion in its acceptance rubric, so its totals describe that original scope. [V22 focus audit](results/qwen35-4b-booking-v22-focus-audit.json)
 
+Gemma v22 completed one of three SOLUI runs. Two SOLUI builds submitted the email into one state key while the receipt read a different key. Neither baseline completed a run. The React + MUI model output attempted imports outside the pinned package set. [Gemma v22 runs](results/gemma4-e2b-booking-v22.runs.json) · [Gemma v22 configuration](results/gemma4-e2b-booking-v22.metadata.json)
+
+Set SOLUI_BENCH_GUIDE to route-focus for v23. The brief and acceptance checks require focus within the newly visible main after both navigation links, successful form submission, and the receipt's return link. The native HTML example uses explicit head and body tags to show where the navigation, forms and script belong. All three stacks still get an analogous one-field example.
+
+Qwen v23 passed all three SOLUI and React + MUI runs and two native HTML/CSS/JS runs. SOLUI used 3,251 tokens and 13.015 seconds. React + MUI used 5,688 tokens and 27.521 seconds, with the same unresolved input contrast checks at both widths. In the two seeds that both SOLUI and native HTML/CSS/JS passed, SOLUI used 2,167 tokens and native HTML/CSS/JS used 2,800. The native cohort used 9,866 tokens including the failed seed. [Qwen v23 runs](results/qwen35-4b-booking-v23.runs.json) · [Qwen v23 configuration](results/qwen35-4b-booking-v23.metadata.json)
+
 ### Targeted responsive branding
 
 Set SOLUI_BENCH_TASK to booking-brand and SOLUI_BENCH_GUIDE to typed for v20. The model receives the source excerpt for the confirmation button's style and makes one exact replacement. The browser verifies the target fill and both corner radii at 360px and 1,200px and repeats the booking workflow. The exploratory v18 cohorts used uneven patch response constraints. V20 applies the same JSON patch contract to each stack and supplies style syntax guidance.

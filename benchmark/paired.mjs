@@ -16,7 +16,7 @@ import { bookingReferences, references } from "./references.mjs";
 import { assessBooking } from "./booking.mjs";
 import { bookingObservation } from "./booking-observation.mjs";
 import { applyArtifactEdits, artifactEditSchema, editsSchema } from "./repair-artifact.mjs";
-import { browserExamples, separateLabelExample } from "./booking-examples.mjs";
+import { browserExamples, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
 import { assessBrand, brandGuidance, brandSeed } from "./booking-brand.mjs";
 import { fieldRepair } from "./repair-field.mjs";
 
@@ -36,7 +36,8 @@ const brandTask = requestedTask === "booking-brand";
 const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const separateLabels = guide === "external-labels";
+const routeFocus = guide === "route-focus";
+const separateLabels = routeFocus || guide === "external-labels";
 const visualChecks = separateLabels || guide === "visual";
 const scopedFields = visualChecks || guide === "field-scope";
 const comparableExamples = scopedFields || guide === "examples" || guide === "field-hints";
@@ -53,7 +54,7 @@ const task = requestedTask === "repair" ? "seeded-mobile-clipping-repair" :
 const bookingProtocols = {
   focused: "paired-v11", diagnostic: "paired-v12", constrained: "paired-v13",
   rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
-  "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22",
+  "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22", "route-focus": "paired-v23",
 };
 const protocol = brandTask ? typedBrand ? "paired-v20" : "paired-v18" : bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   requestedTask === "functional" ? "paired-v9" : "paired-v7";
@@ -79,7 +80,8 @@ const prompt = bookingTask ? [
 ].join("\n");
 const bookingConstraints = (preciseFeedback ? "\nKeep the application compact. Use only the two required pages and controls. " +
   "Preserve native validation and use real links for the navigation." : "") +
-  (visualChecks ? " Place the date label where it never intersects the native date text, including when the control is empty." : "");
+  (visualChecks ? " Place the date label where it never intersects the native date text, including when the control is empty." : "") +
+  (routeFocus ? " Move keyboard focus into the newly visible main whenever a navigation link or successful form submission changes the screen." : "");
 const syntax = [
   'Reply with one JSON object whose only property, "source", is a string containing literal SOLUI code. The value is a DSL program, including braces and semicolons.',
   'SOLUI declarations use kind ID then properties name=value. Quoted positional text is a title for app/page and a label elsewhere.',
@@ -132,7 +134,9 @@ const stacks = {
 };
 if (comparableExamples) {
   for (const [stack, example] of Object.entries(browserExamples)) {
-    const sample = separateLabels && stack === "react-mui" ? separateLabelExample : example;
+    let sample = example;
+    if (separateLabels && stack === "react-mui") sample = separateLabelExample;
+    if (routeFocus && stack === "html-css-js") sample = explicitDocumentExample;
     stacks[stack] += "\nHere is a one-field museum pass example for the same stack. Use the booking brief for the requested app.\n" + JSON.stringify(sample);
   }
 }
@@ -321,7 +325,7 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
         page.on("pageerror", () => failures.add("Browser JavaScript produced an uncaught error."));
         await page.goto(preview.url, { timeout: 2500 });
         if (bookingTask) {
-          const defects = await assessBooking(page, viewport, expected, manualChecks, observations, targetedRepair, visualChecks);
+          const defects = await assessBooking(page, viewport, expected, manualChecks, observations, { targetedRepair, visualChecks, routeFocus });
           if (checkBrand && defects.length === 0) defects.push(...await assessBrand(page, viewport));
           for (const defect of defects) failures.add(defect);
           if (defects.length && observations) observations.add(JSON.stringify(await bookingObservation(page)));
@@ -463,6 +467,9 @@ try {
       ...(typedBrand && { brandGuidance: "Style-specific guidance for pixel radii and both widths." }),
       ...(visualChecks && { visualChecks: ["control-label-overlap"] }),
       ...(separateLabels && { exampleChange: "The MUI example uses an outside label associated with OutlinedInput." }),
+      ...(routeFocus && {
+        routeFocus: "Four keyboard transitions must put focus within the visible main. The native example provides explicit head and body tags.",
+      }),
     };
     const originals = bookingTask ? bookingReferences(original) : references(original);
     const referenceManualChecks = {};

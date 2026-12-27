@@ -2,7 +2,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { findDateLabelOverlaps } from "../dist/input-layout.js";
 import { bookingObservation } from "./booking-observation.mjs";
 
-export async function assessBooking(page, viewport, expected, manualChecks, observations, targetedRepair, visualChecks) {
+export async function assessBooking(page, viewport, expected, manualChecks, observations, { targetedRepair, visualChecks, routeFocus }) {
   const failures = new Set();
   const main = page.getByRole("main");
   const navigation = page.getByRole("navigation");
@@ -15,9 +15,21 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
   const booking = "Book an appointment";
   const receipt = "Appointment receipt";
 
-  async function screen(name) {
+  async function screen(name, trigger) {
     await heading(name).waitFor({ state: "visible" });
-    if (await main.count() !== 1) failures.add("Expected one visible main landmark on " + name + ".");
+    if (await main.count() !== 1) {
+      failures.add("Expected one visible main landmark on " + name + ".");
+      return;
+    }
+    if (routeFocus && trigger) {
+      const focused = await main.evaluate(async region => {
+        for (let frame = 0; frame < 4 && !region.contains(document.activeElement); frame++) {
+          await new Promise(requestAnimationFrame);
+        }
+        return region.contains(document.activeElement);
+      });
+      if (!focused) failures.add("Move keyboard focus into " + name + " after " + trigger + ".");
+    }
   }
 
   async function audit(name) {
@@ -70,14 +82,14 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
   }
   try {
     await link("Receipt").press("Enter");
-    await screen(receipt);
+    await screen(receipt, "activating the Receipt link");
     const receiptHash = new URL(page.url()).hash;
     if (!receiptHash) failures.add("Receipt must have its own URL fragment.");
     if (await status.count() !== 1 || (await status.textContent()).trim()) {
       failures.add("Receipt must have an initially empty status region.");
     }
     await link("Booking").press("Enter");
-    await screen(booking);
+    await screen(booking, "activating the Booking link");
     const bookingHash = new URL(page.url()).hash;
     if (!bookingHash || bookingHash === receiptHash) failures.add("Booking must have a different URL fragment from Receipt.");
   } catch {
@@ -110,7 +122,7 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
     const submittedEmail = "avery+desk@example.test";
     await email.fill(submittedEmail);
     await email.press("Enter");
-    await screen(receipt);
+    await screen(receipt, "submitting the form successfully");
     if (await status.count() !== 1 || (await status.textContent()).trim() !== submittedEmail) {
       failures.add("Keyboard submission must display the exact submitted email in the Receipt status.");
       if (observations) observations.add(JSON.stringify({
@@ -120,7 +132,7 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
     }
     await audit(receipt);
     await main.getByRole("link", { name: "Back to booking", exact: true }).press("Enter");
-    await screen(booking);
+    await screen(booking, "activating Back to booking");
     if (await date.inputValue() !== "2027-02-15" || await email.inputValue() !== submittedEmail) {
       failures.add("Returning to Booking must preserve both entered values.");
     }

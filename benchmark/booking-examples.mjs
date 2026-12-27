@@ -63,3 +63,11 @@ export const separateLabelExample = {
       '<Stack spacing={0.5}><Typography component="label" htmlFor="guest">First name</Typography>' +
       '<OutlinedInput id="guest" name="guest" required /></Stack>'),
 };
+
+export const explicitDocumentExample = {
+  ...browserExamples["html-css-js"],
+  html: browserExamples["html-css-js"].html
+    .replace('<html lang="en"><meta', '<html lang="en"><head><meta')
+    .replace('<nav aria-label', '</head><body><nav aria-label')
+    .concat('</body></html>'),
+};

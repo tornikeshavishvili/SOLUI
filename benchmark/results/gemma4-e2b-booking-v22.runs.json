@@ -1,0 +1,1341 @@
+[
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/1/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v22",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 6183,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 757,
+        "output": 195,
+        "cachedInput": 0
+      },
+      {
+        "input": 1166,
+        "output": 64,
+        "cachedInput": 0
+      },
+      {
+        "input": 1175,
+        "output": 62,
+        "cachedInput": 0
+      },
+      {
+        "input": 1078,
+        "output": 67,
+        "cachedInput": 0
+      },
+      {
+        "input": 1082,
+        "output": 72,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 757,
+          "output": 195,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have an initially empty status region.",
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 1166,
+          "output": 64,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "missing or duplicated"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property receiptStatus at 1:829 Use one identifier after role. Put any quoted title or label directly after the ID. Write each property as name=value."
+        ],
+        "tokens": {
+          "input": 1175,
+          "output": 62,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property receiptStatus at 1:829 Use one identifier after role. Put any quoted title or label directly after the ID. Write each property as name=value."
+        ],
+        "tokens": {
+          "input": 1078,
+          "output": 67,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:807"
+        ],
+        "tokens": {
+          "input": 1082,
+          "output": 72,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/1/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v22",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 11527,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 847,
+        "output": 982,
+        "cachedInput": 0
+      },
+      {
+        "input": 2069,
+        "output": 163,
+        "cachedInput": 0
+      },
+      {
+        "input": 1926,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 1926,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 1926,
+        "output": 65,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have an initially empty status region.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link."
+        ],
+        "tokens": {
+          "input": 847,
+          "output": 982,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2069,
+          "output": 163,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1926,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1926,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1926,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/1/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v22",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 9307,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 996,
+        "output": 1178,
+        "cachedInput": 0
+      },
+      {
+        "input": 2301,
+        "output": 95,
+        "cachedInput": 0
+      },
+      {
+        "input": 2362,
+        "output": 137,
+        "cachedInput": 0
+      },
+      {
+        "input": 2285,
+        "output": 60,
+        "cachedInput": 0
+      },
+      {
+        "input": 2357,
+        "output": 137,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import @mui/icons-material at 4:36\nSource line \"import {CalendarToday, Email} from \\\"@mui/icons-material\\\";\""
+        ],
+        "tokens": {
+          "input": 996,
+          "output": 1178,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import @mui/icons-material/CalendarToday at 4:31\nSource line \"import CalendarTodayIcon from \\\"@mui/icons-material/CalendarToday\\\";\"",
+          "The benchmark entry cannot import @mui/icons-material/Email at 5:23\nSource line \"import EmailIcon from \\\"@mui/icons-material/Email\\\";\""
+        ],
+        "tokens": {
+          "input": 2301,
+          "output": 95,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2362,
+          "output": 137,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import @mui/icons-material/CalendarToday at 4:31\nSource line \"import CalendarTodayIcon from \\\"@mui/icons-material/CalendarToday\\\";\"",
+          "The benchmark entry cannot import @mui/icons-material/Email at 5:23\nSource line \"import EmailIcon from \\\"@mui/icons-material/Email\\\";\""
+        ],
+        "tokens": {
+          "input": 2285,
+          "output": 60,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2357,
+          "output": 137,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/2/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v22",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 9619,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 847,
+        "output": 957,
+        "cachedInput": 0
+      },
+      {
+        "input": 2036,
+        "output": 168,
+        "cachedInput": 0
+      },
+      {
+        "input": 1901,
+        "output": 117,
+        "cachedInput": 0
+      },
+      {
+        "input": 1901,
+        "output": 243,
+        "cachedInput": 0
+      },
+      {
+        "input": 1903,
+        "output": 65,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have an initially empty status region.",
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 847,
+          "output": 957,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2036,
+          "output": 168,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1901,
+          "output": 117,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field html."
+        ],
+        "tokens": {
+          "input": 1901,
+          "output": 243,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1903,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/2/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v22",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 8356,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 996,
+        "output": 1101,
+        "cachedInput": 0
+      },
+      {
+        "input": 2226,
+        "output": 80,
+        "cachedInput": 0
+      },
+      {
+        "input": 2212,
+        "output": 77,
+        "cachedInput": 0
+      },
+      {
+        "input": 2224,
+        "output": 82,
+        "cachedInput": 0
+      },
+      {
+        "input": 2187,
+        "output": 65,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import @mui/icons-material at 4:56\nSource line \"import {CalendarToday, Email, CheckCircleOutline} from \\\"@mui/icons-material\\\";\""
+        ],
+        "tokens": {
+          "input": 996,
+          "output": 1101,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import @mui/icons-material at 4:32\nSource line \"import CheckCircleOutline from \\\"@mui/icons-material\\\";\""
+        ],
+        "tokens": {
+          "input": 2226,
+          "output": 80,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import @mui/icons-material/CheckCircleOutline at 4:32\nSource line \"import CheckCircleOutline from \\\"@mui/icons-material/CheckCircleOutline\\\";\""
+        ],
+        "tokens": {
+          "input": 2212,
+          "output": 77,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2224,
+          "output": 82,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2187,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/2/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v22",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5335,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 757,
+        "output": 195,
+        "cachedInput": 0
+      },
+      {
+        "input": 1166,
+        "output": 64,
+        "cachedInput": 0
+      },
+      {
+        "input": 1175,
+        "output": 62,
+        "cachedInput": 0
+      },
+      {
+        "input": 1078,
+        "output": 67,
+        "cachedInput": 0
+      },
+      {
+        "input": 1082,
+        "output": 72,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 757,
+          "output": 195,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have an initially empty status region.",
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 1166,
+          "output": 64,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "missing or duplicated"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property receiptStatus at 1:829 Use one identifier after role. Put any quoted title or label directly after the ID. Write each property as name=value."
+        ],
+        "tokens": {
+          "input": 1175,
+          "output": 62,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property receiptStatus at 1:829 Use one identifier after role. Put any quoted title or label directly after the ID. Write each property as name=value."
+        ],
+        "tokens": {
+          "input": 1078,
+          "output": 67,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:807"
+        ],
+        "tokens": {
+          "input": 1082,
+          "output": 72,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/3/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v22",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 8160,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 996,
+        "output": 1074,
+        "cachedInput": 0
+      },
+      {
+        "input": 2188,
+        "output": 71,
+        "cachedInput": 0
+      },
+      {
+        "input": 2182,
+        "output": 71,
+        "cachedInput": 0
+      },
+      {
+        "input": 2188,
+        "output": 71,
+        "cachedInput": 0
+      },
+      {
+        "input": 2182,
+        "output": 71,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-router-dom at 4:27\nSource line \"import {useLocation} from \\\"react-router-dom\\\";\""
+        ],
+        "tokens": {
+          "input": 996,
+          "output": 1074,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-dom at 4:27\nSource line \"import {useLocation} from \\\"react-dom\\\";\""
+        ],
+        "tokens": {
+          "input": 2188,
+          "output": 71,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-router-dom at 4:27\nSource line \"import {useLocation} from \\\"react-router-dom\\\";\""
+        ],
+        "tokens": {
+          "input": 2182,
+          "output": 71,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-dom at 4:27\nSource line \"import {useLocation} from \\\"react-dom\\\";\""
+        ],
+        "tokens": {
+          "input": 2188,
+          "output": 71,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-router-dom at 4:27\nSource line \"import {useLocation} from \\\"react-router-dom\\\";\""
+        ],
+        "tokens": {
+          "input": 2182,
+          "output": 71,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/3/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v22",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3762,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 757,
+        "output": 197,
+        "cachedInput": 0
+      },
+      {
+        "input": 94,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 757,
+          "output": 197,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 94,
+          "output": 47,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/3/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v22",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 8703,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 847,
+        "output": 950,
+        "cachedInput": 0
+      },
+      {
+        "input": 2029,
+        "output": 122,
+        "cachedInput": 0
+      },
+      {
+        "input": 1896,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 1894,
+        "output": 117,
+        "cachedInput": 0
+      },
+      {
+        "input": 1894,
+        "output": 117,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have an initially empty status region.",
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 847,
+          "output": 950,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field js."
+        ],
+        "tokens": {
+          "input": 2029,
+          "output": 122,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1896,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1894,
+          "output": 117,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1894,
+          "output": 117,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  }
+]
