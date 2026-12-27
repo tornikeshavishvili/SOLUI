@@ -24,6 +24,7 @@ const failures = [];
 const pageLoads = [];
 const probes = [];
 const screenReader = nvda ? "NVDA " + nvda : "Orca " + (process.env.SOLUI_ORCA_VERSION ?? "unknown version");
+const firefoxProbes = orca && engine === "firefox";
 const logSize = () => stat(log).then(info => info.size).catch(error => {
   if (error.code === "ENOENT") return 0;
   throw error;
@@ -148,9 +149,13 @@ async function nativeControls() {
     '<button type="button" data-target="explicit">Update explicit status</button>',
     '<p id="explicit" role="status" aria-live="polite" aria-atomic="true"></p>',
     '<div lang="ar" dir="rtl"><label for="date">تاريخ الزيارة</label><input type="date" id="date" required></div>',
-    ...(orca && engine === "firefox" ? [
+    ...(firefoxProbes ? [
       '<fieldset lang="ar" dir="rtl"><legend id="date-legend">تاريخ الموعد</legend>',
       '<input type="date" id="grouped-date" aria-labelledby="date-legend" required></fieldset>',
+      '<button type="button" data-target="polite">Update polite paragraph</button>',
+      '<p id="polite" aria-live="polite" aria-atomic="true"></p>',
+      '<button type="button" data-target="child">Update status text child</button>',
+      '<p role="status" aria-live="polite" aria-atomic="true"><span id="child"></span></p>',
     ] : []),
     '</main><script type="module" src="/app.js"></script></body></html>',
   ].join("\n"));
@@ -181,13 +186,24 @@ async function nativeControls() {
       await page.waitForFunction(() => document.activeElement.id === "date");
       return date.ariaSnapshot();
     }, controls);
-    if (orca && engine === "firefox") {
+    if (firefoxProbes) {
       const grouped = page.locator("#grouped-date");
       await listen("Grouped native date label", /تاريخ الموعد/u, async () => {
         await grouped.focus();
         await page.waitForFunction(() => document.activeElement.id === "grouped-date");
         return grouped.ariaSnapshot();
       }, probes);
+      for (const target of ["polite", "child"]) {
+        const button = page.locator('button[data-target="' + target + '"]');
+        const status = page.locator("#" + target);
+        await button.focus();
+        await listen("Native live region " + target, new RegExp(target + " control updated", "i"), async () => {
+          key("Return");
+          await status.getByText(target + " control updated.", { exact: true }).waitFor();
+          assert.ok(await button.evaluate(node => document.activeElement === node));
+          return status.ariaSnapshot();
+        }, probes);
+      }
     }
   });
 }

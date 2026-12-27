@@ -131,7 +131,11 @@ test("exercises filtered collections, form validation, dialog focus and keyboard
 test("keyed rendering and atomic host updates work across browser engines", async t => {
   await mkdir(".solui", { recursive: true });
   const output = await mkdtemp(join(".solui", "engines-"));
-  await exec(process.execPath, ["dist/cli.js", "build", "examples/workboard.solui", output]);
+  const source = join(output, "workboard.solui");
+  const workboard = await readFile("examples/workboard.solui", "utf8");
+  await writeFile(source, workboard.replace("heading title level=2 field=name;",
+    'heading title level=2 field=name; input due "Due date" type=date;'));
+  await exec(process.execPath, ["dist/cli.js", "build", source, output]);
   const { server, url } = await serve(output);
   t.after(() => server.close());
   for (const engine of [chromium, firefox, webkit]) {
@@ -163,6 +167,13 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
         assert.equal(await page.evaluate(() => window.projectStatusAtCommit), "");
         await page.getByRole("status").getByText("Project added").waitFor();
         assert.equal(await page.evaluate(() => window.projectStatusAtClose), "");
+        const dates = await page.locator("[data-key] .date-field").evaluateAll(groups => groups.map(group => {
+          const input = group.querySelector("input");
+          return { id: input.id, linked: group.querySelector("label").control === input };
+        }));
+        assert.equal(dates.length, 4);
+        assert.equal(new Set(dates.map(date => date.id)).size, 4);
+        assert.ok(dates.every(date => date.linked));
         const result = await page.evaluate(() => {
           const api = window.solui;
           const board = api.rows("projects");
