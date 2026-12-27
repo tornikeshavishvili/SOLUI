@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium, firefox } from "playwright";
@@ -16,6 +16,7 @@ const engine = process.env.SOLUI_ORCA_BROWSER ?? "chromium";
 if (engine !== "chromium" && engine !== "firefox") throw new Error("Select chromium or firefox for the Orca audit.");
 const log = join(workspace, "speech.log");
 const findings = [];
+const controls = [];
 const synth = execFileSync("orca", ["--version"], { encoding: "utf8" }).trim();
 const readLog = () => readFile(log, "utf8").catch(error => {
   if (error.code === "ENOENT") return "";
@@ -34,7 +35,7 @@ async function settleSpeech() {
   }
 }
 
-async function listen(check, expected, act) {
+async function listen(check, expected, act, report = findings) {
   await settleSpeech();
   const before = (await readLog()).length;
   const browserEvidence = await act();
@@ -48,9 +49,9 @@ async function listen(check, expected, act) {
   }
   const announced = heard.some(line => expected.test(line));
   const events = announced ? [] : trace.split("\n").map(line => line.trim()).filter(line =>
-    /live region|liveregion|object:text-changed:insert|object:children-changed:add|object:state-changed:focused|flushing/i.test(line)
+    /live region|liveregion|object:text-changed:insert|object:children-changed:add|object:state-changed:focused/i.test(line)
   ).slice(-24);
-  findings.push({ check, expected: expected.source, announced, heard: heard.slice(-12), ...(events.length && { events }),
+  report.push({ check, expected: expected.source, announced, heard: heard.slice(-12), ...(events.length && { events }),
     ...(typeof browserEvidence === "string" && { browserEvidence }) });
 }
 
@@ -66,9 +67,7 @@ const key = value => execFileSync("xdotool", ["key", "--clearmodifiers", value],
 let origin;
 await context.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
 
-async function open(app, options, api, checks) {
-  const output = join(workspace, app);
-  await buildFile("examples/" + app + ".solui", output, options);
+async function openPage(output, api, checks) {
   const { server, url } = await serve(output, 0, api);
   try {
     origin = new URL(url).origin;
@@ -84,7 +83,50 @@ async function open(app, options, api, checks) {
   }
 }
 
+async function open(app, options, api, checks) {
+  const output = join(workspace, app);
+  await buildFile("examples/" + app + ".solui", output, options);
+  await openPage(output, api, checks);
+}
+
+async function nativeStatusControl() {
+  const output = join(workspace, "native-status");
+  await mkdir(output);
+  await writeFile(join(output, "index.html"), [
+    '<!doctype html><html lang="en"><head><title>Live region reference</title></head>',
+    '<body><main><h1>Live region reference</h1>',
+    '<button type="button" data-target="implicit">Update implicit status</button>',
+    '<p id="implicit" role="status" aria-atomic="true"></p>',
+    '<button type="button" data-target="explicit">Update explicit status</button>',
+    '<p id="explicit" role="status" aria-live="polite" aria-atomic="true"></p>',
+    '</main><script type="module" src="/app.js"></script></body></html>',
+  ].join("\n"));
+  await writeFile(join(output, "app.js"), [
+    'for (const button of document.querySelectorAll("button")) {',
+    '  button.addEventListener("click", () => {',
+    '    const id = button.dataset.target;',
+    '    document.getElementById(id).textContent = id + " control updated.";',
+    '  });',
+    '}',
+  ].join("\n"));
+  await openPage(output, undefined, async () => {
+    for (const mode of ["implicit", "explicit"]) {
+      const button = page.getByRole("button", { name: "Update " + mode + " status" });
+      const status = page.locator("#" + mode);
+      const text = mode + " control updated.";
+      await button.focus();
+      await listen("Native " + mode + " status", new RegExp(mode + " control updated", "i"), async () => {
+        key("Return");
+        await status.getByText(text, { exact: true }).waitFor();
+        assert.ok(await button.evaluate(node => document.activeElement === node));
+        return status.ariaSnapshot();
+      }, controls);
+    }
+  });
+}
+
 try {
+  await nativeStatusControl();
   await open("appointment", {}, undefined, async () => {
     await listen("Booking email label", /email address/i, () => element("email").focus());
     await element("receiptLink").focus();
@@ -156,10 +198,11 @@ try {
     });
   });
 } finally {
-  const result = { platform: process.platform, engine, browser: browser.version(), screenReader: synth, findings };
+  const result = { platform: process.platform, engine, browser: browser.version(), screenReader: synth, controls, findings };
   await writeFile(join(workspace, "findings.json"), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result, null, 2));
   await browser.close();
   directory.close();
 }
-assert.deepEqual(findings.filter(item => !item.announced).map(item => item.check), [], "Orca must announce every audited label, focus transition and status.");
+assert.deepEqual([...controls, ...findings].filter(item => !item.announced).map(item => item.check), [],
+  "Orca must announce the native controls and every audited release label, focus transition and status.");
