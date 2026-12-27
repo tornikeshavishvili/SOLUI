@@ -52,6 +52,8 @@ The [archived report](results/orca-release-voice-routing.json) compares the voic
 
 New Orca artifacts include individual WAV excerpts for the native Arabic date label and live update, and the compiled date label, error and successful update. The clip manifest links the sample offsets to each named check and records the audio signal present in that window. Use the excerpts alongside the original speech log to review pronunciation and language switching.
 
+A local Whisper Small pilot processed the 15 clips without receiving the expected phrases. It returned no text for the silent control, classified all 15 clips as English in automatic mode, and matched zero complete expected phrases in automatic or Arabic-forced mode. The clips include adjacent speech. The pilot leaves pronunciation open and records the model revision, settings and transcripts. [Recognition pilot](results/orca-whisper-pronunciation-pilot.json) · [Model](https://huggingface.co/Systran/faster-whisper-small/tree/536b0662742c02347bc0e980a01041f333bce120)
+
 ## Multi-page booking
 
 Set SOLUI_BENCH_TASK to booking for the appointment task. The runner verifies each authored reference before testing model output. It checks two routes, keyboard navigation and form submission, rejection of invalid inputs, exact email on the receipt, retained form values, layout at both widths and automated accessibility. It records checks that require manual accessibility review separately.

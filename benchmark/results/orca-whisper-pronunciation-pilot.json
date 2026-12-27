@@ -1,0 +1,807 @@
+{
+  "captureRun": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52063200862",
+  "summary": {
+    "clips": 15,
+    "automaticLanguageEnglish": 15,
+    "fullExpectedPhraseMatches": 0,
+    "silenceTranscripts": 0
+  },
+  "scope": "Exploratory local transcription of recorded screen-reader audio. Clips include surrounding speech. Recognition accuracy and pronunciation require independent review.",
+  "model": "Systran/faster-whisper-small",
+  "revision": "536b0662742c02347bc0e980a01041f333bce120",
+  "modelSha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+  "versions": {
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.5",
+    "onnxruntime": "1.32.0"
+  },
+  "testedWithoutExpectedText": true,
+  "settings": {
+    "beamSize": 5,
+    "vad": true,
+    "computeType": "int8"
+  },
+  "silenceControl": [
+    {
+      "forcedLanguage": null,
+      "detectedLanguage": "en",
+      "languageProbability": 0.4082,
+      "durationAfterVad": 0,
+      "segments": []
+    },
+    {
+      "forcedLanguage": "ar",
+      "detectedLanguage": "ar",
+      "languageProbability": 1,
+      "durationAfterVad": 0,
+      "segments": []
+    }
+  ],
+  "clips": [
+    {
+      "artifact": "orca-ubuntu-24.04-chromium",
+      "check": "Grouped native date label",
+      "wavSha256": "7a5665334c8d970456576a93152c44e39ecfa8ceb19ff7b4abd4521065c916b9",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.8978,
+          "durationAfterVad": 4.11975,
+          "segments": [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Google Chrome for testing frame, document web, native app."
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.11975,
+          "segments": [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "جوغل كروم فور تستخدم فريم"
+            },
+            {
+              "start": 2,
+              "end": 3,
+              "text": "موكومنت ورب"
+            },
+            {
+              "start": 3,
+              "end": 4,
+              "text": "ناتيبا"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "تاريخ الموعد"
+    },
+    {
+      "artifact": "orca-ubuntu-24.04-chromium",
+      "check": "Native localized status",
+      "wavSha256": "43c21931b1b8b5ceac10f6a0c164dbf8252c7183a45525becc4d1e9893889e61",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.6388,
+          "durationAfterVad": 4.147375,
+          "segments": [
+            {
+              "start": 0,
+              "end": 4.12,
+              "text": "return Arabic Arabic Arabic Arabic Arabic Arabic Arabic"
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.147375,
+          "segments": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "ريتون"
+            },
+            {
+              "start": 1,
+              "end": 2,
+              "text": "عربك"
+            },
+            {
+              "start": 2,
+              "end": 3,
+              "text": "عربك"
+            },
+            {
+              "start": 3,
+              "end": 4,
+              "text": "عربك"
+            },
+            {
+              "start": 4,
+              "end": 5,
+              "text": "عربك"
+            },
+            {
+              "start": 5,
+              "end": 6,
+              "text": "عربك"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "تتوفر ثلاثة مواعيد."
+    },
+    {
+      "artifact": "orca-ubuntu-24.04-chromium",
+      "check": "Arabic date label",
+      "wavSha256": "d2b1f877d36890b4e5bab3f0147c3afa3839bf7a99305da6b4adaf7179f5b1c3",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.7338,
+          "durationAfterVad": 4.117,
+          "segments": [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "Main content project board."
+            },
+            {
+              "start": 2,
+              "end": 4,
+              "text": "Add project push button."
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.117,
+          "segments": [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "فاقوموا في الهاتف الفرش"
+            },
+            {
+              "start": 2,
+              "end": 3.68,
+              "text": "في الهاتف الفرش"
+            },
+            {
+              "start": 3.68,
+              "end": 5.68,
+              "text": "فاقوموا في الهاتف الفرش"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "تاريخ الاستشارة"
+    },
+    {
+      "artifact": "orca-ubuntu-24.04-chromium",
+      "check": "Arabic out-of-range status",
+      "wavSha256": "e32616a6bb75087bb2536337990c8c2933f75e7ce797c8ca90d1143bbc151761",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.7148,
+          "durationAfterVad": 4.35475,
+          "segments": [
+            {
+              "start": 0,
+              "end": 4.32,
+              "text": "return. Arabic, alif, arabic, alam, arabic, arabic, alif, arabic, or arabic, yes."
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.35475,
+          "segments": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "مرحباً"
+            },
+            {
+              "start": 1,
+              "end": 2,
+              "text": "مرحباً"
+            },
+            {
+              "start": 2,
+              "end": 5,
+              "text": "مرحباً"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+    },
+    {
+      "artifact": "orca-ubuntu-24.04-chromium",
+      "check": "Arabic success status",
+      "wavSha256": "bb5181b016782ad58bb578be4c9a30d255522b0b342f89c9593080f990256101",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.729,
+          "durationAfterVad": 4.3625625,
+          "segments": [
+            {
+              "start": 0,
+              "end": 4.32,
+              "text": "return. Arabic, Arabic, Arabic, Arabic, Arabic, Arabic, Arabic meme"
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.3625625,
+          "segments": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "ريتون"
+            },
+            {
+              "start": 1,
+              "end": 2,
+              "text": "عربيك يا عربيك"
+            },
+            {
+              "start": 2,
+              "end": 3,
+              "text": "عربيك وعربيك"
+            },
+            {
+              "start": 3,
+              "end": 4,
+              "text": "عربيك"
+            },
+            {
+              "start": 4,
+              "end": 5,
+              "text": "عربيك ميمة"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "يتوفر موعد واحد."
+    },
+    {
+      "artifact": "orca-ubuntu-24.04-firefox",
+      "check": "Grouped native date label",
+      "wavSha256": "3f03269651085d7091f6841317b61b862284187bb50ea5dc31e59f7880a28ac7",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.9434,
+          "durationAfterVad": 4.139625,
+          "segments": [
+            {
+              "start": 0,
+              "end": 4.16,
+              "text": "R. Search with Google or enter address combo box. HTTP."
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.139625,
+          "segments": [
+            {
+              "start": 0,
+              "end": 3,
+              "text": "انتظر مع جوجل أو انتر ادرس كومبو باكس"
+            },
+            {
+              "start": 3,
+              "end": 4,
+              "text": "هتتب"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "تاريخ الموعد"
+    },
+    {
+      "artifact": "orca-ubuntu-24.04-firefox",
+      "check": "Native localized status",
+      "wavSha256": "2a259e9cb4f2d0cfad9c916fb6e1876d19974fa6a89767f88221d5839c44af10",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.5981,
+          "durationAfterVad": 4.2679375,
+          "segments": [
+            {
+              "start": 0,
+              "end": 2.24,
+              "text": "Arrabic, arrabic, arrabic."
+            },
+            {
+              "start": 2.24,
+              "end": 3.44,
+              "text": "What, arrabic, arrabic."
+            },
+            {
+              "start": 3.44,
+              "end": 4.24,
+              "text": "Or arrabic set."
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.2679375,
+          "segments": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "مرحباً"
+            },
+            {
+              "start": 1,
+              "end": 2,
+              "text": "مرحباً"
+            },
+            {
+              "start": 2,
+              "end": 5,
+              "text": "مرحباً"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "تتوفر ثلاثة مواعيد."
+    },
+    {
+      "artifact": "orca-ubuntu-24.04-firefox",
+      "check": "Arabic date label",
+      "wavSha256": "f85b19d9dedce0c323b7af926470afeaafb07b8b044f0e4b25715ea542a1f717",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.8463,
+          "durationAfterVad": 4.232875,
+          "segments": [
+            {
+              "start": 0,
+              "end": 2.9,
+              "text": "Add project push button. Project added."
+            },
+            {
+              "start": 2.9,
+              "end": 4.4,
+              "text": "Finish loading Arabic me."
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.232875,
+          "segments": [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "وضع مجرد مجرد بشبهة"
+            },
+            {
+              "start": 2,
+              "end": 3,
+              "text": "وضع مجرد مجرد"
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "text": "وضع مجرد مجرد مجرد"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "تاريخ الاستشارة"
+    },
+    {
+      "artifact": "orca-ubuntu-24.04-firefox",
+      "check": "Arabic out-of-range status",
+      "wavSha256": "4491302c3a44dabba36b6f9b31cfe006c20d4e72534d13fefa42be3e03352fe7",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.7488,
+          "durationAfterVad": 4.27225,
+          "segments": [
+            {
+              "start": 0,
+              "end": 4.16,
+              "text": "return. Arabic, alif, arabic, alam, arabic, arabic, alif, arabic or arabic."
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.27225,
+          "segments": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "مرحباً"
+            },
+            {
+              "start": 1,
+              "end": 2,
+              "text": "مرحباً"
+            },
+            {
+              "start": 2,
+              "end": 4,
+              "text": "مرحباً"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+    },
+    {
+      "artifact": "orca-ubuntu-24.04-firefox",
+      "check": "Arabic success status",
+      "wavSha256": "91e977010a1c4e0e80b97a08b208958990138082460d0bd188f6002a436afac3",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.6782,
+          "durationAfterVad": 4.275125,
+          "segments": [
+            {
+              "start": 0,
+              "end": 4.16,
+              "text": "return. Arabic, Arabic, Arabic, Arabic, Arabic, Arabic, Arabic me."
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.275125,
+          "segments": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "ريتون"
+            },
+            {
+              "start": 1,
+              "end": 2,
+              "text": "عربيك يا عربيك"
+            },
+            {
+              "start": 2,
+              "end": 3,
+              "text": "عربيك وعربيك"
+            },
+            {
+              "start": 3,
+              "end": 4,
+              "text": "عربيك"
+            },
+            {
+              "start": 4,
+              "end": 5,
+              "text": "عربيك"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "يتوفر موعد واحد."
+    },
+    {
+      "artifact": "orca-ubuntu-26.04-firefox",
+      "check": "Grouped native date label",
+      "wavSha256": "62f40249704324cd03348e1cd438449c895ff39f23ddad49750b5099e0dc85df",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.9224,
+          "durationAfterVad": 4.2434375,
+          "segments": [
+            {
+              "start": 0,
+              "end": 4.24,
+              "text": "Read only document web. Browse mode. Finish loading native app."
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.2434375,
+          "segments": [
+            {
+              "start": 0,
+              "end": 2,
+              "text": "أردت only document web"
+            },
+            {
+              "start": 2,
+              "end": 3,
+              "text": "بروز مودي"
+            },
+            {
+              "start": 3,
+              "end": 5,
+              "text": "فنشتلودي ناتفة"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "تاريخ الموعد"
+    },
+    {
+      "artifact": "orca-ubuntu-26.04-firefox",
+      "check": "Native localized status",
+      "wavSha256": "01a0ecbe4c2c8bfbe25bc65d69456eedeffc562ff3e31a03cfe3e12435496472",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.6387,
+          "durationAfterVad": 4.26175,
+          "segments": [
+            {
+              "start": 0,
+              "end": 2.98,
+              "text": "return. arabic"
+            },
+            {
+              "start": 2.98,
+              "end": 4.1,
+              "text": "arabic"
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.26175,
+          "segments": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "ريتون"
+            },
+            {
+              "start": 1,
+              "end": 2,
+              "text": "عربك"
+            },
+            {
+              "start": 2,
+              "end": 3,
+              "text": "عربك"
+            },
+            {
+              "start": 3,
+              "end": 4,
+              "text": "عربك"
+            },
+            {
+              "start": 4,
+              "end": 5,
+              "text": "عربك"
+            },
+            {
+              "start": 5,
+              "end": 6,
+              "text": "عربك"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "تتوفر ثلاثة مواعيد."
+    },
+    {
+      "artifact": "orca-ubuntu-26.04-firefox",
+      "check": "Arabic date label",
+      "wavSha256": "0718b3c162df7bcc0e5355c71f2c70ec452d421db485a802168065bb66493f88",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.7927,
+          "durationAfterVad": 4.25375,
+          "segments": [
+            {
+              "start": 0,
+              "end": 1.76,
+              "text": "Read only document web."
+            },
+            {
+              "start": 1.76,
+              "end": 4.16,
+              "text": "Finish loading Muar Eid al-Steeshara."
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.25375,
+          "segments": [
+            {
+              "start": 0,
+              "end": 1.76,
+              "text": "رد only document web"
+            },
+            {
+              "start": 1.76,
+              "end": 4.16,
+              "text": "finished loading Muar Eid al-Steeshara"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "تاريخ الاستشارة"
+    },
+    {
+      "artifact": "orca-ubuntu-26.04-firefox",
+      "check": "Arabic out-of-range status",
+      "wavSha256": "a8fec246d1d07124eb6e95edcde7fd1af2fda319fcfd577793cb374e834204b0",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.245,
+          "durationAfterVad": 4.270875,
+          "segments": [
+            {
+              "start": 0,
+              "end": 0.84,
+              "text": "return."
+            },
+            {
+              "start": 0.84,
+              "end": 3.46,
+              "text": "I'll tell you how each week I'll have a hajj."
+            },
+            {
+              "start": 3.46,
+              "end": 4.46,
+              "text": "I'll tell you how much."
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.270875,
+          "segments": [
+            {
+              "start": 0,
+              "end": 0.88,
+              "text": "ريتون"
+            },
+            {
+              "start": 0.88,
+              "end": 3.48,
+              "text": "أتاري خارج لبقى الحج"
+            },
+            {
+              "start": 3.48,
+              "end": 4.32,
+              "text": "أترى يوما"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+    },
+    {
+      "artifact": "orca-ubuntu-26.04-firefox",
+      "check": "Arabic success status",
+      "wavSha256": "3326f69cddc4cef8d41157bdd1b0cda6c3176a637571725d5ec6a94336c49040",
+      "runs": [
+        {
+          "forcedLanguage": null,
+          "detectedLanguage": "en",
+          "languageProbability": 0.3572,
+          "durationAfterVad": 4.297,
+          "segments": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "return."
+            },
+            {
+              "start": 1,
+              "end": 2.48,
+              "text": "It will be my reward."
+            }
+          ],
+          "expectedPhraseMatched": false
+        },
+        {
+          "forcedLanguage": "ar",
+          "detectedLanguage": "ar",
+          "languageProbability": 1,
+          "durationAfterVad": 4.297,
+          "segments": [
+            {
+              "start": 0,
+              "end": 2.66,
+              "text": "أردت أن يتوفر مع جيد واحد"
+            }
+          ],
+          "expectedPhraseMatched": false
+        }
+      ],
+      "expectedPhrase": "يتوفر موعد واحد."
+    }
+  ]
+}

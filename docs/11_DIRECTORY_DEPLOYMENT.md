@@ -72,4 +72,6 @@ The timed workload took 135.008 seconds on loopback. The backup and concurrent s
 
 The v4 run completed the four-session restart and all 2,000 workload cycles with zero browser errors. The four retries succeeded in 48–53 ms after the service returned. The interval from requesting shutdown to service readiness was 101 ms, including the two outage responses. Both SQLite copies held the four recovered contacts and all 2,512 workload contacts. The 2,000 timed creates had a 72.72 ms p95 on loopback. [Concurrent restart run](../benchmark/results/directory-https-concurrent-write-recovery.json)
 
+The Ubuntu 24.04 CI smoke run also used four browsers. All 12 workload cycles passed, with 28 persisted fixture and workload contacts, four recovered restart writes and zero browser errors. [Linux report](../benchmark/results/directory-https-linux-ci.json)
+
 On December 27, 2026, npm reported zero advisories for the locked production, development and benchmark dependencies. The timestamped report records each command and the lockfile digest. Deployment acceptance also depends on the intended host, account policy and operational review. [Dependency audit](../benchmark/results/npm-dependency-audit.json)

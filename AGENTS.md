@@ -37,7 +37,7 @@ Requirements and high-level competitor research remain the baseline. D-015 estab
 - Be critical. Do not agree merely to please the owner.
 - Distinguish agreed requirements, proposals, assumptions, documented facts and measured outcomes.
 - The competitive matrix is a dated desk-research assessment, not a verified feature audit. Unknown does not mean absent.
-- No claim that SOLUI is the world's first, fastest, best or simplest is justified yet. No SOLUI benchmark results exist.
+- Support comparative claims with the version-pinned evidence in `benchmark/README.md` and the release criteria in `docs/08_VERIFICATION_MATRIX.md`. Keep each claim within the scope of its tested tasks, models and quality checks.
 - For comparisons, identify exact versions, models, tokenizers, conditions and equivalence of tasks. Recheck current public documentation when needed.
 - Compare against strong established approaches, not only deliberately weak or verbose baselines. Measure full-cycle tokens/time, successful completion, visual and functional defects, repair iterations, regressions and performance.
 - Treat contributors' reported metrics as claims until independently reproduced. Do not mistake lines of code for model tokens.

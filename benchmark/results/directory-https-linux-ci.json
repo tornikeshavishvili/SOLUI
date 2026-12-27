@@ -1,0 +1,154 @@
+{
+  "workflow": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52066951549",
+  "commit": "67387ff13e41646f29059c096d156fc028ebc1b9",
+  "runner": "ubuntu-24.04",
+  "report": {
+    "protocol": "directory-https-soak-v4",
+    "gateway": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+    "transportChecks": [
+      "authorization required for application and API",
+      "HTTPS certificate validated by the Node client and security headers present",
+      "deployment paths exclude source and SQLite data",
+      "upstream requires gateway credentials",
+      "write requires the site origin",
+      "same browser recovers after the separate service restarts",
+      "a lost create response is recovered through a service restart",
+      "four browsers recover writes across one service restart",
+      "an online SQLite snapshot restores read and write access behind the same HTTPS gateway"
+    ],
+    "browserCertificateMode": "Isolated browser accepts the local test issuer. The Node client verifies TLS and the server name using the generated root.",
+    "node": "v24.22.3",
+    "chromium": "161.0.8219.4",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "buildManifestSha256": "c9b1150b0145f51b49ae86f998212786fd74425cd63c14b2fd106fb9bae7c490",
+    "clients": 4,
+    "cyclesPerClient": 3,
+    "fixtureCount": 16,
+    "elapsedMs": 2109,
+    "persistedContactCount": 28,
+    "recovery": {
+      "pages": 6,
+      "backupMs": 10,
+      "restoreMs": 131,
+      "recoveredWorkloadContacts": 28
+    },
+    "writeRecovery": {
+      "firstCommitStatus": 201,
+      "retryStatus": 201,
+      "conflictingRetryStatus": 409,
+      "persistedMatches": 1,
+      "msThroughRestart": 107,
+      "snapshotRetryStatus": 201
+    },
+    "concurrentWriteRecovery": {
+      "clientCount": 4,
+      "committedBeforeRestart": 2,
+      "persistedAfterRetry": 4,
+      "msThroughRestart": 109,
+      "requests": [
+        {
+          "name": "Restart fixture contact 1",
+          "commitBeforeRestart": true,
+          "firstStatus": 201,
+          "retryStatus": 201,
+          "reusedKey": true,
+          "retryMs": 92
+        },
+        {
+          "name": "Restart fixture contact 2",
+          "commitBeforeRestart": false,
+          "firstStatus": 502,
+          "retryStatus": 201,
+          "reusedKey": true,
+          "retryMs": 87
+        },
+        {
+          "name": "Restart fixture contact 3",
+          "commitBeforeRestart": true,
+          "firstStatus": 201,
+          "retryStatus": 201,
+          "reusedKey": true,
+          "retryMs": 92
+        },
+        {
+          "name": "Restart fixture contact 4",
+          "commitBeforeRestart": false,
+          "firstStatus": 502,
+          "retryStatus": 201,
+          "reusedKey": true,
+          "retryMs": 91
+        }
+      ],
+      "restoredCount": 4
+    },
+    "browserErrors": 0,
+    "navigation": {
+      "samples": 4,
+      "p50Ms": 285.91,
+      "p95Ms": 300.29,
+      "maxMs": 300.29
+    },
+    "measurements": {
+      "create": {
+        "samples": 12,
+        "p50Ms": 91.29,
+        "p95Ms": 169.75,
+        "maxMs": 169.75
+      },
+      "search-exact": {
+        "samples": 12,
+        "p50Ms": 102.34,
+        "p95Ms": 158.28,
+        "maxMs": 158.28
+      },
+      "search-empty": {
+        "samples": 12,
+        "p50Ms": 82.21,
+        "p95Ms": 93.86,
+        "maxMs": 93.86
+      },
+      "search-invalid": {
+        "samples": 12,
+        "p50Ms": 77.45,
+        "p95Ms": 89.64,
+        "maxMs": 89.64
+      },
+      "search-full": {
+        "samples": 4,
+        "p50Ms": 212.19,
+        "p95Ms": 226.91,
+        "maxMs": 226.91
+      }
+    },
+    "checkpoints": [
+      {
+        "client": 0,
+        "cycle": 3,
+        "browserNodes": 37,
+        "nodeRssBytes": 168423424,
+        "serviceRssBytes": 67805184
+      },
+      {
+        "client": 1,
+        "cycle": 3,
+        "browserNodes": 37,
+        "nodeRssBytes": 168554496,
+        "serviceRssBytes": 67805184
+      },
+      {
+        "client": 2,
+        "cycle": 3,
+        "browserNodes": 37,
+        "nodeRssBytes": 168554496,
+        "serviceRssBytes": 67805184
+      },
+      {
+        "client": 3,
+        "cycle": 3,
+        "browserNodes": 37,
+        "nodeRssBytes": 168423424,
+        "serviceRssBytes": 67805184
+      }
+    ]
+  }
+}
