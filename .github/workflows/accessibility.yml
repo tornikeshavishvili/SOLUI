@@ -47,6 +47,17 @@ jobs:
           npm run compile
       - name: Observe announcements from the release apps
         run: xvfb-run -a -s '-screen 0 1366x900x24' dbus-run-session -- bash benchmark/orca.sh
+      - name: Retain the Linux screen-reader trace
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: orca-${{ matrix.runner }}-${{ matrix.browser }}
+          path: |
+            .solui/orca-*/findings.json
+            .solui/orca-*/orca.log
+            .solui/orca-*/speech.log
+          include-hidden-files: true
+          retention-days: 7
   nvda:
     runs-on: windows-2025
     timeout-minutes: 10

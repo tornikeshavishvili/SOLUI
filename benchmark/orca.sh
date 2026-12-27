@@ -18,13 +18,14 @@ fi
 if [[ "$(gsettings list-relocatable-schemas)" == *org.gnome.Orca.Document* ]]; then
   dbus-update-activation-environment XDG_RUNTIME_DIR XDG_CONFIG_HOME XDG_DATA_HOME
   gsettings set org.gnome.Orca.Document:/org/gnome/orca/default/document/ say-all-on-load false
+  gsettings set org.gnome.Orca.Document:/org/gnome/orca/default/document/ page-summary-on-load false
   preferences=()
   if [[ "${GITHUB_ACTIONS:-}" == true ]]; then preferences+=(--replace); fi
 else
   preferences=(--user-prefs="$workspace/prefs")
   cat >"$workspace/prefs/user-settings.conf" <<'JSON'
 {
-  "general": { "sayAllOnLoad": false },
+  "general": { "sayAllOnLoad": false, "pageSummaryOnLoad": false },
   "profiles": { "default": { "profile": ["Default", "default"] } },
   "pronunciations": {},
   "keybindings": {}
@@ -39,7 +40,7 @@ orca "${preferences[@]}" --debug-file="$workspace/speech.log" >"$workspace/orca.
 reader=$!
 trap 'kill "$reader" "$manager" 2>/dev/null || true; pulseaudio --kill || true' EXIT
 
-if ! timeout --kill-after=10s 180s node benchmark/screen-reader.mjs "$workspace"; then
+if ! timeout --kill-after=10s 240s node benchmark/screen-reader.mjs "$workspace"; then
   tail -n 15 "$workspace/orca.log"
   exit 1
 fi

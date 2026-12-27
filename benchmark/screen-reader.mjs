@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, open as openLog, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
@@ -21,20 +21,49 @@ const log = join(workspace, "speech.log");
 const findings = [];
 const controls = [];
 const failures = [];
+const pageLoads = [];
 const screenReader = nvda ? "NVDA " + nvda : "Orca " + (process.env.SOLUI_ORCA_VERSION ?? "unknown version");
-const readLog = () => readFile(log, "utf8").catch(error => {
-  if (error.code === "ENOENT") return "";
+const logSize = () => stat(log).then(info => info.size).catch(error => {
+  if (error.code === "ENOENT") return 0;
   throw error;
 });
+async function readTrace(before) {
+  const length = await logSize() - before;
+  if (length <= 0) return "";
+  const handle = await openLog(log);
+  try {
+    const buffer = Buffer.alloc(length);
+    const { bytesRead } = await handle.read(buffer, 0, length, before);
+    return buffer.toString("utf8", 0, bytesRead);
+  } finally {
+    await handle.close();
+  }
+}
 const speech = text => [...text.matchAll(nvda ? /^\s*Speaking (\[[^\r\n]+\])/gm : /SPEECH OUTPUT: '(.+?)'\s*(?:\{|$)/gm)]
   .map(match => match[1]);
 
+function announced(heard, expected) {
+  return nvda ? heard.some(line => expected.test(line)) : expected.test(heard.join(" "));
+}
+
+async function observeSpeech(before, expected, timeout, started = performance.now()) {
+  let trace;
+  let heard;
+  do {
+    trace = await readTrace(before);
+    heard = speech(trace);
+    if (announced(heard, expected)) return { trace, heard, latencyMs: Math.round(performance.now() - started) };
+    await delay(100);
+  } while (performance.now() - started < timeout);
+  return { trace, heard };
+}
+
 async function settleSpeech() {
-  let previous = (await readLog()).length;
+  let previous = await logSize();
   let quiet = 0;
   for (let retry = 0; retry < 24 && quiet < 4; retry++) {
     await delay(100);
-    const current = (await readLog()).length;
+    const current = await logSize();
     quiet = current === previous ? quiet + 1 : 0;
     previous = current;
   }
@@ -42,21 +71,16 @@ async function settleSpeech() {
 
 async function listen(check, expected, act, report = findings) {
   await settleSpeech();
-  const before = (await readLog()).length;
+  const before = await logSize();
+  const attemptedAt = new Date().toISOString();
+  const started = performance.now();
   const browserEvidence = await act();
-  let heard = [];
-  let trace = "";
-  for (let retry = 0; retry < (nvda ? 70 : 35); retry++) {
-    trace = (await readLog()).slice(before);
-    heard = speech(trace);
-    if (heard.some(line => expected.test(line))) break;
-    await delay(100);
-  }
-  const announced = heard.some(line => expected.test(line));
-  const events = announced ? [] : trace.split("\n").map(line => line.trim()).filter(line =>
-    /live region|liveregion|object:text-changed:insert|object:children-changed:add|object:state-changed:focused/i.test(line)
+  const { trace, heard, latencyMs } = await observeSpeech(before, expected, orca ? 9000 : 7000, started);
+  const events = latencyMs !== undefined ? [] : trace.split("\n").map(line => line.trim()).filter(line =>
+    /live region|liveregion|object:text-changed:insert|object:children-changed:add|object:state-changed:focused|traceback|error:/i.test(line)
   ).slice(-24);
-  report.push({ check, expected: expected.source, announced, heard: heard.slice(-12), ...(events.length && { events }),
+  report.push({ check, expected: expected.source, attemptedAt, announced: latencyMs !== undefined,
+    ...(latencyMs !== undefined && { latencyMs }), heard: heard.slice(-16), ...(events.length && { events }),
     ...(typeof browserEvidence === "string" && { browserEvidence }) });
 }
 
@@ -81,6 +105,7 @@ async function openPage(output, api, checks) {
   const { server, url } = await serve(output, 0, api);
   try {
     origin = new URL(url).origin;
+    const before = orca ? await logSize() : 0;
     await page.goto(url);
     await page.bringToFront();
     if (nvda) windowsInput(["-Title", await page.title()]);
@@ -88,6 +113,12 @@ async function openPage(output, api, checks) {
       "windowactivate", "--sync", "%1"], { timeout: 5000 });
     await page.waitForFunction(() => document.hasFocus());
     await page.locator("main:visible h1").waitFor();
+    if (orca) {
+      const title = await page.title();
+      // Page announcements can lag behind DOM readiness and can erase focus speech.
+      const { heard, latencyMs } = await observeSpeech(before, new RegExp("finished loading " + RegExp.escape(title), "i"), 9000);
+      pageLoads.push({ title, finishedAnnounced: latencyMs !== undefined, heard: heard.slice(-12) });
+    }
     await checks();
   } finally {
     await page.goto("about:blank").catch(() => {});
@@ -105,20 +136,21 @@ async function open(app, options, api, checks) {
   }
 }
 
-async function nativeStatusControl() {
-  const output = join(workspace, "native-status");
+async function nativeControls() {
+  const output = join(workspace, "native-controls");
   await mkdir(output);
   await writeFile(join(output, "index.html"), [
-    '<!doctype html><html lang="en"><head><title>Live region reference</title></head>',
-    '<body><main><h1>Live region reference</h1>',
+    '<!doctype html><html lang="en"><head><title>Native accessibility reference</title></head>',
+    '<body><main><h1>Native accessibility reference</h1>',
     '<button type="button" data-target="implicit">Update implicit status</button>',
     '<p id="implicit" role="status" aria-atomic="true"></p>',
     '<button type="button" data-target="explicit">Update explicit status</button>',
     '<p id="explicit" role="status" aria-live="polite" aria-atomic="true"></p>',
+    '<div lang="ar" dir="rtl"><label for="date">تاريخ الزيارة</label><input type="date" id="date" required></div>',
     '</main><script type="module" src="/app.js"></script></body></html>',
   ].join("\n"));
   await writeFile(join(output, "app.js"), [
-    'for (const button of document.querySelectorAll("button")) {',
+    'for (const button of document.querySelectorAll("button[data-target]")) {',
     '  button.addEventListener("click", () => {',
     '    const id = button.dataset.target;',
     '    document.getElementById(id).textContent = id + " control updated.";',
@@ -138,11 +170,17 @@ async function nativeStatusControl() {
         return status.ariaSnapshot();
       }, controls);
     }
+    const date = page.locator("#date");
+    await listen("Native Arabic date label", /تاريخ الزيارة/u, async () => {
+      await date.focus();
+      await page.waitForFunction(() => document.activeElement.id === "date");
+      return date.ariaSnapshot();
+    }, controls);
   });
 }
 
 try {
-  await nativeStatusControl().catch(error => failures.push({ app: "native-status", message: error.message }));
+  await nativeControls().catch(error => failures.push({ app: "native-controls", message: error.message }));
   await open("appointment", {}, undefined, async () => {
     await listen("Booking email label", /email address/i, () => element("email").focus());
     await element("receiptLink").focus();
@@ -218,7 +256,8 @@ try {
   const distribution = orca
     ? (await readFile("/etc/os-release", "utf8")).match(/^PRETTY_NAME="?([^"\n]+)"?$/m)?.[1]
     : undefined;
-  const result = { platform: process.platform, distribution, engine, browser: browser.version(), screenReader, controls, findings, failures };
+  const result = { platform: process.platform, distribution, engine, browser: browser.version(), screenReader,
+    ...(orca && { pageLoads }), controls, findings, failures };
   await writeFile(join(workspace, "findings.json"), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result, null, 2));
   await browser.close();
