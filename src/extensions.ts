@@ -8,6 +8,11 @@ export type Service = {
   error?: string;
   busy?: string;
   failure: string;
+  feedback?: string;
+  loadingMessage?: string;
+  emptyMessage?: string;
+  successMessage?: string;
+  announceResult?: boolean;
   timeout?: number;
   timeoutMessage?: string;
 };
@@ -52,6 +57,7 @@ export function installExtensions(
         const service = services[name]!;
         const state = new Map<string, Scalar>([[service.status, "idle"]]);
         if (service.busy) state.set(service.busy, false);
+        if (service.feedback) state.set(service.feedback, "");
         commit(state, new Map());
       }
     };
@@ -67,6 +73,7 @@ export function installExtensions(
     values.set(service.status, "loading");
     if (service.busy) values.set(service.busy, true);
     if (service.error) values.set(service.error, "");
+    if (service.feedback) values.set(service.feedback, service.loadingMessage ?? "");
     return async () => {
       const superseded = active.get(name);
       const controller = new AbortController();
@@ -103,14 +110,21 @@ export function installExtensions(
         }
         const empty = Array.isArray(value) ? value.length === 0 : value === "";
         finish.set(service.status, empty ? "empty" : "success");
+        if (service.feedback) {
+          const message = empty ? service.emptyMessage : service.successMessage ??
+            (service.announceResult && !Array.isArray(value) ? String(value) : undefined);
+          finish.set(service.feedback, message ?? "");
+        }
         commit(finish, rows);
       } catch (error) {
         if (active.get(name) !== controller || (controller.signal.aborted && !timedOut)) return;
         finish.delete(service.result);
         finish.set(service.status, "error");
-        if (service.error) {
+        if (service.error || service.feedback) {
           const message = error instanceof Error ? serviceMessages.get(error) : undefined;
-          finish.set(service.error, timedOut ? service.timeoutMessage ?? service.failure : message ?? service.failure);
+          const feedback = timedOut ? service.timeoutMessage ?? service.failure : message ?? service.failure;
+          if (service.error) finish.set(service.error, feedback);
+          if (service.feedback) finish.set(service.feedback, feedback);
         }
         commit(finish, new Map());
       } finally {

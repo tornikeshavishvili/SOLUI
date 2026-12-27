@@ -126,7 +126,7 @@ export function compile(source: string) {
       properties(node, "");
       if (!node.children.length) fail(node, "Action requires at least one step");
     } else if (node.kind === "service") {
-      properties(node, "status result error busy failure timeout timeoutMessage", "status result");
+      properties(node, "status result error busy failure timeout timeoutMessage feedback loadingMessage emptyMessage successMessage announceResult", "status result");
       if (node.children.length) fail(node, "Service cannot contain children");
     } else if (node.kind === "page") {
       config.pages.push(node.id);
@@ -147,16 +147,26 @@ export function compile(source: string) {
     const result = string(node, "result");
     const error = string(node, "error") || undefined;
     const busy = string(node, "busy") || undefined;
+    const feedback = string(node, "feedback") || undefined;
     const timeout = node.props.timeout;
     if (timeout !== undefined && (typeof timeout !== "number" || !Number.isInteger(timeout) || timeout < 1 || timeout > 2_147_483_647)) {
       fail(node, "Service timeout must be a positive integer in milliseconds within the browser timer range");
     }
     if (node.props.timeoutMessage !== undefined && timeout === undefined) fail(node, "Service timeoutMessage requires timeout");
     const collection = Object.hasOwn(config.collections, result);
+    const announceResult = flag(node, "announceResult");
+    if (node.props.feedback !== undefined && !feedback) fail(node, "Service feedback requires a text state");
+    if (!feedback && ["loadingMessage", "emptyMessage", "successMessage", "announceResult"].some(key => Object.hasOwn(node.props, key))) {
+      fail(node, "Service status messages require a feedback state");
+    }
+    if (announceResult && (collection || node.props.successMessage !== undefined)) {
+      fail(node, "announceResult requires a scalar result and supplies its success message");
+    }
     if (typeof config.initial[status] !== "string" || (error && typeof config.initial[error] !== "string") ||
       (busy && typeof config.initial[busy] !== "boolean")) fail(node, "Service requires text status and error state and boolean busy state");
+    if (feedback && typeof config.initial[feedback] !== "string") fail(node, "Service feedback requires a text state");
     if (!collection) stateExists(node, result);
-    for (const key of [status, result, error, busy]) {
+    for (const key of [status, result, error, busy, feedback]) {
       if (!key) continue;
       if (claimed.has(key)) fail(node, "Service outputs must be distinct: " + key);
       claimed.add(key);
@@ -165,6 +175,11 @@ export function compile(source: string) {
       status, result, error, busy, collection, timeout,
       failure: string(node, "failure", "Request failed. Please try again."),
       timeoutMessage: timeout === undefined ? undefined : string(node, "timeoutMessage", "The request timed out. Please try again."),
+      ...(feedback && {
+        feedback, announceResult,
+        loadingMessage: string(node, "loadingMessage"), emptyMessage: string(node, "emptyMessage"),
+        successMessage: node.props.successMessage === undefined ? undefined : string(node, "successMessage"),
+      }),
     };
   }
   const translate = (node: Element, key: string) => {
@@ -497,8 +512,9 @@ export function compile(source: string) {
         const role = string(node, "role", live ? "status" : "");
         if (role && !["status", "alert", "note", "log"].includes(role)) fail(node, "Unsupported text role " + role);
         if (live && !["status", "alert", "log"].includes(role)) fail(node, "A live region requires a live role");
+        const atomic = role === "status" || role === "alert" ? ' aria-atomic="true"' : "";
         return "<" + tag + attrs + classes + (bind ? ' data-bind="' + bind + '"' : "") + (node.props.field === undefined ? "" : itemField()) +
-          (role ? ' role="' + role + '"' : "") + ">" +
+          (role ? ' role="' + role + '"' + atomic : "") + ">" +
           (bind ? escape(config.initial[bind]!) : hotLabel(node.props.field === undefined)) + "</" + tag + ">";
       }
       case "input":

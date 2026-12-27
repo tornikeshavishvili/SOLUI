@@ -2,13 +2,15 @@ app directory "Team directory" version=1 icon=groups theme=auto {
   state status value=idle;
   state busy value=false;
   state issue value="";
+  state searchFeedback value="";
   state saveStatus value=idle;
   state saving value=false;
   state savedName value="";
   state saveIssue value="";
+  state saveFeedback value="";
   collection people {}
-  service search status=status result=people busy=busy error=issue timeout=10000 failure="Search is temporarily unavailable. Try again.";
-  service create status=saveStatus result=savedName busy=saving error=saveIssue failure="Could not add this contact. Check the details and try again.";
+  service search status=status result=people busy=busy error=issue feedback=searchFeedback loadingMessage="Searching…" emptyMessage="No teammates found." timeout=10000 failure="Search is temporarily unavailable. Try again.";
+  service create status=saveStatus result=savedName busy=saving error=saveIssue feedback=saveFeedback loadingMessage="Adding teammate…" announceResult=true failure="Could not add this contact. Check the details and try again.";
 
   action lookup {
     request search query="$form.q";
@@ -23,9 +25,7 @@ app directory "Team directory" version=1 icon=groups theme=auto {
       input query "Name or team" name=q type=search required=true;
       button submit "Search" submit=true disabledWhen=busy icon=search;
     }
-    when pending state=status equals=loading { text loading "Searching…" live=true; }
-    when errorState state=status equals=error { text errorMessage bind=issue live=true; }
-    when emptyState state=status equals=empty { text noMatches "No teammates found." live=true; }
+    text searchStatus bind=searchFeedback live=true;
     when successState state=status equals=success {
       repeat results collection=people grid=true {
         card member {
@@ -42,9 +42,7 @@ app directory "Team directory" version=1 icon=groups theme=auto {
         input contactTeam "Team" name=team required=true minLength=2 maxLength=80;
         button add "Add teammate" submit=true disabledWhen=saving variant=tonal;
       }
-      when savingState state=saveStatus equals=loading { text adding "Adding teammate…" live=true; }
-      when savedState state=saveStatus equals=success { text saved bind=savedName live=true; }
-      when saveFailed state=saveStatus equals=error { text saveError bind=saveIssue live=true; }
+      text saved bind=saveFeedback live=true;
     }
   }
 }

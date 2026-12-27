@@ -53,7 +53,8 @@ test("localized release repairs preserve four apps' rendered properties and beha
         value: "تحقق من المواعيد المتاحة للاستشارة." },
       protect: [
         preserve("requested", "visible", "width", "style:direction"),
-        fill("requested", "2030-01-15"), click("lookupButton"), show("ready"),
+        fill("requested", "2030-01-15"), click("lookupButton"),
+        { op: "text", id: "result", value: "يتوفر موعد واحد." },
         preserve("result", "visible", "text", "style:direction"),
       ],
     },

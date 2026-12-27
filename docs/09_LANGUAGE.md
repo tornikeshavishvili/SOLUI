@@ -45,7 +45,7 @@ app feedback "Feedback" version=1 theme=auto {
 | message | Strings keyed by language. A regional tag can fall back to its primary language. |
 | component | A reusable subtree with one visual root and optional typed parameters. |
 | action | Ordered steps that update data or perform effects. |
-| service | A request contract with status, result and optional error, busy, failure, timeout and timeoutMessage properties. |
+| service | A request contract with status, result and optional error, busy, failure, timeout, timeoutMessage and feedback properties. |
 | color | A color role with a light or dark six-digit hex override. |
 | style | Reusable styling. Child at declarations override it for compact, medium and expanded widths. |
 
@@ -90,6 +90,8 @@ A service can set timeout in milliseconds and provide a localized timeoutMessage
 
 A trusted provider can throw the result of window.solui.serviceError with a localized message up to 256 characters. The runtime uses it as the service's displayed error text. Use fixed messages chosen by the host for known outcomes such as invalid input or a duplicate record. The service's failure text covers other failures.
 
+Set `feedback` to a distinct text state and bind an always-present `text` with `live=true` to it. The service writes `loadingMessage`, `emptyMessage` and `successMessage` in their respective phases. An omitted message clears the region for that phase. Errors use the same message as the optional `error` state. A service with a scalar result can use `announceResult=true` in place of `successMessage`. Enable it for results intended for display and announcement. The region stays in the document before and during the request. [W3C technique for status messages](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22)
+
 A native number input keeps a numeric state numeric when binding directly or assigning through a form action. An empty or invalid draft in a bound field leaves the last valid numeric state in place. Native form validation still applies. A form action assigning an empty or invalid number to a numeric state reports an error. Reading the field into a text state or passing it as a request argument uses the input's text.
 | emit | Dispatch a named event for trusted host code. |
 
@@ -104,6 +106,10 @@ A requirement property associates a rendered element with an externally defined 
 For a failed assertion on bound text, the verifier lists the action steps that write the value. Use their addresses in the source and repair commands. For example, action/book/0 refers to the first step in the book action. Guard the present property value before editing a step.
 
 A scenario step like `{"op":"rendered","id":"summary","value":true}` requires a rendered box with visible CSS, nonzero opacity through its ancestors and a nonempty area after overflow clipping. An expected value of false also accepts an absent element. The verifier waits for the requested state and reports the element and requirement if it fails.
+
+A scenario step like `{"op":"accessible","id":"email","role":"textbox","name":"Email address"}` checks the browser's computed role and accessible name. Omit the name to check the role alone. Use this to verify labels, landmarks, dialogs and live regions in the relevant interaction state.
+
+The `text` step waits for an element's trimmed text to match. Pair it with `rendered` when the text must also be visible to the user.
 
 Guarded repair also accepts a declaration operation. Give it a rendered ID or action step address, the exact expected declaration text and the replacement declaration with the same ID. Supply null to remove the declaration. The compiler validates references and the browser suite checks the resulting app before the command saves the source.
 

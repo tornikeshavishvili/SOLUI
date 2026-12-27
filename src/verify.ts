@@ -20,6 +20,7 @@ export type Step =
   | { op: "check" | "checked" | "disabled"; id: string; value: boolean }
   | { op: "noOverlap"; id: string; value: string }
   | { op: "echo"; id: string; value: string }
+  | { op: "accessible"; id: string; role: string; name?: string }
   | { op: "visible" | "rendered" | "valid" | "focused"; id: string; value: boolean }
   | { op: "text" | "value"; id: string; value: string };
 export type Scenario = { name: string; steps: Step[]; requirement?: string };
@@ -100,6 +101,10 @@ export function parseScenarios(input: unknown): Scenario[] {
       if ((op === "fill" || op === "press" || op === "text" || op === "value" || op === "select" || op === "checkpoint") && typeof value === "string") return { id, op, value };
       if ((op === "check" || op === "checked" || op === "disabled") && typeof value === "boolean") return { id, op, value };
       if ((op === "noOverlap" || op === "echo") && typeof value === "string" && idPattern.test(value) && id !== value) return { id, op, value };
+      if (op === "accessible" && "role" in step && typeof step.role === "string" && /^[a-z][a-z-]*$/.test(step.role) &&
+        (!("name" in step) || typeof step.name === "string")) {
+        return { id, op, role: step.role, ...("name" in step && typeof step.name === "string" && { name: step.name }) };
+      }
       if ((op === "visible" || op === "rendered" || op === "valid" || op === "focused") && typeof value === "boolean") return { id, op, value };
       throw new Error("Unknown operation or invalid value in scenario " + scenario.name);
     });
@@ -253,6 +258,20 @@ async function stepThrough(page: Page, step: Exclude<Step, { op: "preserve" }>) 
   if (step.op === "press") return element.press(step.value);
   if (step.op === "select") return element.selectOption(step.value);
   if (step.op === "check") return element.setChecked(step.value);
+  if (step.op === "accessible") {
+    const role = step.role as Parameters<Page["getByRole"]>[0];
+    const matching = page.getByRole(role, step.name === undefined ? {} : { name: step.name, exact: true });
+    try {
+      await element.and(matching).waitFor({ state: "attached" });
+    } catch (error) {
+      if (error instanceof Error && error.name === "TimeoutError") {
+        const name = step.name === undefined ? "" : " with name " + JSON.stringify(step.name);
+        throw new Error("Expected accessible role " + role + name);
+      }
+      throw error;
+    }
+    return;
+  }
   if (step.op === "echo") {
     const input = target(page, step.value);
     const field = await input.evaluate(node => {
@@ -327,10 +346,24 @@ async function stepThrough(page: Page, step: Exclude<Step, { op: "preserve" }>) 
   }
   // Navigation and focus may settle after the interaction's event handler returns.
   if (step.op === "visible") await element.waitFor({ state: step.value ? "visible" : "hidden" });
+  if (step.op === "text") {
+    try {
+      await page.waitForFunction(({ id, value }) => {
+        const node = document.querySelector('[data-solui="' + CSS.escape(id) + '"]');
+        return node?.textContent?.trim() === value;
+      }, { id: step.id, value: step.value });
+    } catch (error) {
+      if (error instanceof Error && error.name === "TimeoutError") {
+        const actual = await element.evaluateAll(nodes => nodes[0]?.textContent?.trim());
+        throw new Error("Expected text=" + JSON.stringify(step.value) + ", got " + (JSON.stringify(actual) ?? "no element"));
+      }
+      throw error;
+    }
+    return;
+  }
   let actual: string | boolean;
   switch (step.op) {
     case "visible": actual = await element.isVisible(); break;
-    case "text": actual = (await element.textContent())?.trim() ?? ""; break;
     case "value": actual = await element.inputValue(); break;
     case "checked": actual = await element.isChecked(); break;
     case "disabled": actual = await element.isDisabled(); break;

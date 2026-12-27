@@ -118,6 +118,14 @@ test("exercises filtered collections, form validation, dialog focus and keyboard
   await assert.rejects(verify(output, views, [{ name: "Typo", steps: [
     { op: "visible", id: "misspelled", value: false },
   ] }]), /Unknown rendered ID/);
+  const inaccessible = await verify(output, [views[0]], parseScenarios([{ name: "Wrong accessible name", steps: [
+    { op: "accessible", id: "create", role: "button", name: "Wrong name" },
+  ] }]));
+  assert.equal(inaccessible.passed, false);
+  const finding = inaccessible.results[0].diagnostics.find(item => item.id === "create");
+  assert.equal(finding?.code, "scenario");
+  assert.match(finding.message, /Expected accessible role button with name "Wrong name"/);
+  assert.ok(finding.source);
 });
 
 test("keyed rendering and atomic host updates work across browser engines", async t => {

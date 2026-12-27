@@ -1,0 +1,125 @@
+{
+  "commit": "3c00d7c",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52038945485",
+  "platform": "linux",
+  "browser": "161.0.8219.4",
+  "screenReader": "46.1",
+  "findings": [
+    {
+      "check": "Booking email label",
+      "expected": "email address",
+      "announced": true,
+      "heard": [
+        "Appointment desk - Google Chrome for Testing frame.",
+        "main content Book an appointment",
+        "form",
+        "Email address entry required.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Booking route focus",
+      "expected": "confirmation",
+      "announced": true,
+      "heard": [
+        "banner",
+        "navigation Appointment pages",
+        "Confirmation link.",
+        "Browse mode",
+        "return",
+        "main content Confirmation.",
+        "clickable."
+      ]
+    },
+    {
+      "check": "Workboard dialog opening",
+      "expected": "new project|project name",
+      "announced": true,
+      "heard": [
+        "return",
+        "Project name entry required."
+      ]
+    },
+    {
+      "check": "Workboard restored trigger focus",
+      "expected": "add project",
+      "announced": true,
+      "heard": [
+        "escape",
+        "Add project push button."
+      ]
+    },
+    {
+      "check": "Workboard save status",
+      "expected": "project added",
+      "announced": true,
+      "heard": [
+        "New project dialog",
+        "Project name entry required.",
+        "Focus mode",
+        "return",
+        "Add project push button.",
+        "Browse mode",
+        "Project added"
+      ]
+    },
+    {
+      "check": "Arabic date label",
+      "expected": "تاريخ الاستشارة",
+      "announced": true,
+      "heard": [
+        "alert Translate this page?",
+        "This dialog is not currently focused. Press Alt-Shift A to focus this dialog.",
+        "Finished loading مواعيد الاستشارة.",
+        "main content المواعيد المتاحة",
+        "form",
+        "Month تاريخ الاستشارة 0 spin button.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Arabic out-of-range status",
+      "expected": "التاريخ خارج نطاق الحجز",
+      "announced": true,
+      "heard": [
+        "01",
+        "return",
+        "التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+      ]
+    },
+    {
+      "check": "Arabic success status",
+      "expected": "يتوفر موعد واحد",
+      "announced": false,
+      "heard": [
+        "return"
+      ]
+    },
+    {
+      "check": "Directory search label",
+      "expected": "name or team",
+      "announced": true,
+      "heard": [
+        "Browse mode",
+        "Name or team entry required."
+      ]
+    },
+    {
+      "check": "Directory invalid search status",
+      "expected": "enter at least two letters",
+      "announced": false,
+      "heard": [
+        "return"
+      ]
+    },
+    {
+      "check": "Directory empty search status",
+      "expected": "no teammates found",
+      "announced": true,
+      "heard": [
+        "return",
+        "No teammates found."
+      ]
+    }
+  ]
+}

@@ -2,22 +2,26 @@
   {
     "name": "HTTP validation failure, retry, populated result and empty search",
     "steps": [
+      { "op": "accessible", "id": "query", "role": "searchbox", "name": "Name or team" },
+      { "op": "accessible", "id": "searchStatus", "role": "status" },
       { "op": "fill", "id": "query", "value": "m" },
       { "op": "value", "id": "query", "value": "m" },
       { "op": "click", "id": "submit" },
-      { "op": "rendered", "id": "errorMessage", "value": true },
-      { "op": "text", "id": "errorMessage", "value": "Enter at least two letters and try again." },
+      { "op": "text", "id": "searchStatus", "value": "Enter at least two letters and try again." },
+      { "op": "rendered", "id": "searchStatus", "value": true },
       { "op": "fill", "id": "query", "value": "design" },
       { "op": "value", "id": "query", "value": "design" },
       { "op": "disabled", "id": "submit", "value": false },
       { "op": "press", "id": "query", "value": "Enter" },
       { "op": "rendered", "id": "results--member--name--item--mia-chen", "value": true },
       { "op": "text", "id": "results--member--name--item--mia-chen", "value": "Mia Chen" },
-      { "op": "visible", "id": "errorMessage", "value": false },
+      { "op": "accessible", "id": "results--member--name--item--mia-chen", "role": "heading", "name": "Mia Chen" },
+      { "op": "text", "id": "searchStatus", "value": "" },
       { "op": "fill", "id": "query", "value": "community" },
       { "op": "value", "id": "query", "value": "community" },
       { "op": "click", "id": "submit" },
-      { "op": "rendered", "id": "noMatches", "value": true },
+      { "op": "text", "id": "searchStatus", "value": "No teammates found." },
+      { "op": "rendered", "id": "searchStatus", "value": true },
       { "op": "visible", "id": "results--member--name--item--mia-chen", "value": false }
     ]
   }

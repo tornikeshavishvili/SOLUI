@@ -25,6 +25,7 @@
       { "op": "focused", "id": "search", "value": true },
       { "op": "click", "id": "report" },
       { "op": "visible", "id": "roster", "value": true },
+      { "op": "accessible", "id": "roster", "role": "region", "name": "Projects by name" },
       { "op": "text", "id": "roster--name--item--atlas", "value": "Atlas map" }
     ]
   },
@@ -33,6 +34,8 @@
     "steps": [
       { "op": "press", "id": "create", "value": "Enter" },
       { "op": "visible", "id": "composer", "value": true },
+      { "op": "accessible", "id": "composer", "role": "dialog", "name": "New project" },
+      { "op": "accessible", "id": "name", "role": "textbox", "name": "Project name" },
       { "op": "press", "id": "name", "value": "Escape" },
       { "op": "visible", "id": "composer", "value": false },
       { "op": "focused", "id": "create", "value": true }

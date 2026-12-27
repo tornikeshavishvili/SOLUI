@@ -148,6 +148,15 @@ test("validates opt-in service deadlines", async () => {
   assert.throws(() => compile(directory.replace("timeout=10000", 'timeoutMessage="Try later"')), /timeoutMessage requires timeout/);
 });
 
+test("validates service feedback outputs and renders an atomic status region", async () => {
+  const directory = await readFile("examples/directory.solui", "utf8");
+  assert.match(compile(directory).html, /data-solui="searchStatus"[^>]+role="status" aria-atomic="true"><\/p>/);
+  assert.throws(() => compile(directory.replace("feedback=searchFeedback", "feedback=busy")), /feedback requires a text state/);
+  assert.throws(() => compile(directory.replace("feedback=searchFeedback", "feedback=issue")), /outputs must be distinct: issue/);
+  assert.throws(() => compile(directory.replace("feedback=searchFeedback", "")), /messages require a feedback state/);
+  assert.throws(() => compile(directory.replace("feedback=searchFeedback", "feedback=searchFeedback announceResult=true")), /requires a scalar result/);
+});
+
 test("bounds collections by their expanded multi-element layout", () => {
   const rows = count => Array.from({ length: count }, (_, index) => 'item row' + index + ' name="Record";').join("");
   const detail = Array.from({ length: 10 }, (_, index) => 'text field' + index + ' field=name;').join("");

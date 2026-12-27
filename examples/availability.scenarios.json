@@ -2,19 +2,21 @@
   {
     "name": "An asynchronous failure is visible and retry succeeds",
     "steps": [
-      { "op": "visible", "id": "ready", "value": false },
+      { "op": "accessible", "id": "lookupButton", "role": "button", "name": "تحقق من المواعيد" },
+      { "op": "accessible", "id": "result", "role": "status" },
+      { "op": "text", "id": "result", "value": "" },
       { "op": "fill", "id": "requested", "value": "2026-01-15" },
       { "op": "click", "id": "lookupButton" },
-      { "op": "rendered", "id": "error", "value": true },
-      { "op": "text", "id": "error", "value": "التاريخ خارج نطاق الحجز. اختر يومًا آخر." },
+      { "op": "text", "id": "result", "value": "التاريخ خارج نطاق الحجز. اختر يومًا آخر." },
+      { "op": "rendered", "id": "result", "value": true },
       { "op": "fill", "id": "requested", "value": "2030-01-15" },
       { "op": "click", "id": "lookupButton" },
-      { "op": "rendered", "id": "result", "value": true },
       { "op": "text", "id": "result", "value": "يتوفر موعد واحد." },
-      { "op": "visible", "id": "failed", "value": false },
+      { "op": "rendered", "id": "result", "value": true },
       { "op": "fill", "id": "requested", "value": "2030-01-20" },
       { "op": "click", "id": "lookupButton" },
-      { "op": "rendered", "id": "noSlots", "value": true }
+      { "op": "text", "id": "result", "value": "لا توجد مواعيد متاحة في هذا اليوم." },
+      { "op": "rendered", "id": "result", "value": true }
     ]
   }
 ]

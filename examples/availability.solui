@@ -3,7 +3,8 @@ app availability version=1 title="مواعيد الاستشارة" lang=ar dir=r
   state message value="";
   state busy value=false;
   state problem value="";
-  service availability status=status result=message busy=busy error=problem timeout=10000 timeoutMessage="انتهت مهلة الطلب. حاول مرة أخرى." failure="التاريخ خارج نطاق الحجز. اختر يومًا آخر.";
+  state feedback value="";
+  service availability status=status result=message busy=busy error=problem feedback=feedback loadingMessage="جارٍ التحقق…" emptyMessage="لا توجد مواعيد متاحة في هذا اليوم." announceResult=true timeout=10000 timeoutMessage="انتهت مهلة الطلب. حاول مرة أخرى." failure="التاريخ خارج نطاق الحجز. اختر يومًا آخر.";
 
   action search {
     request availability day="$form.day";
@@ -17,18 +18,7 @@ app availability version=1 title="مواعيد الاستشارة" lang=ar dir=r
         input requested label="تاريخ الاستشارة" name=day type=date required=true;
         button lookupButton label="تحقق من المواعيد" submit=true disabledWhen=busy;
       }
-      when pending state=status equals=loading {
-        text loading label="جارٍ التحقق…" live=true;
-      }
-      when ready state=status equals=success {
-        text result bind=message live=true;
-      }
-      when failed state=status equals=error {
-        text error bind=problem live=true;
-      }
-      when empty state=status equals=empty {
-        text noSlots label="لا توجد مواعيد متاحة في هذا اليوم." live=true;
-      }
+      text result bind=feedback live=true;
     }
   }
 }

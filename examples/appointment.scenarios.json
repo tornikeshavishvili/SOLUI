@@ -3,6 +3,9 @@
     "name": "Required fields prevent submission",
     "steps": [
       { "op": "noOverlap", "id": "bookingCard", "value": "bookingHelp" },
+      { "op": "accessible", "id": "menu", "role": "navigation", "name": "Appointment pages" },
+      { "op": "accessible", "id": "email", "role": "textbox", "name": "Email address" },
+      { "op": "accessible", "id": "confirm", "role": "button", "name": "Confirm appointment" },
       { "op": "click", "id": "confirm" },
       { "op": "visible", "id": "booking", "value": true },
       { "op": "valid", "id": "date", "value": false },
@@ -17,6 +20,7 @@
       { "op": "press", "id": "receiptLink", "value": "Enter" },
       { "op": "visible", "id": "receipt", "value": true },
       { "op": "focused", "id": "receipt", "value": true },
+      { "op": "accessible", "id": "receipt", "role": "main", "name": "Confirmation" },
       { "op": "press", "id": "receipt", "value": "Tab" },
       { "op": "focused", "id": "back", "value": true },
       { "op": "press", "id": "back", "value": "Enter" },
@@ -29,6 +33,7 @@
       { "op": "visible", "id": "receipt", "value": true },
       { "op": "focused", "id": "receipt", "value": true },
       { "op": "text", "id": "confirmationResult", "value": "case@example.test" },
+      { "op": "accessible", "id": "confirmationResult", "role": "status" },
       { "op": "click", "id": "back" },
       { "op": "visible", "id": "booking", "value": true },
       { "op": "value", "id": "email", "value": "case@example.test" }
