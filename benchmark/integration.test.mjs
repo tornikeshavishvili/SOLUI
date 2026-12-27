@@ -75,6 +75,8 @@ test("directory benchmark verifies SQLite recovery, result visibility, input con
       { name: "conditional-status", persistentStatus: true, defect: /Use the same live status element throughout the search/ },
       { name: "wrong-description", source: persistent.source.replace(directoryCopy.description, "Unchanged draft"),
         persistentStatus: true, copyDiagnostics: true, defect: /description must show.*Visible paragraphs.*Unchanged draft/ },
+      { name: "wrong-title", source: persistent.source.replaceAll('"' + directoryCopy.title + '"', '"Unchanged title"'),
+        initialDiagnostics: true, audits: 0, defect: /Show one visible level-one heading named .* inside main/ },
     ]) {
       const output = join(work, trial.name);
       const options = { host };
@@ -93,9 +95,9 @@ test("directory benchmark verifies SQLite recovery, result visibility, input con
         const inputChecks = [];
         const defects = await assessDirectory(page, view, directoryCopy.description, new Set(), undefined, {
           checkRenderedText: true, inputChecks, holdEditorial: fixture.holdEditorial, persistentStatus: trial.persistentStatus,
-          copyDiagnostics: trial.copyDiagnostics,
+          copyDiagnostics: trial.copyDiagnostics, initialDiagnostics: trial.initialDiagnostics,
         });
-        assert.equal(inputChecks.length, 2);
+        assert.equal(inputChecks.length, trial.audits ?? 2);
         if (trial.defect) assert.match(defects.join("\n"), trial.defect);
         else {
           assert.deepEqual(defects, []);

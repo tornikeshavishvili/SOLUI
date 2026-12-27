@@ -35,7 +35,8 @@ if (requestedTask !== undefined && !["repair", "functional", "booking", "booking
   throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking, booking-brand or directory when set");
 }
 const directoryTask = requestedTask === "directory";
-const directoryDescriptionScoped = directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-description";
+const directoryInitialDiagnostics = directoryTask && process.env.SOLUI_BENCH_GUIDE === "initial-diagnostics";
+const directoryDescriptionScoped = directoryInitialDiagnostics || directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-description";
 const directoryCopyDiagnostics = directoryDescriptionScoped || directoryTask && process.env.SOLUI_BENCH_GUIDE === "copy-diagnostics";
 const directoryReferenceScoped = directoryCopyDiagnostics || directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-reference";
 const directoryActionDiagnostics = directoryReferenceScoped || directoryTask && process.env.SOLUI_BENCH_GUIDE === "action-diagnostics";
@@ -69,7 +70,7 @@ const bookingProtocols = {
   rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
   "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22", "route-focus": "paired-v23",
 };
-const directoryProtocol = directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
+const directoryProtocol = directoryInitialDiagnostics ? "paired-v34" : directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
   directoryReferenceScoped ? "paired-v31" :
   directoryActionDiagnostics ? "paired-v30" :
   directoryBounded ? "paired-v29" : directoryFeedback ? "paired-v28" :
@@ -91,7 +92,8 @@ const prompt = directoryTask ? directoryPrompt + (directoryGuide ?
   "\nUse type=search. Send any nonempty query, including one character. The service returns HTTP 422 for a one-character query, and the browser will check recovery from that response. " +
     "Keep the label, status messages and results visibly readable. Display status text in a role=status or role=alert element." : "") +
   (directoryContrast ? "\nGive the search field text a solid background with at least 4.5:1 contrast. An opaque app background can supply it." : "") +
-  (directoryFeedback ? "\nUse one initially empty status region. Keep that element mounted while changing its text for loading, errors, and empty results. Clear its text when results are shown." : "") : bookingTask ? [
+  (directoryFeedback ? "\nUse one initially empty status region. Keep that element mounted while changing its text for loading, errors, and empty results. Clear its text when results are shown." : "") +
+  (directoryInitialDiagnostics ? "\nUse exactly one visible main landmark. The search input already has a separate visible label, so omit optional placeholder text." : "") : bookingTask ? [
   "Build a working accessible two-screen Appointment desk with a Booking and Receipt navigation landmark and two links, Booking and Receipt. Start on Booking.",
   "Booking has a single visible main landmark with a level-one heading Book an appointment, description " + JSON.stringify(original) +
     " as a literal string exactly once in the source, two labeled native required inputs Appointment date (type=date) and Email address (type=email), and a Confirm appointment submit button.",
@@ -163,6 +165,10 @@ if (directoryTask) {
   const advice = "\nUse an async native submit handler to clear the old results, fetch the endpoint with URLSearchParams, and check response.ok before decoding rows. Keep status, matches and busy state separate.";
   stacks["html-css-js"] += advice + " Put the links to app.css in head and app.js at the end of body. Use DOM textContent for the response fields.";
   stacks["react-mui"] += advice + " Set document.documentElement.lang and .dir and use a separate visible label paired with OutlinedInput.";
+}
+if (directoryInitialDiagnostics) {
+  stacks["react-mui"] += "\nUse one Container component=\"main\" without an extra main wrapper. If you use CssBaseline, render it beside the app. " +
+    "Set component=\"h1\" on the title Typography and component=\"h2\" on each result title.";
 }
 if (directoryGuide) {
   for (const [stack, sample] of Object.entries(catalogueExamples(directoryContrast, directoryFeedback, directoryBounded))) {
@@ -370,11 +376,14 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
         });
         const page = await context.newPage();
         page.setDefaultTimeout(1500);
-        page.on("pageerror", () => failures.add("Browser JavaScript produced an uncaught error."));
+        page.on("pageerror", error => failures.add(directoryInitialDiagnostics
+          ? "Browser JavaScript error: " + error.message.split("\n")[0].slice(0, 240)
+          : "Browser JavaScript produced an uncaught error."));
         await page.goto(preview.url, { timeout: 2500 });
         if (directoryTask) {
           const checks = { checkRenderedText: directoryGuide, inputChecks: directoryContrast ? inputChecks ?? [] : undefined,
-            holdEditorial: preview.directory.holdEditorial, persistentStatus: directoryFeedback, copyDiagnostics: directoryCopyDiagnostics };
+            holdEditorial: preview.directory.holdEditorial, persistentStatus: directoryFeedback,
+            copyDiagnostics: directoryCopyDiagnostics, initialDiagnostics: directoryInitialDiagnostics };
           for (const defect of await assessDirectory(page, viewport, expected, manualChecks, observations, checks)) failures.add(defect);
           continue;
         }
@@ -560,6 +569,10 @@ try {
       }),
       ...(directoryDescriptionScoped && {
         descriptionRepair: "Give the model a single existing text value to replace when the visible description differs from the brief.",
+      }),
+      ...(directoryInitialDiagnostics && {
+        initialDiagnostics: "All stacks receive explicit landmark and heading feedback and the browser exception message. " +
+          "All briefs omit optional search placeholders. The MUI guide calls out landmark, heading and CssBaseline usage.",
       }),
     };
     const originals = directoryTask ? directoryReferences(original, directoryContrast, directoryFeedback, directoryBounded) :

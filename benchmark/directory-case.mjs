@@ -117,7 +117,8 @@ function inputTextContrast(node) {
   }));
 }
 
-export async function assessDirectory(page, viewport, expected, manualChecks, observations, { checkRenderedText, inputChecks, holdEditorial, persistentStatus, copyDiagnostics }) {
+export async function assessDirectory(page, viewport, expected, manualChecks, observations,
+  { checkRenderedText, inputChecks, holdEditorial, persistentStatus, copyDiagnostics, initialDiagnostics }) {
   const copy = directoryCopy;
   const failures = new Set();
   const main = page.getByRole("main");
@@ -170,8 +171,12 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
   };
 
   let stage = "initial view";
+  const title = main.getByRole("heading", { name: copy.title, exact: true, level: 1 });
   try {
-    await main.getByRole("heading", { name: copy.title, exact: true, level: 1 }).waitFor({ state: "visible" });
+    await title.waitFor({ state: "visible" });
+    if (initialDiagnostics && await main.count() !== 1) {
+      throw new Error("Use exactly one visible main landmark.");
+    }
     const description = main.getByText(expected, { exact: true });
     if (!await description.isVisible() || (checkRenderedText && !await description.evaluate(renderedText))) {
       if (copyDiagnostics) {
@@ -274,7 +279,14 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
     await matches(await search("Editorial", 200));
     if (requested.length !== 5) failures.add("Send exactly one GET request per valid form submission throughout recovery.");
   } catch (error) {
-    failures.add(stage + " at " + width + "px: " + error.message.split("\n")[0]);
+    let reason = error.message.split("\n")[0];
+    if (initialDiagnostics && stage === "initial view") {
+      const mains = await main.count();
+      if (mains !== 1) reason = "Expected one visible main landmark, found " + mains + ".";
+      else if (await title.count() !== 1) reason = "Show one visible level-one heading named " + JSON.stringify(copy.title) + " inside main.";
+      else if (await query.count() !== 1) reason = "Associate the visible label " + JSON.stringify(copy.field) + " with one search input.";
+    }
+    failures.add(stage + " at " + width + "px: " + reason);
   } finally {
     await liveRegion?.dispose();
   }
