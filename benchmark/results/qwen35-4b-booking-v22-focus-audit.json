@@ -1,0 +1,284 @@
+{
+  "protocol": "paired-v22",
+  "model": "Qwen3.5-4B-Q4_K_M",
+  "browser": "161.0.8219.4",
+  "rule": "After keyboard navigation or valid form submission, focus should move into the newly visible main landmark.",
+  "results": [
+    {
+      "stack": "react-mui",
+      "artifactSha256": "48255a2808bbf4e00aba47f8c1a3310ef457b6452454329e3bc99c259681cd7c",
+      "inspected": [
+        {
+          "width": 360,
+          "height": 780,
+          "openReceipt": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaNavigation": {
+            "tag": "body",
+            "insideMain": false
+          },
+          "afterSubmit": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaBackLink": {
+            "tag": "body",
+            "insideMain": false
+          }
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "openReceipt": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaNavigation": {
+            "tag": "body",
+            "insideMain": false
+          },
+          "afterSubmit": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaBackLink": {
+            "tag": "body",
+            "insideMain": false
+          }
+        }
+      ]
+    },
+    {
+      "stack": "react-mui",
+      "artifactSha256": "8b120e9417b33dd88fb42ca35aec4db15030e87e1f7c03954827cce8f11e818d",
+      "inspected": [
+        {
+          "width": 360,
+          "height": 780,
+          "openReceipt": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaNavigation": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "afterSubmit": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaBackLink": {
+            "tag": "main",
+            "insideMain": true
+          }
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "openReceipt": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaNavigation": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "afterSubmit": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaBackLink": {
+            "tag": "main",
+            "insideMain": true
+          }
+        }
+      ]
+    },
+    {
+      "stack": "react-mui",
+      "artifactSha256": "2872289fa55b1012ed143399ee30799a15a6823900d75ca92f09be7ec2c1608c",
+      "inspected": [
+        {
+          "width": 360,
+          "height": 780,
+          "openReceipt": {
+            "tag": "body",
+            "insideMain": false
+          },
+          "returnViaNavigation": {
+            "tag": "body",
+            "insideMain": false
+          },
+          "afterSubmit": {
+            "tag": "body",
+            "insideMain": false
+          },
+          "returnViaBackLink": {
+            "tag": "body",
+            "insideMain": false
+          }
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "openReceipt": {
+            "tag": "body",
+            "insideMain": false
+          },
+          "returnViaNavigation": {
+            "tag": "body",
+            "insideMain": false
+          },
+          "afterSubmit": {
+            "tag": "body",
+            "insideMain": false
+          },
+          "returnViaBackLink": {
+            "tag": "body",
+            "insideMain": false
+          }
+        }
+      ]
+    },
+    {
+      "stack": "solui",
+      "artifactSha256": "d039b02c43b55400542a5a40d8d7cfd8ed388b1912dc0169a0a9f47a245851ef",
+      "inspected": [
+        {
+          "width": 360,
+          "height": 780,
+          "openReceipt": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaNavigation": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "afterSubmit": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaBackLink": {
+            "tag": "main",
+            "insideMain": true
+          }
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "openReceipt": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaNavigation": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "afterSubmit": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaBackLink": {
+            "tag": "main",
+            "insideMain": true
+          }
+        }
+      ]
+    },
+    {
+      "stack": "solui",
+      "artifactSha256": "5b072ff8c26a20618797a4d34f5ea93eefdd7e8bcd908dd348470a2591ab51f8",
+      "inspected": [
+        {
+          "width": 360,
+          "height": 780,
+          "openReceipt": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaNavigation": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "afterSubmit": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaBackLink": {
+            "tag": "main",
+            "insideMain": true
+          }
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "openReceipt": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaNavigation": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "afterSubmit": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaBackLink": {
+            "tag": "main",
+            "insideMain": true
+          }
+        }
+      ]
+    },
+    {
+      "stack": "solui",
+      "artifactSha256": "d039b02c43b55400542a5a40d8d7cfd8ed388b1912dc0169a0a9f47a245851ef",
+      "inspected": [
+        {
+          "width": 360,
+          "height": 780,
+          "openReceipt": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaNavigation": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "afterSubmit": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaBackLink": {
+            "tag": "main",
+            "insideMain": true
+          }
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "openReceipt": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaNavigation": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "afterSubmit": {
+            "tag": "main",
+            "insideMain": true
+          },
+          "returnViaBackLink": {
+            "tag": "main",
+            "insideMain": true
+          }
+        }
+      ]
+    }
+  ]
+}

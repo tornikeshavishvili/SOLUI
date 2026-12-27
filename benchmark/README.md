@@ -65,6 +65,8 @@ Visual review found that the date label intersected the native input text in the
 
 Qwen v22 passed all three SOLUI and all three React + MUI runs under the overlap check. SOLUI used 3,191 tokens and 13.356 seconds. React + MUI used 5,444 tokens and 26.047 seconds. Peak prompt lengths were 752 and 955 tokens, respectively. No passing run needed repair. The browser left two React + MUI input contrast checks unresolved at each width. Native HTML/CSS/JS failed all three runs. This is one model and one task under one automated rubric. [Qwen v22 runs](results/qwen35-4b-booking-v22.runs.json) · [Qwen v22 configuration](results/qwen35-4b-booking-v22.metadata.json)
 
+A separate keyboard audit checked whether focus moved into the newly visible main landmark after four route transitions at both widths. All three SOLUI artifacts and one React + MUI artifact passed all transitions. Focus fell back to the page body for at least one transition in the other two React + MUI artifacts. V22 did not include this focus criterion in its acceptance rubric, so its totals describe that original scope. [V22 focus audit](results/qwen35-4b-booking-v22-focus-audit.json)
+
 ### Targeted responsive branding
 
 Set SOLUI_BENCH_TASK to booking-brand and SOLUI_BENCH_GUIDE to typed for v20. The model receives the source excerpt for the confirmation button's style and makes one exact replacement. The browser verifies the target fill and both corner radii at 360px and 1,200px and repeats the booking workflow. The exploratory v18 cohorts used uneven patch response constraints. V20 applies the same JSON patch contract to each stack and supplies style syntax guidance.
