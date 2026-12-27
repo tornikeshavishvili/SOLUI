@@ -322,6 +322,12 @@ test("exposes the requested guide topic without loading other sections into mode
   const actions = await languageGuide("actions");
   assert.match(actions.text, /append, edit, remove/);
   assert.doesNotMatch(actions.text, /SOLUI language reference/);
+  const formGuide = await languageGuide("form-echo-quickstart");
+  const source = /~~~solui\n([\s\S]+?)\n~~~/.exec(formGuide.text)?.[1];
+  assert.ok(source, "The form quickstart includes a complete example");
+  const compiled = compile(source);
+  assert.match(compiled.html, /<main data-solui="home"/);
+  assert.match(compiled.html, /role="status"/);
   await assert.rejects(languageGuide("missing"), /Unknown guide topic/);
 });
 

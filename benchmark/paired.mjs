@@ -8,6 +8,7 @@ import { basename, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium, webkit } from "playwright";
 import { prepareBuild, publish } from "../dist/build.js";
+import { languageGuide } from "../dist/guide.js";
 import { summarizeRuns } from "../dist/metrics.js";
 import { verify } from "../dist/verify.js";
 import { bookingReferences, references } from "./references.mjs";
@@ -55,7 +56,9 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const compactPreferences = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-compact";
 const preferencesIdExample = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-id-example";
-const preferencesFieldScope = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-field-scope";
+const preferencesFormGuide = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-form-guide";
+const preferencesFieldScope = preferencesFormGuide ||
+  requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-field-scope";
 const preferencesAdaptExample = preferencesFieldScope ||
   requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-adapt-example";
 const preferencesExample = preferencesIdExample || preferencesAdaptExample ||
@@ -117,7 +120,7 @@ const directoryProtocol = directoryDescribeState ? "paired-v46" : directoryResol
   directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24";
 const protocol = directoryTask ? directoryProtocol : brandTask ? scopedBrand ? "paired-v37" : typedBrand ? "paired-v20" : "paired-v18" :
   bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
-  preferencesFieldScope ? "paired-v55" : preferencesAdaptExample ? "paired-v54" :
+  preferencesFormGuide ? "paired-v57" : preferencesFieldScope ? "paired-v55" : preferencesAdaptExample ? "paired-v54" :
   preferencesIdExample ? "paired-v53" : preferencesExample ? "paired-v52" : compactPreferences ? "paired-v51" :
   preferencesGrammar ? "paired-v50" : requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = directoryTask ? directoryCopy.description : mixedLocale ? bookingNotice : bookingTask ? bookingDescription :
@@ -199,7 +202,7 @@ if (preciseFeedback) focusedSyntax.push(
   'The form action can contain these two steps: set receiptText from=guestEmail; go receiptDetails; Substitute the actual input and page IDs.',
   "SOLUI supplies native required and email validation. The form action only runs after validation. SOLUI actions use declarations, with no JavaScript statements inside.",
 );
-const soluiSyntax = (preferencesIdExample ? [
+const soluiSyntax = preferencesFormGuide ? (await languageGuide("form-echo-quickstart")).text : (preferencesIdExample ? [
   'Return {"source":"SOLUI"}. The page supplies main. Use distinct rendered IDs and copy from the input ID.',
   'app survey version=1 { state saved value=""; action send { set saved from=comment; } ' +
     'page surveyPage "Survey" { heading title "Survey"; text intro "Leave a comment."; ' +
@@ -534,6 +537,7 @@ try {
     if (mixedLocale) runner.update(await readFile(new URL("booking-locale.mjs", import.meta.url)));
     if (bookingGrammar) runner.update(bookingGrammar);
     if (directoryGrammar) runner.update(directoryGrammar);
+    if (preferencesFormGuide) runner.update(soluiSyntax);
     if (repairFeedback) {
       for (const file of ["booking-observation.mjs", "repair-artifact.mjs"]) {
         runner.update(await readFile(new URL(file, import.meta.url)));
@@ -569,7 +573,9 @@ try {
         preferencesGrammar: "Constrain one page in SOLUI and require an exact description edit after the keyboard, validation, layout and accessibility checks pass. All stacks retain the previous draft for a targeted repair.",
       }),
       ...((compactPreferences || preferencesExample) && {
-        initialPrompt: preferencesAdaptExample
+        initialPrompt: preferencesFormGuide
+          ? "SOLUI receives the packaged form echo quickstart. The task, baseline prompts, grammar, repair and browser checks match v55."
+          : preferencesAdaptExample
           ? "SOLUI receives the v52 form example with stronger instructions to use the requested content, distinct rendered IDs and the actual input ID."
           : preferencesIdExample
           ? "SOLUI receives a short form example with a separate description and explicit identity and input-reference guidance. Every stack sees the exact patch instructions when a repair is needed."

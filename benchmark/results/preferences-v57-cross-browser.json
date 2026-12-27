@@ -1,0 +1,320 @@
+{
+  "experiments": [
+    {
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "task": "preferences-generation-and-revision",
+      "protocol": "paired-v57",
+      "compilerSha256": "f7ee23580815cea45daba402703095ca25c02039900c8801d1c20fb485dc446f",
+      "runnerSha256": "58cca0163902f2a6ea0d1a4a07dcf636f0f9919b643670d40b7176b274b4d41e",
+      "accepted": 4
+    },
+    {
+      "model": "Gemma4-E2B-Unsloth-Q4_K_M",
+      "task": "preferences-generation-and-revision",
+      "protocol": "paired-v57",
+      "compilerSha256": "f7ee23580815cea45daba402703095ca25c02039900c8801d1c20fb485dc446f",
+      "runnerSha256": "58cca0163902f2a6ea0d1a4a07dcf636f0f9919b643670d40b7176b274b4d41e",
+      "accepted": 1
+    }
+  ],
+  "cases": [
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/1/solui",
+      "protocol": "paired-v57",
+      "stack": "solui",
+      "pair": "1",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "4a694118c3db1efa4213548ea558e75170c52e9429191328ffb9a6216afd0670",
+        "app.js": "21c388ca3894393ef8079b87fc70d97f59ffbc67556538b8a833f7686561a44a",
+        "app.css": "f32cc4919f8333aeef6033f9454500010562069ed1c50e3328a33ef1971f0853",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/1/html-css-js",
+      "protocol": "paired-v57",
+      "stack": "html-css-js",
+      "pair": "1",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "6d8e2e183efbcc440a287528c83990877ca150ff4333db8d2cfd5af455c85978",
+        "app.js": "c4814bddf74b9736b38ea81ec3c815a8729b73db921b3f6438c9522225d619ad",
+        "app.css": "7fe087549e6ea0fe5446c918edc1a2eff5a4e824963ce64e2ae753985d7256e0"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/2/solui",
+      "protocol": "paired-v57",
+      "stack": "solui",
+      "pair": "2",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "4a694118c3db1efa4213548ea558e75170c52e9429191328ffb9a6216afd0670",
+        "app.js": "21c388ca3894393ef8079b87fc70d97f59ffbc67556538b8a833f7686561a44a",
+        "app.css": "f32cc4919f8333aeef6033f9454500010562069ed1c50e3328a33ef1971f0853",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/3/solui",
+      "protocol": "paired-v57",
+      "stack": "solui",
+      "pair": "3",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "4a694118c3db1efa4213548ea558e75170c52e9429191328ffb9a6216afd0670",
+        "app.js": "21c388ca3894393ef8079b87fc70d97f59ffbc67556538b8a833f7686561a44a",
+        "app.css": "f32cc4919f8333aeef6033f9454500010562069ed1c50e3328a33ef1971f0853",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/1/solui",
+      "protocol": "paired-v57",
+      "stack": "solui",
+      "pair": "1",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "e4dfa3fcdd90de6d31a9b017252951bfb52ba1e1373249f831818ac60fc62c2e",
+        "app.js": "21c388ca3894393ef8079b87fc70d97f59ffbc67556538b8a833f7686561a44a",
+        "app.css": "f32cc4919f8333aeef6033f9454500010562069ed1c50e3328a33ef1971f0853",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "results": [
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/1/html-css-js",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/1/html-css-js",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/2/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/2/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/3/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/3/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "results": [
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/1/html-css-js",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/1/html-css-js",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/2/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/2/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/3/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/preferences-generation-and-revision/3/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        }
+      ]
+    }
+  ]
+}

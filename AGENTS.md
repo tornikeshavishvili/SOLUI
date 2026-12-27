@@ -46,6 +46,7 @@ Requirements and high-level competitor research remain the baseline. D-015 estab
 ## Collaboration and record keeping
 
 - Use English for project documentation, specifications and source code. Keep communication with the owner clear, concise, professional and candid; respond in the language requested by the owner.
+- Keep implementations simple and reuse existing tools. Record significant design choices for the architecture review, where the owner will decide what to optimize.
 - Preserve requirement IDs and trace changes to them. Record approved changes, assumptions and unresolved questions in `docs/06_PROJECT_STATE_AND_DECISIONS.md` or a clearly named subsequent decision record.
 - Propose modifications to the agreed requirements rather than silently removing them. Separate proposals from accepted decisions.
 - When implementation is authorized, add reproducible tests, verify the actual rendered behavior, report failures honestly and document material trade-offs. Do not mark incomplete or untested work as complete.

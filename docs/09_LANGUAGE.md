@@ -33,6 +33,22 @@ app feedback "Feedback" version=1 theme=auto {
 }
 ~~~
 
+## Form echo quickstart
+
+Return `{"source":"..."}`. Use the requested text, distinct IDs and the actual input ID in `from`.
+
+~~~solui
+app survey version=1 {
+  state r value="";
+  action save { set r from=n; }
+  page home "Survey" {
+    heading h "Survey"; text d "Leave a comment.";
+    form f action=save { input n "Comment" required=true; button b "Send" submit=true; }
+    text s bind=r live=true;
+  }
+}
+~~~
+
 ## Application declarations
 
 | Declaration | Meaning |
