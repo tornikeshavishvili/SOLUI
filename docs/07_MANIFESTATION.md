@@ -122,6 +122,8 @@ The loading-text delay still left missed announcements in both browsers. The run
 
 The focus-preserving change passed all 54 release scenarios. Orca still missed four phrases per engine. The audit records the browser accessibility snapshot and relevant Orca event log lines for diagnosis. [Chromium submit focus findings](../benchmark/results/orca-46.1-release-chromium-submit-focus.json) · [Firefox submit focus findings](../benchmark/results/orca-46.1-release-firefox-submit-focus.json)
 
+The trace shows that Orca received and processed live-region events for the expected text during missed status checks. The Chromium log recorded 6 of 11 expected phrases, and Firefox recorded 7 of 11. The missing Arabic date label in Firefox was present in the browser accessibility snapshot. [Chromium event trace](../benchmark/results/orca-46.1-release-chromium-event-trace.json) · [Firefox event trace](../benchmark/results/orca-46.1-release-firefox-event-trace.json)
+
 The guarded repair suite revises the wording in each release app, replays its existing scenarios, and compares protected properties and behavior with the original render. It passed 30 scenario runs and 30 preservation checkpoints across Chromium, Firefox and WebKit. Use npm run test:regression to repeat the check.
 
 ~~~sh

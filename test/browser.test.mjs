@@ -330,7 +330,7 @@ test("service and component re-registration preserve the latest live instance an
   const host = join(output, "registration.js");
   const source = join(output, "directory.solui");
   const example = await readFile("examples/directory.solui", "utf8");
-  await writeFile(source, example.replace("submit=true disabledWhen=busy", "submit=true"));
+  await writeFile(source, example.replace("submit=true disabledWhen=busy focusableWhenDisabled=true", "submit=true"));
   await writeFile(host, [
     'const get = async ({ query }, signal) => {',
     '  const response = await fetch("/api/directory?" + new URLSearchParams({ q: query }), { signal });',
