@@ -44,13 +44,13 @@ jobs:
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Compiler and build tests
         run: npm test
+      - name: Fresh installation and static export
+        run: npm run test:package
       - name: Browser, release and repair tests
         run: >-
           node --test --test-concurrency=1
           test/browser.test.mjs test/release.test.mjs test/repair-release.test.mjs
           benchmark/integration.test.mjs benchmark/repair-artifact.test.mjs
-      - name: Fresh installation and static export
-        run: npm run test:package
       - name: Authenticated HTTPS directory smoke test
         run: |
           mkdir -p "$RUNNER_TEMP/solui-caddy"

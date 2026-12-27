@@ -29,7 +29,7 @@ test("a fresh tarball installation builds, verifies and exports the appointment 
   await mkdir(consumer);
   await writeFile(join(consumer, "package.json"), JSON.stringify({ name: "solui-package-check", private: true }));
   await run(process.execPath, [
-    npm, "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", join(root, tarball.filename),
+    npm, "install", "--prefer-offline", "--ignore-scripts", "--no-audit", "--no-fund", join(root, tarball.filename),
   ], { cwd: consumer });
 
   const cli = join(consumer, "node_modules", "solui", "dist", "cli.js");
