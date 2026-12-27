@@ -55,3 +55,11 @@ function App(){
 createRoot(document.getElementById("root")).render(<App/>);`,
   },
 };
+
+export const separateLabelExample = {
+  jsx: browserExamples["react-mui"].jsx
+    .replace("Container,Link,Stack,TextField,Typography", "Container,Link,OutlinedInput,Stack,Typography")
+    .replace('<TextField name="guest" label="First name" required/>',
+      '<Stack spacing={0.5}><Typography component="label" htmlFor="guest">First name</Typography>' +
+      '<OutlinedInput id="guest" name="guest" required /></Stack>'),
+};

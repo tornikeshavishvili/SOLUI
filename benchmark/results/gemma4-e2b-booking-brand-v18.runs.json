@@ -1,0 +1,860 @@
+[
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/1/solui",
+    "task": "booking-brand-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v18",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3962,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 267,
+        "output": 102,
+        "cachedInput": 0
+      },
+      {
+        "input": 448,
+        "output": 69,
+        "cachedInput": 0
+      },
+      {
+        "input": 415,
+        "output": 88,
+        "cachedInput": 0
+      },
+      {
+        "input": 434,
+        "output": 88,
+        "cachedInput": 0
+      },
+      {
+        "input": 434,
+        "output": 88,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 267,
+          "output": 102,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 448,
+          "output": 69,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 415,
+          "output": 88,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 434,
+          "output": 88,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 434,
+          "output": 88,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/1/html-css-js",
+    "task": "booking-brand-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v18",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3659,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 282,
+        "output": 91,
+        "cachedInput": 0
+      },
+      {
+        "input": 501,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 441,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 441,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 441,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds"
+        ],
+        "tokens": {
+          "input": 282,
+          "output": 91,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 501,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 441,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 441,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 441,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/1/react-mui",
+    "task": "booking-brand-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v18",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 6195,
+    "defects": 0,
+    "repairIterations": 3,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 270,
+        "output": 53,
+        "cachedInput": 0
+      },
+      {
+        "input": 441,
+        "output": 55,
+        "cachedInput": 0
+      },
+      {
+        "input": 409,
+        "output": 44,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Confirm appointment fill is rgb(49, 90, 120) and should be rgb(32, 83, 75).",
+          "Confirm appointment corner radii are 16px, 16px, 16px, 16px and should all be 24px."
+        ],
+        "tokens": {
+          "input": 270,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Confirm appointment fill is rgb(49, 90, 120) and should be rgb(32, 83, 75)."
+        ],
+        "tokens": {
+          "input": 441,
+          "output": 55,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 409,
+          "output": 44,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/2/html-css-js",
+    "task": "booking-brand-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v18",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3583,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 282,
+        "output": 91,
+        "cachedInput": 0
+      },
+      {
+        "input": 501,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 441,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 441,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 441,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds"
+        ],
+        "tokens": {
+          "input": 282,
+          "output": 91,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 501,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 441,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 441,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 441,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/2/react-mui",
+    "task": "booking-brand-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v18",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 6118,
+    "defects": 0,
+    "repairIterations": 3,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 270,
+        "output": 53,
+        "cachedInput": 0
+      },
+      {
+        "input": 441,
+        "output": 55,
+        "cachedInput": 0
+      },
+      {
+        "input": 409,
+        "output": 44,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Confirm appointment fill is rgb(49, 90, 120) and should be rgb(32, 83, 75).",
+          "Confirm appointment corner radii are 16px, 16px, 16px, 16px and should all be 24px."
+        ],
+        "tokens": {
+          "input": 270,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Confirm appointment fill is rgb(49, 90, 120) and should be rgb(32, 83, 75)."
+        ],
+        "tokens": {
+          "input": 441,
+          "output": 55,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 409,
+          "output": 44,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/2/solui",
+    "task": "booking-brand-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v18",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3229,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 267,
+        "output": 102,
+        "cachedInput": 0
+      },
+      {
+        "input": 448,
+        "output": 69,
+        "cachedInput": 0
+      },
+      {
+        "input": 415,
+        "output": 69,
+        "cachedInput": 0
+      },
+      {
+        "input": 415,
+        "output": 69,
+        "cachedInput": 0
+      },
+      {
+        "input": 415,
+        "output": 69,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 267,
+          "output": 102,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 448,
+          "output": 69,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 415,
+          "output": 69,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 415,
+          "output": 69,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 415,
+          "output": 69,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/3/react-mui",
+    "task": "booking-brand-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v18",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 6074,
+    "defects": 0,
+    "repairIterations": 3,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 270,
+        "output": 53,
+        "cachedInput": 0
+      },
+      {
+        "input": 441,
+        "output": 55,
+        "cachedInput": 0
+      },
+      {
+        "input": 409,
+        "output": 44,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Confirm appointment fill is rgb(49, 90, 120) and should be rgb(32, 83, 75).",
+          "Confirm appointment corner radii are 16px, 16px, 16px, 16px and should all be 24px."
+        ],
+        "tokens": {
+          "input": 270,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Confirm appointment fill is rgb(49, 90, 120) and should be rgb(32, 83, 75)."
+        ],
+        "tokens": {
+          "input": 441,
+          "output": 55,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 409,
+          "output": 44,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/3/solui",
+    "task": "booking-brand-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v18",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3506,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 267,
+        "output": 102,
+        "cachedInput": 0
+      },
+      {
+        "input": 448,
+        "output": 69,
+        "cachedInput": 0
+      },
+      {
+        "input": 415,
+        "output": 88,
+        "cachedInput": 0
+      },
+      {
+        "input": 434,
+        "output": 88,
+        "cachedInput": 0
+      },
+      {
+        "input": 434,
+        "output": 88,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 267,
+          "output": 102,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 448,
+          "output": 69,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 415,
+          "output": 88,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 434,
+          "output": 88,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property px at 1:104"
+        ],
+        "tokens": {
+          "input": 434,
+          "output": 88,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/3/html-css-js",
+    "task": "booking-brand-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v18",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3609,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 282,
+        "output": 91,
+        "cachedInput": 0
+      },
+      {
+        "input": 501,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 441,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 441,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 441,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds"
+        ],
+        "tokens": {
+          "input": 282,
+          "output": 91,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 501,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 441,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 441,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 441,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  }
+]

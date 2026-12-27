@@ -166,10 +166,17 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
               rejected.push(api.get("status") === "Project added" && api.rows("projects").length === 4);
             }
           }
+          let limited = false;
+          try {
+            api.batch({ status: "invalid" }, { projects: Array(10001).fill(board[0]) });
+          } catch (error) {
+            limited = /at most 10000 rows/.test(error.message) &&
+              api.get("status") === "Project added" && api.rows("projects").length === 4;
+          }
           return {
             retained, restored, filtered, rejected, escaped: !first.querySelector("img"),
             lookupBefore, lookupAfter: api.row("projects", "atlas").fields.name,
-            missing: api.row("projects", "absent") === undefined,
+            missing: api.row("projects", "absent") === undefined, limited,
             title: first.querySelector("h2").textContent,
             values: [...document.querySelectorAll("tbody tr[data-key] td:first-child")].map(cell => cell.textContent),
           };
@@ -182,6 +189,7 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
         assert.equal(result.lookupBefore, "Atlas map");
         assert.equal(result.lookupAfter, "<img src=x>");
         assert.ok(result.missing);
+        assert.ok(result.limited);
         assert.deepEqual(result.values, ["<img src=x>", "Dispatch newsletter", "Habitat field guide", "Sample"]);
         await page.getByRole("link", { name: "Directory" }).click();
         await page.getByRole("table").waitFor();
@@ -728,6 +736,27 @@ test("reports measured sibling intersections and confirms unintended overlap wit
   ]);
   assert.equal(confirmed.passed, false);
   assert.ok(confirmed.results[0].diagnostics.some(entry => entry.code === "scenario" && entry.severity === "error"));
+});
+
+test("detects a field label painted over a native date editor", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "overlapping-date-label-"));
+  const css = join(work, "overlap.css");
+  await writeFile(css, [
+    "label.field:has(input[type=date]){position:relative;display:block;min-height:52px;padding:16px 12px}",
+    "label.field:has(input[type=date]) input{position:absolute;inset:0;width:100%;height:100%;padding:0 12px;background:transparent}",
+  ].join("\n"));
+  const input = "examples/appointment.solui";
+  const broken = join(work, "broken");
+  const fixed = join(work, "fixed");
+  await exec(process.execPath, ["dist/cli.js", "build", input, broken, "--css", css]);
+  await exec(process.execPath, ["dist/cli.js", "build", input, fixed]);
+  const overlap = await verify(broken, [views[0]]);
+  assert.equal(overlap.passed, false, JSON.stringify(overlap));
+  assert.ok(overlap.results[0].diagnostics.some(finding =>
+    finding.id === "date" && finding.code === "control-label-overlap"), JSON.stringify(overlap));
+  const corrected = await verify(fixed, [views[0]]);
+  assert.equal(corrected.passed, true, JSON.stringify(corrected));
 });
 
 test("detects seeded vertical clipping, off-screen content and low contrast", async () => {

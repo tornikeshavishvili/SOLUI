@@ -619,6 +619,9 @@ export function compile(source: string) {
               throw new SourceError("Action " + action.id + " requires form input " + name,
                 step.values[property] ?? step.location, undefined, {
                   hint, related: [{ location: handler.node.location }],
+                  ...(choices.length > 0 && choices.length <= 8 && {
+                    formReference: { names: choices, prefix: property === "from" ? "" : "$form." },
+                  }),
                 });
             }
           }

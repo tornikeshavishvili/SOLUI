@@ -1,0 +1,128 @@
+{
+  "protocol": "paired-v19",
+  "model": "Qwen3.5-4B-Q4_K_M",
+  "browser": "161.0.8219.4",
+  "rule": "control-label-overlap",
+  "results": [
+    {
+      "stack": "react-mui",
+      "artifactSha256": "989ac977dea4187910f32d48b9426d70fa5e062839470d30f03449b91f5b65f9",
+      "inspected": [
+        {
+          "width": 360,
+          "height": 780,
+          "overlaps": [
+            {
+              "id": "_r_0_"
+            }
+          ]
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "overlaps": [
+            {
+              "id": "_r_0_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stack": "react-mui",
+      "artifactSha256": "d16a214fc89641600ea480c2421ec7a136be08c7feeebadda1247a2a0f1d7a43",
+      "inspected": [
+        {
+          "width": 360,
+          "height": 780,
+          "overlaps": [
+            {
+              "id": "_r_0_"
+            }
+          ]
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "overlaps": [
+            {
+              "id": "_r_0_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stack": "react-mui",
+      "artifactSha256": "87d53404ca39d568d83067b02ad3593f6ac00699944a267e66bcaf83620ece96",
+      "inspected": [
+        {
+          "width": 360,
+          "height": 780,
+          "overlaps": [
+            {
+              "id": "_r_0_"
+            }
+          ]
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "overlaps": [
+            {
+              "id": "_r_0_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stack": "solui",
+      "artifactSha256": "a0259b343069dc97036b80ee5c0bb96c15565ef60e693c27d066fb289e208637",
+      "inspected": [
+        {
+          "width": 360,
+          "height": 780,
+          "overlaps": []
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "overlaps": []
+        }
+      ]
+    },
+    {
+      "stack": "solui",
+      "artifactSha256": "b08feee465ac658a9c52212c28495829f5488424155625ea8797f920e1003400",
+      "inspected": [
+        {
+          "width": 360,
+          "height": 780,
+          "overlaps": []
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "overlaps": []
+        }
+      ]
+    },
+    {
+      "stack": "solui",
+      "artifactSha256": "b08feee465ac658a9c52212c28495829f5488424155625ea8797f920e1003400",
+      "inspected": [
+        {
+          "width": 360,
+          "height": 780,
+          "overlaps": []
+        },
+        {
+          "width": 1200,
+          "height": 800,
+          "overlaps": []
+        }
+      ]
+    }
+  ]
+}

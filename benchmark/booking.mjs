@@ -1,7 +1,8 @@
 import { AxeBuilder } from "@axe-core/playwright";
+import { findDateLabelOverlaps } from "../dist/input-layout.js";
 import { bookingObservation } from "./booking-observation.mjs";
 
-export async function assessBooking(page, viewport, expected, manualChecks, observations, targetedRepair) {
+export async function assessBooking(page, viewport, expected, manualChecks, observations, targetedRepair, visualChecks) {
   const failures = new Set();
   const main = page.getByRole("main");
   const navigation = page.getByRole("navigation");
@@ -56,6 +57,11 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
   }
   if (!await main.getByText(expected, { exact: true }).isVisible()) {
     failures.add("The description does not show the required text on Booking.");
+  }
+  if (visualChecks) {
+    for (const finding of await page.evaluate(findDateLabelOverlaps)) {
+      failures.add("The field label on " + (finding.id || "the date field") + " intersects the native date or time editor.");
+    }
   }
   await audit(booking);
   if (await navigation.count() !== 1 || !await link("Booking").isVisible() || !await link("Receipt").isVisible()) {

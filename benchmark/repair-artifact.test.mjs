@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { compile } from "../dist/index.js";
 import { applyArtifactEdits, artifactEditSchema } from "./repair-artifact.mjs";
+import { fieldRepair } from "./repair-field.mjs";
 
 test("applies only unique, ordered edits to declared source fields", () => {
   const artifact = { html: '<main role="application">Before</main>', css: "main{}", js: "" };
@@ -21,4 +23,21 @@ test("applies only unique, ordered edits to declared source fields", () => {
   ]) {
     assert.throws(() => applyArtifactEdits(artifact, { edits: [edit] }));
   }
+});
+
+test("repairs only the action operand identified by the compiler's form-field diagnostic", () => {
+  const source = 'app formDemo version=1 { state textValue value=""; action save { set textValue from=missing; } ' +
+    'page main "Form" { form details action=save { input date "Visit" type=date; input email "Email" type=email; ' +
+    'button done "Save" submit=true; } text output bind=textValue; } }';
+  let correction;
+  assert.throws(() => compile(source), error => {
+    correction = fieldRepair({ source }, error);
+    return Boolean(correction);
+  });
+  assert.deepEqual(correction.request.json_schema.properties.field.enum, ["date", "email"]);
+  assert.ok(correction.messages.every(message => !message.content.includes(source)));
+  assert.throws(() => correction.apply({ field: "missing" }), /listed form field names/);
+  const patched = correction.apply({ field: "email" });
+  assert.equal(patched.source, source.replace("from=missing", 'from="email"'));
+  assert.doesNotThrow(() => compile(patched.source));
 });

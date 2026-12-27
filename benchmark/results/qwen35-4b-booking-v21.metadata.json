@@ -1,0 +1,58 @@
+{
+  "protocol": "paired-v21",
+  "model": "Qwen3.5-4B-Q4_K_M",
+  "device": "Vulkan1",
+  "modelSha256": "2ebe6eb67cb92adeffc7073c48dd4e3baf79465ac650793dc751cad2b29cf219",
+  "compilerSha256": "9363db695fe968e976d3e2745468de5a3308ad91ee901b837770b79a4b333e92",
+  "runnerSha256": "064d1665edc10c164c2b5fe025823ff26bed0e85431b5ea25bb6aaa5fcf3e3f7",
+  "browser": "161.0.8219.4",
+  "node": "v24.21.0",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX"
+  },
+  "inference": "version: 1.2.0-dev (build 13723, commit a08d6ab72)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "repeats": 3,
+  "task": "booking-generation-and-targeted-revision",
+  "stackVersions": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 780
+    },
+    {
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "maxCalls": 5,
+  "temperature": 0.15,
+  "maxOutputTokens": 5000,
+  "constraints": {
+    "solui": "booking.gbnf",
+    "browserStacks": "required JSON string fields",
+    "revision": "required JSON string fields"
+  },
+  "retries": "Exact artifact edits with compact observations from the rendered page.",
+  "comparableExamples": "Each stack receives a one-field museum pass with two routes.",
+  "fieldRepair": "SOLUI can repair a form reference through the compiler's scoped field choices.",
+  "visualChecks": [
+    "control-label-overlap"
+  ],
+  "referenceManualChecks": {
+    "solui": [],
+    "html-css-js": [],
+    "react-mui": [
+      "Book an appointment at 360px: color-contrast for #date, #email",
+      "Book an appointment at 1200px: color-contrast for #date, #email"
+    ]
+  }
+}

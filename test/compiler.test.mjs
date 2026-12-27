@@ -91,6 +91,7 @@ test("locates a mismatched field reference at the action value and reports choic
     const form = error.detail.related[0].location;
     return error.message.includes("requires form input badField") && source.slice(start, end) === "badField" &&
       error.detail.hint === 'Read a field from the attached form. Available names ["date","email"].' &&
+      JSON.stringify(error.detail.formReference) === JSON.stringify({ names: ["date", "email"], prefix: "" }) &&
       source.slice(form.start, form.end).startsWith("form bookingForm ");
   });
   const duplicate = example.replace('state confirmation value="";',
@@ -107,6 +108,16 @@ test("validates opt-in service deadlines", async () => {
     assert.throws(() => compile(directory.replace("timeout=10000", "timeout=" + timeout)), /positive integer in milliseconds/);
   }
   assert.throws(() => compile(directory.replace("timeout=10000", 'timeoutMessage="Try later"')), /timeoutMessage requires timeout/);
+});
+
+test("bounds collections by their expanded multi-element layout", () => {
+  const rows = count => Array.from({ length: count }, (_, index) => 'item row' + index + ' name="Record";').join("");
+  const detail = Array.from({ length: 10 }, (_, index) => 'text field' + index + ' field=name;').join("");
+  const app = count => 'app catalogue version=1 { collection records {' + rows(count) +
+    '} page home "Catalogue" { repeat results collection=records { card record {' + detail + '} } } }';
+  assert.doesNotThrow(() => compile(app(1000)));
+  assert.throws(() => compile(app(10000)), /Collection templates exceed 100000 DOM elements/);
+  assert.throws(() => compile(app(10001)), /Collection exceeds 10000 items/);
 });
 
 test("allows state and DOM IDs to use the same meaningful name without making lookups ambiguous", () => {

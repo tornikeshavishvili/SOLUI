@@ -1,0 +1,527 @@
+[
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/1/solui",
+    "task": "booking-brand-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v20",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 4624,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 291,
+        "output": 98,
+        "cachedInput": 0
+      },
+      {
+        "input": 463,
+        "output": 116,
+        "cachedInput": 0
+      },
+      {
+        "input": 481,
+        "output": 116,
+        "cachedInput": 0
+      },
+      {
+        "input": 481,
+        "output": 116,
+        "cachedInput": 0
+      },
+      {
+        "input": 481,
+        "output": 116,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 291,
+          "output": 98,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 463,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 481,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 481,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 481,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/1/html-css-js",
+    "task": "booking-brand-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v20",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2913,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 304,
+        "output": 131,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 304,
+          "output": 131,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/1/react-mui",
+    "task": "booking-brand-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v20",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3097,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 294,
+        "output": 93,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 294,
+          "output": 93,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/2/html-css-js",
+    "task": "booking-brand-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v20",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2852,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 304,
+        "output": 131,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 304,
+          "output": 131,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/2/react-mui",
+    "task": "booking-brand-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v20",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3080,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 294,
+        "output": 93,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 294,
+          "output": 93,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/2/solui",
+    "task": "booking-brand-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v20",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 4180,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 291,
+        "output": 98,
+        "cachedInput": 0
+      },
+      {
+        "input": 463,
+        "output": 116,
+        "cachedInput": 0
+      },
+      {
+        "input": 481,
+        "output": 116,
+        "cachedInput": 0
+      },
+      {
+        "input": 481,
+        "output": 116,
+        "cachedInput": 0
+      },
+      {
+        "input": 481,
+        "output": 116,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 291,
+          "output": 98,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 463,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 481,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 481,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 481,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/3/react-mui",
+    "task": "booking-brand-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v20",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3096,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 294,
+        "output": 93,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 294,
+          "output": 93,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/3/solui",
+    "task": "booking-brand-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v20",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 4171,
+    "defects": 1,
+    "repairIterations": 5,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 291,
+        "output": 98,
+        "cachedInput": 0
+      },
+      {
+        "input": 463,
+        "output": 116,
+        "cachedInput": 0
+      },
+      {
+        "input": 481,
+        "output": 116,
+        "cachedInput": 0
+      },
+      {
+        "input": 481,
+        "output": 116,
+        "cachedInput": 0
+      },
+      {
+        "input": 481,
+        "output": 116,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 291,
+          "output": 98,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 463,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 481,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 481,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element ID at 1:107"
+        ],
+        "tokens": {
+          "input": 481,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-brand-revision/3/html-css-js",
+    "task": "booking-brand-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v20",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2870,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 304,
+        "output": 131,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 304,
+          "output": 131,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  }
+]

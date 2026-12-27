@@ -6,6 +6,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import type { SourceEntry } from "./compiler.js";
 import { serve, type ApiHandler } from "./serve.js";
 import { locate } from "./repair.js";
+import { findDateLabelOverlaps } from "./input-layout.js";
 
 export type View = { width: number; height: number; scheme?: "light" | "dark"; engine?: "chromium" | "firefox" | "webkit"; textScale?: number; locale?: string };
 export type Step =
@@ -348,7 +349,7 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
   if (inspect?.route && (!Object.hasOwn(source, inspect.route) || source[inspect.route]?.kind !== "page")) throw new Error("Unknown route " + inspect.route);
   for (const exception of exceptions) {
     locate(source, exception.id);
-    if (!["horizontal-clipping", "vertical-clipping", "viewport-overflow", "sibling-overlap"].includes(exception.code) ||
+    if (!["horizontal-clipping", "vertical-clipping", "viewport-overflow", "sibling-overlap", "control-label-overlap"].includes(exception.code) ||
       typeof exception.reason !== "string" || !exception.reason.trim() ||
       (exception.page && locate(source, exception.page).kind !== "page") ||
       (exception.maxWidth !== undefined && (!Number.isSafeInteger(exception.maxWidth) || exception.maxWidth < 1))) {
@@ -399,6 +400,12 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
         const capture = async (checkpoint?: string) => {
           const result = await inspectPage(page, inspect);
           diagnostics.push(...result.checks.map(entry => ({ ...entry, page: result.page, checkpoint })));
+          for (const finding of await page.evaluate(findDateLabelOverlaps, inspect?.id)) {
+            diagnostics.push({
+              code: "control-label-overlap", id: finding.id, page: result.page, checkpoint,
+              message: "The field label intersects the native date or time editor.",
+            });
+          }
           if (!inspect) {
             const axe = await new AxeBuilder({ page }).analyze();
             for (const rule of axe.incomplete) {

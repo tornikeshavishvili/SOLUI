@@ -16,7 +16,9 @@ import { bookingReferences, references } from "./references.mjs";
 import { assessBooking } from "./booking.mjs";
 import { bookingObservation } from "./booking-observation.mjs";
 import { applyArtifactEdits, artifactEditSchema, editsSchema } from "./repair-artifact.mjs";
-import { browserExamples } from "./booking-examples.mjs";
+import { browserExamples, separateLabelExample } from "./booking-examples.mjs";
+import { assessBrand, brandGuidance, brandSeed } from "./booking-brand.mjs";
+import { fieldRepair } from "./repair-field.mjs";
 
 const [binary, modelPath, model, repeatInput = "3"] = process.argv.slice(2);
 const repeats = Number(repeatInput);
@@ -27,26 +29,33 @@ if (!binary || !modelPath || !model || !Number.isInteger(repeats) || repeats < 1
 const views = [{ width: 360, height: 780 }, { width: 1200, height: 800 }];
 const device = process.env.SOLUI_BENCH_DEVICE ?? "Vulkan1";
 const requestedTask = process.env.SOLUI_BENCH_TASK;
-if (requestedTask !== undefined && !["repair", "functional", "booking"].includes(requestedTask)) {
-  throw new Error("SOLUI_BENCH_TASK must be repair, functional or booking when set");
+if (requestedTask !== undefined && !["repair", "functional", "booking", "booking-brand"].includes(requestedTask)) {
+  throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking or booking-brand when set");
 }
-const bookingTask = requestedTask === "booking";
-const guide = bookingTask ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const comparableExamples = guide === "examples" || guide === "field-hints";
+const brandTask = requestedTask === "booking-brand";
+const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
+const bookingTask = requestedTask === "booking" || brandTask;
+const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
+const separateLabels = guide === "external-labels";
+const visualChecks = separateLabels || guide === "visual";
+const scopedFields = visualChecks || guide === "field-scope";
+const comparableExamples = scopedFields || guide === "examples" || guide === "field-hints";
 const targetedRepair = comparableExamples || guide === "targeted";
 const repairFeedback = targetedRepair || guide === "rendered";
 const constrained = repairFeedback || guide === "constrained";
 const preciseFeedback = constrained || guide === "diagnostic";
 const focusedGuide = preciseFeedback || guide === "focused";
-const repairTask = requestedTask === "repair" || requestedTask === "functional";
+const repairTask = requestedTask === "repair" || requestedTask === "functional" || brandTask;
 const task = requestedTask === "repair" ? "seeded-mobile-clipping-repair" :
   requestedTask === "functional" ? "seeded-form-state-repair" :
+    brandTask ? "booking-brand-revision" :
     bookingTask ? "booking-generation-and-targeted-revision" : "preferences-generation-and-revision";
 const bookingProtocols = {
   focused: "paired-v11", diagnostic: "paired-v12", constrained: "paired-v13",
   rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
+  "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22",
 };
-const protocol = bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
+const protocol = brandTask ? typedBrand ? "paired-v20" : "paired-v18" : bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = bookingTask ? "Choose a date and enter your email to book." :
   "Save your preferred name. You can change it again any time.";
@@ -68,8 +77,9 @@ const prompt = bookingTask ? [
   "Put the heading, description, form, and status inside one main landmark.",
   "Support 360px portrait and 1200px desktop without horizontal overflow or clipping. Prefer native HTML components.",
 ].join("\n");
-const bookingConstraints = preciseFeedback ? "\nKeep the application compact. Use only the two required pages and controls. " +
-  "Preserve native validation and use real links for the navigation." : "";
+const bookingConstraints = (preciseFeedback ? "\nKeep the application compact. Use only the two required pages and controls. " +
+  "Preserve native validation and use real links for the navigation." : "") +
+  (visualChecks ? " Place the date label where it never intersects the native date text, including when the control is empty." : "");
 const syntax = [
   'Reply with one JSON object whose only property, "source", is a string containing literal SOLUI code. The value is a DSL program, including braces and semicolons.',
   'SOLUI declarations use kind ID then properties name=value. Quoted positional text is a title for app/page and a label elsewhere.',
@@ -122,13 +132,18 @@ const stacks = {
 };
 if (comparableExamples) {
   for (const [stack, example] of Object.entries(browserExamples)) {
-    stacks[stack] += "\nHere is a one-field museum pass example for the same stack. Use the booking brief for the requested app.\n" + JSON.stringify(example);
+    const sample = separateLabels && stack === "react-mui" ? separateLabelExample : example;
+    stacks[stack] += "\nHere is a one-field museum pass example for the same stack. Use the booking brief for the requested app.\n" + JSON.stringify(sample);
   }
+}
+if (visualChecks) {
+  stacks["react-mui"] += "\nFor the native date input, use a separate visible label associated with an OutlinedInput, or keep the date input's floating label shrunk even when empty.";
 }
 const patchInstructions = 'When asked for exact edits, return {"edits":[{"field":"the field name","find":"unique existing text","replace":"new text"}]}. ' +
   "Make only the edits needed by the diagnostics. Use each find string exactly once in its source field. Apply up to four edits in sequence.";
 
 function seededArtifact(stack, reference) {
+  if (brandTask) return brandSeed(stack, reference);
   const artifact = { ...reference };
   if (requestedTask === "functional") {
     const seeds = {
@@ -219,10 +234,10 @@ async function ready() {
 }
 
 function responseConstraint(stack, revising, repairTarget) {
-  if (!constrained) return { response_format: { type: "json_object" } };
+  if (!constrained && !brandTask) return { response_format: { type: "json_object" } };
   if (repairTarget) return { json_schema: targetedRepair ? artifactEditSchema(Object.keys(repairTarget)) : editsSchema };
-  if (!revising && stack === "solui") return { grammar: bookingGrammar };
-  const fields = revising ? ["find", "replace"] : stack === "react-mui" ? ["jsx"] : ["html", "css", "js"];
+  if (!revising && stack === "solui" && bookingGrammar) return { grammar: bookingGrammar };
+  const fields = revising || brandTask ? ["find", "replace"] : stack === "react-mui" ? ["jsx"] : ["html", "css", "js"];
   return {
     json_schema: {
       type: "object",
@@ -290,7 +305,7 @@ async function build(dir, stack, artifact) {
   }
 }
 
-async function assess(browser, dir, expected, manualChecks = new Set(), observations) {
+async function assess(browser, dir, expected, manualChecks = new Set(), observations, checkBrand = false) {
   const preview = await previewArtifact(dir);
   try {
     const failures = new Set();
@@ -306,7 +321,8 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
         page.on("pageerror", () => failures.add("Browser JavaScript produced an uncaught error."));
         await page.goto(preview.url, { timeout: 2500 });
         if (bookingTask) {
-          const defects = await assessBooking(page, viewport, expected, manualChecks, observations, targetedRepair);
+          const defects = await assessBooking(page, viewport, expected, manualChecks, observations, targetedRepair, visualChecks);
+          if (checkBrand && defects.length === 0) defects.push(...await assessBrand(page, viewport));
           for (const defect of defects) failures.add(defect);
           if (defects.length && observations) observations.add(JSON.stringify(await bookingObservation(page)));
           continue;
@@ -429,6 +445,8 @@ try {
       }
     }
     if (comparableExamples) runner.update(await readFile(new URL("booking-examples.mjs", import.meta.url)));
+    if (brandTask) runner.update(await readFile(new URL("booking-brand.mjs", import.meta.url)));
+    if (scopedFields) runner.update(await readFile(new URL("repair-field.mjs", import.meta.url)));
     const version = spawnSync(binary, ["--version"], { encoding: "utf8", windowsHide: true });
     if (version.status !== 0) throw version.error ?? new Error("Could not identify the inference server version.");
     const metadata = {
@@ -441,6 +459,10 @@ try {
       ...(constrained && { constraints: { solui: "booking.gbnf", browserStacks: "required JSON string fields", revision: "required JSON string fields" } }),
       ...(repairFeedback && { retries: "Exact artifact edits with compact observations from the rendered page." }),
       ...(comparableExamples && { comparableExamples: "Each stack receives a one-field museum pass with two routes." }),
+      ...(scopedFields && { fieldRepair: "SOLUI can repair a form reference through the compiler's scoped field choices." }),
+      ...(typedBrand && { brandGuidance: "Style-specific guidance for pixel radii and both widths." }),
+      ...(visualChecks && { visualChecks: ["control-label-overlap"] }),
+      ...(separateLabels && { exampleChange: "The MUI example uses an outside label associated with OutlinedInput." }),
     };
     const originals = bookingTask ? bookingReferences(original) : references(original);
     const referenceManualChecks = {};
@@ -450,7 +472,14 @@ try {
       const manualChecks = new Set();
       const defects = await assess(browser, directory, original, manualChecks);
       if (defects.length) throw new Error("Benchmark reference failed for " + stack + ": " + JSON.stringify(defects));
-      if (bookingTask) {
+      if (brandTask) {
+        const seed = brandSeed(stack, reference);
+        const branded = { ...seed.artifact, [seed.field]: seed.artifact[seed.field].replace(seed.excerpt, () => seed.replacement) };
+        await build(directory, stack, branded);
+        const brandedDefects = await assess(browser, directory, original, manualChecks, undefined, true);
+        if (brandedDefects.length) throw new Error("Branded reference failed for " + stack + ": " + JSON.stringify(brandedDefects));
+        referenceManualChecks[stack] = [...manualChecks];
+      } else if (bookingTask) {
         await build(directory, stack, replaceDescription(reference, { find: original, replace: revision }));
         const revisedDefects = await assess(browser, directory, revision, manualChecks);
         if (revisedDefects.length) throw new Error("Revised reference failed for " + stack + ": " + JSON.stringify(revisedDefects));
@@ -473,7 +502,9 @@ try {
         const started = performance.now();
         const messages = seeded ? [
           { role: "system", content: 'Repair the supplied source excerpt. Reply with one JSON object with two string fields, find and replace. The find string must occur exactly once in the current excerpt. Put only the changed substring in these fields. Keep the description and all working behavior.' },
-          { role: "user", content: (requestedTask === "functional"
+          { role: "user", content: (brandTask
+            ? "Change only the Confirm appointment button style. Set its fill to #20534b. Use a radius of 16px at 360px and 24px at 1200px. Preserve text color and all interactions. The source excerpt is "
+            : requestedTask === "functional"
             ? "Saving the Preferences form must display the entered Name verbatim, as plain text in the status. The field is named name. The current source excerpt is "
             : "A Preferences screen clips its description. Let the full description wrap on narrow screens while retaining its exact wording. The source excerpt is ") + seeded.excerpt },
         ] : [
@@ -486,12 +517,13 @@ try {
         let defects = [];
         if (seeded) {
           await build(dir, stack, working);
-          defects = await assess(browser, dir, expected);
-          const expectedDefect = requestedTask === "functional" ? "Keyboard save must show" : "Rendered content clips";
+          defects = await assess(browser, dir, expected, new Set(), undefined, brandTask);
+          const expectedDefect = brandTask ? "Confirm appointment" : requestedTask === "functional" ? "Keyboard save must show" : "Rendered content clips";
           if (!defects.length || defects.some(defect => !defect.startsWith(expectedDefect))) {
             throw new Error("Seed for " + stack + " did not isolate its intended defect: " + JSON.stringify(defects));
           }
-          const help = requestedTask === "functional" ?
+          const help = brandTask ? typedBrand ? brandGuidance(stack) :
+            "The browser checks only the normal button style at both widths and replays booking and receipt interactions." : requestedTask === "functional" ?
             stack === "solui"
               ? "The value property assigns a literal. Use from to read a live field. For example, set phoneState from=phoneInput; copies the submitted field phoneInput into phoneState."
               : stack === "react-mui"
@@ -522,16 +554,20 @@ try {
         let repairs = 0;
         let regressions = new Set();
         let repairTarget;
+        let pendingFieldRepair;
         for (let attempt = 0; attempt < 5; attempt++) {
           let answer;
           let finish;
           const manualChecks = new Set();
           const revising = expected === revision;
           const repairing = repairFeedback && !revising && repairTarget !== undefined;
+          const fieldScope = pendingFieldRepair;
+          pendingFieldRepair = undefined;
           const observations = repairFeedback ? new Set() : undefined;
           try {
             const seed = preciseFeedback && attempt ? run * 100 + attempt : run;
-            ({ answer, finish } = await ask(messages, calls, seed, responseConstraint(stack, revising, repairing ? repairTarget : undefined)));
+            const constraint = fieldScope?.request ?? responseConstraint(stack, revising, repairing ? repairTarget : undefined);
+            ({ answer, finish } = await ask(fieldScope?.messages ?? messages, calls, seed, constraint));
           } catch (error) {
             defects = ["Inference transport failed: " + error.message];
             rounds.push({ revision: expected === revision, defects, tokens: null });
@@ -539,7 +575,8 @@ try {
           }
           try {
             let candidate = artifactFrom(answer);
-            if (repairing) candidate = applyArtifactEdits(repairTarget, candidate, targetedRepair);
+            if (fieldScope) candidate = fieldScope.apply(candidate);
+            else if (repairing) candidate = applyArtifactEdits(repairTarget, candidate, targetedRepair);
             if (repairFeedback && !revising && candidate && typeof candidate === "object") repairTarget = candidate;
             if (seeded) {
               if (typeof candidate.find !== "string" || !candidate.find || typeof candidate.replace !== "string" ||
@@ -552,12 +589,13 @@ try {
             }
             if (bookingTask && expected === revision) candidate = replaceDescription(working, candidate);
             await build(dir, stack, candidate);
-            defects = await assess(browser, dir, expected, manualChecks, observations);
-            if (bookingTask && expected === original && !defects.length) {
+            defects = await assess(browser, dir, expected, manualChecks, observations, brandTask);
+            if (bookingTask && !brandTask && expected === original && !defects.length) {
               replaceDescription(candidate, { find: original, replace: revision });
               working = candidate;
             }
           } catch (error) {
+            if (scopedFields && stack === "solui" && !revising) pendingFieldRepair = fieldRepair(repairTarget, error);
             defects = buildFeedback(error, finish, repairTarget);
           }
           await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
@@ -565,6 +603,7 @@ try {
             revision: expected === revision, defects, tokens: calls.at(-1),
             ...(bookingTask ? { manualChecks: [...manualChecks] } : {}),
             ...(observations && { repairing, observations: [...observations].map(value => JSON.parse(value)) }),
+            ...(fieldScope && { fieldScoped: true }),
           });
           const artifactContext = repairFeedback && !revising && repairTarget && defects.length ? JSON.stringify(repairTarget) : answer ?? "";
           messages.splice(2, messages.length - 2, { role: "assistant", content: artifactContext });
