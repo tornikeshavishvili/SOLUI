@@ -329,8 +329,8 @@ test("native and fallback date and time controls reject invalid values and prese
   await writeFile(input, 'app schedule version=1 { state selectedDay value=""; state selectedTime value=""; ' +
     'action confirm { set selectedDay from=day; set selectedTime from=hour; go saved; } ' +
     'page booking "Booking" { heading bookingTitle "Book a visit"; form bookingForm action=confirm { ' +
-    'input day "Day" type=date required=true min="2028-02-27" max="2028-03-11" step=2; ' +
-    'input hour "Time" type=time required=true min="22:30" max="02:30" step=1800; ' +
+    'input day "Day" type=date required=true min="2028-02-27" max="2028-03-11" step=2 lang=ar-EG; ' +
+    'input hour "Time" type=time required=true min="22:30" max="02:30" step=1800 lang=fa-IR; ' +
     'button submit "Confirm visit" submit=true; } } page saved "Saved" { heading savedTitle "Saved visit"; ' +
     'text confirmedDay bind=selectedDay; text confirmedTime bind=selectedTime; } }');
   await exec(process.execPath, ["dist/cli.js", "build", input, output]);
@@ -365,14 +365,22 @@ test("native and fallback date and time controls reject invalid values and prese
           await submit.press("Enter");
           assert.equal(await page.getByRole("heading", { name: "Book a visit" }).isVisible(), true);
         }
-        await day.fill("2028-02-29");
+        const dateFallback = await day.evaluate(node => node.type === "text");
+        const timeFallback = await hour.evaluate(node => node.type === "text");
+        if (dateFallback) assert.equal(await enter(day, "٢٠٢٨-٠٢-٣٠"), false);
+        if (timeFallback) assert.equal(await enter(hour, "۲۴:۰۰"), false);
+        const dayEntry = dateFallback ? "٢٠٢٨-٠٢-٢٩" : "2028-02-29";
+        await day.fill(dayEntry);
+        assert.equal(await day.inputValue(), dayEntry);
         assert.equal(await day.evaluate(node => node.validity.valid), true);
         for (const invalid of ["24:00", "13:00", "23:10"]) {
           assert.equal(await enter(hour, invalid), false, invalid);
           await submit.press("Enter");
           assert.equal(await page.getByRole("heading", { name: "Book a visit" }).isVisible(), true);
         }
-        assert.equal(await enter(hour, "00:30"), true);
+        const timeEntry = timeFallback ? "۰۰:۳۰" : "00:30";
+        assert.equal(await enter(hour, timeEntry), true);
+        assert.equal(await hour.inputValue(), timeEntry);
         await submit.press("Enter");
         await page.getByRole("heading", { name: "Saved visit" }).waitFor();
         assert.equal(await page.locator('[data-solui="confirmedDay"]').textContent(), "2028-02-29");

@@ -12,6 +12,29 @@ export function temporalInputFallback() {
   if (selector) probe.value = "0";
   const invalidFormat = selector ? probe.validationMessage : "";
   const fallbackMessages = new WeakMap<HTMLInputElement, string>();
+  const digitsByLocale = new Map<string | undefined, Map<string, string>>();
+
+  function isoEntry(node: HTMLInputElement) {
+    const value = node.value;
+    if (/^[\x00-\x7F]*$/.test(value)) return value;
+    const locale = node.closest("[lang]")?.getAttribute("lang") || undefined;
+    let digits = digitsByLocale.get(locale);
+    if (!digits) {
+      let formatter;
+      try {
+        formatter = new Intl.NumberFormat(locale, { useGrouping: false });
+      } catch {
+        return value;
+      }
+      digits = new Map();
+      for (let digit = 0; digit <= 9; digit++) {
+        const literal = formatter.formatToParts(digit).find(part => part.type === "integer")?.value;
+        if (literal) digits.set(literal, String(digit));
+      }
+      digitsByLocale.set(locale, digits);
+    }
+    return Array.from(value, character => digits.get(character) ?? character).join("");
+  }
 
   function calendarDay(value: string) {
     const match = isoDate.exec(value);
@@ -43,13 +66,14 @@ export function temporalInputFallback() {
 
   function read(node: Element): string | undefined {
     if (!fallback(node)) return;
-    return Number.isFinite(parse(node)(node.value)) ? node.value : "";
+    const value = isoEntry(node);
+    return Number.isFinite(parse(node)(value)) ? value : "";
   }
 
   function validate(node: Element): boolean {
     if (!fallback(node)) return false;
     const parseValue = parse(node);
-    const current = parseValue(node.value);
+    const current = parseValue(isoEntry(node));
     const min = parseValue(node.min);
     const max = parseValue(node.max);
     const initial = parseValue(node.defaultValue);
