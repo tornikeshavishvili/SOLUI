@@ -21,6 +21,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
   const applicationTitle = document.title;
   const bindings = new Map<string, Set<HTMLElement>>();
   const deferredLiveText = new Set<HTMLElement>();
+  let liveTextTimer: number | undefined;
   const temporalInputs = makeTemporalFallback();
   let nextKey = 0;
 
@@ -47,7 +48,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
         const modal = node.matches('[role="status"],[role="alert"],[role="log"]')
           ? document.activeElement?.closest("dialog:modal") ?? document.querySelector("dialog:modal")
           : null;
-        if (modal && !modal.contains(node)) deferredLiveText.add(node);
+        if (deferredLiveText.has(node) || (modal && !modal.contains(node))) deferredLiveText.add(node);
         else {
           const liveText = node.firstElementChild;
           const content = liveText?.hasAttribute("data-solui-status-text") ? liveText : node;
@@ -83,14 +84,16 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
 
   document.addEventListener("close", event => {
     if (!(event.target instanceof HTMLDialogElement) || !deferredLiveText.size) return;
-    // Let the browser expose the live region again before changing its text.
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    // Give accessibility events from modal dismissal and focus restoration time to settle.
+    window.clearTimeout(liveTextTimer);
+    liveTextTimer = window.setTimeout(() => {
+      liveTextTimer = undefined;
       const pending = [...deferredLiveText];
       deferredLiveText.clear();
       for (const node of pending) {
         if (node.isConnected) refresh(node);
       }
-    }));
+    }, 150);
   }, true);
 
   register(document, true);

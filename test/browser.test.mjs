@@ -197,20 +197,32 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
         await page.getByRole("textbox", { name: "Project name" }).fill("Sample");
         await page.getByRole("textbox", { name: "Owner" }).fill("Emily");
         await page.evaluate(() => {
+          const status = document.querySelector('[data-solui="update"]');
+          const composer = document.querySelector('[data-solui="composer"]');
           document.addEventListener("solui:change", event => {
-            if (event.detail.state.includes("status")) {
-              window.projectStatusAtCommit = document.querySelector('[data-solui="update"]').textContent;
-            }
+            if (event.detail.state.includes("status")) window.projectStatusAtCommit ??= status.textContent;
           });
-          document.querySelector('[data-solui="composer"]').addEventListener("close", () => {
-            window.projectStatusAtClose = document.querySelector('[data-solui="update"]').textContent;
+          composer.addEventListener("close", () => {
+            window.projectStatusAtClose = status.textContent;
+            const closedAt = performance.now();
+            const observer = new MutationObserver(() => {
+              window.projectStatusDelay = performance.now() - closedAt;
+              observer.disconnect();
+            });
+            observer.observe(status, { subtree: true, childList: true, characterData: true });
+            window.solui.set("status", "Saved after close");
+            window.projectStatusDuringClose = status.textContent;
+            window.solui.set("status", "Project added");
           }, { once: true });
         });
         await page.getByRole("button", { name: "Save project" }).click();
         await page.getByRole("heading", { name: "Sample" }).waitFor();
-        assert.equal(await page.evaluate(() => window.projectStatusAtCommit), "");
         await page.getByRole("status").getByText("Project added").waitFor();
+        assert.equal(await page.evaluate(() => window.projectStatusAtCommit), "");
         assert.equal(await page.evaluate(() => window.projectStatusAtClose), "");
+        assert.equal(await page.evaluate(() => window.projectStatusDuringClose), "");
+        const statusDelay = await page.evaluate(() => window.projectStatusDelay);
+        assert.ok(statusDelay >= 100, "Live status changed " + statusDelay + " ms after close");
         const dates = await page.locator("[data-key] .date-field").evaluateAll(groups => groups.map(group => {
           const input = group.querySelector("input");
           return { id: input.id, linked: group.querySelector("label").control === input };

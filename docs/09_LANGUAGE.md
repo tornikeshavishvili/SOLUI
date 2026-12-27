@@ -129,7 +129,7 @@ A scenario step like `{"op":"tab","id":"email"}` presses Tab from the browser's 
 
 The `text` step waits for an element's trimmed text to match. Pair it with `rendered` when the text must also be visible to the user.
 
-If a native modal makes a bound live region inert, SOLUI applies the latest text when a dialog closes and the region becomes active. State and collection changes commit during the action as usual. [Native modal behavior](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal)
+If a native modal makes a bound live region inert, SOLUI waits 150 ms after the dialog's close event before applying the latest text. This gives focus and accessibility events time to settle. State and collection changes commit during the action as usual. [Native modal behavior](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal)
 
 A button with `disabledWhen` can also use `focusableWhenDisabled=true` to retain keyboard focus while its action is unavailable. The browser reports it as disabled, and SOLUI blocks clicks and form submissions through it. This is useful for temporary request states. [ARIA disabled behavior](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled)
 

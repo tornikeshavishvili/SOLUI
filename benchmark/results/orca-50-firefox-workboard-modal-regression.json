@@ -1,0 +1,30 @@
+{
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52074259374/job/161015879469",
+  "commit": "995f2ca001045258d4427b7ce0e24473ea12674e",
+  "distribution": "Ubuntu 26.04.1 LTS",
+  "engine": "firefox",
+  "browser": "162.0.1",
+  "screenReader": "Orca 50.3-0ubuntu0.1",
+  "finding": {
+    "attemptedAt": "2026-12-27T07:21:44.272Z",
+    "check": "Workboard save status",
+    "expected": "project added",
+    "announced": false,
+    "heard": [
+      "return",
+      "leaving form.",
+      "main content",
+      "Project board",
+      "Add project",
+      "button."
+    ],
+    "browserEvidence": "- status: Project added",
+    "events": [
+      "07:21:44.412667 - EVENT MANAGER: object:children-changed:add:system for [static (0x7f2580c824c0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'Project added' (0x7f2580eb24c0)])",
+      "07:21:44.412991 - EVENT_MANAGER: Ignoring object:children-changed:add:system due to multiple instances in short time",
+      "07:21:44.413410 - CLIPBOARD PRESENTER: Possible change event object:text-changed:insert:system for [static (0x7f2580d09a40)]  in Firefox (Gecko 162.0.1) (0, 13, Project added)",
+      "07:21:44.413658 - EVENT MANAGER: object:text-changed:insert:system for [static (0x7f2580eb0b40)]  in Firefox (Gecko 162.0.1) (0, 13, Project added)",
+      "07:21:44.413806 - EVENT_MANAGER: Ignoring object:text-changed:insert:system due to multiple instances in short time"
+    ]
+  }
+}
