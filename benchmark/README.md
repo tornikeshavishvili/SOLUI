@@ -100,6 +100,10 @@ The v26 contrast audit inspected all three accepted Qwen React + MUI outputs and
 
 Set SOLUI_BENCH_GUIDE to audited-contrast for v27. The shared brief asks for a solid background behind the search text. The reference and catalogue example for React + MUI use CssBaseline. The runner records the measured sRGB text contrast in the initial and results states at both widths. It leaves axe findings in the manual review list.
 
+Qwen v27 passed all three SOLUI and all three native HTML/CSS/JS runs. SOLUI used 4,920 tokens in 15.943 seconds. Native HTML/CSS/JS used 8,098 tokens in 23.776 seconds and repaired an initial contrast failure. The requested copy change used 140 tokens per run on both stacks. The three revision rounds, including browser rechecks, took 4.411 seconds for SOLUI and 4.173 seconds for native HTML/CSS/JS. React + MUI passed none of the three runs. The reports preserve its contrast, request and patch failures. [Qwen v27 runs](results/qwen35-4b-directory-v27.runs.json) · [Qwen v27 configuration](results/qwen35-4b-directory-v27.metadata.json)
+
+Gemma v27 passed none of the nine runs. SOLUI output included invalid declarations and unresolved authoring defects. Native HTML/CSS/JS retained the loading message after a successful search. React + MUI encountered incomplete JSON, runtime or contrast errors. These results show that the v26 completion pattern was sensitive to the authoring brief and verification protocol. [Gemma v27 runs](results/gemma4-e2b-directory-v27.runs.json) · [Gemma v27 configuration](results/gemma4-e2b-directory-v27.metadata.json)
+
 ## Runtime scale
 
 The runtime benchmark measures build preparation, browser load, collection mutation and bundle size on generated tables. It checks row identity and the displayed result after every update.
