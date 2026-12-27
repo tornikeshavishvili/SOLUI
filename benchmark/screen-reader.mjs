@@ -97,7 +97,7 @@ page.setDefaultTimeout(4000);
 const element = id => page.locator('[data-solui="' + id + '"]');
 const windowsInputPath = fileURLToPath(new URL("./nvda-input.ps1", import.meta.url));
 function windowsInput(args) {
-  execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", windowsInputPath, ...args], { timeout: 8000, windowsHide: true });
+  execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", windowsInputPath, ...args], { timeout: 20000, windowsHide: true });
 }
 const key = nvda ? value => windowsInput(["-Key", value]) :
   value => execFileSync("xdotool", ["key", "--clearmodifiers", value], { timeout: 5000 });
