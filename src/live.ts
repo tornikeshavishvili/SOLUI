@@ -26,7 +26,7 @@ function browserLive() {
     if (!(node instanceof HTMLElement)) return;
     const direct = node.dataset.solui;
     if (direct) return direct;
-    if (node.matches("label.field")) {
+    if (node.matches("label.field, fieldset.date-field")) {
       const field = node.querySelector<HTMLElement>("[data-solui]")?.dataset.solui;
       if (field) return field + "@label";
     }

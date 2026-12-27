@@ -142,6 +142,8 @@ nav a[aria-current=page] {
 hr { border: 0; border-block-start: 1px solid var(--outline-variant); inline-size: 100%; }
 form.stack { gap: 1.25rem; }
 .field { display: grid; gap: .375rem; min-inline-size: 0; font-size: .875rem; font-weight: 550; }
+.date-field { border: 0; margin: 0; padding: 0; }
+.date-field > legend { margin-block-end: .375rem; padding: 0; }
 input, select, textarea, button {
   font: inherit;
   line-height: 1.4;

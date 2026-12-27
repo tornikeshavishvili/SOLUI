@@ -570,6 +570,10 @@ test("live preview applies text, CSS, and action edits while preserving browser 
   try {
     const page = await browser.newPage();
     await page.goto(preview.url);
+    const date = page.getByLabel("Appointment date", { exact: true });
+    await date.fill("2027-01-15");
+    const dateGroup = page.getByRole("group", { name: "Appointment date" });
+    assert.equal(await dateGroup.locator("input").inputValue(), "2027-01-15");
     const field = page.getByRole("textbox", { name: "Email address" });
     await field.fill("keep@example.test");
     await field.evaluate(element => {
@@ -599,7 +603,7 @@ test("live preview applies text, CSS, and action edits while preserving browser 
     await page.getByRole("textbox", { name: "Notes" }).waitFor();
     assert.equal(await field.evaluate(element => window.testNode === element && document.activeElement === element), true);
     assert.equal(await field.inputValue(), "keep@example.test");
-    await page.getByLabel("Appointment date").fill("2027-01-15");
+    assert.equal(await date.inputValue(), "2027-01-15");
     await page.getByRole("button", { name: "Confirm appointment" }).click();
     await page.getByText("2027-01-15", { exact: true }).waitFor();
     const withState = changed.replace("state confirmation value=", "state additional value=0; state confirmation value=");
@@ -811,8 +815,8 @@ test("detects a field label painted over a native date editor", async () => {
   const work = await mkdtemp(join(".solui", "overlapping-date-label-"));
   const css = join(work, "overlap.css");
   await writeFile(css, [
-    "label.field:has(input[type=date]){position:relative;display:block;min-height:52px;padding:16px 12px}",
-    "label.field:has(input[type=date]) input{position:absolute;inset:0;width:100%;height:100%;padding:0 12px;background:transparent}",
+    ".date-field{position:relative}",
+    ".date-field legend{position:absolute;inset-block-start:16px;inset-inline-start:16px;z-index:1}",
   ].join("\n"));
   const input = "examples/appointment.solui";
   const broken = join(work, "broken");

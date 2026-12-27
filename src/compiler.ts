@@ -586,8 +586,14 @@ export function compile(source: string) {
           if (!["text", "email", "tel", "date", "number", "search", "url", "time", "checkbox", "password"].includes(type)) fail(node, "Unsupported input type " + type);
           if (type === "checkbox" && value !== undefined && typeof value !== "boolean") fail(node, "Checkbox value must be true or false");
           if (type === "password" && value !== undefined) fail(node, "Password inputs cannot contain a source value");
-          html = "<input" + control + ' type="' + type + '"' + extra +
+          const dateId = type === "date" ? "solui-date-" + id : "";
+          html = "<input" + control + (dateId ? ' id="' + dateId + '"' : "") + ' type="' + type + '"' + extra +
             (type === "checkbox" ? (value === true ? " checked" : "") : value === undefined ? "" : ' value="' + escape(value) + '"') + ">";
+          if (dateId) {
+            // Some screen readers expose focus on native date segments before the input's name.
+            return '<fieldset class="field date-field"><legend><label for="' + dateId + '">' +
+              label() + "</label></legend>" + html + "</fieldset>";
+          }
         }
         return '<label class="field">' + label() + html + "</label>";
       }

@@ -87,6 +87,11 @@ export function collectionRenderer(
         for (const child of row.querySelectorAll<HTMLElement>("[data-solui]")) {
           child.dataset.soluiOrigin = child.dataset.solui;
           child.dataset.solui += "--item--" + item.key;
+          if (child instanceof HTMLInputElement && child.type === "date" && child.id) {
+            const label = child.parentElement?.querySelector<HTMLLabelElement>("legend label");
+            child.id = "solui-date-" + child.dataset.solui;
+            if (label) label.htmlFor = child.id;
+          }
         }
         mount(row);
         rows.set(item.key, row);
