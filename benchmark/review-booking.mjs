@@ -52,11 +52,12 @@ try {
           });
           await page.goto(site.url);
           const manualChecks = new Set();
-          const routeDiagnostics = ["paired-v44", "paired-v45"].includes(run.protocol);
+          const submitDiagnostics = run.protocol === "paired-v47";
+          const routeDiagnostics = ["paired-v44", "paired-v45"].includes(run.protocol) || submitDiagnostics;
           const focusPaint = ["paired-v41", "paired-v42", "paired-v43"].includes(run.protocol) || routeDiagnostics;
           const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, undefined, {
             targetedRepair: true, visualChecks: true, routeFocus: true, mixedLocale: true,
-            formDiagnostics: focusPaint || run.protocol === "paired-v40", focusPaint, routeDiagnostics,
+            formDiagnostics: focusPaint || run.protocol === "paired-v40", focusPaint, routeDiagnostics, submitDiagnostics,
           });
           if (defects.length) throw new Error("Replay failed for " + variant + ": " + defects.join(" "));
           const replayBlocked = await page.evaluate(() => window.reviewBlockedAssets);

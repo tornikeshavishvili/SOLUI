@@ -51,3 +51,16 @@ export async function describeBookingLandmark(page, expectedHeading) {
   }
   return problems.join(" ") || null;
 }
+
+export async function describeBookingValidation(page) {
+  const blocked = await page.getByRole("main").locator("input").evaluateAll(inputs =>
+    inputs.filter(field => field.getClientRects().length && field.willValidate && !field.validity.valid)
+      .slice(0, 4).map(field => ({
+        field: (field.labels?.[0]?.textContent.trim() || field.name || field.id || field.type).slice(0, 80),
+        type: field.type,
+        causes: ["customError", "badInput", "typeMismatch", "valueMissing", "patternMismatch"].filter(key => field.validity[key]),
+        message: field.validationMessage.slice(0, 120),
+      })));
+  if (!blocked.length) return null;
+  return "The form still blocks valid sample values. Invalid controls " + JSON.stringify(blocked) + ".";
+}

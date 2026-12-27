@@ -54,7 +54,8 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const exactRevision = bookingTask || directoryTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const calendarGuidance = guide === "calendar-guidance";
+const submitDiagnostics = guide === "submit-diagnostics";
+const calendarGuidance = submitDiagnostics || guide === "calendar-guidance";
 const routeDiagnostics = calendarGuidance || guide === "route-diagnostics";
 const freshDraft = routeDiagnostics || guide === "fresh-draft";
 const dateFallback = freshDraft || guide === "date-fallback";
@@ -91,6 +92,7 @@ const bookingProtocols = {
   "fresh-draft": "paired-v43",
   "route-diagnostics": "paired-v44",
   "calendar-guidance": "paired-v45",
+  "submit-diagnostics": "paired-v47",
 };
 const directoryProtocol = directoryDescribeState ? "paired-v46" : directoryResolvedIds ? "paired-v36" :
   directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
@@ -233,6 +235,12 @@ if (calendarGuidance) {
   stacks["html-css-js"] += browserGuidance;
   stacks["react-mui"] += browserGuidance +
     " With OutlinedInput, pass the native input element to the helper. Use Box component=\"main\" and a visible positive outlineOffset in its sx styles.";
+}
+if (submitDiagnostics) {
+  const fieldScope = "\nApply checkCalendarField only to the appointment date control. Let the native email control handle email validation. " +
+    "Keep the submitted email in the receipt status when the route changes.";
+  stacks["html-css-js"] += fieldScope;
+  stacks["react-mui"] += fieldScope;
 }
 const patchInstructions = 'When asked for exact edits, return {"edits":[{"field":"the field name","find":"unique existing text","replace":"new text"}]}. ' +
   "Make only the edits needed by the diagnostics. Use each find string exactly once in its source field. Apply up to four edits in sequence.";
@@ -404,7 +412,7 @@ async function assess(targets, dir, expected, manualChecks = new Set(), observat
         }
         if (bookingTask) {
           const defects = await assessBooking(page, viewport, expected, manualChecks, observations, {
-            targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback, routeDiagnostics,
+            targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback, routeDiagnostics, submitDiagnostics,
           });
           if (checkBrand && defects.length === 0) defects.push(...await assessBrand(page, viewport, scopedBrand));
           for (const defect of defects) failures.add(allowDateFallback ? "WebKit date fallback. " + defect : defect);
@@ -603,6 +611,9 @@ try {
       }),
       ...(calendarGuidance && {
         calendarGuidance: "Explain date fallback, visible focus paint and retaining form values. Both browser stacks receive the same standalone date-validation example. SOLUI receives guidance for its native declaration.",
+      }),
+      ...(submitDiagnostics && {
+        submitDiagnostics: "Explain that the calendar helper has one target input. When a valid submission fails, report invalid controls, validity flags and browser validation messages.",
       }),
       ...(directoryTask && {
         service: "Read-only access to the project directory service on a fresh SQLite database with the checked-in directory seed on each verification.",

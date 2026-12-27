@@ -13,7 +13,7 @@ import { previewArtifact } from "./artifact-preview.mjs";
 import { bookingDescription, bookingNotice, checkBookingLanguages } from "./booking-locale.mjs";
 import { calendarValidationExample } from "./booking-examples.mjs";
 import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
-import { describeBookingLandmark } from "./booking-observation.mjs";
+import { describeBookingLandmark, describeBookingValidation } from "./booking-observation.mjs";
 import { bookingReferences } from "./references.mjs";
 
 test("a bundled React component integrates with SOLUI state and unmounts with its collection row", async t => {
@@ -186,6 +186,21 @@ test("the booking guide's calendar example validates and clears a real text fall
     assert.equal(await submitted.textContent(), "2028-02-29");
     await input.fill("");
     assert.ok(await input.evaluate(field => field.validity.valueMissing && !field.validity.customError));
+  } finally {
+    await browser.close();
+  }
+});
+
+test("booking diagnostics identify a valid email blocked by date validation", async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.setContent('<main><form><label>Email address <input type="email" required></label></form></main>');
+    const email = page.getByRole("textbox", { name: "Email address" });
+    await email.fill("case@example.test");
+    assert.equal(await describeBookingValidation(page), null);
+    await page.addScriptTag({ content: calendarValidationExample + '\ncheckCalendarField(document.querySelector("input"));' });
+    assert.match(await describeBookingValidation(page), /"field":"Email address","type":"email","causes":\["customError"\],"message":"Enter a valid date/);
   } finally {
     await browser.close();
   }

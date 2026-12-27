@@ -1,0 +1,941 @@
+[
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+    "pair": "1",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-xp4PVP",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v46",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 8301,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1259,
+        "output": 267,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1259,
+          "output": 267,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6041,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2260,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+    "pair": "1",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-7RsRJz",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v46",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 11459,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1277,
+        "output": 645,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1277,
+          "output": 645,
+          "cachedInput": 0
+        },
+        "elapsedMs": 9781,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 18.427342383975944
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1678,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 18.427342383975944
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/react-mui",
+    "pair": "1",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-Koszh6",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v46",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 10753,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1284,
+        "output": 564,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1284,
+          "output": 564,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8872,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 14.970959531361236
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1881,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 14.970959531361236
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+    "pair": "2",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-bg3UuL",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v46",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 11349,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1277,
+        "output": 651,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1277,
+          "output": 651,
+          "cachedInput": 0
+        },
+        "elapsedMs": 9734,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 18.427342383975944
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1615,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 18.427342383975944
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/react-mui",
+    "pair": "2",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-VMJHR7",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v46",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 11035,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1284,
+        "output": 584,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1284,
+          "output": 584,
+          "cachedInput": 0
+        },
+        "elapsedMs": 9136,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 14.970959531361236
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1899,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 14.970959531361236
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+    "pair": "2",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-9d1bjh",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v46",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 7699,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1259,
+        "output": 267,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1259,
+          "output": 267,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5431,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2268,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/react-mui",
+    "pair": "3",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-AUQRJU",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v46",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 11348,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1284,
+        "output": 583,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1284,
+          "output": 583,
+          "cachedInput": 0
+        },
+        "elapsedMs": 9365,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 14.970959531361236
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1983,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 14.970959531361236
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 14.970959531361236
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+    "pair": "3",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-T6aDU1",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v46",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 7804,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1259,
+        "output": 267,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1259,
+          "output": 267,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5585,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2219,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+    "pair": "3",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-0XkHLO",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v46",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 12099,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1277,
+        "output": 645,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1277,
+          "output": 645,
+          "cachedInput": 0
+        },
+        "elapsedMs": 10144,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 18.427342383975944
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1955,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 18.427342383975944
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 18.427342383975944
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  }
+]

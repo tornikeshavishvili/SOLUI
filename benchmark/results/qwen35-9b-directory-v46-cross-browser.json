@@ -1,0 +1,932 @@
+{
+  "preview": "Same artifact server and content security policy as the paired benchmark",
+  "experiments": [
+    {
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "protocol": "paired-v46",
+      "compilerSha256": "ee4f5cd9be4cd1e43f281cbab864c81c4f4b7e26eb364fa5dc5dfcb08b26fa06",
+      "runnerSha256": "321882f5db4cdb5d4f7a912087a6c17543a06bc4a167137a76f0d56b41372d0d",
+      "accepted": 9
+    }
+  ],
+  "comparedRevision": "اكتب اسم أحد الزملاء أو اسم الفريق للعثور على جهات الاتصال المطابقة في الدليل.",
+  "cases": [
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "stack": "solui",
+      "pair": "1",
+      "artifact": "solui-xp4PVP",
+      "files": {
+        "index.html": "bea6e1a8b65f76e4ab58b7a0f04433c6d4543a2591854402f44586ac4ac608c5",
+        "app.js": "6be140f5a588c1efb403cef0b7d7c137198c8b006a5c49f2e1075702de066cf4",
+        "app.css": "345a7c448f3d7c630ec552a8735a3309f50958858105ba3a74bddbf45dfa5a6b",
+        "host.js": "135449b4fb64c7ce8f98fdb011a1d310ec34d91a377a14059f713e1d59d47934",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "stack": "html-css-js",
+      "pair": "1",
+      "artifact": "html-css-js-7RsRJz",
+      "files": {
+        "index.html": "39de4e4ec52d501b6fe30d38d3c4a6b2f32e0a9cbad9bf71c8f587006c941afa",
+        "app.js": "41c8779268e6d94251f59a942e44634db40fc9d071190fb3f4f388a968fd431d",
+        "app.css": "d2c90004f081304d67ca8e0a35ed1e9afdce007be54012dc6a5e78823469b0aa"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/react-mui",
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "stack": "react-mui",
+      "pair": "1",
+      "artifact": "react-mui-Koszh6",
+      "files": {
+        "index.html": "e3a099d96b2f62fe53bd391955d961c14e3599a517ff0653c9af205a61b42c79",
+        "app.js": "11840bd4c3ff54c5ff238f8edc54406cc970834ea5bea39bc13c88813e84e3ea"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "stack": "html-css-js",
+      "pair": "2",
+      "artifact": "html-css-js-bg3UuL",
+      "files": {
+        "index.html": "39de4e4ec52d501b6fe30d38d3c4a6b2f32e0a9cbad9bf71c8f587006c941afa",
+        "app.js": "fcdfb55132591ed2a8063568116d5c97f7709621309d2f4875fc35e0c06b1577",
+        "app.css": "d2c90004f081304d67ca8e0a35ed1e9afdce007be54012dc6a5e78823469b0aa"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/react-mui",
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "stack": "react-mui",
+      "pair": "2",
+      "artifact": "react-mui-VMJHR7",
+      "files": {
+        "index.html": "e3a099d96b2f62fe53bd391955d961c14e3599a517ff0653c9af205a61b42c79",
+        "app.js": "efaf57aadb4061763c649518233fed7c63bce68017375f2bf4c7703ccf046b83"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "stack": "solui",
+      "pair": "2",
+      "artifact": "solui-9d1bjh",
+      "files": {
+        "index.html": "bea6e1a8b65f76e4ab58b7a0f04433c6d4543a2591854402f44586ac4ac608c5",
+        "app.js": "6be140f5a588c1efb403cef0b7d7c137198c8b006a5c49f2e1075702de066cf4",
+        "app.css": "345a7c448f3d7c630ec552a8735a3309f50958858105ba3a74bddbf45dfa5a6b",
+        "host.js": "135449b4fb64c7ce8f98fdb011a1d310ec34d91a377a14059f713e1d59d47934",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/react-mui",
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "stack": "react-mui",
+      "pair": "3",
+      "artifact": "react-mui-AUQRJU",
+      "files": {
+        "index.html": "e3a099d96b2f62fe53bd391955d961c14e3599a517ff0653c9af205a61b42c79",
+        "app.js": "b6539ef82b07518781347d9d6e6910cbff566a4d2dbc48b1180d585c6a9f217e"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "stack": "solui",
+      "pair": "3",
+      "artifact": "solui-T6aDU1",
+      "files": {
+        "index.html": "bea6e1a8b65f76e4ab58b7a0f04433c6d4543a2591854402f44586ac4ac608c5",
+        "app.js": "6be140f5a588c1efb403cef0b7d7c137198c8b006a5c49f2e1075702de066cf4",
+        "app.css": "345a7c448f3d7c630ec552a8735a3309f50958858105ba3a74bddbf45dfa5a6b",
+        "host.js": "135449b4fb64c7ce8f98fdb011a1d310ec34d91a377a14059f713e1d59d47934",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "stack": "html-css-js",
+      "pair": "3",
+      "artifact": "html-css-js-0XkHLO",
+      "files": {
+        "index.html": "39de4e4ec52d501b6fe30d38d3c4a6b2f32e0a9cbad9bf71c8f587006c941afa",
+        "app.js": "357b613cc0f89f8910faafd76c6fa7ac9d23c8036f59cc4eb6f1c647393f482b",
+        "app.css": "d2c90004f081304d67ca8e0a35ed1e9afdce007be54012dc6a5e78823469b0aa"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "results": [
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 18.427342383975944
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 18.427342383975944
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 18.427342383975944
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 18.427342383975944
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/react-mui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #query",
+            "results at 360px: color-contrast for #query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.970959531361236
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.970959531361236
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/react-mui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #query",
+            "results at 1200px: color-contrast for #query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.970959531361236
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.970959531361236
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 18.427342383975944
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 18.427342383975944
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 18.427342383975944
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 18.427342383975944
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/react-mui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #query",
+            "results at 360px: color-contrast for #query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.970959531361236
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.970959531361236
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/react-mui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #query",
+            "results at 1200px: color-contrast for #query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.970959531361236
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.970959531361236
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/react-mui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #query",
+            "results at 360px: color-contrast for #query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.970959531361236
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.970959531361236
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/react-mui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #query",
+            "results at 1200px: color-contrast for #query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.970959531361236
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.970959531361236
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 18.427342383975944
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 18.427342383975944
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 18.427342383975944
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 18.427342383975944
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "results": [
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 18.427342383975944
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 18.427342383975944
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 18.427342383975944
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 18.427342383975944
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/react-mui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #query",
+            "results at 360px: color-contrast for #query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.970959531361236
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.970959531361236
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/react-mui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #query",
+            "results at 1200px: color-contrast for #query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.970959531361236
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.970959531361236
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 18.427342383975944
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 18.427342383975944
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 18.427342383975944
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 18.427342383975944
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/react-mui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #query",
+            "results at 360px: color-contrast for #query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.970959531361236
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.970959531361236
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/react-mui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #query",
+            "results at 1200px: color-contrast for #query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.970959531361236
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.970959531361236
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/react-mui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #query",
+            "results at 360px: color-contrast for #query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.970959531361236
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.970959531361236
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/react-mui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #query",
+            "results at 1200px: color-contrast for #query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.970959531361236
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.970959531361236
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 18.427342383975944
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 18.427342383975944
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 18.427342383975944
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 18.427342383975944
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

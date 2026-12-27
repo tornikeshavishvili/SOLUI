@@ -44,7 +44,8 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
   try {
     const dateInputType = await probeDateInput(browser);
     for (const item of cases) {
-      const routeDiagnostics = ["paired-v44", "paired-v45"].includes(item.protocol);
+      const submitDiagnostics = item.protocol === "paired-v47";
+      const routeDiagnostics = ["paired-v44", "paired-v45"].includes(item.protocol) || submitDiagnostics;
       const twoBrowserProtocol = item.protocol === "paired-v42" || item.protocol === "paired-v43" || routeDiagnostics;
       const replayDateFallback = (allowDateFallback || twoBrowserProtocol) && dateInputType === "text";
       const boundary = await previewArtifact(item.output);
@@ -71,7 +72,7 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
             const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, observations, {
               mixedLocale: true, routeFocus: true, targetedRepair: true, visualChecks: true,
               formDiagnostics: focusPaint || item.protocol === "paired-v40", focusPaint,
-              allowDateFallback: replayDateFallback, routeDiagnostics,
+              allowDateFallback: replayDateFallback, routeDiagnostics, submitDiagnostics,
             })
               .catch(error => [error.message.split("\n")[0]]);
             const policyViolations = await page.evaluate(() => [...new Set(window.replayPolicyViolations)]);

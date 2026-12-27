@@ -1,6 +1,6 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { describeUnboundLabel, findDateLabelOverlaps, findUnboundLabels } from "../dist/input-layout.js";
-import { bookingObservation, describeBookingLandmark } from "./booking-observation.mjs";
+import { bookingObservation, describeBookingLandmark, describeBookingValidation } from "./booking-observation.mjs";
 import { checkBookingLanguages } from "./booking-locale.mjs";
 import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
 
@@ -18,7 +18,7 @@ export async function probeDateInput(browser) {
 }
 
 export async function assessBooking(page, viewport, expected, manualChecks, observations, {
-  targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback, routeDiagnostics,
+  targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback, routeDiagnostics, submitDiagnostics,
 }) {
   const failures = new Set();
   const main = page.getByRole("main");
@@ -157,6 +157,7 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
       ? "Confirm appointment must submit the form containing the required date and email inputs without a validation override."
       : "Confirm appointment must submit the form containing both native required inputs without a validation override.");
   }
+  let submittingValidValues = false;
   try {
     await button.press("Enter");
     if (!await heading(booking).isVisible() || await date.evaluate(field => field.validity.valid)) {
@@ -190,8 +191,10 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
       failures.add("Invalid email submission must stay on Booking and fail native email validation.");
     }
     await email.fill(submittedEmail);
+    submittingValidValues = true;
     await email.press("Enter");
     await screen(receipt, "submitting the form successfully");
+    submittingValidValues = false;
     if (await status.count() !== 1 || (await status.textContent()).trim() !== submittedEmail) {
       failures.add("Keyboard submission must display the exact submitted email in the Receipt status.");
       if (observations) observations.add(JSON.stringify({
@@ -206,7 +209,9 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
       failures.add("Returning to Booking must preserve both entered values.");
     }
   } catch {
-    failures.add("Complete keyboard submission, show the Receipt status and return with the Back to booking link.");
+    const validation = submitDiagnostics && submittingValidValues && await describeBookingValidation(page);
+    failures.add(validation || "Complete keyboard submission, show the Receipt status and return with the Back to booking link.");
+    if (submitDiagnostics && observations) observations.add(JSON.stringify(await bookingObservation(page)));
   }
   return [...failures];
 }
