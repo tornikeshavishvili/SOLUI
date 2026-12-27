@@ -177,5 +177,35 @@
       "name": "Qwen3.5-9B-Bartowski-Q4_K_M",
       "weightsSha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43"
     }
-  ]
+  ],
+  "manualReview": {
+    "fixture": "[data-solui=\"intro\"] { background: linear-gradient(#fff,#8fbef2); color:#101828; }",
+    "build": "bfb9807d2ec86820d793952fd7c7e2effb412267ff5fea622cd2ad5cab0d5ed8",
+    "views": [
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "groupedFinding": {
+      "rule": "color-contrast",
+      "selector": "p[data-solui=\"intro\"]",
+      "page": "booking",
+      "reason": "Element's background color could not be determined due to a background gradient",
+      "views": [
+        0,
+        1
+      ]
+    },
+    "unverified": [
+      "subjective visual quality",
+      "intent behind clipping or overflow",
+      "manual accessibility",
+      "interaction paths and browser states outside the supplied scenarios"
+    ]
+  }
 }
