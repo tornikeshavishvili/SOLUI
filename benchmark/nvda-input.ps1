@@ -8,9 +8,73 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if ($PSCmdlet.ParameterSetName -eq 'Key') {
-    Add-Type -AssemblyName System.Windows.Forms
-    $keys = @{ Return = '{ENTER}'; Escape = '{ESC}'; ControlHome = '^{HOME}'; HeadingLevelTwo = '2' }
-    [System.Windows.Forms.SendKeys]::SendWait($keys[$Key])
+    Add-Type -TypeDefinition @'
+using System;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+
+public static class SoluiDesktopKeyboard
+{
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Keyboard
+    {
+        public ushort VirtualKey;
+        public ushort ScanCode;
+        public uint Flags;
+        public uint Time;
+        public UIntPtr Extra;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Mouse
+    {
+        public int X;
+        public int Y;
+        public uint Data;
+        public uint Flags;
+        public uint Time;
+        public UIntPtr Extra;
+    }
+
+    [StructLayout(LayoutKind.Explicit)]
+    private struct Payload
+    {
+        [FieldOffset(0)] public Keyboard Keyboard;
+        [FieldOffset(0)] public Mouse Mouse;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Input
+    {
+        public uint Type;
+        public Payload Payload;
+    }
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern uint SendInput(uint count, Input[] inputs, int size);
+
+    private static Input Key(ushort virtualKey, uint flags)
+    {
+        return new Input {
+            Type = 1,
+            Payload = new Payload { Keyboard = new Keyboard { VirtualKey = virtualKey, Flags = flags } }
+        };
+    }
+
+    public static void Press(ushort virtualKey, bool control)
+    {
+        const uint keyUp = 2;
+        uint extended = virtualKey == 0x24 ? 1u : 0u;
+        var events = control
+            ? new[] { Key(0x11, 0), Key(virtualKey, extended), Key(virtualKey, extended | keyUp), Key(0x11, keyUp) }
+            : new[] { Key(virtualKey, extended), Key(virtualKey, extended | keyUp) };
+        if (SendInput((uint)events.Length, events, Marshal.SizeOf(typeof(Input))) != events.Length)
+            throw new Win32Exception(Marshal.GetLastWin32Error());
+    }
+}
+'@
+    $keys = @{ Return = 0x0D; Escape = 0x1B; ControlHome = 0x24; HeadingLevelTwo = 0x32 }
+    [SoluiDesktopKeyboard]::Press($keys[$Key], $Key -eq 'ControlHome')
 } else {
     $shell = New-Object -ComObject WScript.Shell
     if (-not $shell.AppActivate($Title)) { throw "The browser window could not be activated: $Title" }
