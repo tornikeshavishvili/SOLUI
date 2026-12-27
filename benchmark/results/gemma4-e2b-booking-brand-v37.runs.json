@@ -1,0 +1,344 @@
+[
+  {
+    "id": "Gemma4-E2B-Q4_K_M/booking-brand-revision/1/solui",
+    "pair": "1",
+    "task": "booking-brand-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-1zBzgY",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2909,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 221,
+        "output": 41,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 221,
+          "output": 41,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1774,
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/booking-brand-revision/1/html-css-js",
+    "pair": "1",
+    "task": "booking-brand-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-G9IN4l",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2417,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 221,
+        "output": 41,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 221,
+          "output": 41,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1316,
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/booking-brand-revision/1/react-mui",
+    "pair": "1",
+    "task": "booking-brand-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-4vEQbl",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2809,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 221,
+        "output": 41,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 221,
+          "output": 41,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1535,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/booking-brand-revision/2/html-css-js",
+    "pair": "2",
+    "task": "booking-brand-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-Koq8eG",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2362,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 221,
+        "output": 41,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 221,
+          "output": 41,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1302,
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/booking-brand-revision/2/react-mui",
+    "pair": "2",
+    "task": "booking-brand-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-I3VAjx",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2897,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 221,
+        "output": 41,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 221,
+          "output": 41,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1585,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/booking-brand-revision/2/solui",
+    "pair": "2",
+    "task": "booking-brand-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-5rMK9j",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2468,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 221,
+        "output": 41,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 221,
+          "output": 41,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1343,
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/booking-brand-revision/3/react-mui",
+    "pair": "3",
+    "task": "booking-brand-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-HbvVeS",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2835,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 221,
+        "output": 41,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 221,
+          "output": 41,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1523,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/booking-brand-revision/3/solui",
+    "pair": "3",
+    "task": "booking-brand-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-SLICdp",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2535,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 221,
+        "output": 41,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 221,
+          "output": 41,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1393,
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/booking-brand-revision/3/html-css-js",
+    "pair": "3",
+    "task": "booking-brand-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-cTPQZX",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2398,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 221,
+        "output": 41,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 221,
+          "output": 41,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1332,
+        "manualChecks": []
+      }
+    ]
+  }
+]

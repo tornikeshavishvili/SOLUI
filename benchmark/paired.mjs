@@ -17,7 +17,7 @@ import { assessBooking } from "./booking.mjs";
 import { bookingObservation } from "./booking-observation.mjs";
 import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, editsSchema } from "./repair-artifact.mjs";
 import { browserExamples, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
-import { assessBrand, brandGuidance, brandSeed } from "./booking-brand.mjs";
+import { assessBrand, brandGuidance, brandSeed, brandStyleExcerpt, brandValueSchema } from "./booking-brand.mjs";
 import { directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
 import { assessDirectory, directoryCopy, directoryPrompt, directorySoluiGuide, openDirectoryFixture } from "./directory-case.mjs";
 import { catalogueExamples, directoryReferences } from "./directory-references.mjs";
@@ -47,6 +47,7 @@ const directoryFeedback = directoryBounded || directoryTask && process.env.SOLUI
 const directoryContrast = directoryFeedback || directoryTask && process.env.SOLUI_BENCH_GUIDE === "audited-contrast";
 const directoryGuide = directoryContrast || directoryTask && process.env.SOLUI_BENCH_GUIDE === "catalogue-example";
 const brandTask = requestedTask === "booking-brand";
+const scopedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "scoped-style";
 const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const exactRevision = bookingTask || directoryTask;
@@ -78,7 +79,8 @@ const directoryProtocol = directoryResolvedIds ? "paired-v36" : directoryPlaceho
   directoryActionDiagnostics ? "paired-v30" :
   directoryBounded ? "paired-v29" : directoryFeedback ? "paired-v28" :
   directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24";
-const protocol = directoryTask ? directoryProtocol : brandTask ? typedBrand ? "paired-v20" : "paired-v18" : bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
+const protocol = directoryTask ? directoryProtocol : brandTask ? scopedBrand ? "paired-v37" : typedBrand ? "paired-v20" : "paired-v18" :
+  bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = directoryTask ? directoryCopy.description : bookingTask ? "Choose a date and enter your email to book." :
   "Save your preferred name. You can change it again any time.";
@@ -288,6 +290,7 @@ async function ready() {
 }
 
 function responseConstraint(stack, revising, repairTarget) {
+  if (scopedBrand) return { json_schema: brandValueSchema };
   if (!constrained && !brandTask) return { response_format: { type: "json_object" } };
   if (repairTarget) return { json_schema: targetedRepair ? artifactEditSchema(Object.keys(repairTarget)) : editsSchema };
   if (!revising && stack === "solui" && (bookingGrammar || directoryGrammar)) return { grammar: bookingGrammar ?? directoryGrammar };
@@ -393,7 +396,7 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
         }
         if (bookingTask) {
           const defects = await assessBooking(page, viewport, expected, manualChecks, observations, { targetedRepair, visualChecks, routeFocus });
-          if (checkBrand && defects.length === 0) defects.push(...await assessBrand(page, viewport));
+          if (checkBrand && defects.length === 0) defects.push(...await assessBrand(page, viewport, scopedBrand));
           for (const defect of defects) failures.add(defect);
           if (defects.length && observations) observations.add(JSON.stringify(await bookingObservation(page)));
           continue;
@@ -543,6 +546,9 @@ try {
       ...(comparableExamples && { comparableExamples: "Each stack receives a one-field museum pass with two routes." }),
       ...(scopedFields && { fieldRepair: "SOLUI can repair a form reference through the compiler's scoped field choices." }),
       ...(typedBrand && { brandGuidance: "Style-specific guidance for pixel radii and both widths." }),
+      ...(scopedBrand && {
+        brandGuidance: "All stacks expose the same three scalar operands in a guarded style edit. The browser also checks the preserved text color.",
+      }),
       ...(visualChecks && { visualChecks: ["control-label-overlap"] }),
       ...(separateLabels && { exampleChange: "The MUI example uses an outside label associated with OutlinedInput." }),
       ...(routeFocus && {
@@ -620,12 +626,15 @@ try {
         let excerpt = seeded?.excerpt;
         const started = performance.now();
         const messages = seeded ? [
-          { role: "system", content: 'Repair the supplied source excerpt. Reply with one JSON object with two string fields, find and replace. The find string must occur exactly once in the current excerpt. Put only the changed substring in these fields. Keep the description and all working behavior.' },
+          { role: "system", content: scopedBrand
+            ? 'Return one JSON object with fill (a six-digit hex color), compactRadius and expandedRadius (pixel integers). A guarded edit changes only those three values on the confirmation button.'
+            : 'Repair the supplied source excerpt. Reply with one JSON object with two string fields, find and replace. The find string must occur exactly once in the current excerpt. Put only the changed substring in these fields. Keep the description and all working behavior.' },
           { role: "user", content: (brandTask
-            ? "Change only the Confirm appointment button style. Set its fill to #20534b. Use a radius of 16px at 360px and 24px at 1200px. Preserve text color and all interactions. The source excerpt is "
+            ? "Change only the Confirm appointment button style. Set its fill to #20534b. Use a radius of 16px at 360px and 24px at 1200px. Preserve text color and all interactions."
             : requestedTask === "functional"
             ? "Saving the Preferences form must display the entered Name verbatim, as plain text in the status. The field is named name. The current source excerpt is "
-            : "A Preferences screen clips its description. Let the full description wrap on narrow screens while retaining its exact wording. The source excerpt is ") + seeded.excerpt },
+            : "A Preferences screen clips its description. Let the full description wrap on narrow screens while retaining its exact wording. The source excerpt is ") +
+              (scopedBrand ? "" : (brandTask ? " The source excerpt is " : "") + seeded.excerpt) },
         ] : [
           { role: "system", content: stacks[stack] + (repairFeedback ? "\n" + patchInstructions : "") },
           { role: "user", content: prompt + bookingConstraints },
@@ -641,8 +650,10 @@ try {
           if (!defects.length || defects.some(defect => !defect.startsWith(expectedDefect))) {
             throw new Error("Seed for " + stack + " did not isolate its intended defect: " + JSON.stringify(defects));
           }
-          const help = brandTask ? typedBrand ? brandGuidance(stack) :
-            "The browser checks only the normal button style at both widths and replays booking and receipt interactions." : requestedTask === "functional" ?
+          const help = brandTask ? scopedBrand
+            ? "The browser checks the style, preserved text color, and booking interactions at both widths."
+            : typedBrand ? brandGuidance(stack) :
+              "The browser checks only the normal button style at both widths and replays booking and receipt interactions." : requestedTask === "functional" ?
             stack === "solui"
               ? "The value property assigns a literal. Use from to read a live field. For example, set phoneState from=phoneInput; copies the submitted field phoneInput into phoneState."
               : stack === "react-mui"
@@ -700,6 +711,7 @@ try {
             else if (repairing) candidate = applyArtifactEdits(repairTarget, candidate, targetedRepair);
             if (repairFeedback && !revising && candidate && typeof candidate === "object") repairTarget = candidate;
             if (seeded) {
+              if (scopedBrand) candidate = { find: excerpt, replace: brandStyleExcerpt(stack, candidate) };
               if (typeof candidate.find !== "string" || !candidate.find || typeof candidate.replace !== "string" ||
                 excerpt.split(candidate.find).length !== 2 || working[seeded.field].split(candidate.find).length !== 2) {
                 throw new Error("Patch must match one exact substring in the current excerpt.");
@@ -743,8 +755,10 @@ try {
           if (seeded) {
             repairs++;
             if (!defects.length) break;
-            messages.push({ role: "user", content: "The current excerpt is " + excerpt + ". Diagnostics: " +
-              JSON.stringify(defects) + ". Return a precise JSON patch." });
+            const details = JSON.stringify(defects);
+            messages.push({ role: "user", content: scopedBrand
+              ? "The browser reports " + details + ". Return corrected fill and pixel radii."
+              : "The current excerpt is " + excerpt + ". Diagnostics: " + details + ". Return a precise JSON patch." });
             continue;
           }
           if (!defects.length && expected === revision) break;
