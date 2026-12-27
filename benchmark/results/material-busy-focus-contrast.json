@@ -1,0 +1,146 @@
+{
+  "component": "Team directory Search",
+  "state": "focused and busy with a real held search request",
+  "adjustment": "button[aria-disabled=true]:focus-visible { outline-color: var(--on-surface); }",
+  "method": "Sample the middle of the painted top focus outline and the same pixel with the outline suppressed.",
+  "results": [
+    {
+      "engine": "chromium",
+      "colorScheme": "light",
+      "viewport": 390,
+      "browser": "161.0.8219.4",
+      "outline": [
+        129,
+        125,
+        132
+      ],
+      "surface": [
+        253,
+        247,
+        255
+      ],
+      "contrast": 3.83,
+      "beforeOutline": [
+        169,
+        157,
+        193
+      ],
+      "beforeContrast": 2.41
+    },
+    {
+      "engine": "chromium",
+      "colorScheme": "dark",
+      "viewport": 390,
+      "browser": "161.0.8219.4",
+      "outline": [
+        135,
+        131,
+        139
+      ],
+      "surface": [
+        20,
+        18,
+        24
+      ],
+      "contrast": 5,
+      "beforeOutline": [
+        122,
+        112,
+        150
+      ],
+      "beforeContrast": 4.06
+    },
+    {
+      "engine": "firefox",
+      "colorScheme": "light",
+      "viewport": 390,
+      "browser": "162.0.1",
+      "outline": [
+        129,
+        125,
+        132
+      ],
+      "surface": [
+        253,
+        247,
+        255
+      ],
+      "contrast": 3.83,
+      "beforeOutline": [
+        169,
+        157,
+        193
+      ],
+      "beforeContrast": 2.41
+    },
+    {
+      "engine": "firefox",
+      "colorScheme": "dark",
+      "viewport": 390,
+      "browser": "162.0.1",
+      "outline": [
+        135,
+        131,
+        139
+      ],
+      "surface": [
+        20,
+        18,
+        24
+      ],
+      "contrast": 5,
+      "beforeOutline": [
+        122,
+        112,
+        150
+      ],
+      "beforeContrast": 4.06
+    },
+    {
+      "engine": "webkit",
+      "colorScheme": "light",
+      "viewport": 390,
+      "browser": "27.2",
+      "outline": [
+        129,
+        125,
+        132
+      ],
+      "surface": [
+        253,
+        247,
+        255
+      ],
+      "contrast": 3.83,
+      "beforeOutline": [
+        169,
+        157,
+        193
+      ],
+      "beforeContrast": 2.41
+    },
+    {
+      "engine": "webkit",
+      "colorScheme": "dark",
+      "viewport": 390,
+      "browser": "27.2",
+      "outline": [
+        135,
+        131,
+        139
+      ],
+      "surface": [
+        20,
+        18,
+        24
+      ],
+      "contrast": 5,
+      "beforeOutline": [
+        122,
+        112,
+        150
+      ],
+      "beforeContrast": 4.06
+    }
+  ]
+}

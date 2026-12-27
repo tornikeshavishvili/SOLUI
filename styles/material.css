@@ -205,6 +205,9 @@ nav a[aria-current=page]:hover { background-color: color-mix(in srgb, var(--on-s
 button.filled:enabled:where(:not([aria-disabled=true])):hover { box-shadow: var(--elevation-1); }
 button:enabled:where(:not([aria-disabled=true])):active { transform: scale(.98); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (forced-colors: none) {
+  button[aria-disabled=true]:focus-visible { outline-color: var(--on-surface); }
+}
 dialog {
   color: var(--on-surface);
   background: var(--surface-container-high);

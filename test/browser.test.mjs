@@ -466,6 +466,53 @@ test("directory calls its real HTTP API and mounts and removes a supplied compon
   }
 });
 
+test("keyboard focus stays visible on the directory search button while it is busy", async t => {
+  await mkdir(".solui", { recursive: true });
+  const output = await mkdtemp(join(".solui", "directory-busy-focus-"));
+  await exec(process.execPath, ["dist/cli.js", "build", "examples/directory.solui", output, "--host", "examples/directory.host.js"]);
+  const directory = openDirectory(join(output, "directory.sqlite"));
+  const { server, url } = await serve(output, 0, directory.handler);
+  t.after(async () => {
+    await new Promise(resolve => server.close(resolve));
+    directory.close();
+  });
+  const browser = await chromium.launch();
+  try {
+    for (const colorScheme of ["light", "dark"]) {
+      const page = await browser.newPage({ colorScheme, viewport: { width: 390, height: 844 } });
+      page.setDefaultTimeout(4000);
+      const response = Promise.withResolvers();
+      try {
+        await page.route(request => request.pathname === "/api/directory", async route => {
+          await response.promise;
+          await route.continue();
+        }, { times: 1 });
+        await page.goto(url);
+        const input = page.getByRole("searchbox", { name: "Name or team" });
+        const button = page.getByRole("button", { name: "Search" });
+        await input.fill("design");
+        await button.press("Enter");
+        await page.getByText("Searching…", { exact: true }).waitFor();
+        assert.equal(await button.getAttribute("aria-disabled"), "true");
+        const focus = await button.evaluate(node => ({
+          visible: node.matches(":focus-visible"),
+          style: getComputedStyle(node).outlineStyle,
+          color: getComputedStyle(node).outlineColor,
+        }));
+        assert.deepEqual(focus, { visible: true, style: "solid",
+          color: await input.evaluate(node => getComputedStyle(node).color) });
+        response.resolve();
+        await page.getByRole("heading", { name: "Mia Chen", exact: true }).waitFor();
+      } finally {
+        response.resolve();
+        await page.close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
 test("service and component re-registration preserve the latest live instance and request", async t => {
   await mkdir(".solui", { recursive: true });
   const output = await mkdtemp(join(".solui", "directory-restart-"));
