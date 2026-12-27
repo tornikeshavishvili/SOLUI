@@ -1,0 +1,54 @@
+{
+  "protocol": "paired-v51",
+  "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+  "device": "Vulkan1",
+  "modelSha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+  "compilerSha256": "a52da7660bd0c305732ae932f322c01b85b758a5643fcf9e252a3770c95296b3",
+  "runnerSha256": "030950bfd2000daa643e597efc9084beb05476ffc0fd029b5f827c02f0ea4709",
+  "browser": "161.0.8219.4",
+  "node": "v24.21.0",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX"
+  },
+  "inference": "version: 1.2.0-dev (build 13723, commit a08d6ab72)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "repeats": 3,
+  "task": "preferences-generation-and-revision",
+  "stackVersions": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 780
+    },
+    {
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "maxCalls": 5,
+  "temperature": 0.15,
+  "maxOutputTokens": 2000,
+  "constraints": {
+    "solui": "booking.gbnf with one required page",
+    "browserStacks": "required JSON string fields",
+    "revision": "required JSON string fields"
+  },
+  "retries": "Exact artifact edits with compact observations from the rendered page.",
+  "preferencesGrammar": "Constrain one page in SOLUI and require an exact description edit after the keyboard, validation, layout and accessibility checks pass. All stacks retain the previous draft for a targeted repair.",
+  "initialPrompt": "SOLUI receives the compact form-action and live-text instructions. Every stack sees the exact patch instructions when a repair is needed.",
+  "referenceManualChecks": {
+    "solui": [],
+    "html-css-js": [],
+    "react-mui": [
+      "color-contrast for #_r_0_"
+    ]
+  }
+}

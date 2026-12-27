@@ -36,6 +36,8 @@ Gemma 4 E2B v50 passed all three SOLUI runs and their 12 replay views. All six b
 
 Set SOLUI_BENCH_GUIDE to preferences-compact for v51. Keep the v50 brief, grammar, revision contract and browser checks. Give SOLUI just the page, form action and live-text guidance for the first generation. Give every stack the exact patch instructions when it needs a repair.
 
+V51 reduced the first SOLUI prompt to 187 tokens for Qwen3.5-9B and 191 for Gemma 4 E2B. All six SOLUI drafts failed, frequently reaching the output limit. The failed SOLUI attempts used 39,767 and 49,818 total tokens, respectively. Only one native Qwen run passed. The v51 output preserves all failed attempts. [Qwen runs](results/qwen35-9b-preferences-v51.runs.json) · [Qwen configuration](results/qwen35-9b-preferences-v51.metadata.json) · [Gemma runs](results/gemma4-e2b-unsloth-preferences-v51.runs.json) · [Gemma configuration](results/gemma4-e2b-unsloth-preferences-v51.metadata.json)
+
 Set SOLUI_BENCH_GUIDE to preferences-example for v52. Keep the v51 brief and checks, and give SOLUI one complete example from a different domain. This tests the cost and reliability of a short example against the longer v50 guide and the example-free v51 guide.
 
 The integration test also bundles a real React component as a SOLUI host module. It verifies that the component updates declared SOLUI state and unmounts when its owning row is removed.
