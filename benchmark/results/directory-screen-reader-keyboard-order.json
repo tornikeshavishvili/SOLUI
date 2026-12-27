@@ -1,0 +1,630 @@
+{
+  "commit": "f260afbf346d639a6af075bfef79dde392088236",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52058413784",
+  "sequences": [
+    {
+      "job": "nvda (chromium)",
+      "platform": "win32",
+      "engine": "chromium",
+      "browser": "161.0.8219.4",
+      "screenReader": "NVDA 2026.3.3",
+      "ordered": [
+        {
+          "check": "Directory Tab to query",
+          "expected": "name or team",
+          "attemptedAt": "2026-12-27T04:45:38.533Z",
+          "announced": true,
+          "latencyMs": 397,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'form landmark', CancellableSpeech (still valid)]",
+            "[LangChangeCommand ('en_US'), 'Name or team', 'edit', 'required', CancellableSpeech (still valid), 'blank']"
+          ],
+          "browserEvidence": "- searchbox \"Name or team\" [required]"
+        },
+        {
+          "check": "Directory Tab to submit",
+          "expected": "\\bsearch\\b",
+          "attemptedAt": "2026-12-27T04:45:39.353Z",
+          "announced": true,
+          "latencyMs": 390,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Search', 'button']"
+          ],
+          "browserEvidence": "- button \"Search\""
+        },
+        {
+          "check": "Directory Tab to contactName",
+          "expected": "full name",
+          "attemptedAt": "2026-12-27T04:45:40.174Z",
+          "announced": true,
+          "latencyMs": 400,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'form landmark', CancellableSpeech (still valid)]",
+            "[LangChangeCommand ('en_US'), 'Full name', 'edit', 'required', CancellableSpeech (still valid), 'blank']"
+          ],
+          "browserEvidence": "- textbox \"Full name\" [required]"
+        },
+        {
+          "check": "Directory Tab to contactTeam",
+          "expected": "\\bteam\\b",
+          "attemptedAt": "2026-12-27T04:45:40.991Z",
+          "announced": true,
+          "latencyMs": 400,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Team', 'edit', 'required', CancellableSpeech (still valid), 'blank']"
+          ],
+          "browserEvidence": "- textbox \"Team\" [required]"
+        },
+        {
+          "check": "Directory Tab to add",
+          "expected": "add teammate",
+          "attemptedAt": "2026-12-27T04:45:41.823Z",
+          "announced": true,
+          "latencyMs": 425,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Add teammate', 'button']"
+          ],
+          "browserEvidence": "- button \"Add teammate\""
+        },
+        {
+          "check": "Directory Shift+Tab to contactTeam",
+          "expected": "\\bteam\\b",
+          "attemptedAt": "2026-12-27T04:45:42.674Z",
+          "announced": true,
+          "latencyMs": 460,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Team', 'edit', 'required', CancellableSpeech (still valid), 'blank']"
+          ],
+          "browserEvidence": "- textbox \"Team\" [required]"
+        },
+        {
+          "check": "Directory Shift+Tab to contactName",
+          "expected": "full name",
+          "attemptedAt": "2026-12-27T04:45:43.551Z",
+          "announced": true,
+          "latencyMs": 417,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Full name', 'edit', 'required', CancellableSpeech (still valid), 'blank']"
+          ],
+          "browserEvidence": "- textbox \"Full name\" [required]"
+        },
+        {
+          "check": "Directory Shift+Tab to submit",
+          "expected": "\\bsearch\\b",
+          "attemptedAt": "2026-12-27T04:45:44.401Z",
+          "announced": true,
+          "latencyMs": 408,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'section', 'Search', 'button']"
+          ],
+          "browserEvidence": "- button \"Search\""
+        },
+        {
+          "check": "Directory Shift+Tab to query",
+          "expected": "name or team",
+          "attemptedAt": "2026-12-27T04:45:45.236Z",
+          "announced": true,
+          "latencyMs": 383,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Name or team', 'edit', 'required', CancellableSpeech (still valid), 'blank']"
+          ],
+          "browserEvidence": "- searchbox \"Name or team\" [required]"
+        }
+      ]
+    },
+    {
+      "job": "orca (firefox, ubuntu-24.04)",
+      "platform": "linux",
+      "distribution": "Ubuntu 24.04.5 LTS",
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "screenReader": "Orca 46.1-1ubuntu1",
+      "ordered": [
+        {
+          "check": "Directory Tab to query",
+          "expected": "name or team",
+          "attemptedAt": "2026-12-27T04:45:40.135Z",
+          "announced": true,
+          "latencyMs": 235,
+          "heard": [
+            "tab",
+            "invalid entry",
+            "Name or team entry required.",
+            "invalid entry.",
+            "Focus mode"
+          ],
+          "browserEvidence": "- searchbox \"Name or team\" [required]"
+        },
+        {
+          "check": "Directory Tab to submit",
+          "expected": "\\bsearch\\b",
+          "attemptedAt": "2026-12-27T04:45:41.175Z",
+          "announced": true,
+          "latencyMs": 152,
+          "heard": [
+            "tab",
+            "Search push button.",
+            "Browse mode"
+          ],
+          "browserEvidence": "- button \"Search\""
+        },
+        {
+          "check": "Directory Tab to contactName",
+          "expected": "full name",
+          "attemptedAt": "2026-12-27T04:45:42.333Z",
+          "announced": true,
+          "latencyMs": 160,
+          "heard": [
+            "tab",
+            "invalid entry",
+            "Full name entry required.",
+            "invalid entry.",
+            "Focus mode"
+          ],
+          "browserEvidence": "- textbox \"Full name\" [required]"
+        },
+        {
+          "check": "Directory Tab to contactTeam",
+          "expected": "\\bteam\\b",
+          "attemptedAt": "2026-12-27T04:45:43.297Z",
+          "announced": true,
+          "latencyMs": 264,
+          "heard": [
+            "tab",
+            "Team entry required.",
+            "invalid entry."
+          ],
+          "browserEvidence": "- textbox \"Team\" [required]"
+        },
+        {
+          "check": "Directory Tab to add",
+          "expected": "add teammate",
+          "attemptedAt": "2026-12-27T04:45:44.264Z",
+          "announced": true,
+          "latencyMs": 160,
+          "heard": [
+            "tab",
+            "Add teammate push button.",
+            "Browse mode"
+          ],
+          "browserEvidence": "- button \"Add teammate\""
+        },
+        {
+          "check": "Directory Shift+Tab to contactTeam",
+          "expected": "\\bteam\\b",
+          "attemptedAt": "2026-12-27T04:45:44.826Z",
+          "announced": true,
+          "latencyMs": 169,
+          "heard": [
+            "left shift",
+            "Team entry required.",
+            "invalid entry.",
+            "Focus mode"
+          ],
+          "browserEvidence": "- textbox \"Team\" [required]"
+        },
+        {
+          "check": "Directory Shift+Tab to contactName",
+          "expected": "full name",
+          "attemptedAt": "2026-12-27T04:45:45.499Z",
+          "announced": true,
+          "latencyMs": 170,
+          "heard": [
+            "left shift",
+            "Full name entry required.",
+            "invalid entry."
+          ],
+          "browserEvidence": "- textbox \"Full name\" [required]"
+        },
+        {
+          "check": "Directory Shift+Tab to submit",
+          "expected": "\\bsearch\\b",
+          "attemptedAt": "2026-12-27T04:45:46.472Z",
+          "announced": true,
+          "latencyMs": 162,
+          "heard": [
+            "left shift",
+            "invalid entry",
+            "Search push button.",
+            "Browse mode"
+          ],
+          "browserEvidence": "- button \"Search\""
+        },
+        {
+          "check": "Directory Shift+Tab to query",
+          "expected": "name or team",
+          "attemptedAt": "2026-12-27T04:45:47.337Z",
+          "announced": true,
+          "latencyMs": 159,
+          "heard": [
+            "left shift",
+            "Name or team entry required.",
+            "invalid entry.",
+            "Focus mode"
+          ],
+          "browserEvidence": "- searchbox \"Name or team\" [required]"
+        }
+      ]
+    },
+    {
+      "job": "orca (chromium, ubuntu-24.04)",
+      "platform": "linux",
+      "distribution": "Ubuntu 24.04.5 LTS",
+      "engine": "chromium",
+      "browser": "161.0.8219.4",
+      "screenReader": "Orca 46.1-1ubuntu1",
+      "ordered": [
+        {
+          "check": "Directory Tab to query",
+          "expected": "name or team",
+          "attemptedAt": "2026-12-27T04:45:38.546Z",
+          "announced": true,
+          "latencyMs": 151,
+          "heard": [
+            "tab",
+            "form",
+            "Name or team entry required.",
+            "Focus mode"
+          ],
+          "browserEvidence": "- searchbox \"Name or team\" [required]"
+        },
+        {
+          "check": "Directory Tab to submit",
+          "expected": "\\bsearch\\b",
+          "attemptedAt": "2026-12-27T04:45:39.700Z",
+          "announced": true,
+          "latencyMs": 140,
+          "heard": [
+            "tab",
+            "Search push button.",
+            "Browse mode"
+          ],
+          "browserEvidence": "- button \"Search\""
+        },
+        {
+          "check": "Directory Tab to contactName",
+          "expected": "full name",
+          "attemptedAt": "2026-12-27T04:45:40.340Z",
+          "announced": true,
+          "latencyMs": 140,
+          "heard": [
+            "tab",
+            "leaving form.",
+            "form",
+            "Full name entry required.",
+            "Focus mode"
+          ],
+          "browserEvidence": "- textbox \"Full name\" [required]"
+        },
+        {
+          "check": "Directory Tab to contactTeam",
+          "expected": "\\bteam\\b",
+          "attemptedAt": "2026-12-27T04:45:40.981Z",
+          "announced": true,
+          "latencyMs": 144,
+          "heard": [
+            "tab",
+            "Team entry required."
+          ],
+          "browserEvidence": "- textbox \"Team\" [required]"
+        },
+        {
+          "check": "Directory Tab to add",
+          "expected": "add teammate",
+          "attemptedAt": "2026-12-27T04:45:41.627Z",
+          "announced": true,
+          "latencyMs": 143,
+          "heard": [
+            "tab",
+            "Add teammate push button.",
+            "Browse mode"
+          ],
+          "browserEvidence": "- button \"Add teammate\""
+        },
+        {
+          "check": "Directory Shift+Tab to contactTeam",
+          "expected": "\\bteam\\b",
+          "attemptedAt": "2026-12-27T04:45:42.172Z",
+          "announced": true,
+          "latencyMs": 151,
+          "heard": [
+            "left shift",
+            "Team entry required.",
+            "Focus mode"
+          ],
+          "browserEvidence": "- textbox \"Team\" [required]"
+        },
+        {
+          "check": "Directory Shift+Tab to contactName",
+          "expected": "full name",
+          "attemptedAt": "2026-12-27T04:45:42.825Z",
+          "announced": true,
+          "latencyMs": 147,
+          "heard": [
+            "left shift",
+            "Full name entry required."
+          ],
+          "browserEvidence": "- textbox \"Full name\" [required]"
+        },
+        {
+          "check": "Directory Shift+Tab to submit",
+          "expected": "\\bsearch\\b",
+          "attemptedAt": "2026-12-27T04:45:43.473Z",
+          "announced": true,
+          "latencyMs": 147,
+          "heard": [
+            "left shift",
+            "leaving form.",
+            "form",
+            "Search push button.",
+            "Browse mode"
+          ],
+          "browserEvidence": "- button \"Search\""
+        },
+        {
+          "check": "Directory Shift+Tab to query",
+          "expected": "name or team",
+          "attemptedAt": "2026-12-27T04:45:44.121Z",
+          "announced": true,
+          "latencyMs": 147,
+          "heard": [
+            "left shift",
+            "Name or team entry required.",
+            "Focus mode"
+          ],
+          "browserEvidence": "- searchbox \"Name or team\" [required]"
+        }
+      ]
+    },
+    {
+      "job": "nvda (firefox)",
+      "platform": "win32",
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "screenReader": "NVDA 2026.3.3",
+      "ordered": [
+        {
+          "check": "Directory Tab to query",
+          "expected": "name or team",
+          "attemptedAt": "2026-12-27T04:45:55.158Z",
+          "announced": true,
+          "latencyMs": 582,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Name or team', 'edit', 'required', 'invalid entry', 'has auto complete', CancellableSpeech (still valid), 'blank']"
+          ],
+          "browserEvidence": "- searchbox \"Name or team\" [required]"
+        },
+        {
+          "check": "Directory Tab to submit",
+          "expected": "\\bsearch\\b",
+          "attemptedAt": "2026-12-27T04:45:56.152Z",
+          "announced": true,
+          "latencyMs": 460,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Search', 'button']"
+          ],
+          "browserEvidence": "- button \"Search\""
+        },
+        {
+          "check": "Directory Tab to contactName",
+          "expected": "full name",
+          "attemptedAt": "2026-12-27T04:45:57.146Z",
+          "announced": true,
+          "latencyMs": 569,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Full name', 'edit', 'required', 'invalid entry', 'has auto complete', CancellableSpeech (still valid), 'blank']"
+          ],
+          "browserEvidence": "- textbox \"Full name\" [required]"
+        },
+        {
+          "check": "Directory Tab to contactTeam",
+          "expected": "\\bteam\\b",
+          "attemptedAt": "2026-12-27T04:45:58.148Z",
+          "announced": true,
+          "latencyMs": 578,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Team', 'edit', 'required', 'invalid entry', 'has auto complete', CancellableSpeech (still valid), 'blank']"
+          ],
+          "browserEvidence": "- textbox \"Team\" [required]"
+        },
+        {
+          "check": "Directory Tab to add",
+          "expected": "add teammate",
+          "attemptedAt": "2026-12-27T04:45:59.168Z",
+          "announced": true,
+          "latencyMs": 554,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Add teammate', 'button']"
+          ],
+          "browserEvidence": "- button \"Add teammate\""
+        },
+        {
+          "check": "Directory Shift+Tab to contactTeam",
+          "expected": "\\bteam\\b",
+          "attemptedAt": "2026-12-27T04:46:00.161Z",
+          "announced": true,
+          "latencyMs": 577,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Team', 'edit', 'required', 'invalid entry', 'has auto complete', CancellableSpeech (still valid), 'blank']"
+          ],
+          "browserEvidence": "- textbox \"Team\" [required]"
+        },
+        {
+          "check": "Directory Shift+Tab to contactName",
+          "expected": "full name",
+          "attemptedAt": "2026-12-27T04:46:01.163Z",
+          "announced": true,
+          "latencyMs": 544,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Full name', 'edit', 'required', 'invalid entry', 'has auto complete', CancellableSpeech (still valid), 'blank']"
+          ],
+          "browserEvidence": "- textbox \"Full name\" [required]"
+        },
+        {
+          "check": "Directory Shift+Tab to submit",
+          "expected": "\\bsearch\\b",
+          "attemptedAt": "2026-12-27T04:46:02.135Z",
+          "announced": true,
+          "latencyMs": 581,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Search', 'button']"
+          ],
+          "browserEvidence": "- button \"Search\""
+        },
+        {
+          "check": "Directory Shift+Tab to query",
+          "expected": "name or team",
+          "attemptedAt": "2026-12-27T04:46:03.144Z",
+          "announced": true,
+          "latencyMs": 562,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Name or team', 'edit', 'required', 'invalid entry', 'has auto complete', CancellableSpeech (still valid), 'blank']"
+          ],
+          "browserEvidence": "- searchbox \"Name or team\" [required]"
+        }
+      ]
+    },
+    {
+      "job": "orca (firefox, ubuntu-26.04)",
+      "platform": "linux",
+      "distribution": "Ubuntu 26.04.1 LTS",
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "screenReader": "Orca 50.3-0ubuntu0.1",
+      "ordered": [
+        {
+          "check": "Directory Tab to query",
+          "expected": "name or team",
+          "attemptedAt": "2026-12-27T04:46:07.488Z",
+          "announced": true,
+          "latencyMs": 254,
+          "heard": [
+            "tab",
+            "Name or team",
+            "entry required.",
+            "invalid entry.",
+            "Focus mode"
+          ],
+          "browserEvidence": "- searchbox \"Name or team\" [required]"
+        },
+        {
+          "check": "Directory Tab to submit",
+          "expected": "\\bsearch\\b",
+          "attemptedAt": "2026-12-27T04:46:08.142Z",
+          "announced": true,
+          "latencyMs": 248,
+          "heard": [
+            "tab",
+            "Search",
+            "button.",
+            "Browse mode"
+          ],
+          "browserEvidence": "- button \"Search\""
+        },
+        {
+          "check": "Directory Tab to contactName",
+          "expected": "full name",
+          "attemptedAt": "2026-12-27T04:46:08.792Z",
+          "announced": true,
+          "latencyMs": 248,
+          "heard": [
+            "tab",
+            "leaving form.",
+            "Full name",
+            "entry required.",
+            "invalid entry.",
+            "Focus mode"
+          ],
+          "browserEvidence": "- textbox \"Full name\" [required]"
+        },
+        {
+          "check": "Directory Tab to contactTeam",
+          "expected": "\\bteam\\b",
+          "attemptedAt": "2026-12-27T04:46:09.440Z",
+          "announced": true,
+          "latencyMs": 251,
+          "heard": [
+            "tab",
+            "Team",
+            "entry required.",
+            "invalid entry."
+          ],
+          "browserEvidence": "- textbox \"Team\" [required]"
+        },
+        {
+          "check": "Directory Tab to add",
+          "expected": "add teammate",
+          "attemptedAt": "2026-12-27T04:46:10.092Z",
+          "announced": true,
+          "latencyMs": 255,
+          "heard": [
+            "tab",
+            "Add teammate",
+            "button.",
+            "Browse mode"
+          ],
+          "browserEvidence": "- button \"Add teammate\""
+        },
+        {
+          "check": "Directory Shift+Tab to contactTeam",
+          "expected": "\\bteam\\b",
+          "attemptedAt": "2026-12-27T04:46:10.748Z",
+          "announced": true,
+          "latencyMs": 268,
+          "heard": [
+            "left shift",
+            "Team",
+            "entry required.",
+            "invalid entry.",
+            "Focus mode"
+          ],
+          "browserEvidence": "- textbox \"Team\" [required]"
+        },
+        {
+          "check": "Directory Shift+Tab to contactName",
+          "expected": "full name",
+          "attemptedAt": "2026-12-27T04:46:11.417Z",
+          "announced": true,
+          "latencyMs": 266,
+          "heard": [
+            "left shift",
+            "Full name",
+            "entry required.",
+            "invalid entry."
+          ],
+          "browserEvidence": "- textbox \"Full name\" [required]"
+        },
+        {
+          "check": "Directory Shift+Tab to submit",
+          "expected": "\\bsearch\\b",
+          "attemptedAt": "2026-12-27T04:46:12.085Z",
+          "announced": true,
+          "latencyMs": 277,
+          "heard": [
+            "left shift",
+            "leaving form.",
+            "Search",
+            "button.",
+            "Browse mode"
+          ],
+          "browserEvidence": "- button \"Search\""
+        },
+        {
+          "check": "Directory Shift+Tab to query",
+          "expected": "name or team",
+          "attemptedAt": "2026-12-27T04:46:12.763Z",
+          "announced": true,
+          "latencyMs": 266,
+          "heard": [
+            "left shift",
+            "Name or team",
+            "entry required.",
+            "invalid entry.",
+            "Focus mode"
+          ],
+          "browserEvidence": "- searchbox \"Name or team\" [required]"
+        }
+      ]
+    }
+  ]
+}
