@@ -34,6 +34,16 @@ Set SOLUI_BENCH_TASK to functional to repair a form action that leaves the statu
 
 The v9 functional trial supplies a concrete guarded patch for each stack. SOLUI derives its proposal using a browser echo assertion and an action source trace. The baseline fixture supplies equivalent targeted patches. This trial measures applying and verifying a diagnostic proposal. The earlier v7 and v8 runs tested repair with less guidance.
 
+## Screen-reader voice selection
+
+The Linux screen-reader workflow retains `voice-routing.json` alongside the speech trace and audio capture. To reproduce the report, pass the extracted session directories containing `findings.json`, `speech.log` and `audio.json`.
+
+~~~sh
+node benchmark/orca-voice-routing.mjs /path/to/orca-session
+~~~
+
+The [archived report](results/orca-release-voice-routing.json) compares the voice family and Speech Dispatcher language for date labels and live updates. Orca 50.3 with Firefox selected Arabic for the grouped native and SOLUI date labels. It used the default C locale for both native and SOLUI live updates. The audio measurements apply to the full session. Pronunciation requires listening to the recordings.
+
 ## Multi-page booking
 
 Set SOLUI_BENCH_TASK to booking for the appointment task. The runner verifies each authored reference before testing model output. It checks two routes, keyboard navigation and form submission, rejection of invalid inputs, exact email on the receipt, retained form values, layout at both widths and automated accessibility. It records checks that require manual accessibility review separately.

@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/accessibility.yml"
       - "benchmark/orca.sh"
+      - "benchmark/orca-voice-routing.mjs"
       - "benchmark/screen-reader.mjs"
       - "benchmark/nvda*.ps1"
       - "examples/**"
@@ -59,6 +60,7 @@ jobs:
             .solui/orca-*/speech.wav
             .solui/orca-*/audio.json
             .solui/orca-*/audio.log
+            .solui/orca-*/voice-routing.json
           include-hidden-files: true
           retention-days: 7
   nvda:

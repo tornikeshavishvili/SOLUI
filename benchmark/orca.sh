@@ -9,6 +9,7 @@ export XDG_DATA_HOME="$workspace/data"
 export ACCESSIBILITY_ENABLED=1
 export GTK_MODULES=gail:atk-bridge
 export LC_ALL=C.UTF-8
+export TZ=UTC
 mkdir -m 700 "$XDG_RUNTIME_DIR" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$workspace/prefs"
 if command -v dpkg-query >/dev/null 2>&1; then
   export SOLUI_ORCA_VERSION="$(dpkg-query -W -f='${Version}' orca)"
@@ -81,4 +82,7 @@ print(json.dumps(result))
 if peak < 100:
     raise SystemExit("The screen-reader output monitor did not receive an audible signal.")
 PY
+if [[ -f "$workspace/findings.json" ]]; then
+  node benchmark/orca-voice-routing.mjs "$workspace" >"$workspace/voice-routing.json"
+fi
 exit "$result"

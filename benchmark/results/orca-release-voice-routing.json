@@ -1,0 +1,370 @@
+{
+  "commit": "23cef6bf82a8cb5f9bceba95bf97e961cbe94119",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52056268916",
+  "sessions": [
+    {
+      "session": "orca-r9SYwj",
+      "distribution": "Ubuntu 24.04.5 LTS",
+      "engine": "chromium",
+      "browser": "161.0.8219.4",
+      "screenReader": "Orca 46.1-1ubuntu1",
+      "capturedAudio": {
+        "sampleRate": 16000,
+        "samples": 351519,
+        "peak": 32768
+      },
+      "checks": [
+        {
+          "check": "Grouped native date label",
+          "attemptedAt": "2026-12-27T04:23:54.724Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- textbox \"تاريخ الموعد\" [required]",
+          "utterances": [
+            {
+              "time": "04:23:54.794110",
+              "text": "تاريخ الموعد panel.",
+              "line": 3167,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 3173
+            },
+            {
+              "time": "04:23:54.795784",
+              "text": "تاريخ الموعد Month تاريخ الموعد 0 spin button.",
+              "line": 3174,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 3180
+            }
+          ]
+        },
+        {
+          "check": "Native Arabic date label",
+          "attemptedAt": "2026-12-27T04:23:57.923Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- textbox \"تاريخ الزيارة\" [required]",
+          "utterances": [
+            {
+              "time": "04:23:57.988654",
+              "text": "تاريخ الزيارة Month تاريخ الزيارة 0 spin button.",
+              "line": 5328,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 5334
+            }
+          ]
+        },
+        {
+          "check": "Native localized status",
+          "attemptedAt": "2026-12-27T04:23:58.645Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- text: تتوفر ثلاثة مواعيد.",
+          "utterances": [
+            {
+              "time": "04:23:58.791502",
+              "text": "تتوفر ثلاثة مواعيد.",
+              "line": 6377,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 6383
+            }
+          ]
+        },
+        {
+          "check": "Arabic date label",
+          "attemptedAt": "2026-12-27T04:24:05.249Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- textbox \"تاريخ الاستشارة\" [required]",
+          "utterances": [
+            {
+              "time": "04:24:05.327263",
+              "text": "تاريخ الاستشارة panel.",
+              "line": 17264,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 17270
+            },
+            {
+              "time": "04:24:05.329084",
+              "text": "تاريخ الاستشارة Month تاريخ الاستشارة 0 spin button.",
+              "line": 17271,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 17277
+            }
+          ]
+        },
+        {
+          "check": "Arabic out-of-range status",
+          "attemptedAt": "2026-12-27T04:24:06.278Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- status: التاريخ خارج نطاق الحجز. اختر يومًا آخر.",
+          "utterances": [
+            {
+              "time": "04:24:06.559819",
+              "text": "التاريخ خارج نطاق الحجز. اختر يومًا آخر.",
+              "line": 18535,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 18541
+            }
+          ]
+        },
+        {
+          "check": "Arabic success status",
+          "attemptedAt": "2026-12-27T04:24:07.558Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- status: يتوفر موعد واحد.",
+          "utterances": [
+            {
+              "time": "04:24:07.834261",
+              "text": "يتوفر موعد واحد.",
+              "line": 20073,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 20079
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "session": "orca-v9WjHg",
+      "distribution": "Ubuntu 24.04.5 LTS",
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "screenReader": "Orca 46.1-1ubuntu1",
+      "capturedAudio": {
+        "sampleRate": 16000,
+        "samples": 551448,
+        "peak": 32768
+      },
+      "checks": [
+        {
+          "check": "Grouped native date label",
+          "attemptedAt": "2026-12-27T04:23:52.310Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- textbox \"تاريخ الموعد\" [required]",
+          "utterances": [
+            {
+              "time": "04:23:52.383140",
+              "text": "تاريخ الموعد panel.",
+              "line": 4200,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 4206
+            }
+          ]
+        },
+        {
+          "check": "Native Arabic date label",
+          "attemptedAt": "2026-12-27T04:23:55.447Z",
+          "status": "no-announcement",
+          "browserEvidence": "- textbox \"تاريخ الزيارة\" [required]",
+          "utterances": []
+        },
+        {
+          "check": "Native localized status",
+          "attemptedAt": "2026-12-27T04:24:05.047Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- text: تتوفر ثلاثة مواعيد.",
+          "utterances": [
+            {
+              "time": "04:24:05.205977",
+              "text": "تتوفر ثلاثة مواعيد.",
+              "line": 7620,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 7626
+            }
+          ]
+        },
+        {
+          "check": "Arabic date label",
+          "attemptedAt": "2026-12-27T04:24:14.685Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- textbox \"تاريخ الاستشارة\" [required]",
+          "utterances": [
+            {
+              "time": "04:24:14.763445",
+              "text": "تاريخ الاستشارة panel.",
+              "line": 20100,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 20106
+            }
+          ]
+        },
+        {
+          "check": "Arabic out-of-range status",
+          "attemptedAt": "2026-12-27T04:24:15.526Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- status: التاريخ خارج نطاق الحجز. اختر يومًا آخر.",
+          "utterances": [
+            {
+              "time": "04:24:15.698062",
+              "text": "التاريخ خارج نطاق الحجز. اختر يومًا آخر.",
+              "line": 22189,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 22195
+            }
+          ]
+        },
+        {
+          "check": "Arabic success status",
+          "attemptedAt": "2026-12-27T04:24:16.721Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- status: يتوفر موعد واحد.",
+          "utterances": [
+            {
+              "time": "04:24:16.901931",
+              "text": "يتوفر موعد واحد.",
+              "line": 23573,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 23579
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "session": "orca-lBChiJ",
+      "distribution": "Ubuntu 26.04.1 LTS",
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "screenReader": "Orca 50.3-0ubuntu0.1",
+      "capturedAudio": {
+        "sampleRate": 16000,
+        "samples": 1044449,
+        "peak": 32768
+      },
+      "checks": [
+        {
+          "check": "Grouped native date label",
+          "attemptedAt": "2026-12-27T04:24:10.379Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- textbox \"تاريخ الموعد\" [required]",
+          "utterances": [
+            {
+              "time": "04:24:11.304177",
+              "text": "تاريخ الموعد",
+              "line": 3506,
+              "voiceLanguage": "ar",
+              "voiceName": "Arabic",
+              "dispatcherLanguage": "ar",
+              "dispatcherLine": 3510
+            },
+            {
+              "time": "04:24:11.307780",
+              "text": "تاريخ الموعد",
+              "line": 3522,
+              "voiceLanguage": "ar",
+              "voiceName": "Arabic",
+              "dispatcherLanguage": "ar",
+              "dispatcherLine": 3526
+            }
+          ]
+        },
+        {
+          "check": "Native Arabic date label",
+          "attemptedAt": "2026-12-27T04:24:32.007Z",
+          "status": "no-announcement",
+          "browserEvidence": "- textbox \"تاريخ الزيارة\" [required]",
+          "utterances": []
+        },
+        {
+          "check": "Native localized status",
+          "attemptedAt": "2026-12-27T04:24:41.815Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- text: تتوفر ثلاثة مواعيد.",
+          "utterances": [
+            {
+              "time": "04:24:41.997918",
+              "text": "تتوفر ثلاثة مواعيد.",
+              "line": 6819,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 6823
+            }
+          ]
+        },
+        {
+          "check": "Arabic date label",
+          "attemptedAt": "2026-12-27T04:25:01.558Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- textbox \"تاريخ الاستشارة\" [required]",
+          "utterances": [
+            {
+              "time": "04:25:01.761426",
+              "text": "تاريخ الاستشارة",
+              "line": 22804,
+              "voiceLanguage": "ar",
+              "voiceName": "Arabic",
+              "dispatcherLanguage": "ar",
+              "dispatcherLine": 22808
+            },
+            {
+              "time": "04:25:01.766156",
+              "text": "تاريخ الاستشارة",
+              "line": 22826,
+              "voiceLanguage": "ar",
+              "voiceName": "Arabic",
+              "dispatcherLanguage": "ar",
+              "dispatcherLine": 22830
+            }
+          ]
+        },
+        {
+          "check": "Arabic out-of-range status",
+          "attemptedAt": "2026-12-27T04:25:02.845Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- status: التاريخ خارج نطاق الحجز. اختر يومًا آخر.",
+          "utterances": [
+            {
+              "time": "04:25:03.038967",
+              "text": "التاريخ خارج نطاق الحجز. اختر يومًا آخر.",
+              "line": 24360,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 24364
+            }
+          ]
+        },
+        {
+          "check": "Arabic success status",
+          "attemptedAt": "2026-12-27T04:25:04.150Z",
+          "status": "dispatcher-language-recorded",
+          "browserEvidence": "- status: يتوفر موعد واحد.",
+          "utterances": [
+            {
+              "time": "04:25:04.346064",
+              "text": "يتوفر موعد واحد.",
+              "line": 26416,
+              "voiceLanguage": null,
+              "voiceName": null,
+              "dispatcherLanguage": "c",
+              "dispatcherLine": 26420
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
