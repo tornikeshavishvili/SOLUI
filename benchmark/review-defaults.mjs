@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
@@ -13,7 +14,7 @@ const viewports = [{ width: 390, height: 844 }, { width: 1280, height: 800 }];
 const examples = [
   {
     name: "appointment", title: "Appointment desk",
-    async exercise({ field, capture }) {
+    async exercise({ page, field, capture }) {
       await field("date").fill("2027-01-15");
       await field("email").fill("invalid");
       await field("confirm").press("Enter");
@@ -24,6 +25,9 @@ const examples = [
       await field("confirmationResult").getByText("case@example.test", { exact: true }).waitFor();
       await capture("confirmation");
       await field("back").press("Enter");
+      await field("booking").waitFor({ state: "visible" });
+      await field("receipt").waitFor({ state: "hidden" });
+      await page.waitForFunction(() => document.activeElement?.getAttribute("data-solui") === "booking");
       assert.equal(await field("email").inputValue(), "case@example.test");
       assert.equal(await field("date").inputValue(), "2027-01-15");
       await capture("return with fields preserved");
@@ -122,15 +126,20 @@ try {
           const capture = async state => {
             await page.evaluate(() => document.fonts.ready);
             const filename = [example.name, viewport.width, state.replaceAll(" ", "-")].join("-") + ".png";
-            await page.screenshot({ path: join(workspace, filename), fullPage: true, animations: "disabled" });
+            const main = page.getByRole("main");
+            const region = await main.getAttribute("data-solui");
+            const screenshot = await page.screenshot({ path: join(workspace, filename), fullPage: true, animations: "disabled" });
+            assert.equal(await main.getAttribute("data-solui"), region, "Main changed while capturing " + state);
             const layout = await page.evaluate(() => ({
               language: document.documentElement.lang,
               direction: getComputedStyle(document.body).direction,
               focus: document.activeElement?.getAttribute("data-solui"),
+              fragment: location.hash,
               documentWidth: document.documentElement.scrollWidth,
               viewportWidth: document.documentElement.clientWidth,
             }));
-            evidence.push({ app: example.name, state, viewport, filename, ...layout });
+            evidence.push({ app: example.name, state, viewport, filename, sha256: createHash("sha256").update(screenshot).digest("hex"),
+              main: region, ...layout });
           };
           await capture("initial");
           await example.exercise({ page, field, capture });

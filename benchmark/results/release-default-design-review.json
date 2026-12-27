@@ -10,9 +10,12 @@
         "height": 844
       },
       "filename": "appointment-390-initial.png",
+      "sha256": "64c5c35382fa73a0dad75f0ea86a6ea3ae3f61a2446a08b2c0925f1af1c0ca26",
+      "main": "booking",
       "language": "en",
       "direction": "ltr",
       "focus": null,
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -24,9 +27,12 @@
         "height": 844
       },
       "filename": "appointment-390-invalid-email.png",
+      "sha256": "b7bf2877dc4230a1d13d34541a1a1934ba41f5d9535522b67653ae9278531b81",
+      "main": "booking",
       "language": "en",
       "direction": "ltr",
       "focus": "email",
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -38,9 +44,12 @@
         "height": 844
       },
       "filename": "appointment-390-confirmation.png",
+      "sha256": "bc343e10026263e9c27cd2d53c5ae5f32c2da2440fe781dfec689dbc6cb94b4c",
+      "main": "receipt",
       "language": "en",
       "direction": "ltr",
       "focus": "receipt",
+      "fragment": "#receipt",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -52,9 +61,12 @@
         "height": 844
       },
       "filename": "appointment-390-return-with-fields-preserved.png",
+      "sha256": "c64778bf86cf86be1781e018b70ea63680b3c4c60ee9a0fa49d50e99b613852b",
+      "main": "booking",
       "language": "en",
       "direction": "ltr",
       "focus": "booking",
+      "fragment": "#booking",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -66,9 +78,12 @@
         "height": 800
       },
       "filename": "appointment-1280-initial.png",
+      "sha256": "fd68a0a1d287def7e8b6795bfe58e124ed00993c627cea128c33a09cd2d54261",
+      "main": "booking",
       "language": "en",
       "direction": "ltr",
       "focus": null,
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -80,9 +95,12 @@
         "height": 800
       },
       "filename": "appointment-1280-invalid-email.png",
+      "sha256": "69f5049638c505273c58323c9dbf53432223f647224ce087bc30bf9f2cb0548a",
+      "main": "booking",
       "language": "en",
       "direction": "ltr",
       "focus": "email",
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -94,9 +112,12 @@
         "height": 800
       },
       "filename": "appointment-1280-confirmation.png",
+      "sha256": "66559b19f7655081efd71719742d21b2c62e2f72b177d805dfce59be8ba89554",
+      "main": "receipt",
       "language": "en",
       "direction": "ltr",
       "focus": "receipt",
+      "fragment": "#receipt",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -108,9 +129,12 @@
         "height": 800
       },
       "filename": "appointment-1280-return-with-fields-preserved.png",
+      "sha256": "2d983de41a1a040cf065a2bd58dd583d1d23c315bbd453f210b5b83559255df9",
+      "main": "booking",
       "language": "en",
       "direction": "ltr",
       "focus": "booking",
+      "fragment": "#booking",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -122,9 +146,12 @@
         "height": 844
       },
       "filename": "workboard-390-initial.png",
+      "sha256": "c898b926b579e0c2b44666a842a6349b35a1e278061e8f7375e7ecbd279bc3ad",
+      "main": "board",
       "language": "en",
       "direction": "ltr",
       "focus": null,
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -136,9 +163,12 @@
         "height": 844
       },
       "filename": "workboard-390-filtered-projects.png",
+      "sha256": "88ba26c1d2b5fb7bea3c49dc5f4a60f64f6dfb5f30a673332e8167f389f896b3",
+      "main": "board",
       "language": "en",
       "direction": "ltr",
       "focus": "search",
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -150,9 +180,12 @@
         "height": 844
       },
       "filename": "workboard-390-project-dialog.png",
+      "sha256": "433ee158d4fbf13a84d7d004a9edb80b01f717033fd716281a2a10023d727af3",
+      "main": "board",
       "language": "en",
       "direction": "ltr",
       "focus": "name",
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -164,9 +197,12 @@
         "height": 844
       },
       "filename": "workboard-390-required-name.png",
+      "sha256": "18365571c7e362025faabec663aaccf3f739de4eeff94ca57895f7f7a77831cd",
+      "main": "board",
       "language": "en",
       "direction": "ltr",
       "focus": "name",
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -178,9 +214,12 @@
         "height": 844
       },
       "filename": "workboard-390-project-added.png",
+      "sha256": "b5b17cfb21e9d16feda0f772a4170380de5183cfca34e6043f9a3c268ac37a89",
+      "main": "board",
       "language": "en",
       "direction": "ltr",
       "focus": "create",
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -192,9 +231,12 @@
         "height": 800
       },
       "filename": "workboard-1280-initial.png",
+      "sha256": "2342f8e596d48983a65b51e9ac8cd7ab6a34803bee136872e11c4ea104ef99c9",
+      "main": "board",
       "language": "en",
       "direction": "ltr",
       "focus": null,
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -206,9 +248,12 @@
         "height": 800
       },
       "filename": "workboard-1280-filtered-projects.png",
+      "sha256": "55888d9c4e94abf929f6d34b7b7030207b74c42fe102ce39047e00ff0769e403",
+      "main": "board",
       "language": "en",
       "direction": "ltr",
       "focus": "search",
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -220,9 +265,12 @@
         "height": 800
       },
       "filename": "workboard-1280-project-dialog.png",
+      "sha256": "e8172f472f0e91e36a4d6de35a1e48b908940a7c8fcbd5367943ae15fff2887a",
+      "main": "board",
       "language": "en",
       "direction": "ltr",
       "focus": "name",
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -234,9 +282,12 @@
         "height": 800
       },
       "filename": "workboard-1280-required-name.png",
+      "sha256": "01d65a9a9219ec60adb69d0a6060c72224a8170086d76bb49a258eb2fb821187",
+      "main": "board",
       "language": "en",
       "direction": "ltr",
       "focus": "name",
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -248,9 +299,12 @@
         "height": 800
       },
       "filename": "workboard-1280-project-added.png",
+      "sha256": "42ae384ec6370ec34d0ddde43b90433e4688ca532c507f71ef587cc04ef6a9da",
+      "main": "board",
       "language": "en",
       "direction": "ltr",
       "focus": "create",
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -262,9 +316,12 @@
         "height": 844
       },
       "filename": "availability-390-initial.png",
+      "sha256": "5c8736abf0723166c76b3fbee52d1f876e02fcc9f38b98d5b44e989954ec0e11",
+      "main": "lookup",
       "language": "ar",
       "direction": "rtl",
       "focus": null,
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -276,9 +333,12 @@
         "height": 844
       },
       "filename": "availability-390-out-of-range.png",
+      "sha256": "2a2da36f9dd7099c74c8ce5396aff08a35b4fdf506b21106810af3908c3ba016",
+      "main": "lookup",
       "language": "ar",
       "direction": "rtl",
       "focus": "lookupButton",
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -290,9 +350,12 @@
         "height": 844
       },
       "filename": "availability-390-retry-succeeds.png",
+      "sha256": "28c593007a33b1a0d563a184e5ffa8701e86ef268f1135329d79322679ffa7f7",
+      "main": "lookup",
       "language": "ar",
       "direction": "rtl",
       "focus": "lookupButton",
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -304,9 +367,12 @@
         "height": 844
       },
       "filename": "availability-390-no-availability.png",
+      "sha256": "f8e2ffc8a7589586a033c7ebeb46ced75366296f67a792da4c556aa987833437",
+      "main": "lookup",
       "language": "ar",
       "direction": "rtl",
       "focus": "lookupButton",
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -318,9 +384,12 @@
         "height": 800
       },
       "filename": "availability-1280-initial.png",
+      "sha256": "204a7f0be480d5e339b68efff01be5cfe5ad0f28a955abaafc8191290b0d2fb3",
+      "main": "lookup",
       "language": "ar",
       "direction": "rtl",
       "focus": null,
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -332,9 +401,12 @@
         "height": 800
       },
       "filename": "availability-1280-out-of-range.png",
+      "sha256": "65f0af9adedc878672091bb077ecf00ec3a4836a3cd3f76c2ef0ab93bf1edaf3",
+      "main": "lookup",
       "language": "ar",
       "direction": "rtl",
       "focus": "lookupButton",
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -346,9 +418,12 @@
         "height": 800
       },
       "filename": "availability-1280-retry-succeeds.png",
+      "sha256": "19d6d7d9e8c188548c1ea56edb983adcc4efbf3ab0b5dc3d3591856a4f6930ce",
+      "main": "lookup",
       "language": "ar",
       "direction": "rtl",
       "focus": "lookupButton",
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -360,9 +435,12 @@
         "height": 800
       },
       "filename": "availability-1280-no-availability.png",
+      "sha256": "1e5fc86e236cc93274878607ffc29beabfb57f6bd1ac1e3ff8cbfd3f536977ad",
+      "main": "lookup",
       "language": "ar",
       "direction": "rtl",
       "focus": "lookupButton",
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -374,9 +452,12 @@
         "height": 844
       },
       "filename": "directory-390-initial.png",
+      "sha256": "e19d0a66c917d3988ae1e8debd889dc51eebdc4ee09e50a927ecb8f1af01e403",
+      "main": "main",
       "language": "en",
       "direction": "ltr",
       "focus": null,
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -388,9 +469,12 @@
         "height": 844
       },
       "filename": "directory-390-invalid-search.png",
+      "sha256": "5a27d4b5b7a80a47e5f05ecceac2731cb942edbbe9ce80500c7dc94a3f1064f6",
+      "main": "main",
       "language": "en",
       "direction": "ltr",
       "focus": "submit",
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -402,9 +486,12 @@
         "height": 844
       },
       "filename": "directory-390-search-in-progress.png",
+      "sha256": "c04451fe5edd4e98ee0a56c190f57778e777d37787017062c632c42f58b07bfb",
+      "main": "main",
       "language": "en",
       "direction": "ltr",
       "focus": "submit",
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -416,9 +503,12 @@
         "height": 844
       },
       "filename": "directory-390-search-results.png",
+      "sha256": "0f396d25086a23fef0222e36d1161289f2b92b6b5070a4426397ff38ff90e1a0",
+      "main": "main",
       "language": "en",
       "direction": "ltr",
       "focus": "submit",
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -430,9 +520,12 @@
         "height": 844
       },
       "filename": "directory-390-no-results.png",
+      "sha256": "205364d68d0cee8dcb6d226c8700a88785b60a0196a0e4198a4993ad76de5cce",
+      "main": "main",
       "language": "en",
       "direction": "ltr",
       "focus": "submit",
+      "fragment": "",
       "documentWidth": 390,
       "viewportWidth": 390
     },
@@ -444,9 +537,12 @@
         "height": 800
       },
       "filename": "directory-1280-initial.png",
+      "sha256": "3352a6ecc9bc7394abc7d72d2fdd5ed4c4f0a7c29728887b4f00223dc1e53836",
+      "main": "main",
       "language": "en",
       "direction": "ltr",
       "focus": null,
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -458,9 +554,12 @@
         "height": 800
       },
       "filename": "directory-1280-invalid-search.png",
+      "sha256": "aac2cae25c7e830eb6d6f0d3286f3fbceb123e48ee103964171a12aa2cc3ed75",
+      "main": "main",
       "language": "en",
       "direction": "ltr",
       "focus": "submit",
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -472,9 +571,12 @@
         "height": 800
       },
       "filename": "directory-1280-search-in-progress.png",
+      "sha256": "eef56cdbae0baf9687a8121d0be76c6b0d275228c5365fec095d6bd53335998e",
+      "main": "main",
       "language": "en",
       "direction": "ltr",
       "focus": "submit",
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -486,9 +588,12 @@
         "height": 800
       },
       "filename": "directory-1280-search-results.png",
+      "sha256": "c8887c2467b9c13af54601c2e29d9e5eed00f92f89b2ee78bd2e1a1d0279be2b",
+      "main": "main",
       "language": "en",
       "direction": "ltr",
       "focus": "submit",
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     },
@@ -500,9 +605,12 @@
         "height": 800
       },
       "filename": "directory-1280-no-results.png",
+      "sha256": "e831e3058cfa43d637e08f983c6be2099af345b3d01bdcc13af6ffb9794cfca6",
+      "main": "main",
       "language": "en",
       "direction": "ltr",
       "focus": "submit",
+      "fragment": "",
       "documentWidth": 1280,
       "viewportWidth": 1280
     }
