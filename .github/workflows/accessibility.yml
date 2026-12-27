@@ -60,6 +60,8 @@ jobs:
             .solui/orca-*/speech.wav
             .solui/orca-*/audio.json
             .solui/orca-*/audio.log
+            .solui/orca-*/audio-clips.json
+            .solui/orca-*/audio-clips/*.wav
             .solui/orca-*/voice-routing.json
           include-hidden-files: true
           retention-days: 7

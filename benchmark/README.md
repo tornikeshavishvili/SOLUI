@@ -48,6 +48,8 @@ node benchmark/orca-voice-routing.mjs /path/to/orca-session
 
 The [archived report](results/orca-release-voice-routing.json) compares the voice family and Speech Dispatcher language for date labels and live updates. Orca 50.3 with Firefox selected Arabic for the grouped native and SOLUI date labels. It used the default C locale for both native and SOLUI live updates. The audio measurements apply to the full session. Pronunciation requires listening to the recordings.
 
+New Orca artifacts include individual WAV excerpts for the native Arabic date label and live update, and the compiled date label, error and successful update. The clip manifest links the sample offsets to each named check and records the audio signal present in that window. Use the excerpts alongside the original speech log to review pronunciation and language switching.
+
 ## Multi-page booking
 
 Set SOLUI_BENCH_TASK to booking for the appointment task. The runner verifies each authored reference before testing model output. It checks two routes, keyboard navigation and form submission, rejection of invalid inputs, exact email on the receipt, retained form values, layout at both widths and automated accessibility. It records checks that require manual accessibility review separately.

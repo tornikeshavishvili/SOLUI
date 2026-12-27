@@ -18,6 +18,15 @@ if (!workspace || (!nvda && !orca)) {
 const engine = process.env.SOLUI_SCREEN_BROWSER ?? process.env.SOLUI_ORCA_BROWSER ?? "chromium";
 if (engine !== "chromium" && engine !== "firefox") throw new Error("Select chromium or firefox for the screen-reader audit.");
 const log = join(workspace, "speech.log");
+const audioCapture = orca && process.env.SOLUI_ORCA_CAPTURE_AUDIO === "1";
+const audioChecks = new Set([
+  "Grouped native date label",
+  "Native localized status",
+  "Arabic date label",
+  "Arabic out-of-range status",
+  "Arabic success status",
+]);
+const recordedSamples = async () => Math.floor((await stat(join(workspace, "speech.pcm"))).size / 2);
 const findings = [];
 const controls = [];
 const references = [];
@@ -75,6 +84,12 @@ async function settleSpeech() {
 
 async function listen(check, expected, act, report = findings) {
   await settleSpeech();
+  let startSample;
+  if (audioCapture && audioChecks.has(check)) {
+    // Allow the preceding focus speech to finish before taking a sample offset.
+    await delay(900);
+    startSample = await recordedSamples();
+  }
   const before = await logSize();
   const attemptedAt = new Date().toISOString();
   const started = performance.now();
@@ -83,8 +98,15 @@ async function listen(check, expected, act, report = findings) {
   const events = latencyMs !== undefined ? [] : trace.split("\n").map(line => line.trim()).filter(line =>
     /live region|liveregion|object:text-changed:insert|object:children-changed:add|object:state-changed:focused|traceback|error:/i.test(line)
   ).slice(-24);
+  let audio;
+  if (startSample !== undefined) {
+    // Orca logs the text before Speech Dispatcher finishes rendering it.
+    await delay(4000);
+    audio = { startSample, endSample: await recordedSamples() };
+  }
   report.push({ check, expected: expected.source, attemptedAt, announced: latencyMs !== undefined,
     ...(latencyMs !== undefined && { latencyMs }), heard: heard.slice(-16), ...(events.length && { events }),
+    ...(audio && { audio }),
     ...(typeof browserEvidence === "string" && { browserEvidence }) });
 }
 

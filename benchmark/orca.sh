@@ -10,6 +10,7 @@ export ACCESSIBILITY_ENABLED=1
 export GTK_MODULES=gail:atk-bridge
 export LC_ALL=C.UTF-8
 export TZ=UTC
+export SOLUI_ORCA_CAPTURE_AUDIO=1
 mkdir -m 700 "$XDG_RUNTIME_DIR" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$workspace/prefs"
 if command -v dpkg-query >/dev/null 2>&1; then
   export SOLUI_ORCA_VERSION="$(dpkg-query -W -f='${Version}' orca)"
@@ -65,6 +66,7 @@ kill "$recorder" 2>/dev/null || true
 wait "$recorder" 2>/dev/null || true
 python3 - "$workspace" <<'PY'
 import json
+import re
 import struct
 import sys
 import wave
@@ -72,13 +74,43 @@ from pathlib import Path
 
 directory = Path(sys.argv[1])
 pcm = (directory / "speech.pcm").read_bytes()
+sample_rate = 16000
 peak = max((abs(sample) for sample, in struct.iter_unpack("<h", pcm)), default=0)
-with wave.open(str(directory / "speech.wav"), "wb") as audio:
-    audio.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
-    audio.writeframes(pcm)
-result = {"sampleRate": 16000, "samples": len(pcm) // 2, "peak": peak}
+
+def write_wave(path, frames):
+    with wave.open(str(path), "wb") as audio:
+        audio.setparams((1, 2, sample_rate, 0, "NONE", "not compressed"))
+        audio.writeframes(frames)
+
+write_wave(directory / "speech.wav", pcm)
+result = {"sampleRate": sample_rate, "samples": len(pcm) // 2, "peak": peak}
 (directory / "audio.json").write_text(json.dumps(result) + "\n")
 print(json.dumps(result))
+
+findings = directory / "findings.json"
+if findings.is_file():
+    report = json.loads(findings.read_text(encoding="utf-8"))
+    clips = []
+    for section in ("controls", "probes", "findings"):
+        for check in report.get(section, []):
+            if "audio" not in check:
+                continue
+            start = check["audio"]["startSample"]
+            end = check["audio"]["endSample"]
+            if not 0 <= start < end <= result["samples"]:
+                raise ValueError(f"Invalid audio sample range for {check['check']}")
+            frames = pcm[start * 2 : end * 2]
+            samples = [abs(sample) for sample, in struct.iter_unpack("<h", frames)]
+            filename = f"{len(clips) + 1:02d}-{re.sub('[^a-z0-9]+', '-', check['check'].lower())}.wav"
+            folder = directory / "audio-clips"
+            folder.mkdir(exist_ok=True)
+            write_wave(folder / filename, frames)
+            clips.append({"check": check["check"], "file": f"audio-clips/{filename}",
+                          "announced": check["announced"], "startSample": start, "endSample": end,
+                          "peak": max(samples), "samplesAbove100": sum(sample >= 100 for sample in samples)})
+    (directory / "audio-clips.json").write_text(json.dumps({"sampleRate": sample_rate, "clips": clips},
+                                                          indent=2) + "\n")
+
 if peak < 100:
     raise SystemExit("The screen-reader output monitor did not receive an audible signal.")
 PY
