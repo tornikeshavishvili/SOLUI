@@ -97,6 +97,75 @@
           "summary": 503
         }
       ]
+    },
+    {
+      "name": "workboard-branded",
+      "build": "2802ab537888b828941b60f099f6cab4a38ac64db532e5c317a44ecf9c7f484b",
+      "views": 9,
+      "scenarioRuns": 18,
+      "diagnostics": 0,
+      "groupedDiagnostics": 0,
+      "passed": true,
+      "fullSha256": "3daea99c82fc900883acafe3248103cac2599aed57a6c4e3818cc298d814ffa1",
+      "summarySha256": "1640f176ad06c9b5413ff6a12e2b808c672ac3c4cf1fa97286d7ad82d8bf325d",
+      "measurements": [
+        {
+          "tokenizer": "Gemma4-E2B-Unsloth-Q4_K_M",
+          "full": 722,
+          "summary": 348
+        },
+        {
+          "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M",
+          "full": 725,
+          "summary": 352
+        }
+      ]
+    },
+    {
+      "name": "availability",
+      "build": "daa834ba968854c6f501f4199119cd6b89b12e83c46bf1b3604f621d51e6d941",
+      "views": 9,
+      "scenarioRuns": 9,
+      "diagnostics": 0,
+      "groupedDiagnostics": 0,
+      "passed": true,
+      "fullSha256": "1d28ad3ce35f536d12e9e7c84092c2569747b3ed29ae900ee851ea56988cec20",
+      "summarySha256": "cf8c83a274d73866055473eb0e09701bb9f94ceebbb83b788d96fb09663c50ca",
+      "measurements": [
+        {
+          "tokenizer": "Gemma4-E2B-Unsloth-Q4_K_M",
+          "full": 624,
+          "summary": 361
+        },
+        {
+          "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M",
+          "full": 628,
+          "summary": 366
+        }
+      ]
+    },
+    {
+      "name": "directory",
+      "build": "83c5b70f499753ed516cea91affb6e7222a68e8c62d1dc1098e54c16a204d685",
+      "views": 9,
+      "scenarioRuns": 18,
+      "diagnostics": 0,
+      "groupedDiagnostics": 0,
+      "passed": true,
+      "fullSha256": "d48da5791a3a5a7b78df4d82b27fcd78ebc39200fc9c35eeb78669f6de77ea3c",
+      "summarySha256": "e7dcc139b1569e91a608ca74f90cdfddb25c1a6e56d7d6259bb7c7876336cc1e",
+      "measurements": [
+        {
+          "tokenizer": "Gemma4-E2B-Unsloth-Q4_K_M",
+          "full": 749,
+          "summary": 351
+        },
+        {
+          "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M",
+          "full": 752,
+          "summary": 355
+        }
+      ]
     }
   ],
   "tokenizers": [
