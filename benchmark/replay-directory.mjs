@@ -2,8 +2,8 @@ import { readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { firefox, webkit } from "playwright";
-import { serve } from "../dist/index.js";
-import { assessDirectory, directoryCopy, openDirectoryFixture } from "./directory-case.mjs";
+import { assessDirectory, directoryCopy } from "./directory-case.mjs";
+import { previewArtifact } from "./artifact-preview.mjs";
 
 const [reportPath, ...cohorts] = process.argv.slice(2);
 if (!reportPath || !cohorts.length) throw new Error("Usage: node benchmark/replay-directory.mjs <report.json> <paired-workspace> [...]");
@@ -48,8 +48,7 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
   const results = [];
   try {
     for (const item of cases) {
-      const fixture = await openDirectoryFixture();
-      const boundary = await serve(item.output, 0, fixture.search);
+      const boundary = await previewArtifact(item.output, true);
       try {
         for (const viewport of [{ width: 360, height: 780 }, { width: 1200, height: 800 }]) {
           const context = await browser.newContext({ viewport, serviceWorkers: "block", reducedMotion: "reduce" });
@@ -60,36 +59,43 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
             page.setDefaultTimeout(2500);
             const errors = [];
             page.on("pageerror", error => errors.push(error.message));
+            await page.addInitScript(() => {
+              window.securityViolations = [];
+              document.addEventListener("securitypolicyviolation", event => window.securityViolations.push(event.effectiveDirective));
+            });
             await page.goto(boundary.url);
             const contrast = [];
             const manual = new Set();
             const defects = await assessDirectory(page, viewport, directoryCopy.revision, manual, undefined, {
               checkRenderedText: true,
               inputChecks: contrast,
-              holdEditorial: fixture.holdEditorial,
+              holdEditorial: boundary.directory.holdEditorial,
               persistentStatus: true,
               copyDiagnostics: true,
             });
-            results.push({ id: item.id, width: viewport.width, height: viewport.height, defects, manualChecks: [...manual], errors, contrast });
+            const securityViolations = await page.evaluate(() => [...new Set(window.securityViolations)]);
+            results.push({ id: item.id, width: viewport.width, height: viewport.height, defects, manualChecks: [...manual],
+              errors, securityViolations, contrast });
           } finally { await context.close(); }
         }
       } finally {
         await new Promise(resolve => boundary.server.close(resolve));
-        fixture.close();
+        boundary.directory.close();
       }
     }
     return { engine: engine.name(), version: browser.version(), results };
   } finally { await browser.close(); }
 }));
 await writeFile(reportPath, JSON.stringify({
+  preview: "Same artifact server and content security policy as the paired benchmark",
   experiments,
   comparedRevision: directoryCopy.revision,
   cases: cases.map(({ output, ...evidence }) => evidence),
   engines,
 }, null, 2) + "\n");
 for (const { engine, results } of engines) {
-  const failed = results.filter(result => result.defects.length || result.errors.length);
+  const failed = results.filter(result => result.defects.length || result.errors.length || result.securityViolations.length);
   console.log(engine, results.length - failed.length, results.length, "manual checks", results.filter(result => result.manualChecks.length).length);
-  for (const item of failed) console.log(item.id, item.width, item.defects, item.errors);
+  for (const item of failed) console.log(item.id, item.width, item.defects, item.errors, item.securityViolations);
   if (failed.length) process.exitCode = 1;
 }

@@ -9,6 +9,7 @@ import { prepareBuild, publish } from "../dist/build.js";
 import { serve } from "../dist/serve.js";
 import { assessDirectory, directoryCopy, openDirectoryFixture } from "./directory-case.mjs";
 import { directoryReferences } from "./directory-references.mjs";
+import { previewArtifact } from "./artifact-preview.mjs";
 
 test("a bundled React component integrates with SOLUI state and unmounts with its collection row", async t => {
   await mkdir(".solui", { recursive: true });
@@ -55,6 +56,36 @@ test("a bundled React component integrates with SOLUI state and unmounts with it
   } finally {
     await browser.close();
   }
+});
+
+test("the benchmark preview renders Material UI styles injected by the browser bundle", async () => {
+  await mkdir(".solui", { recursive: true });
+  const output = await mkdtemp(join(".solui", "mui-preview-"));
+  const widget = await bundle({
+    stdin: {
+      resolveDir: fileURLToPath(new URL(".", import.meta.url)),
+      loader: "jsx",
+      contents: 'import React from "react";import {createRoot} from "react-dom/client";import {Button} from "@mui/material";' +
+        'createRoot(document.getElementById("root")).render(<Button variant="contained" sx={{bgcolor:"#20534b"}}>Search</Button>);',
+    },
+    bundle: true,
+    platform: "browser",
+    define: { "process.env.NODE_ENV": '"production"' },
+    write: false,
+  });
+  await writeFile(join(output, "app.js"), widget.outputFiles[0].contents);
+  await writeFile(join(output, "index.html"),
+    '<!doctype html><html lang="en"><title>MUI preview</title><div id="root"></div><script src="/app.js" defer></script>');
+  const boundary = await previewArtifact(output);
+  try {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.goto(boundary.url);
+      const button = page.getByRole("button", { name: "Search" });
+      assert.equal(await button.evaluate(node => getComputedStyle(node).backgroundColor), "rgb(32, 83, 75)");
+    } finally { await browser.close(); }
+  } finally { await new Promise(resolve => boundary.server.close(resolve)); }
 });
 
 test("directory benchmark verifies SQLite recovery, result visibility, input contrast, and live regions", async () => {

@@ -1,4 +1,5 @@
 {
+  "preview": "Same artifact server and content security policy as the paired benchmark",
   "experiments": [
     {
       "model": "Qwen3.5-4B-Q4_K_M",
@@ -179,6 +180,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -199,6 +201,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -219,6 +222,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -239,6 +243,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -257,18 +262,22 @@
           "width": 360,
           "height": 780,
           "defects": [],
-          "manualChecks": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #query",
+            "results at 360px: color-contrast for #query"
+          ],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
               "width": 360,
-              "ratio": 21
+              "ratio": 19.261973035868383
             },
             {
               "state": "results",
               "width": 360,
-              "ratio": 21
+              "ratio": 19.261973035868383
             }
           ]
         },
@@ -277,18 +286,22 @@
           "width": 1200,
           "height": 800,
           "defects": [],
-          "manualChecks": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #query",
+            "results at 1200px: color-contrast for #query"
+          ],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
               "width": 1200,
-              "ratio": 21
+              "ratio": 19.261973035868383
             },
             {
               "state": "results",
               "width": 1200,
-              "ratio": 21
+              "ratio": 19.261973035868383
             }
           ]
         },
@@ -299,6 +312,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -319,6 +333,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -337,18 +352,22 @@
           "width": 360,
           "height": 780,
           "defects": [],
-          "manualChecks": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #query",
+            "results at 360px: color-contrast for #query"
+          ],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
               "width": 360,
-              "ratio": 21
+              "ratio": 19.261973035868383
             },
             {
               "state": "results",
               "width": 360,
-              "ratio": 21
+              "ratio": 19.261973035868383
             }
           ]
         },
@@ -357,18 +376,22 @@
           "width": 1200,
           "height": 800,
           "defects": [],
-          "manualChecks": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #query",
+            "results at 1200px: color-contrast for #query"
+          ],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
               "width": 1200,
-              "ratio": 21
+              "ratio": 19.261973035868383
             },
             {
               "state": "results",
               "width": 1200,
-              "ratio": 21
+              "ratio": 19.261973035868383
             }
           ]
         },
@@ -379,6 +402,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -399,6 +423,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -417,18 +442,22 @@
           "width": 360,
           "height": 780,
           "defects": [],
-          "manualChecks": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #query",
+            "results at 360px: color-contrast for #query"
+          ],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
               "width": 360,
-              "ratio": 21
+              "ratio": 12.63465434445799
             },
             {
               "state": "results",
               "width": 360,
-              "ratio": 21
+              "ratio": 12.63465434445799
             }
           ]
         },
@@ -437,18 +466,22 @@
           "width": 1200,
           "height": 800,
           "defects": [],
-          "manualChecks": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #query",
+            "results at 1200px: color-contrast for #query"
+          ],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
               "width": 1200,
-              "ratio": 21
+              "ratio": 12.63465434445799
             },
             {
               "state": "results",
               "width": 1200,
-              "ratio": 21
+              "ratio": 12.63465434445799
             }
           ]
         },
@@ -459,6 +492,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -479,6 +513,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -499,6 +534,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -519,6 +555,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -539,6 +576,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -559,6 +597,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -579,6 +618,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -599,6 +639,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -619,6 +660,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -639,6 +681,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -665,6 +708,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -685,6 +729,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -705,6 +750,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -725,6 +771,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -743,18 +790,22 @@
           "width": 360,
           "height": 780,
           "defects": [],
-          "manualChecks": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #query",
+            "results at 360px: color-contrast for #query"
+          ],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
               "width": 360,
-              "ratio": 21
+              "ratio": 19.261973035868383
             },
             {
               "state": "results",
               "width": 360,
-              "ratio": 21
+              "ratio": 19.261973035868383
             }
           ]
         },
@@ -763,18 +814,22 @@
           "width": 1200,
           "height": 800,
           "defects": [],
-          "manualChecks": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #query",
+            "results at 1200px: color-contrast for #query"
+          ],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
               "width": 1200,
-              "ratio": 21
+              "ratio": 19.261973035868383
             },
             {
               "state": "results",
               "width": 1200,
-              "ratio": 21
+              "ratio": 19.261973035868383
             }
           ]
         },
@@ -785,6 +840,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -805,6 +861,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -823,18 +880,22 @@
           "width": 360,
           "height": 780,
           "defects": [],
-          "manualChecks": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #query",
+            "results at 360px: color-contrast for #query"
+          ],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
               "width": 360,
-              "ratio": 21
+              "ratio": 19.261973035868383
             },
             {
               "state": "results",
               "width": 360,
-              "ratio": 21
+              "ratio": 19.261973035868383
             }
           ]
         },
@@ -843,18 +904,22 @@
           "width": 1200,
           "height": 800,
           "defects": [],
-          "manualChecks": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #query",
+            "results at 1200px: color-contrast for #query"
+          ],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
               "width": 1200,
-              "ratio": 21
+              "ratio": 19.261973035868383
             },
             {
               "state": "results",
               "width": 1200,
-              "ratio": 21
+              "ratio": 19.261973035868383
             }
           ]
         },
@@ -865,6 +930,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -885,6 +951,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -903,18 +970,22 @@
           "width": 360,
           "height": 780,
           "defects": [],
-          "manualChecks": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #query",
+            "results at 360px: color-contrast for #query"
+          ],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
               "width": 360,
-              "ratio": 21
+              "ratio": 12.63465434445799
             },
             {
               "state": "results",
               "width": 360,
-              "ratio": 21
+              "ratio": 12.63465434445799
             }
           ]
         },
@@ -923,18 +994,22 @@
           "width": 1200,
           "height": 800,
           "defects": [],
-          "manualChecks": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #query",
+            "results at 1200px: color-contrast for #query"
+          ],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
               "width": 1200,
-              "ratio": 21
+              "ratio": 12.63465434445799
             },
             {
               "state": "results",
               "width": 1200,
-              "ratio": 21
+              "ratio": 12.63465434445799
             }
           ]
         },
@@ -945,6 +1020,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -965,6 +1041,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -985,6 +1062,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1005,6 +1083,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1025,6 +1104,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1045,6 +1125,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1065,6 +1146,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1085,6 +1167,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1105,6 +1188,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1125,6 +1209,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",

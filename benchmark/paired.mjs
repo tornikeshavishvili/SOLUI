@@ -1,7 +1,6 @@
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { createServer as createHttpServer } from "node:http";
 import { createServer } from "node:net";
 import { arch, cpus, platform } from "node:os";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
@@ -19,8 +18,9 @@ import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair, dir
 import { browserExamples, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
 import { assessBrand, brandGuidance, brandSeed, brandStyleExcerpt, brandValueSchema } from "./booking-brand.mjs";
 import { directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
-import { assessDirectory, directoryCopy, directoryPrompt, directorySoluiGuide, openDirectoryFixture } from "./directory-case.mjs";
+import { assessDirectory, directoryCopy, directoryPrompt, directorySoluiGuide } from "./directory-case.mjs";
 import { catalogueExamples, directoryReferences } from "./directory-references.mjs";
+import { previewArtifact } from "./artifact-preview.mjs";
 
 const [binary, modelPath, model, repeatInput = "3"] = process.argv.slice(2);
 const repeats = Number(repeatInput);
@@ -229,42 +229,6 @@ function seededArtifact(stack, reference) {
   return { artifact, field, excerpt };
 }
 
-async function previewArtifact(dir) {
-  const directory = directoryTask ? await openDirectoryFixture() : undefined;
-  const routes = new Map([
-    ["/", ["index.html", "text/html"]],
-    ["/app.css", ["app.css", "text/css"]],
-    ["/app.js", ["app.js", "text/javascript"]],
-    ["/roboto.woff2", ["roboto.woff2", "font/woff2"]],
-  ]);
-  if (directory) routes.set("/host.js", ["host.js", "text/javascript"]);
-  const server = createHttpServer(async (request, response) => {
-    try {
-      if (directory && await directory.search(request, response)) return;
-      const asset = routes.get(request.url);
-      if (!asset || request.method !== "GET") {
-        response.writeHead(404).end();
-        return;
-      }
-      const [name, type] = asset;
-      const bytes = await readFile(join(dir, name));
-      response.writeHead(200, {
-        "Content-Type": type,
-        "X-Content-Type-Options": "nosniff",
-        "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src " +
-          (directory ? "'self'" : "'none'") + "; object-src 'none'; form-action 'none'; base-uri 'none'",
-      }).end(bytes);
-    } catch {
-      response.writeHead(404).end();
-    }
-  });
-  await new Promise((resolve, reject) => {
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", resolve);
-  });
-  return { server, directory, url: "http://127.0.0.1:" + server.address().port + "/" };
-}
-
 const runner = createServer();
 await new Promise(resolve => runner.listen(0, "127.0.0.1", resolve));
 const port = runner.address().port;
@@ -370,7 +334,7 @@ async function build(dir, stack, artifact) {
 }
 
 async function assess(browser, dir, expected, manualChecks = new Set(), observations, checkBrand = false, inputChecks) {
-  const preview = await previewArtifact(dir);
+  const preview = await previewArtifact(dir, directoryTask);
   try {
     const failures = new Set();
     for (const viewport of views) {
@@ -510,7 +474,7 @@ try {
     }
     compiler.update(await readFile(new URL("../styles/material.css", import.meta.url)));
     const runner = createHash("sha256");
-    for (const file of ["paired.mjs", "references.mjs", "booking.mjs"]) {
+    for (const file of ["paired.mjs", "references.mjs", "booking.mjs", "artifact-preview.mjs"]) {
       runner.update(await readFile(new URL(file, import.meta.url)));
     }
     if (bookingGrammar) runner.update(bookingGrammar);

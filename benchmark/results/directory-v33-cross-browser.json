@@ -1,4 +1,5 @@
 {
+  "preview": "Same artifact server and content security policy as the paired benchmark",
   "experiments": [
     {
       "model": "Qwen3.5-4B-Q4_K_M",
@@ -186,6 +187,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -206,6 +208,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -226,6 +229,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -246,6 +250,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -266,6 +271,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -286,6 +292,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -306,6 +313,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -326,6 +334,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -346,6 +355,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -366,6 +376,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -386,6 +397,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -406,6 +418,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -426,6 +439,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -446,6 +460,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -466,6 +481,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -486,6 +502,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -506,6 +523,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -526,6 +544,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -546,6 +565,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -566,6 +586,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -586,6 +607,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -606,6 +628,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -626,6 +649,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -646,6 +670,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -672,6 +697,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -692,6 +718,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -712,6 +739,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -732,6 +760,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -752,6 +781,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -772,6 +802,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -792,6 +823,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -812,6 +844,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -832,6 +865,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -852,6 +886,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -872,6 +907,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -892,6 +928,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -912,6 +949,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -932,6 +970,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -952,6 +991,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -972,6 +1012,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -992,6 +1033,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1012,6 +1054,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1032,6 +1075,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1052,6 +1096,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1072,6 +1117,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1092,6 +1138,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1112,6 +1159,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
@@ -1132,6 +1180,7 @@
           "defects": [],
           "manualChecks": [],
           "errors": [],
+          "securityViolations": [],
           "contrast": [
             {
               "state": "initial view",
