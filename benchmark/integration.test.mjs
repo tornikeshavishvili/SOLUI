@@ -12,6 +12,7 @@ import { directoryReferences } from "./directory-references.mjs";
 import { previewArtifact } from "./artifact-preview.mjs";
 import { bookingDescription, bookingNotice, checkBookingLanguages } from "./booking-locale.mjs";
 import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
+import { describeBookingLandmark } from "./booking-observation.mjs";
 import { bookingReferences } from "./references.mjs";
 
 test("a bundled React component integrates with SOLUI state and unmounts with its collection row", async t => {
@@ -111,6 +112,22 @@ test("booking benchmark detects hidden or incorrectly localized Arabic copy", as
       if (error) assert.match(Array.from(failures).join("\n"), error);
       else assert.deepEqual(Array.from(failures), []);
     }
+  } finally {
+    await browser.close();
+  }
+});
+
+test("booking diagnostics expose a nested main hidden by the inactive route", async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.setContent('<main id="booking" hidden><h1>Book an appointment</h1>' +
+      '<main id="receipt"><h1>Appointment receipt</h1></main></main>');
+    assert.equal(await describeBookingLandmark(page, "Appointment receipt"),
+      'Main receipt is nested inside main booking. Give each page a separate sibling main. ' +
+      'The "Appointment receipt" page is hidden because booking uses the hidden attribute. Show the active main and hide the inactive main.');
+    await page.evaluate(() => document.body.append(document.getElementById("receipt")));
+    assert.equal(await describeBookingLandmark(page, "Appointment receipt"), null);
   } finally {
     await browser.close();
   }

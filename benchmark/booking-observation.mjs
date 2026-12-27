@@ -16,3 +16,38 @@ export async function bookingObservation(page) {
     };
   });
 }
+
+export async function describeBookingLandmark(page, expectedHeading) {
+  const state = await page.evaluate(name => {
+    const selector = "main,[role=main]";
+    const heading = [...document.querySelectorAll('h1,[role=heading][aria-level="1"]')].find(node =>
+      (node.getAttribute("aria-label") || node.textContent).trim() === name);
+    if (!heading) return null;
+    const main = heading.closest(selector);
+    if (!main) return { outsideMain: true };
+    const label = node => node.id || node.getAttribute("data-solui") || node.localName;
+    const parentMain = main.parentElement?.closest(selector);
+    const concealed = [];
+    for (let node = main; node && concealed.length < 3; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (node.hidden || node.getAttribute("aria-hidden") === "true" || style.display === "none") {
+        concealed.push({ element: label(node),
+          reason: node.hidden ? "the hidden attribute"
+            : node.getAttribute("aria-hidden") === "true" ? "aria-hidden=true" : "CSS display:none" });
+      }
+    }
+    return { main: label(main), parent: parentMain ? label(parentMain) : null, concealed };
+  }, expectedHeading);
+  if (!state) return null;
+  if (state.outsideMain) return 'The "' + expectedHeading + '" heading is outside a main landmark. Place it inside its page main.';
+  const problems = [];
+  if (state.parent) {
+    problems.push("Main " + state.main + " is nested inside main " + state.parent + ". Give each page a separate sibling main.");
+  }
+  if (state.concealed.length) {
+    const causes = state.concealed.map(({ element, reason }) => element + " uses " + reason);
+    problems.push('The "' + expectedHeading + '" page is hidden because ' + causes.join(" and ") +
+      ". Show the active main and hide the inactive main.");
+  }
+  return problems.join(" ") || null;
+}

@@ -1,6 +1,6 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { describeUnboundLabel, findDateLabelOverlaps, findUnboundLabels } from "../dist/input-layout.js";
-import { bookingObservation } from "./booking-observation.mjs";
+import { bookingObservation, describeBookingLandmark } from "./booking-observation.mjs";
 import { checkBookingLanguages } from "./booking-locale.mjs";
 import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
 
@@ -18,7 +18,7 @@ export async function probeDateInput(browser) {
 }
 
 export async function assessBooking(page, viewport, expected, manualChecks, observations, {
-  targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback,
+  targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback, routeDiagnostics,
 }) {
   const failures = new Set();
   const main = page.getByRole("main");
@@ -96,7 +96,8 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
   try {
     await screen(booking);
   } catch {
-    return ["Start on Booking with one visible main and a level-one heading " + booking + "."];
+    const problem = routeDiagnostics && await describeBookingLandmark(page, booking);
+    return [problem || "Start on Booking with one visible main and a level-one heading " + booking + "."];
   }
   if (!mixedLocale && !await main.getByText(expected, { exact: true }).isVisible()) {
     failures.add("The description does not show the required text on Booking.");
@@ -114,6 +115,7 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
     failures.add("Use one navigation landmark with visible Booking and Receipt links.");
     return [...failures];
   }
+  let expectedRoute = receipt;
   try {
     await link("Receipt").press("Enter");
     await screen(receipt, "activating the Receipt link");
@@ -126,12 +128,14 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
     if (await status.count() !== 1 || (await status.textContent()).trim()) {
       failures.add("Receipt must have an initially empty status region.");
     }
+    expectedRoute = booking;
     await link("Booking").press("Enter");
     await screen(booking, "activating the Booking link");
     const bookingHash = new URL(page.url()).hash;
     if (!bookingHash || bookingHash === receiptHash) failures.add("Booking must have a different URL fragment from Receipt.");
   } catch {
-    failures.add("Use working keyboard navigation between Booking and Receipt with the requested headings.");
+    const problem = routeDiagnostics && await describeBookingLandmark(page, expectedRoute);
+    failures.add(problem || "Use working keyboard navigation between Booking and Receipt with the requested headings.");
     return [...failures];
   }
   const requiredInput = async (field, type) => await field.count() === 1 &&
@@ -172,7 +176,9 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
         observations?.add(JSON.stringify({ dateFallback: { value, stayedOnBooking, validation } }));
         if (!validation?.invalid || !validation.hasMessage) {
           failures.add("The Appointment date fallback must reject " + value +
-            " with a validation message and keep the user on Booking.");
+            " with a validation message and keep the user on Booking." + (routeDiagnostics
+              ? " For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+              : ""));
           return [...failures];
         }
       }

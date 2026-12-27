@@ -53,7 +53,8 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const exactRevision = bookingTask || directoryTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const freshDraft = guide === "fresh-draft";
+const routeDiagnostics = guide === "route-diagnostics";
+const freshDraft = routeDiagnostics || guide === "fresh-draft";
 const dateFallback = freshDraft || guide === "date-fallback";
 const focusPaint = dateFallback || guide === "focus-paint";
 const formDiagnostics = focusPaint || guide === "form-diagnostics";
@@ -86,6 +87,7 @@ const bookingProtocols = {
   "focus-paint": "paired-v41",
   "date-fallback": "paired-v42",
   "fresh-draft": "paired-v43",
+  "route-diagnostics": "paired-v44",
 };
 const directoryProtocol = directoryResolvedIds ? "paired-v36" : directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
   directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
@@ -375,8 +377,8 @@ async function assess(targets, dir, expected, manualChecks = new Set(), observat
         });
         const page = await context.newPage();
         page.setDefaultTimeout(1500);
-        page.on("pageerror", error => failures.add(directoryInitialDiagnostics
-          ? "Browser JavaScript error: " + error.message.split("\n")[0].slice(0, 240)
+        page.on("pageerror", error => failures.add(directoryInitialDiagnostics || routeDiagnostics
+          ? (allowDateFallback ? "WebKit " : "") + "Browser JavaScript error: " + error.message.split("\n")[0].slice(0, 240)
           : "Browser JavaScript produced an uncaught error."));
         await page.goto(preview.url, { timeout: 2500 });
         if (directoryTask) {
@@ -389,7 +391,7 @@ async function assess(targets, dir, expected, manualChecks = new Set(), observat
         }
         if (bookingTask) {
           const defects = await assessBooking(page, viewport, expected, manualChecks, observations, {
-            targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback,
+            targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback, routeDiagnostics,
           });
           if (checkBrand && defects.length === 0) defects.push(...await assessBrand(page, viewport, scopedBrand));
           for (const defect of defects) failures.add(allowDateFallback ? "WebKit date fallback. " + defect : defect);
@@ -582,6 +584,9 @@ try {
       }),
       ...(freshDraft && {
         freshDraft: "When the model reaches the output limit before returning a parseable initial artifact, send a fresh request with the same requirements and a compact output reminder. Save the failed output and count every call.",
+      }),
+      ...(routeDiagnostics && {
+        routeDiagnostics: "Report the observed main, nesting and visibility when a heading exists on a failed route. Preserve that parsed artifact for exact edits. Include bounded browser error messages.",
       }),
       ...(directoryTask && {
         service: "Read-only access to the project directory service on a fresh SQLite database with the checked-in directory seed on each verification.",

@@ -124,6 +124,10 @@ Qwen and Gemma each passed all three SOLUI trials, using 4,767 and 9,961 total t
 
 Set SOLUI_BENCH_GUIDE to fresh-draft for v43. When an initial response reaches the output limit and its JSON cannot be parsed, ask for a fresh, compact artifact using the complete brief. The failed response stays in the run archive and its tokens count in full. The existing repair flow keeps any available artifact, and the revision still requires a guarded exact-text edit. Both browser paths and the five-call budget follow v42.
 
+The v43 pilot ran one seed per model and stack. Both SOLUI trials passed, and the accepted artifacts passed all eight Firefox and Windows WebKit replay views. All four baseline trials failed. Qwen's native trial returned a parseable second draft after truncating the first. Its total cost fell from 49,845 tokens in the corresponding v42 failure to 25,207 tokens in v43. The draft failed browser verification because the Booking main was hidden on startup. There were no matched successes. [Qwen pilot](results/qwen35-4b-mixed-locale-booking-v43.runs.json) · [Gemma pilot](results/gemma4-e2b-mixed-locale-booking-v43.runs.json) · [Browser replay](results/mixed-locale-booking-v43-cross-browser.json)
+
+Set SOLUI_BENCH_GUIDE to route-diagnostics for v44. If a route's heading is present in the DOM, report its enclosing main, any nested landmark, and the demonstrated cause of hidden content. Keep a parsed draft available for exact edits when these findings identify a repair target. Browser exceptions include a bounded message. The task, call budget, and two-browser acceptance checks remain the same.
+
 ### Targeted responsive branding
 
 Set SOLUI_BENCH_TASK to booking-brand and SOLUI_BENCH_GUIDE to typed for v20. The model receives the source excerpt for the confirmation button's style and makes one exact replacement. The browser verifies the target fill and both corner radii at 360px and 1,200px and repeats the booking workflow. The exploratory v18 cohorts used uneven patch response constraints. V20 applies the same JSON patch contract to each stack and supplies style syntax guidance.
