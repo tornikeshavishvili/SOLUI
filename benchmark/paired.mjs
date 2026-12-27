@@ -14,6 +14,8 @@ import { summarizeRuns } from "../dist/metrics.js";
 import { verify } from "../dist/verify.js";
 import { bookingReferences, references } from "./references.mjs";
 import { assessBooking } from "./booking.mjs";
+import { bookingObservation } from "./booking-observation.mjs";
+import { applyArtifactEdits, artifactEditSchema, editsSchema } from "./repair-artifact.mjs";
 
 const [binary, modelPath, model, repeatInput = "3"] = process.argv.slice(2);
 const repeats = Number(repeatInput);
@@ -28,19 +30,23 @@ if (requestedTask !== undefined && !["repair", "functional", "booking"].includes
   throw new Error("SOLUI_BENCH_TASK must be repair, functional or booking when set");
 }
 const bookingTask = requestedTask === "booking";
-const preciseFeedback = bookingTask && process.env.SOLUI_BENCH_GUIDE === "diagnostic";
+const targetedRepair = bookingTask && process.env.SOLUI_BENCH_GUIDE === "targeted";
+const repairFeedback = targetedRepair || (bookingTask && process.env.SOLUI_BENCH_GUIDE === "rendered");
+const constrained = repairFeedback || (bookingTask && process.env.SOLUI_BENCH_GUIDE === "constrained");
+const preciseFeedback = bookingTask && (constrained || process.env.SOLUI_BENCH_GUIDE === "diagnostic");
 const focusedGuide = bookingTask && (preciseFeedback || process.env.SOLUI_BENCH_GUIDE === "focused");
 const repairTask = requestedTask === "repair" || requestedTask === "functional";
 const task = requestedTask === "repair" ? "seeded-mobile-clipping-repair" :
   requestedTask === "functional" ? "seeded-form-state-repair" :
     bookingTask ? "booking-generation-and-targeted-revision" : "preferences-generation-and-revision";
-const protocol = bookingTask ? preciseFeedback ? "paired-v12" : focusedGuide ? "paired-v11" : "paired-v10" :
+const protocol = bookingTask ? targetedRepair ? "paired-v15" : repairFeedback ? "paired-v14" : constrained ? "paired-v13" : preciseFeedback ? "paired-v12" : focusedGuide ? "paired-v11" : "paired-v10" :
   requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = bookingTask ? "Choose a date and enter your email to book." :
   "Save your preferred name. You can change it again any time.";
 const revision = bookingTask ? "Choose a date first, then enter the email address to show on your receipt." :
   "Set the name you want us to use. Saving a new name replaces the previous preference.";
-const maxOutputTokens = bookingTask ? 3000 : 2000;
+const maxOutputTokens = constrained ? 5000 : bookingTask ? 3000 : 2000;
+const bookingGrammar = constrained ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
 const prompt = bookingTask ? [
   "Build a working accessible two-screen Appointment desk with a Booking and Receipt navigation landmark and two links, Booking and Receipt. Start on Booking.",
   "Booking has a single visible main landmark with a level-one heading Book an appointment, description " + JSON.stringify(original) +
@@ -107,6 +113,8 @@ const stacks = {
   "html-css-js": webSyntax,
   "react-mui": reactSyntax,
 };
+const patchInstructions = 'When asked for exact edits, return {"edits":[{"field":"the field name","find":"unique existing text","replace":"new text"}]}. ' +
+  "Make only the edits needed by the diagnostics. Use each find string exactly once in its source field. Apply up to four edits in sequence.";
 
 function seededArtifact(stack, reference) {
   const artifact = { ...reference };
@@ -198,12 +206,27 @@ async function ready() {
   throw new Error("The inference server did not become ready.");
 }
 
-async function ask(messages, calls, seed) {
+function responseConstraint(stack, revising, repairTarget) {
+  if (!constrained) return { response_format: { type: "json_object" } };
+  if (repairTarget) return { json_schema: targetedRepair ? artifactEditSchema(Object.keys(repairTarget)) : editsSchema };
+  if (!revising && stack === "solui") return { grammar: bookingGrammar };
+  const fields = revising ? ["find", "replace"] : stack === "react-mui" ? ["jsx"] : ["html", "css", "js"];
+  return {
+    json_schema: {
+      type: "object",
+      required: fields,
+      properties: Object.fromEntries(fields.map(field => [field, { type: "string" }])),
+      additionalProperties: false,
+    },
+  };
+}
+
+async function ask(messages, calls, seed, constraint) {
   const response = await fetch(origin + "/v1/chat/completions", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
-      messages, max_tokens: maxOutputTokens, temperature: 0.15, seed, cache_prompt: false, response_format: { type: "json_object" },
+      messages, max_tokens: maxOutputTokens, temperature: 0.15, seed, cache_prompt: false, ...constraint,
     }),
     signal: AbortSignal.timeout(180000),
   });
@@ -255,7 +278,7 @@ async function build(dir, stack, artifact) {
   }
 }
 
-async function assess(browser, dir, expected, manualChecks = new Set()) {
+async function assess(browser, dir, expected, manualChecks = new Set(), observations) {
   const preview = await previewArtifact(dir);
   try {
     const failures = new Set();
@@ -271,7 +294,9 @@ async function assess(browser, dir, expected, manualChecks = new Set()) {
         page.on("pageerror", () => failures.add("Browser JavaScript produced an uncaught error."));
         await page.goto(preview.url, { timeout: 2500 });
         if (bookingTask) {
-          for (const defect of await assessBooking(page, viewport, expected, manualChecks)) failures.add(defect);
+          const defects = await assessBooking(page, viewport, expected, manualChecks, observations, targetedRepair);
+          for (const defect of defects) failures.add(defect);
+          if (defects.length && observations) observations.add(JSON.stringify(await bookingObservation(page)));
           continue;
         }
         const main = page.getByRole("main");
@@ -340,10 +365,13 @@ function artifactFrom(answer) {
   return JSON.parse(answer.trim().replace(/^\x60{3}(?:json)?\s*|\s*\x60{3}$/g, ""));
 }
 
-function buildFeedback(error, finish) {
+function buildFeedback(error, finish, artifact) {
   if (preciseFeedback && error.errors?.length) {
-    return error.errors.slice(0, 3).map(({ text, location }) =>
-      text + (location ? " at " + location.line + ":" + (location.column + 1) : ""));
+    return error.errors.slice(0, 3).map(({ text, location }) => {
+      const line = targetedRepair && artifact?.jsx && location ? artifact.jsx.split("\n")[location.line - 1] : undefined;
+      return text + (location ? " at " + location.line + ":" + (location.column + 1) : "") +
+        (line ? "\nSource line " + JSON.stringify(line.slice(0, 240)) : "");
+    });
   }
   const location = error.location ? " at " + error.location.line + ":" + error.location.column : "";
   const hint = focusedGuide && error.detail?.hint ? " " + error.detail.hint : "";
@@ -382,6 +410,12 @@ try {
     for (const file of ["paired.mjs", "references.mjs", "booking.mjs"]) {
       runner.update(await readFile(new URL(file, import.meta.url)));
     }
+    if (bookingGrammar) runner.update(bookingGrammar);
+    if (repairFeedback) {
+      for (const file of ["booking-observation.mjs", "repair-artifact.mjs"]) {
+        runner.update(await readFile(new URL(file, import.meta.url)));
+      }
+    }
     const version = spawnSync(binary, ["--version"], { encoding: "utf8", windowsHide: true });
     if (version.status !== 0) throw version.error ?? new Error("Could not identify the inference server version.");
     const metadata = {
@@ -391,6 +425,8 @@ try {
       inference: [version.stdout.trim(), version.stderr.trim()].filter(Boolean).join("\n"),
       repeats, task, stackVersions: JSON.parse(await readFile(new URL("./package.json", import.meta.url), "utf8")).dependencies,
       views, maxCalls: 5, temperature: 0.15, maxOutputTokens,
+      ...(constrained && { constraints: { solui: "booking.gbnf", browserStacks: "required JSON string fields", revision: "required JSON string fields" } }),
+      ...(repairFeedback && { retries: "Exact artifact edits with compact observations from the rendered page." }),
     };
     const originals = bookingTask ? bookingReferences(original) : references(original);
     const referenceManualChecks = {};
@@ -427,7 +463,7 @@ try {
             ? "Saving the Preferences form must display the entered Name verbatim, as plain text in the status. The field is named name. The current source excerpt is "
             : "A Preferences screen clips its description. Let the full description wrap on narrow screens while retaining its exact wording. The source excerpt is ") + seeded.excerpt },
         ] : [
-          { role: "system", content: stacks[stack] },
+          { role: "system", content: stacks[stack] + (repairFeedback ? "\n" + patchInstructions : "") },
           { role: "user", content: prompt + bookingConstraints },
         ];
         const calls = [];
@@ -471,13 +507,17 @@ try {
         }
         let repairs = 0;
         let regressions = new Set();
+        let repairTarget;
         for (let attempt = 0; attempt < 5; attempt++) {
           let answer;
           let finish;
           const manualChecks = new Set();
+          const revising = expected === revision;
+          const repairing = repairFeedback && !revising && repairTarget !== undefined;
+          const observations = repairFeedback ? new Set() : undefined;
           try {
             const seed = preciseFeedback && attempt ? run * 100 + attempt : run;
-            ({ answer, finish } = await ask(messages, calls, seed));
+            ({ answer, finish } = await ask(messages, calls, seed, responseConstraint(stack, revising, repairing ? repairTarget : undefined)));
           } catch (error) {
             defects = ["Inference transport failed: " + error.message];
             rounds.push({ revision: expected === revision, defects, tokens: null });
@@ -485,6 +525,8 @@ try {
           }
           try {
             let candidate = artifactFrom(answer);
+            if (repairing) candidate = applyArtifactEdits(repairTarget, candidate, targetedRepair);
+            if (repairFeedback && !revising && candidate && typeof candidate === "object") repairTarget = candidate;
             if (seeded) {
               if (typeof candidate.find !== "string" || !candidate.find || typeof candidate.replace !== "string" ||
                 excerpt.split(candidate.find).length !== 2 || working[seeded.field].split(candidate.find).length !== 2) {
@@ -496,20 +538,22 @@ try {
             }
             if (bookingTask && expected === revision) candidate = replaceDescription(working, candidate);
             await build(dir, stack, candidate);
-            defects = await assess(browser, dir, expected, manualChecks);
+            defects = await assess(browser, dir, expected, manualChecks, observations);
             if (bookingTask && expected === original && !defects.length) {
               replaceDescription(candidate, { find: original, replace: revision });
               working = candidate;
             }
           } catch (error) {
-            defects = buildFeedback(error, finish);
+            defects = buildFeedback(error, finish, repairTarget);
           }
           await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
           rounds.push({
             revision: expected === revision, defects, tokens: calls.at(-1),
             ...(bookingTask ? { manualChecks: [...manualChecks] } : {}),
+            ...(observations && { repairing, observations: [...observations].map(value => JSON.parse(value)) }),
           });
-          messages.splice(2, messages.length - 2, { role: "assistant", content: answer ?? "" });
+          const artifactContext = repairFeedback && !revising && repairTarget && defects.length ? JSON.stringify(repairTarget) : answer ?? "";
+          messages.splice(2, messages.length - 2, { role: "assistant", content: artifactContext });
           if (seeded) {
             repairs++;
             if (!defects.length) break;
@@ -537,10 +581,14 @@ try {
               }
             }
             if (attempt < 4) repairs++;
-            messages.push({ role: "user", content: "Browser or build diagnostics: " + JSON.stringify(defects) +
-              ". Current required description: " + JSON.stringify(expected) +
-              (bookingTask && expected === revision ? ". Return an exact JSON patch for " + JSON.stringify(original) + "." :
-                ". Repair the artifact and return JSON.") });
+            const details = observations?.size ? "\nObserved browser state " + [...observations].join(" ") : "";
+            const instructions = repairFeedback && !revising && repairTarget ? "\n" + patchInstructions : " Repair the artifact and return JSON.";
+            const feedback = "Browser or build diagnostics: " + JSON.stringify(defects) + details;
+            const prompt = targetedRepair && !revising
+              ? feedback + "\nFix the reported defect first. Keep other requirements, including the current description." + instructions
+              : feedback + ". Current required description: " + JSON.stringify(expected) +
+                (bookingTask && revising ? ". Return an exact JSON patch for " + JSON.stringify(original) + "." : "." + instructions);
+            messages.push({ role: "user", content: prompt });
           }
         }
         const record = {

@@ -43,6 +43,14 @@ All 18 v11 runs failed across the two model cohorts. The focused guide changed Q
 
 V12 tested one seed per model and stack with a more explicit SOLUI guide, actionable compiler and bundler diagnostics, visible truncation feedback and varied retry seeds. All six runs failed. SOLUI's attempts repeated an invalid declaration. The native and React attempts failed on incomplete output or syntax errors. All authored references passed the automated browser rubric. The collected booking runs provide failure evidence and no quality-matched token comparison. [Qwen v12 runs](results/qwen35-4b-booking-v12.runs.json) · [Qwen v12 configuration](results/qwen35-4b-booking-v12.metadata.json) · [Gemma v12 runs](results/gemma4-e2b-booking-v12.runs.json) · [Gemma v12 configuration](results/gemma4-e2b-booking-v12.metadata.json)
 
+Set SOLUI_BENCH_GUIDE to constrained for v13. The adapter uses a grammar for the SOLUI booking subset and fixed JSON schemas for both browser baselines and revision output. Each stack has the same 5,000-token per-call output budget. Qwen completed generation, one compiler-guided repair and the targeted revision in 2,112 tokens and 6.466 seconds. Gemma reached browser validation and failed the exact receipt text assertion. Neither conventional stack completed a run. The trial gives one verified multi-page completion and no matched efficiency result. The grammar and live inference settings are experimental and specific to the benchmark adapter. [llama.cpp grammar support](https://github.com/ggml-org/llama.cpp/blob/a08d6ab72/tools/server/README.md) · [Qwen v13 runs](results/qwen35-4b-booking-v13.runs.json) · [Qwen v13 configuration](results/qwen35-4b-booking-v13.metadata.json) · [Gemma v13 runs](results/gemma4-e2b-booking-v13.runs.json) · [Gemma v13 configuration](results/gemma4-e2b-booking-v13.metadata.json)
+
+Set SOLUI_BENCH_GUIDE to rendered for v14. After an unsuccessful build or browser check, a model that returned a complete artifact can request up to four exact replacements. Feedback includes observed landmarks, headings, link targets, form validation and receipt text where relevant. The browser check also confirms both inputs belong to the same native validating form as the submit button. The output budget remains the same as v13.
+
+In the v14 pilot, both models generated and revised a verified SOLUI booking app. Qwen used 1,043 tokens in 4.437 seconds and Gemma used 1,075 tokens in 4.150 seconds. Each model ran once against each stack, and neither baseline completed a run. The two successful SOLUI runs went from generation to revision without using the new browser repair prompt. [Qwen v14 runs](results/qwen35-4b-booking-v14.runs.json) · [Qwen v14 configuration](results/qwen35-4b-booking-v14.metadata.json) · [Gemma v14 runs](results/gemma4-e2b-booking-v14.runs.json) · [Gemma v14 configuration](results/gemma4-e2b-booking-v14.metadata.json)
+
+Set SOLUI_BENCH_GUIDE to targeted for v15. Retry schemas constrain edits to existing artifact fields. Browser accessibility findings name affected elements and bundler failures can include the exact source line. The repair prompt puts the observed failure first and rejects unchanged replacements.
+
 ## Runtime scale
 
 The runtime benchmark measures build preparation, browser load, collection mutation and bundle size on generated tables. It checks row identity and the displayed result after every update.
@@ -60,6 +68,12 @@ Set SOLUI_BENCH_ENGINE to chromium, firefox or webkit to reproduce the 10,000-ro
 | [Chromium](results/runtime-catalogue-10000-chromium.json) | 125.75 ms | 197.85 ms | 6.60 ms | 12 ms |
 | [Firefox](results/runtime-catalogue-10000-firefox.json) | 150.23 ms | 426.07 ms | 8 ms | 12 ms |
 | [WebKit](results/runtime-catalogue-10000-webkit.json) | 324.60 ms | 414.49 ms | 7 ms | 8 ms |
+
+### Directory workload
+
+Run node benchmark/directory-soak.mjs 100 512 to exercise the compiled directory with four concurrent Chromium sessions against its SQLite API. Each session creates contacts, checks exact and empty searches, recovers from rejected queries and periodically renders all 512 fixture contacts with mounted avatars. The test reopens SQLite and verifies all 912 workload contacts. It records browser errors, interaction times, DOM size and the Node process's resident memory at checkpoints.
+
+Both local 100-cycle runs completed without browser errors. The baseline uses the compiler and directory host at 2749388. With indexed record lookups, full-search median latency was 81.30 ms and p95 was 100.04 ms across 84 samples. Baseline median latency was 163.93 ms and p95 was 180.57 ms. The browser runs were sequential and the figures include automation, HTTP, SQLite, rendering and avatar mounts. [Baseline measurements](results/directory-soak-baseline.json) · [Indexed measurements](results/directory-soak-indexed.json)
 
 ## Pilot results
 

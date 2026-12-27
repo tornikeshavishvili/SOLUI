@@ -1,6 +1,7 @@
 import { AxeBuilder } from "@axe-core/playwright";
+import { bookingObservation } from "./booking-observation.mjs";
 
-export async function assessBooking(page, viewport, expected, manualChecks) {
+export async function assessBooking(page, viewport, expected, manualChecks, observations, targetedRepair) {
   const failures = new Set();
   const main = page.getByRole("main");
   const navigation = page.getByRole("navigation");
@@ -38,7 +39,10 @@ export async function assessBooking(page, viewport, expected, manualChecks) {
     });
     if (clipped) failures.add(name + " clips or overflows at " + viewport.width + "px near " + clipped + ".");
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-    for (const finding of result.violations) failures.add(name + " accessibility " + finding.id + ": " + finding.help);
+    for (const finding of result.violations) {
+      const affected = targetedRepair ? " Affected elements " + finding.nodes.slice(0, 3).map(node => node.target.join(" ")).join(", ") + "." : "";
+      failures.add(name + " accessibility " + finding.id + ": " + finding.help + affected);
+    }
     for (const finding of result.incomplete) {
       manualChecks.add(name + " at " + viewport.width + "px: " + finding.id + " for " +
         finding.nodes.map(node => node.target.join(" ")).join(", "));
@@ -80,6 +84,12 @@ export async function assessBooking(page, viewport, expected, manualChecks) {
     failures.add("Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button.");
     return [...failures];
   }
+  if (observations && !await button.evaluate(node => {
+    if (!(node instanceof HTMLButtonElement) || !node.form || node.type !== "submit" ||
+      node.formNoValidate || node.form.noValidate) return false;
+    return ["date", "email"].every(type =>
+      Array.from(node.form.elements).some(field => field instanceof HTMLInputElement && field.type === type && field.required));
+  })) failures.add("Confirm appointment must submit the form containing both native required inputs without a validation override.");
   try {
     await button.press("Enter");
     if (!await heading(booking).isVisible() || await date.evaluate(field => field.validity.valid)) {
@@ -97,6 +107,10 @@ export async function assessBooking(page, viewport, expected, manualChecks) {
     await screen(receipt);
     if (await status.count() !== 1 || (await status.textContent()).trim() !== submittedEmail) {
       failures.add("Keyboard submission must display the exact submitted email in the Receipt status.");
+      if (observations) observations.add(JSON.stringify({
+        ...await bookingObservation(page),
+        status: await status.count() === 1 ? (await status.textContent()).trim().slice(0, 80) : "missing or duplicated",
+      }));
     }
     await audit(receipt);
     await main.getByRole("link", { name: "Back to booking", exact: true }).press("Enter");

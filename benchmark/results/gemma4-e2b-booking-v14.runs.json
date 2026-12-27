@@ -1,0 +1,316 @@
+[
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/1/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v14",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 4150,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 737,
+        "output": 197,
+        "cachedInput": 0
+      },
+      {
+        "input": 94,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 737,
+          "output": 197,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 94,
+          "output": 47,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/1/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v14",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 14575,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 358,
+        "output": 1686,
+        "cachedInput": 0
+      },
+      {
+        "input": 2229,
+        "output": 159,
+        "cachedInput": 0
+      },
+      {
+        "input": 2142,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2142,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2142,
+        "output": 65,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 358,
+          "output": 1686,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "app-container",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment Desk",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field js."
+        ],
+        "tokens": {
+          "input": 2229,
+          "output": 159,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field js."
+        ],
+        "tokens": {
+          "input": 2142,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field js."
+        ],
+        "tokens": {
+          "input": 2142,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field js."
+        ],
+        "tokens": {
+          "input": 2142,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/1/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v14",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 18228,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 389,
+        "output": 1286,
+        "cachedInput": 0
+      },
+      {
+        "input": 1805,
+        "output": 1940,
+        "cachedInput": 0
+      },
+      {
+        "input": 1771,
+        "output": 68,
+        "cachedInput": 0
+      },
+      {
+        "input": 1771,
+        "output": 68,
+        "cachedInput": 0
+      },
+      {
+        "input": 1771,
+        "output": 68,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-router-dom at 4:29",
+          "The benchmark entry cannot import react-hook-form at 5:25",
+          "The benchmark entry cannot import yup at 6:22"
+        ],
+        "tokens": {
+          "input": 389,
+          "output": 1286,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Each edit needs a source field and exact find and replace text."
+        ],
+        "tokens": {
+          "input": 1805,
+          "output": 1940,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Each edit needs a source field and exact find and replace text."
+        ],
+        "tokens": {
+          "input": 1771,
+          "output": 68,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Each edit needs a source field and exact find and replace text."
+        ],
+        "tokens": {
+          "input": 1771,
+          "output": 68,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Each edit needs a source field and exact find and replace text."
+        ],
+        "tokens": {
+          "input": 1771,
+          "output": 68,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  }
+]

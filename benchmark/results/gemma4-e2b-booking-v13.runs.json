@@ -1,0 +1,329 @@
+[
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/1/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v13",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 12339,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 678,
+        "output": 212,
+        "cachedInput": 0
+      },
+      {
+        "input": 941,
+        "output": 212,
+        "cachedInput": 0
+      },
+      {
+        "input": 941,
+        "output": 212,
+        "cachedInput": 0
+      },
+      {
+        "input": 941,
+        "output": 212,
+        "cachedInput": 0
+      },
+      {
+        "input": 941,
+        "output": 212,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 678,
+          "output": 212,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 941,
+          "output": 212,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 941,
+          "output": 212,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 941,
+          "output": 212,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 941,
+          "output": 212,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/1/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v13",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 66039,
+    "defects": 4,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 299,
+        "output": 1752,
+        "cachedInput": 0
+      },
+      {
+        "input": 2164,
+        "output": 1813,
+        "cachedInput": 0
+      },
+      {
+        "input": 2225,
+        "output": 1831,
+        "cachedInput": 0
+      },
+      {
+        "input": 2242,
+        "output": 1771,
+        "cachedInput": 0
+      },
+      {
+        "input": 2182,
+        "output": 1797,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Appointment receipt accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link."
+        ],
+        "tokens": {
+          "input": 299,
+          "output": 1752,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Appointment receipt accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link."
+        ],
+        "tokens": {
+          "input": 2164,
+          "output": 1813,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Appointment receipt accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link."
+        ],
+        "tokens": {
+          "input": 2225,
+          "output": 1831,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Appointment receipt accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link."
+        ],
+        "tokens": {
+          "input": 2242,
+          "output": 1771,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Appointment receipt accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link."
+        ],
+        "tokens": {
+          "input": 2182,
+          "output": 1797,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/1/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v13",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 39576,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 330,
+        "output": 1598,
+        "cachedInput": 0
+      },
+      {
+        "input": 1976,
+        "output": 1444,
+        "cachedInput": 0
+      },
+      {
+        "input": 1822,
+        "output": 1482,
+        "cachedInput": 0
+      },
+      {
+        "input": 1860,
+        "output": 1482,
+        "cachedInput": 0
+      },
+      {
+        "input": 1860,
+        "output": 1482,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected \")\" but found \"{\" at 35:38"
+        ],
+        "tokens": {
+          "input": 330,
+          "output": 1598,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \")\" but found \"{\" at 35:38"
+        ],
+        "tokens": {
+          "input": 1976,
+          "output": 1444,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \")\" but found \"{\" at 36:38"
+        ],
+        "tokens": {
+          "input": 1822,
+          "output": 1482,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \")\" but found \"{\" at 36:38"
+        ],
+        "tokens": {
+          "input": 1860,
+          "output": 1482,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \")\" but found \"{\" at 36:38"
+        ],
+        "tokens": {
+          "input": 1860,
+          "output": 1482,
+          "cachedInput": 0
+        },
+        "manualChecks": []
+      }
+    ]
+  }
+]

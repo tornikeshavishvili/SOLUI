@@ -1,0 +1,21 @@
+# Canonical SOLUI source inside a JSON string for the booking generation trial.
+root ::= "{" ws "\"source\"" ws ":" ws "\"" app "\"" ws "}" ws
+app ::= "app" gap id label? gap "version=1" properties ws "{" ws (declaration ws)+ "}"
+declaration ::= state | action | navigation | page
+state ::= "state" gap id gap "value" ws "=" ws scalar ws ";"
+action ::= "action" gap id ws "{" ws (step ws)+ "}"
+step ::= "set" gap id gap ("from" ws "=" ws scalar | "value" ws "=" ws scalar) ws ";" | "go" gap id ws ";"
+navigation ::= "nav" gap id properties ws "{" ws (link ws)+ "}"
+page ::= "page" gap id label properties ws "{" ws (view ws)+ "}"
+view ::= link | leaf | container
+link ::= "link" gap id label gap "to" ws "=" ws scalar ws ";"
+leaf ::= ("heading" | "text" | "input" | "button") gap id label? properties ws ";"
+container ::= ("form" | "stack" | "card" | "row" | "grid") gap id properties ws "{" ws (view ws)+ "}"
+label ::= gap string
+properties ::= (gap id ws "=" ws scalar)*
+scalar ::= string | id | number
+string ::= "\\\"" [^"\\\x00-\x1f]* "\\\""
+id ::= [a-zA-Z_] [a-zA-Z0-9_-]*
+number ::= "-"? ("0" | [1-9] [0-9]*) ("." [0-9]+)? ([eE] [+-]? [0-9]+)?
+gap ::= [ ]+
+ws ::= [ ]*
