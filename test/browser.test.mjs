@@ -967,6 +967,49 @@ test("localized controls preserve script-specific translations during locale fal
   assert.equal(report.passed, true, JSON.stringify(report));
 });
 
+test("localized select options display and submit the same choice in three browser engines", async t => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "localized-select-"));
+  const source = join(work, "language.solui");
+  const output = join(work, "site");
+  await writeFile(source, 'app language "Documents" version=1 lang=en {' +
+    ' message category de="Dokumente" zh-Hant="文件" zh-Hant-HK="證明文件";' +
+    ' state choice value=""; action submit { set choice from=document; }' +
+    ' page home "Documents" lang=zh-Hant-TW { heading title "文件"; form choices action=submit {' +
+    ' select document "文件類型" value=local {' +
+    ' option local value=local message=category;' +
+    ' option regional value=regional message=category lang=zh-Hant-HK;' +
+    ' option german value=german message=category lang=de-AT;' +
+    ' option other "其他" value=other; }' +
+    ' button save "儲存" submit=true; } text saved bind=choice; } }');
+  await exec(process.execPath, ["dist/cli.js", "build", source, output]);
+  const { server, url } = await serve(output);
+  try {
+    for (const engine of [chromium, firefox, webkit]) {
+      await t.test(engine.name(), async () => {
+        const browser = await engine.launch();
+        try {
+          const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+          await page.goto(url);
+          const select = page.getByRole("combobox", { name: "文件類型" });
+          const labels = await select.getByRole("option").evaluateAll(options => options.map(option =>
+            [option.textContent, option.closest("[lang]").lang]));
+          assert.deepEqual(labels, [["文件", "zh-Hant-TW"], ["證明文件", "zh-Hant-HK"],
+            ["Dokumente", "de-AT"], ["其他", "zh-Hant-TW"]]);
+          assert.equal(await select.inputValue(), "local");
+          await select.selectOption({ label: "證明文件" });
+          await page.getByRole("button", { name: "儲存" }).press("Enter");
+          assert.equal(await page.locator('[data-solui="saved"]').textContent(), "regional");
+        } finally {
+          await browser.close();
+        }
+      });
+    }
+  } finally {
+    server.close();
+  }
+});
+
 test("long localized navigation labels retain keyboard order and reflow at 200% text size", async t => {
   await mkdir(".solui", { recursive: true });
   const work = await mkdtemp(join(".solui", "localized-navigation-"));

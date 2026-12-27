@@ -73,6 +73,8 @@ Rendered table cells use the table ID, column ID and row key. For example, roste
 
 Forms support input, textarea and select. Inputs accept text, date, time, email, number, URL, telephone, search, checkbox and password. Use required, min, max, step, minLength, maxLength and pattern where supported by the control. Select requires option children. Input and change properties bind actions to their browser events. Bind synchronizes a control with state. Buttons support submit, action, disabled, disabledWhen, variants and icons.
 
+Give each option a value and exactly one of label or message. An option message uses the language declared on the option or inherited from the select. The submitted value stays the same across translations.
+
 Browsers with native date and time controls use those controls. When a browser exposes either declared type as a text field, SOLUI supplies the ISO entry format and checks the calendar value, range and step before submission. Fallback fields accept ASCII digits and the digits of the field's effective language, using the separators shown in the format hint. The field keeps the typed digits and submits ASCII digits in the ISO value. Fallback time ranges can wrap past midnight.
 
 Dialog uses the browser modal and keyboard behavior. Menu uses native disclosure. Image, audio and video load packaged local assets. Supply alt text for meaningful images and captions for video with speech. When toggles a subtree based on scalar equality. It disables hidden form fields. Slot names a trusted renderer and can display fallback content. Progress can show a fixed or bound value. Badge and divider provide emphasis and separation.

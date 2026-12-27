@@ -244,6 +244,15 @@ test("applies local language metadata to form controls, live text and component 
   assert.throws(() => compile(source.replace("dir=rtl", "dir=vertical")), /Invalid text direction/);
 });
 
+test("requires one label source for each select option", () => {
+  const source = 'app choices version=1 { message optionLabel en="First"; page home "Home" {' +
+    'select selection "Category" { option first value=first message=optionLabel; } } }';
+  assert.match(compile(source).html, /<option value="first">First<\/option>/);
+  assert.throws(() => compile(source.replace("message=optionLabel", "")), /Specify exactly one of label or message/);
+  assert.throws(() => compile(source.replace("message=optionLabel", 'label="First" message=optionLabel')), /Specify exactly one of label or message/);
+  assert.throws(() => compile(source.replace("message=optionLabel", "message=optionLabel lang=ar")), /Missing translation ar for optionLabel/);
+});
+
 test("rejects case-equivalent translation keys at both source locations", () => {
   const source = 'app languages version=1 { message label en="First" EN="Second"; page home "Home" { heading title message=label; } }';
   assert.throws(() => compile(source), error => {

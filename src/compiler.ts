@@ -266,6 +266,8 @@ export function compile(source: string) {
     }
     fail(node, "Missing translation " + locale + " for " + key);
   };
+  const translatedLabel = (node: Element, locale: string) => node.props.message === undefined
+    ? string(node, "label") : translate(node, string(node, "message"), locale);
   for (const action of root.children.filter((node) => node.kind === "action")) {
     for (const [index, step] of action.children.entries()) {
       if (step.children.length) fail(step, "Action step cannot contain children");
@@ -449,7 +451,7 @@ export function compile(source: string) {
       render(child, path.length || repeatId || node.kind === "repeat" ? nestedId(id, child.id) : child.id,
         { path, instance, parent: id, formId: node.kind === "form" ? id : formId,
           repeatId: node.kind === "repeat" ? id : repeatId, params, locale })).join("\n");
-    const labelValue = () => node.props.message === undefined ? string(node, "label") : translate(node, string(node, "message"), locale);
+    const labelValue = () => translatedLabel(node, locale);
     const label = () => escape(labelValue());
     const hotLabel = (allow = true) => {
       if (allow && !repeatId && !privateNodes.has(id) && !insideHotRegion.has(id)) hotLabels[id] = labelValue();
@@ -669,12 +671,15 @@ export function compile(source: string) {
           const values = new Set<Scalar>();
           const options = node.children.map((option) => {
             if (option.kind !== "option" || option.children.length) fail(option, "Select expects option declarations");
-            properties(option, "label value disabled lang dir", "label value");
+            properties(option, "label message value disabled lang dir", "value");
+            if (Object.hasOwn(option.props, "label") === Object.hasOwn(option.props, "message")) fail(option, "Specify exactly one of label or message");
             const optionValue = String(option.props.value!);
             if (values.has(optionValue)) fail(option, "Duplicate option value " + optionValue);
             values.add(optionValue);
-            return '<option value="' + escape(optionValue) + '"' + localization(option).attrs + (String(value ?? "") === optionValue ? " selected" : "") +
-              (flag(option, "disabled") ? " disabled" : "") + ">" + escape(string(option, "label")) + "</option>";
+            const optionLocal = localization(option);
+            const optionLabel = translatedLabel(option, optionLocal.lang ?? locale);
+            return '<option value="' + escape(optionValue) + '"' + optionLocal.attrs + (String(value ?? "") === optionValue ? " selected" : "") +
+              (flag(option, "disabled") ? " disabled" : "") + ">" + escape(optionLabel) + "</option>";
           });
           if (value !== undefined && !values.has(String(value))) fail(node, "Select value has no matching option");
           html = "<select" + control + extra + ">" + options.join("") + "</select>";
