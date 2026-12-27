@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { chromium } from "playwright";
+import { chromium, firefox } from "playwright";
 import { buildFile, serve } from "../dist/index.js";
 import availability from "../examples/availability.api.mjs";
 import { openDirectory } from "../examples/directory-store.mjs";
@@ -12,6 +12,8 @@ const [workspace] = process.argv.slice(2);
 if (!workspace || process.platform !== "linux" || !process.env.DISPLAY || !process.env.DBUS_SESSION_BUS_ADDRESS) {
   throw new Error("Run the Orca audit in an isolated Linux desktop session.");
 }
+const engine = process.env.SOLUI_ORCA_BROWSER ?? "chromium";
+if (engine !== "chromium" && engine !== "firefox") throw new Error("Select chromium or firefox for the Orca audit.");
 const log = join(workspace, "speech.log");
 const findings = [];
 const synth = execFileSync("orca", ["--version"], { encoding: "utf8" }).trim();
@@ -46,10 +48,9 @@ async function listen(check, expected, act) {
     ...(typeof browserEvidence === "string" && { browserEvidence }) });
 }
 
-const browser = await chromium.launch({
-  headless: false,
-  args: ["--force-renderer-accessibility", "--disable-translate-trigger"],
-});
+const browser = engine === "firefox"
+  ? await firefox.launch({ headless: false })
+  : await chromium.launch({ headless: false, args: ["--force-renderer-accessibility", "--disable-translate-trigger"] });
 const directory = openDirectory(join(workspace, "directory.sqlite"));
 const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, serviceWorkers: "block" });
 const page = await context.newPage();
@@ -67,7 +68,8 @@ async function open(app, options, api, checks) {
     origin = new URL(url).origin;
     await page.goto(url);
     await page.bringToFront();
-    execFileSync("xdotool", ["search", "--onlyvisible", "--class", "chrom", "windowactivate", "--sync", "%1"], { timeout: 5000 });
+    execFileSync("xdotool", ["search", "--onlyvisible", "--class", engine === "firefox" ? "firefox" : "chrom",
+      "windowactivate", "--sync", "%1"], { timeout: 5000 });
     await page.locator("main:visible h1").waitFor();
     await checks();
   } finally {
@@ -144,7 +146,7 @@ try {
     });
   });
 } finally {
-  const result = { platform: process.platform, browser: browser.version(), screenReader: synth, findings };
+  const result = { platform: process.platform, engine, browser: browser.version(), screenReader: synth, findings };
   await writeFile(join(workspace, "findings.json"), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result, null, 2));
   await browser.close();

@@ -18,6 +18,12 @@ jobs:
   orca:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    env:
+      SOLUI_ORCA_BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,7 +35,7 @@ jobs:
       - name: Install browser and assistive technology
         run: |
           npm ci
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps "$SOLUI_ORCA_BROWSER"
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends orca speech-dispatcher-espeak-ng pulseaudio xvfb xauth dbus-x11 openbox xdotool
           npm run compile
