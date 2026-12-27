@@ -15,7 +15,7 @@ import { verify } from "../dist/verify.js";
 import { bookingReferences, references } from "./references.mjs";
 import { assessBooking } from "./booking.mjs";
 import { bookingObservation } from "./booking-observation.mjs";
-import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair, editsSchema } from "./repair-artifact.mjs";
+import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, editsSchema } from "./repair-artifact.mjs";
 import { browserExamples, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
 import { assessBrand, brandGuidance, brandSeed } from "./booking-brand.mjs";
 import { directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
@@ -35,7 +35,8 @@ if (requestedTask !== undefined && !["repair", "functional", "booking", "booking
   throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking, booking-brand or directory when set");
 }
 const directoryTask = requestedTask === "directory";
-const directoryInitialDiagnostics = directoryTask && process.env.SOLUI_BENCH_GUIDE === "initial-diagnostics";
+const directoryPlaceholderScoped = directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-placeholder";
+const directoryInitialDiagnostics = directoryPlaceholderScoped || directoryTask && process.env.SOLUI_BENCH_GUIDE === "initial-diagnostics";
 const directoryDescriptionScoped = directoryInitialDiagnostics || directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-description";
 const directoryCopyDiagnostics = directoryDescriptionScoped || directoryTask && process.env.SOLUI_BENCH_GUIDE === "copy-diagnostics";
 const directoryReferenceScoped = directoryCopyDiagnostics || directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-reference";
@@ -70,7 +71,8 @@ const bookingProtocols = {
   rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
   "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22", "route-focus": "paired-v23",
 };
-const directoryProtocol = directoryInitialDiagnostics ? "paired-v34" : directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
+const directoryProtocol = directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
+  directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
   directoryReferenceScoped ? "paired-v31" :
   directoryActionDiagnostics ? "paired-v30" :
   directoryBounded ? "paired-v29" : directoryFeedback ? "paired-v28" :
@@ -383,7 +385,8 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
         if (directoryTask) {
           const checks = { checkRenderedText: directoryGuide, inputChecks: directoryContrast ? inputChecks ?? [] : undefined,
             holdEditorial: preview.directory.holdEditorial, persistentStatus: directoryFeedback,
-            copyDiagnostics: directoryCopyDiagnostics, initialDiagnostics: directoryInitialDiagnostics };
+            copyDiagnostics: directoryCopyDiagnostics, initialDiagnostics: directoryInitialDiagnostics,
+            placeholderDiagnostics: directoryPlaceholderScoped };
           for (const defect of await assessDirectory(page, viewport, expected, manualChecks, observations, checks)) failures.add(defect);
           continue;
         }
@@ -574,6 +577,9 @@ try {
         initialDiagnostics: "All stacks receive explicit landmark and heading feedback and the browser exception message. " +
           "All briefs omit optional search placeholders. The MUI guide calls out landmark, heading and CssBaseline usage.",
       }),
+      ...(directoryPlaceholderScoped && {
+        placeholderRepair: "When only an optional search placeholder fails contrast, every stack can remove its unique literal attribute after model approval.",
+      }),
     };
     const originals = directoryTask ? directoryReferences(original, directoryContrast, directoryFeedback, directoryBounded) :
       bookingTask ? bookingReferences(original) : references(original);
@@ -707,6 +713,9 @@ try {
             if (directoryDescriptionScoped && !revising && defects.some(defect => defect.startsWith("The description must show "))) {
               pendingFieldRepair = directoryDescriptionRepair(repairTarget, observations, expected);
             }
+            if (directoryPlaceholderScoped && !revising && !pendingFieldRepair) {
+              pendingFieldRepair = directoryPlaceholderRepair(repairTarget, observations);
+            }
             if (exactRevision && !brandTask && expected === original && !defects.length) {
               replaceDescription(candidate, { find: original, replace: revision });
               working = candidate;
@@ -724,7 +733,8 @@ try {
             ...(exactRevision ? { manualChecks: [...manualChecks] } : {}),
             ...(inputChecks && { inputContrast: inputChecks }),
             ...(observations && { repairing, observations: [...observations].map(value => JSON.parse(value)) }),
-            ...(fieldScope && (fieldScope.kind === "description" ? { descriptionScoped: true } :
+            ...(fieldScope && (fieldScope.kind === "placeholder" ? { placeholderScoped: true } :
+              fieldScope.kind === "description" ? { descriptionScoped: true } :
               fieldScope.kind ? { referenceScoped: fieldScope.kind } : { fieldScoped: true })),
           });
           const artifactContext = repairFeedback && !revising && repairTarget && defects.length ? JSON.stringify(repairTarget) : answer ?? "";

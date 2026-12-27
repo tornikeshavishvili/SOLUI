@@ -22,6 +22,7 @@ const findings = [];
 const controls = [];
 const failures = [];
 const pageLoads = [];
+const probes = [];
 const screenReader = nvda ? "NVDA " + nvda : "Orca " + (process.env.SOLUI_ORCA_VERSION ?? "unknown version");
 const logSize = () => stat(log).then(info => info.size).catch(error => {
   if (error.code === "ENOENT") return 0;
@@ -147,6 +148,10 @@ async function nativeControls() {
     '<button type="button" data-target="explicit">Update explicit status</button>',
     '<p id="explicit" role="status" aria-live="polite" aria-atomic="true"></p>',
     '<div lang="ar" dir="rtl"><label for="date">تاريخ الزيارة</label><input type="date" id="date" required></div>',
+    ...(orca && engine === "firefox" ? [
+      '<fieldset lang="ar" dir="rtl"><legend id="date-legend">تاريخ الموعد</legend>',
+      '<input type="date" id="grouped-date" aria-labelledby="date-legend" required></fieldset>',
+    ] : []),
     '</main><script type="module" src="/app.js"></script></body></html>',
   ].join("\n"));
   await writeFile(join(output, "app.js"), [
@@ -176,6 +181,14 @@ async function nativeControls() {
       await page.waitForFunction(() => document.activeElement.id === "date");
       return date.ariaSnapshot();
     }, controls);
+    if (orca && engine === "firefox") {
+      const grouped = page.locator("#grouped-date");
+      await listen("Grouped native date label", /تاريخ الموعد/u, async () => {
+        await grouped.focus();
+        await page.waitForFunction(() => document.activeElement.id === "grouped-date");
+        return grouped.ariaSnapshot();
+      }, probes);
+    }
   });
 }
 
@@ -257,7 +270,7 @@ try {
     ? (await readFile("/etc/os-release", "utf8")).match(/^PRETTY_NAME="?([^"\n]+)"?$/m)?.[1]
     : undefined;
   const result = { platform: process.platform, distribution, engine, browser: browser.version(), screenReader,
-    ...(orca && { pageLoads }), controls, findings, failures };
+    ...(orca && { pageLoads }), ...(probes.length && { probes }), controls, findings, failures };
   await writeFile(join(workspace, "findings.json"), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result, null, 2));
   await browser.close();

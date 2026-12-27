@@ -71,6 +71,9 @@ test("directory benchmark verifies SQLite recovery, result visibility, input con
       { name: "valid" },
       { name: "hidden", css: "main h2 { opacity: 0 }", defect: /Show each matching name and team visibly/ },
       { name: "low-contrast", css: 'input[data-solui="term"] { color: #ccc; background: #fff }', defect: /search input text contrast/ },
+      { name: "placeholder-contrast", source: persistent.source.replace("type=search", 'type=search placeholder="Name or team"'),
+        css: 'input[data-solui="term"] { color: #222; background: #fff } input[data-solui="term"]::placeholder { color: #ccc }',
+        persistentStatus: true, placeholderDiagnostics: true, defect: /optional placeholder contrast/ },
       { name: "persistent-status", source: persistent.source, persistentStatus: true },
       { name: "conditional-status", persistentStatus: true, defect: /Use the same live status element throughout the search/ },
       { name: "wrong-description", source: persistent.source.replace(directoryCopy.description, "Unchanged draft"),
@@ -96,6 +99,7 @@ test("directory benchmark verifies SQLite recovery, result visibility, input con
         const defects = await assessDirectory(page, view, directoryCopy.description, new Set(), undefined, {
           checkRenderedText: true, inputChecks, holdEditorial: fixture.holdEditorial, persistentStatus: trial.persistentStatus,
           copyDiagnostics: trial.copyDiagnostics, initialDiagnostics: trial.initialDiagnostics,
+          placeholderDiagnostics: trial.placeholderDiagnostics,
         });
         assert.equal(inputChecks.length, trial.audits ?? 2);
         if (trial.defect) assert.match(defects.join("\n"), trial.defect);

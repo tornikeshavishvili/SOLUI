@@ -86,3 +86,43 @@ export function directoryDescriptionRepair(artifact, observations, expected) {
     },
   };
 }
+
+export function directoryPlaceholderRepair(artifact, observations) {
+  const placeholders = new Set();
+  for (const value of observations ?? []) {
+    const { placeholder } = JSON.parse(value);
+    if (typeof placeholder === "string") placeholders.add(placeholder);
+  }
+  if (placeholders.size !== 1) return;
+  const current = placeholders.values().next().value;
+  if (!current || /["'\\&<>{}\r\n]/u.test(current)) return;
+  const matches = [];
+  for (const field of ["source", "html", "jsx"]) {
+    if (typeof artifact?.[field] !== "string") continue;
+    const pattern = new RegExp("(?<=\\s)placeholder\\s*=\\s*([\"'])" + RegExp.escape(current) + "\\1(?=[\\s;/>])", "gu");
+    for (const match of artifact[field].matchAll(pattern)) matches.push({ field, find: match[0] });
+  }
+  if (matches.length !== 1) return;
+  const [match] = matches;
+  if (artifact[match.field].split(match.find).length !== 2) return;
+  return {
+    kind: "placeholder",
+    request: {
+      json_schema: {
+        type: "object",
+        required: ["decision"],
+        additionalProperties: false,
+        properties: { decision: { enum: ["remove", "keep"] } },
+      },
+    },
+    messages: [
+      { role: "system", content: 'Decide whether to remove a single optional search placeholder. Return {"decision":"remove"} or {"decision":"keep"}.' },
+      { role: "user", content: "The browser measured low contrast on the optional placeholder " + JSON.stringify(current) +
+        ". The input already has a visible label and the entered text has sufficient contrast. The brief asks to omit placeholder text." },
+    ],
+    apply(proposal) {
+      if (proposal?.decision !== "remove") throw new Error("Choose remove to apply the proposed placeholder fix.");
+      return applyArtifactEdits(artifact, { edits: [{ ...match, replace: "" }] }, true);
+    },
+  };
+}

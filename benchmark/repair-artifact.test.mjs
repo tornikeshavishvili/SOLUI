@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { compile } from "../dist/index.js";
-import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair } from "./repair-artifact.mjs";
+import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair } from "./repair-artifact.mjs";
 import { directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
 import { directoryReferences } from "./directory-references.mjs";
 import { directoryCopy } from "./directory-case.mjs";
@@ -82,5 +82,22 @@ test("scopes a description repair to a single rendered value with one source mat
     assert.throws(() => repair.apply({ replace: "Other" }), /exact requested description/);
     assert.equal(directoryDescriptionRepair({ [field]: original.repeat(2) }, observations, expected), undefined);
     assert.equal(directoryDescriptionRepair(artifact, [...observations, JSON.stringify({ description: { expected, observed: "Other" } })], expected), undefined);
+  }
+});
+
+test("removes just a single optional low-contrast placeholder with model approval", () => {
+  const observed = [JSON.stringify({ placeholder: "Name or team." })];
+  for (const [field, source] of [
+    ["source", 'input search "Search" placeholder="Name or team." required=true;'],
+    ["html", '<input id="search" placeholder="Name or team." required>'],
+    ["jsx", "<OutlinedInput placeholder = 'Name or team.' required />"],
+  ]) {
+    const artifact = { [field]: source };
+    const repair = directoryPlaceholderRepair(artifact, observed);
+    assert.equal(repair.kind, "placeholder");
+    assert.throws(() => repair.apply({ decision: "keep" }), /Choose remove/);
+    assert.deepEqual(repair.apply({ decision: "remove" }), { [field]: source.replace(/placeholder\s*=\s*["']Name or team\.["']/, "") });
+    assert.equal(directoryPlaceholderRepair({ [field]: source.repeat(2) }, observed), undefined);
+    assert.equal(directoryPlaceholderRepair(artifact, [JSON.stringify({ placeholder: "Name or team!" })]), undefined);
   }
 });

@@ -102,23 +102,25 @@ function inputTextContrast(node) {
   const background = layers.reduceRight((under, layer) => composite(layer, under), [0, 0, 0]);
   const foreground = color(styles.webkitTextFillColor || styles.color);
   if (!foreground) return null;
-  const inks = [foreground];
+  const shade = luminance(background);
+  const contrast = ink => {
+    const text = luminance(composite(ink, background));
+    return (Math.max(text, shade) + 0.05) / (Math.min(text, shade) + 0.05);
+  };
+  const inputRatio = contrast(foreground);
   if (node.placeholder && !node.value) {
     const style = getComputedStyle(node, "::placeholder");
     const placeholder = color(style.color);
     if (!placeholder) return null;
     placeholder[3] *= Number(style.opacity);
-    inks.push(placeholder);
+    const placeholderRatio = contrast(placeholder);
+    return { ratio: Math.min(inputRatio, placeholderRatio), inputRatio, placeholderRatio, placeholder: node.placeholder };
   }
-  const shade = luminance(background);
-  return Math.min(...inks.map(ink => {
-    const text = luminance(composite(ink, background));
-    return (Math.max(text, shade) + 0.05) / (Math.min(text, shade) + 0.05);
-  }));
+  return { ratio: inputRatio, inputRatio };
 }
 
 export async function assessDirectory(page, viewport, expected, manualChecks, observations,
-  { checkRenderedText, inputChecks, holdEditorial, persistentStatus, copyDiagnostics, initialDiagnostics }) {
+  { checkRenderedText, inputChecks, holdEditorial, persistentStatus, copyDiagnostics, initialDiagnostics, placeholderDiagnostics }) {
   const copy = directoryCopy;
   const failures = new Set();
   const main = page.getByRole("main");
@@ -159,10 +161,19 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
   const audit = async state => {
     await layout(state);
     if (inputChecks) {
-      const ratio = await query.evaluate(inputTextContrast);
+      const contrast = await query.evaluate(inputTextContrast);
+      const ratio = contrast?.ratio ?? null;
       inputChecks.push({ state, width, ratio });
       if (ratio === null) failures.add(state + " at " + width + "px: provide a measurable solid background for the search input.");
-      else if (ratio < 4.5) failures.add(state + " at " + width + "px: search input text contrast is " + ratio.toFixed(2) + ":1. Use at least 4.5:1.");
+      else if (ratio < 4.5) {
+        if (placeholderDiagnostics && contrast.inputRatio >= 4.5 && contrast.placeholderRatio < 4.5) {
+          failures.add(state + " at " + width + "px: optional placeholder contrast is " + ratio.toFixed(2) +
+            ":1. The visible field label and entered text can be kept while removing the placeholder.");
+          observations?.add(JSON.stringify({ placeholder: contrast.placeholder }));
+        } else {
+          failures.add(state + " at " + width + "px: search input text contrast is " + ratio.toFixed(2) + ":1. Use at least 4.5:1.");
+        }
+      }
     }
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     for (const rule of result.violations) failures.add(state + " at " + width + "px accessibility: " + rule.id + ".");
