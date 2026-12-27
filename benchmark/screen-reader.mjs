@@ -154,6 +154,8 @@ async function nativeControls() {
     '<input type="date" id="grouped-date" aria-labelledby="date-legend" required></fieldset>',
     '<button type="button" data-target="inline">Update inline polite child inside status</button>',
     '<p role="status" aria-live="off"><span id="inline" aria-live="polite" aria-atomic="true"></span></p>',
+    '<button type="button" data-target="localized">Update Arabic status</button>',
+    '<p role="status" lang="ar" dir="rtl" aria-live="off"><span id="localized" lang="ar" aria-live="polite" aria-atomic="true" data-message="تتوفر ثلاثة مواعيد."></span></p>',
     ...(firefoxProbes ? [
       '<button type="button" data-target="polite">Update polite paragraph</button>',
       '<p id="polite" aria-live="polite" aria-atomic="true"></p>',
@@ -168,17 +170,17 @@ async function nativeControls() {
     'for (const button of document.querySelectorAll("button[data-target]")) {',
     '  button.addEventListener("click", () => {',
     '    const id = button.dataset.target;',
-    '    document.getElementById(id).textContent = id + " control updated.";',
+    '    const status = document.getElementById(id);',
+    '    status.textContent = status.dataset.message ?? id + " control updated.";',
     '  });',
     '}',
   ].join("\n"));
   await openPage(output, undefined, async () => {
-    const checkStatus = async (target, report) => {
+    const checkStatus = async (target, report, text = target + " control updated.") => {
       const button = page.locator('button[data-target="' + target + '"]');
       const status = page.locator("#" + target);
-      const text = target + " control updated.";
       await button.focus();
-      await listen("Native " + target + " status", new RegExp(target + " control updated", "i"), async () => {
+      await listen("Native " + target + " status", new RegExp(RegExp.escape(text.slice(0, -1)), "i"), async () => {
         key("Return");
         await status.getByText(text, { exact: true }).waitFor();
         assert.ok(await button.evaluate(node => document.activeElement === node));
@@ -197,6 +199,7 @@ async function nativeControls() {
     await checkStatus("inline", controls);
     for (const target of ["implicit", "explicit"]) await checkStatus(target, references);
     await checkDate("date", "Native Arabic date label", /تاريخ الزيارة/u, references);
+    await checkStatus("localized", probes, "تتوفر ثلاثة مواعيد.");
     if (firefoxProbes) for (const target of ["polite", "child", "isolated"]) await checkStatus(target, probes);
   });
 }
