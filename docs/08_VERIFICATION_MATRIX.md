@@ -34,6 +34,10 @@ Using the owner's grouping, 20 of the 25 items are verified and 5 remain open. O
 
 ## Release evidence still needed
 
+The [release review guide](12_RELEASE_REVIEW.md) gives the reviewer steps and production inputs for the checks below.
+
+On Windows, commit `0191fa3` passed all 73 compiler, build, browser, release and repair tests. The release suite passed 63 scenario runs and the guarded repair suite passed 33 scenario runs.
+
 - Rows 3 and 25 need broader quality-matched results, including independent assessment of the accepted artifacts. Compare them using the same visual and functional rubric and include failed runs in token and time accounting.
 - Row 6 needs independent review of hierarchy, readability and interaction states for the default booking flow, dense Workboard, Arabic calendar and directory at phone and desktop widths. Check the initial, empty, invalid, busy and recovery states where each example supplies them.
 - Row 10 needs manual screen-reader checks for names and reading order, route focus, form errors, dialog dismissal, live status announcements and Arabic content. Windows WebKit now passes fallback entry of Arabic-Indic dates and Persian times, including invalid value rejection and ISO submission. An audio-capable Windows session is needed for NVDA playback. [Browser regression](../test/browser.test.mjs) · [Windows trace evidence](../benchmark/results/nvda-hosted-audio-endpoint.json) · [Arabic playback excerpts](../benchmark/results/orca-arabic-playback-clips.json)

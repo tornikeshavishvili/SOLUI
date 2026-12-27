@@ -52,5 +52,7 @@ npm run test:regression
 | [08_VERIFICATION_MATRIX.md](docs/08_VERIFICATION_MATRIX.md) | Evidence and open acceptance criteria for all 25 requirements. |
 | [09_LANGUAGE.md](docs/09_LANGUAGE.md) | Language grammar, declarations, runtime semantics and editing. |
 | [10_ARCHITECTURE_REVIEW.md](docs/10_ARCHITECTURE_REVIEW.md) | Decisions and trade-offs for the post-manifestation architecture review. |
+| [11_DIRECTORY_DEPLOYMENT.md](docs/11_DIRECTORY_DEPLOYMENT.md) | Authenticated HTTPS deployment, measured load and recovery evidence. |
+| [12_RELEASE_REVIEW.md](docs/12_RELEASE_REVIEW.md) | Design and screen-reader review steps and production inputs. |
 
 The first six documents preserve the original English handoff and decision log. The prototype guide records implementation evidence separately.
