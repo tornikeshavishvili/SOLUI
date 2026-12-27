@@ -1,0 +1,37 @@
+name: SOLUI screen-reader evidence
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/accessibility.yml"
+      - "benchmark/orca.*"
+      - "examples/**"
+      - "src/**"
+      - "styles/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  orca:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install browser and assistive technology
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends orca speech-dispatcher-espeak-ng pulseaudio xvfb xauth dbus-x11 openbox xdotool
+          npm run compile
+      - name: Observe announcements from the release apps
+        run: xvfb-run -a -s '-screen 0 1366x900x24' dbus-run-session -- bash benchmark/orca.sh

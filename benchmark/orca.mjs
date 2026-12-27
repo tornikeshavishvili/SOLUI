@@ -1,0 +1,133 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import { chromium } from "playwright";
+import { buildFile, serve } from "../dist/index.js";
+import availability from "../examples/availability.api.mjs";
+import { openDirectory } from "../examples/directory-store.mjs";
+
+const [workspace] = process.argv.slice(2);
+if (!workspace || process.platform !== "linux" || !process.env.DISPLAY || !process.env.DBUS_SESSION_BUS_ADDRESS) {
+  throw new Error("Run the Orca audit in an isolated Linux desktop session.");
+}
+const log = join(workspace, "speech.log");
+const findings = [];
+const synth = execFileSync("orca", ["--version"], { encoding: "utf8" }).trim();
+const readLog = () => readFile(log, "utf8").catch(error => {
+  if (error.code === "ENOENT") return "";
+  throw error;
+});
+const speech = text => [...text.matchAll(/SPEECH OUTPUT: '(.+?)'\s*(?:\{|$)/gm)].map(match => match[1]);
+
+async function listen(check, expected, act) {
+  const before = (await readLog()).length;
+  await act();
+  let heard = [];
+  for (let retry = 0; retry < 35; retry++) {
+    heard = speech((await readLog()).slice(before));
+    if (heard.some(line => expected.test(line))) break;
+    await delay(100);
+  }
+  findings.push({ check, expected: expected.source, announced: heard.some(line => expected.test(line)), heard: heard.slice(-12) });
+}
+
+const browser = await chromium.launch({ headless: false, args: ["--force-renderer-accessibility"] });
+const directory = openDirectory(join(workspace, "directory.sqlite"));
+const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, serviceWorkers: "block" });
+const page = await context.newPage();
+page.setDefaultTimeout(4000);
+const element = id => page.locator('[data-solui="' + id + '"]');
+const key = value => execFileSync("xdotool", ["key", "--clearmodifiers", value], { timeout: 5000 });
+let origin;
+await context.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+
+async function open(app, options, api, checks) {
+  const output = join(workspace, app);
+  await buildFile("examples/" + app + ".solui", output, options);
+  const { server, url } = await serve(output, 0, api);
+  try {
+    origin = new URL(url).origin;
+    await page.goto(url);
+    await page.bringToFront();
+    execFileSync("xdotool", ["search", "--onlyvisible", "--class", "chrom", "windowactivate", "--sync", "%1"], { timeout: 5000 });
+    await page.locator("main:visible h1").waitFor();
+    await checks();
+  } finally {
+    await page.goto("about:blank").catch(() => {});
+    await new Promise(resolve => server.close(resolve));
+  }
+}
+
+try {
+  await open("appointment", {}, undefined, async () => {
+    await listen("Booking email label", /email address/i, () => element("email").focus());
+    await element("receiptLink").focus();
+    await listen("Booking route focus", /confirmation/i, async () => {
+      key("Return");
+      await element("receipt").waitFor();
+      assert.ok(await element("receipt").evaluate(node => node === document.activeElement));
+    });
+  });
+  await open("workboard", { css: "examples/workboard.brand.css" }, undefined, async () => {
+    await element("create").focus();
+    await listen("Workboard dialog opening", /new project|project name/i, async () => {
+      key("Return");
+      await element("composer").waitFor();
+    });
+    await listen("Workboard restored trigger focus", /add project/i, async () => {
+      key("Escape");
+      await element("composer").waitFor({ state: "hidden" });
+      assert.ok(await element("create").evaluate(node => node === document.activeElement));
+    });
+    key("Return");
+    await element("composer").waitFor();
+    await element("name").fill("Accessibility fixture");
+    await element("owner").fill("Sample owner");
+    await element("submitProject").focus();
+    await listen("Workboard save status", /project added/i, async () => {
+      key("Return");
+      await element("composer").waitFor({ state: "hidden" });
+      await element("update").getByText("Project added").waitFor();
+    });
+  });
+  await open("availability", { host: "examples/availability.host.js" }, availability, async () => {
+    assert.equal(await page.locator("html").getAttribute("lang"), "ar");
+    await listen("Arabic date label", /تاريخ الاستشارة/u, () => element("requested").focus());
+    await element("requested").fill("2026-01-15");
+    await element("lookupButton").focus();
+    await listen("Arabic out-of-range status", /التاريخ خارج نطاق الحجز/u, async () => {
+      key("Return");
+      await element("error").getByText("التاريخ خارج نطاق الحجز. اختر يومًا آخر.").waitFor();
+    });
+    await element("requested").fill("2030-01-15");
+    await element("lookupButton").focus();
+    await listen("Arabic success status", /يتوفر موعد واحد/u, async () => {
+      key("Return");
+      await element("result").getByText("يتوفر موعد واحد.").waitFor();
+    });
+  });
+  await open("directory", { host: "examples/directory.host.js" }, directory.handler, async () => {
+    await listen("Directory search label", /name or team/i, () => element("query").focus());
+    await element("query").fill("a");
+    await element("submit").focus();
+    await listen("Directory invalid search status", /enter at least two letters/i, async () => {
+      key("Return");
+      await element("errorMessage").getByText("Enter at least two letters and try again.").waitFor();
+    });
+    await element("query").fill("Unmatched programme");
+    await element("submit").focus();
+    await listen("Directory empty search status", /no teammates found/i, async () => {
+      key("Return");
+      await element("noMatches").getByText("No teammates found.").waitFor();
+    });
+  });
+} finally {
+  const result = { platform: process.platform, browser: browser.version(), screenReader: synth, findings };
+  await writeFile(join(workspace, "findings.json"), JSON.stringify(result, null, 2) + "\n");
+  console.log(JSON.stringify(result, null, 2));
+  await browser.close();
+  directory.close();
+}
+assert.ok(findings.some(item => item.check === "Booking email label" && item.announced), "The screen-reader probe must observe the booking email label.");
