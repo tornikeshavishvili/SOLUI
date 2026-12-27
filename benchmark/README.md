@@ -120,6 +120,8 @@ Use `node benchmark/replay-booking.mjs --date-fallback <report.json> <paired-wor
 
 Set SOLUI_BENCH_GUIDE to date-fallback for v42. Every generation and revision must pass at both widths in Chromium with native date entry and in WebKit with validated text entry. The runner probes each browser before testing the authored references. The conventional references implement the same fallback validation, while SOLUI uses its runtime support. All detected failures count toward the same five-call budget. Reported trial time includes both browser checks. This configuration requires a WebKit build without native date entry, such as the tested Windows build.
 
+Qwen passed all three SOLUI trials using 4,767 tokens total. All six native and React + MUI attempts exhausted their repair budget. In native runs, several retries repeated a truncated JSON draft. This cohort establishes successful SOLUI completion of the two-browser task. A matched token comparison for v42 needs successful baseline runs. [Qwen runs](results/qwen35-4b-mixed-locale-booking-v42.runs.json) · [Qwen configuration](results/qwen35-4b-mixed-locale-booking-v42.metadata.json)
+
 ### Targeted responsive branding
 
 Set SOLUI_BENCH_TASK to booking-brand and SOLUI_BENCH_GUIDE to typed for v20. The model receives the source excerpt for the confirmation button's style and makes one exact replacement. The browser verifies the target fill and both corner radii at 360px and 1,200px and repeats the booking workflow. The exploratory v18 cohorts used uneven patch response constraints. V20 applies the same JSON patch contract to each stack and supplies style syntax guidance.
