@@ -10,12 +10,13 @@ import { openDirectory } from "../examples/directory-store.mjs";
 const [cycleCount = "30", fixtures = "512", builtSite] = process.argv.slice(2);
 const cycles = Number(cycleCount);
 const fixtureCount = Number(fixtures);
-if (!Number.isSafeInteger(cycles) || cycles < 1 || cycles > 100 ||
+if (!Number.isSafeInteger(cycles) || cycles < 1 || cycles > 1000 ||
   !Number.isSafeInteger(fixtureCount) || fixtureCount < 16 || fixtureCount > 1000) {
-  throw new Error("Usage: node benchmark/directory-soak.mjs [1–100 cycles] [16–1000 fixture contacts] [built site]");
+  throw new Error("Usage: node benchmark/directory-soak.mjs [1–1000 cycles] [16–1000 fixture contacts] [built site]");
 }
 
 const clients = 4;
+const checkpointEvery = Math.max(5, Math.ceil(cycles / 100) * 5);
 const bins = { create: [], "search-exact": [], "search-empty": [], "search-invalid": [], "search-full": [] };
 const browserErrors = [];
 const checkpoints = [];
@@ -106,6 +107,8 @@ try {
           await search(page, "x", "search-invalid", 0);
           if (cycle % 5 === 0) {
             await search(page, "Soak fixture", "search-full", fixtureCount, fixtureName(fixtureCount - 1));
+          }
+          if (cycle % checkpointEvery === 0 || cycle === cycles) {
             checkpoints.push({ client, cycle, browserNodes: await page.locator("*").count(), nodeRssBytes: process.memoryUsage.rss() });
           }
         }
@@ -137,7 +140,7 @@ try {
   };
   for (let client = 0; client < clients; client++) {
     assert.deepEqual(await namesFrom(contactTeam(client)),
-      Array.from({ length: cycles }, (_, index) => contactName(client, index + 1)));
+      Array.from({ length: cycles }, (_, index) => contactName(client, index + 1)).sort());
   }
   assert.deepEqual(await namesFrom("Soak fixture"), Array.from({ length: fixtureCount }, (_, index) => fixtureName(index)));
 } finally {

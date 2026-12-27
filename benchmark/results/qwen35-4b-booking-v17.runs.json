@@ -1,0 +1,1171 @@
+[
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/1/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v17",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 4736,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 732,
+        "output": 181,
+        "cachedInput": 0
+      },
+      {
+        "input": 97,
+        "output": 33,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 732,
+          "output": 181,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 97,
+          "output": 33,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/1/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v17",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 29011,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 779,
+        "output": 611,
+        "cachedInput": 0
+      },
+      {
+        "input": 1595,
+        "output": 552,
+        "cachedInput": 0
+      },
+      {
+        "input": 1899,
+        "output": 802,
+        "cachedInput": 0
+      },
+      {
+        "input": 1739,
+        "output": 800,
+        "cachedInput": 0
+      },
+      {
+        "input": 1739,
+        "output": 800,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 779,
+          "output": 611,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 1595,
+          "output": 552,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Book an appointment",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1899,
+          "output": 802,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1739,
+          "output": 800,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1739,
+          "output": 800,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/1/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v17",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 8216,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 878,
+        "output": 659,
+        "cachedInput": 0
+      },
+      {
+        "input": 97,
+        "output": 33,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 878,
+          "output": 659,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_0_, #_r_1_",
+          "Book an appointment at 1200px: color-contrast for #_r_0_, #_r_1_"
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 97,
+          "output": 33,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_0_, #_r_1_",
+          "Book an appointment at 1200px: color-contrast for #_r_0_, #_r_1_"
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/2/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v17",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 24444,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 779,
+        "output": 619,
+        "cachedInput": 0
+      },
+      {
+        "input": 1603,
+        "output": 48,
+        "cachedInput": 0
+      },
+      {
+        "input": 1605,
+        "output": 690,
+        "cachedInput": 0
+      },
+      {
+        "input": 1704,
+        "output": 851,
+        "cachedInput": 0
+      },
+      {
+        "input": 1605,
+        "output": 694,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 779,
+          "output": 619,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 1603,
+          "output": 48,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 1605,
+          "output": 690,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 1704,
+          "output": 851,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 1605,
+          "output": 694,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/2/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v17",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 8281,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 878,
+        "output": 657,
+        "cachedInput": 0
+      },
+      {
+        "input": 97,
+        "output": 33,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 878,
+          "output": 657,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_0_, #_r_1_",
+          "Book an appointment at 1200px: color-contrast for #_r_0_, #_r_1_"
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 97,
+          "output": 33,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_0_, #_r_1_",
+          "Book an appointment at 1200px: color-contrast for #_r_0_, #_r_1_"
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/2/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v17",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 4120,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 732,
+        "output": 181,
+        "cachedInput": 0
+      },
+      {
+        "input": 97,
+        "output": 33,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 732,
+          "output": 181,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 97,
+          "output": 33,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/3/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v17",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 8268,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 878,
+        "output": 659,
+        "cachedInput": 0
+      },
+      {
+        "input": 97,
+        "output": 33,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 878,
+          "output": 659,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_0_, #_r_1_",
+          "Book an appointment at 1200px: color-contrast for #_r_0_, #_r_1_"
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 97,
+          "output": 33,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_0_, #_r_1_",
+          "Book an appointment at 1200px: color-contrast for #_r_0_, #_r_1_"
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/3/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v17",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 5267,
+    "defects": 0,
+    "repairIterations": 2,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 732,
+        "output": 193,
+        "cachedInput": 0
+      },
+      {
+        "input": 1050,
+        "output": 31,
+        "cachedInput": 0
+      },
+      {
+        "input": 1051,
+        "output": 29,
+        "cachedInput": 0
+      },
+      {
+        "input": 97,
+        "output": 33,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Action confirmBooking requires form input emailValue at 1:176 Read a field from the attached form. Available names [\"visitDay\",\"guestEmail\"]."
+        ],
+        "tokens": {
+          "input": 732,
+          "output": 193,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Action confirmBooking requires form input emailValue at 1:181 Read a field from the attached form. Available names [\"visitDay\",\"guestEmail\"]."
+        ],
+        "tokens": {
+          "input": 1050,
+          "output": 31,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1051,
+          "output": 29,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 97,
+          "output": 33,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/3/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v17",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 28990,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 779,
+        "output": 608,
+        "cachedInput": 0
+      },
+      {
+        "input": 1592,
+        "output": 552,
+        "cachedInput": 0
+      },
+      {
+        "input": 1896,
+        "output": 802,
+        "cachedInput": 0
+      },
+      {
+        "input": 1736,
+        "output": 800,
+        "cachedInput": 0
+      },
+      {
+        "input": 1736,
+        "output": 800,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 779,
+          "output": 608,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 1592,
+          "output": 552,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Book an appointment",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              },
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1896,
+          "output": 802,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1736,
+          "output": 800,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1736,
+          "output": 800,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  }
+]

@@ -128,6 +128,8 @@ Provider and component registration return a cleanup function tied to that regis
 
 The directory search and Arabic availability services declare a request deadline. A timeout clears busy state and signals cancellation. A real delayed SQLite response verified that the UI can retry and that the older response cannot overwrite the newer result.
 
+The loopback preview checks the request host and browser origin before calling a preview API handler. A direct local client can call the handler without browser headers. The exported site can use services supplied by its hosting environment. [Origin reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin) · [Fetch Metadata reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site)
+
 The directory uses Node's SQLite module and persists contacts in .solui/directory.sqlite by default. It searches and adds contacts over HTTP, reports input and duplicate errors, and displays matching rows with a host-supplied avatar. Use SOLUI_DIRECTORY_DATABASE to point the local preview at another database file. Application deployments supply their own authorization for changing shared data.
 
 ~~~sh

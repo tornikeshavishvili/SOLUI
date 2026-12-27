@@ -51,6 +51,14 @@ In the v14 pilot, both models generated and revised a verified SOLUI booking app
 
 Set SOLUI_BENCH_GUIDE to targeted for v15. Retry schemas constrain edits to existing artifact fields. Browser accessibility findings name affected elements and bundler failures can include the exact source line. The repair prompt puts the observed failure first and rejects unchanged replacements.
 
+The v15 replication ran three seeds per model and stack. Qwen completed two of three SOLUI runs, using 7,374 tokens across all three. Gemma completed all three using 3,225 tokens. The native and React baselines completed none. The scope is one task across two local text-only models. [Qwen v15 runs](results/qwen35-4b-booking-v15.runs.json) · [Qwen v15 configuration](results/qwen35-4b-booking-v15.metadata.json) · [Gemma v15 runs](results/gemma4-e2b-booking-v15.runs.json) · [Gemma v15 configuration](results/gemma4-e2b-booking-v15.metadata.json)
+
+Set SOLUI_BENCH_GUIDE to examples for v16. The native and React baselines each receive an analogous, working one-field museum pass with two routes, matching the example already provided to SOLUI. The two-field booking task, browser checks, output budget and repair contract stay the same.
+
+Qwen v16 completed two of three SOLUI runs and all three React + MUI runs. In the two seeds where both passed, SOLUI used 1,043 tokens per run and React + MUI used 1,665–1,667. Including failures, the cost per verified task was 3,687 tokens for SOLUI and 1,666 for React + MUI. The corresponding times were 6.58 and 8.22 seconds. React + MUI had unresolved automated input contrast checks. Gemma completed three SOLUI runs and no baseline runs. These results cover the automated booking rubric, with independent design and manual accessibility assessment still open. [Qwen v16 runs](results/qwen35-4b-booking-v16.runs.json) · [Qwen v16 configuration](results/qwen35-4b-booking-v16.metadata.json) · [Gemma v16 runs](results/gemma4-e2b-booking-v16.runs.json) · [Gemma v16 configuration](results/gemma4-e2b-booking-v16.metadata.json)
+
+The field-hints guide assigns protocol v17 to the same example-backed comparison using the updated compiler. Invalid form references point to the action value and report the names in the attached form. Qwen repaired the previously failing SOLUI seed. SOLUI and React + MUI each completed all three runs. SOLUI used 5,302 tokens and 14.123 seconds across the cohort. React + MUI used 4,999 tokens and 24.765 seconds. The result shows shorter elapsed time for SOLUI in this cohort and lower token cost for React + MUI. Native HTML/CSS/JS again had no verified run. [Qwen v17 runs](results/qwen35-4b-booking-v17.runs.json) · [Qwen v17 configuration](results/qwen35-4b-booking-v17.metadata.json)
+
 ## Runtime scale
 
 The runtime benchmark measures build preparation, browser load, collection mutation and bundle size on generated tables. It checks row identity and the displayed result after every update.

@@ -1,0 +1,1356 @@
+[
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/1/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 4545,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 732,
+        "output": 181,
+        "cachedInput": 0
+      },
+      {
+        "input": 97,
+        "output": 33,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 732,
+          "output": 181,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 97,
+          "output": 33,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/1/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 19342,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 354,
+        "output": 1348,
+        "cachedInput": 0
+      },
+      {
+        "input": 1890,
+        "output": 176,
+        "cachedInput": 0
+      },
+      {
+        "input": 1901,
+        "output": 55,
+        "cachedInput": 0
+      },
+      {
+        "input": 1894,
+        "output": 99,
+        "cachedInput": 0
+      },
+      {
+        "input": 1817,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements nav > a[href$=\"#booking\"], a[href$=\"#receipt\"], button.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 354,
+          "output": 1348,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements nav > a[href$=\"#booking\"], a[href$=\"#receipt\"], button.",
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 1890,
+          "output": 176,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements a[href$=\"#receipt\"], button.",
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 1901,
+          "output": 55,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field html."
+        ],
+        "tokens": {
+          "input": 1894,
+          "output": 99,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1817,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/1/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 24450,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 383,
+        "output": 892,
+        "cachedInput": 0
+      },
+      {
+        "input": 1410,
+        "output": 56,
+        "cachedInput": 0
+      },
+      {
+        "input": 1404,
+        "output": 56,
+        "cachedInput": 0
+      },
+      {
+        "input": 1410,
+        "output": 76,
+        "cachedInput": 0
+      },
+      {
+        "input": 1449,
+        "output": 168,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 383,
+          "output": 892,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [],
+            "forms": [
+              {
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 1410,
+          "output": 56,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [],
+            "forms": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 1404,
+          "output": 56,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [],
+            "forms": [
+              {
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 1410,
+          "output": 76,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [],
+            "forms": [
+              {
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unexpected end of file at 133:22\nSource line \"root.render(<App />);\""
+        ],
+        "tokens": {
+          "input": 1449,
+          "output": 168,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/2/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 32172,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 354,
+        "output": 1811,
+        "cachedInput": 0
+      },
+      {
+        "input": 2361,
+        "output": 49,
+        "cachedInput": 0
+      },
+      {
+        "input": 2372,
+        "output": 69,
+        "cachedInput": 0
+      },
+      {
+        "input": 2381,
+        "output": 83,
+        "cachedInput": 0
+      },
+      {
+        "input": 2386,
+        "output": 88,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements nav > a[href$=\"#booking\"], a[href$=\"#receipt\"], #booking > h1.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 354,
+          "output": 1811,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "app",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements nav > a[href$=\"#booking\"], a[href$=\"#receipt\"], #booking > h1.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 2361,
+          "output": 49,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "app",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements nav > a[href$=\"#booking\"], a[href$=\"#receipt\"], #booking > h1.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 2372,
+          "output": 69,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "app",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements nav > a[href$=\"#booking\"], a[href$=\"#receipt\"], #booking > h1.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 2381,
+          "output": 83,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "app",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2386,
+          "output": 88,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/2/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 11371,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 383,
+        "output": 1075,
+        "cachedInput": 0
+      },
+      {
+        "input": 1585,
+        "output": 43,
+        "cachedInput": 0
+      },
+      {
+        "input": 1575,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 1571,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 1575,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import @mui/icons-material at 4:46\nSource line \"import { ArrowBack, CheckCircle, Info } from '@mui/icons-material';\""
+        ],
+        "tokens": {
+          "input": 383,
+          "output": 1075,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import @mui/icons-material at 4:27\nSource line \"import { ArrowBack } from '@mui/icons-material';\""
+        ],
+        "tokens": {
+          "input": 1585,
+          "output": 43,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The symbol \"IconButton\" has already been declared at 4:10\nSource line \"import { IconButton } from '@mui/material';\""
+        ],
+        "tokens": {
+          "input": 1575,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import @mui/icons-material at 4:27\nSource line \"import { ArrowBack } from '@mui/icons-material';\""
+        ],
+        "tokens": {
+          "input": 1571,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The symbol \"IconButton\" has already been declared at 4:10\nSource line \"import { IconButton } from '@mui/material';\""
+        ],
+        "tokens": {
+          "input": 1575,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/2/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 4182,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 732,
+        "output": 181,
+        "cachedInput": 0
+      },
+      {
+        "input": 97,
+        "output": 33,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 732,
+          "output": 181,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 97,
+          "output": 33,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/3/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 14190,
+    "defects": 3,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 383,
+        "output": 923,
+        "cachedInput": 0
+      },
+      {
+        "input": 1430,
+        "output": 40,
+        "cachedInput": 0
+      },
+      {
+        "input": 1426,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 1422,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 1438,
+        "output": 82,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import @mui/icons-material at 4:34\nSource line \"import { ArrowBack, Check } from '@mui/icons-material';\""
+        ],
+        "tokens": {
+          "input": 383,
+          "output": 923,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import @mui/icons-material at 4:27\nSource line \"import { ArrowBack } from '@mui/icons-material';\""
+        ],
+        "tokens": {
+          "input": 1430,
+          "output": 40,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The symbol \"IconButton\" has already been declared at 4:10\nSource line \"import { IconButton } from '@mui/material';\""
+        ],
+        "tokens": {
+          "input": 1426,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 1422,
+          "output": 34,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text on Booking.",
+          "Book an appointment clips or overflows at 360px near document.",
+          "Use one navigation landmark with visible Booking and Receipt links."
+        ],
+        "tokens": {
+          "input": 1438,
+          "output": 82,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #_r_0_, #_r_1_",
+          "Book an appointment at 1200px: color-contrast for #_r_0_, #_r_1_"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking-landmark",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/3/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 4405,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 732,
+        "output": 193,
+        "cachedInput": 0
+      },
+      {
+        "input": 1031,
+        "output": 44,
+        "cachedInput": 0
+      },
+      {
+        "input": 1043,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 1039,
+        "output": 37,
+        "cachedInput": 0
+      },
+      {
+        "input": 1039,
+        "output": 65,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Action confirmBooking requires form input emailValue at 1:444"
+        ],
+        "tokens": {
+          "input": 732,
+          "output": 193,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate top-level ID dateValue at 1:132"
+        ],
+        "tokens": {
+          "input": 1031,
+          "output": 44,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field source."
+        ],
+        "tokens": {
+          "input": 1043,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field source."
+        ],
+        "tokens": {
+          "input": 1039,
+          "output": 37,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate top-level ID emailValue at 1:79"
+        ],
+        "tokens": {
+          "input": 1039,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/booking-generation-and-targeted-revision/3/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 35833,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 354,
+        "output": 1453,
+        "cachedInput": 0
+      },
+      {
+        "input": 1979,
+        "output": 90,
+        "cachedInput": 0
+      },
+      {
+        "input": 2031,
+        "output": 147,
+        "cachedInput": 0
+      },
+      {
+        "input": 2036,
+        "output": 157,
+        "cachedInput": 0
+      },
+      {
+        "input": 2041,
+        "output": 292,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements button.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 354,
+          "output": 1453,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements button.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 1979,
+          "output": 90,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements button.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 2031,
+          "output": 147,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements button.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 2036,
+          "output": 157,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements button.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 2041,
+          "output": 292,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

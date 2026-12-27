@@ -83,6 +83,32 @@ test("limits source-controlled paths and CSS to declared values", () => {
   assert.throws(() => compile(content.replace("version=1", 'version=1 icon="../other"')), /icon name/);
 });
 
+test("preview services accept local requests and reject other browser origins", async t => {
+  await mkdir(".solui", { recursive: true });
+  const output = await mkdtemp(join(".solui", "preview-origin-"));
+  await writeFile(join(output, "index.html"), "<!doctype html><title>Local preview</title>");
+  let received = 0;
+  const { server, url } = await serve(output, 0, (_request, response) => {
+    received++;
+    response.writeHead(200).end("local");
+  });
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const origin = new URL(url).origin;
+  const endpoint = url + "api/check";
+  for (const headers of [{}, { origin, "sec-fetch-site": "same-origin" }, { "sec-fetch-site": "none" }]) {
+    const response = await fetch(endpoint, { headers });
+    assert.equal(response.status, 200);
+    assert.equal(await response.text(), "local");
+  }
+  for (const headers of [{ origin: "https://example.invalid" }, { origin: "null" },
+    { "sec-fetch-site": "same-site" }, { "sec-fetch-site": "cross-site" }]) {
+    const response = await fetch(endpoint, { headers });
+    assert.equal(response.status, 403);
+    assert.equal(await response.text(), "");
+  }
+  assert.equal(received, 3);
+});
+
 test("builds nested modules and reports source locations in their original files", async () => {
   await mkdir(".solui", { recursive: true });
   const work = await mkdtemp(join(".solui", "modules-"));

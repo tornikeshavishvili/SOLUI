@@ -1,0 +1,994 @@
+[
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/1/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 4295,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 737,
+        "output": 197,
+        "cachedInput": 0
+      },
+      {
+        "input": 94,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 737,
+          "output": 197,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 94,
+          "output": 47,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/1/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 16547,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 358,
+        "output": 1686,
+        "cachedInput": 0
+      },
+      {
+        "input": 2243,
+        "output": 393,
+        "cachedInput": 0
+      },
+      {
+        "input": 2142,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2140,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2140,
+        "output": 105,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements #nav-booking, #nav-receipt, button.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 358,
+          "output": 1686,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "app-container",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment Desk",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field css."
+        ],
+        "tokens": {
+          "input": 2243,
+          "output": 393,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2142,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2140,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2140,
+          "output": 105,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/1/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 16295,
+    "defects": 3,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 389,
+        "output": 1286,
+        "cachedInput": 0
+      },
+      {
+        "input": 1863,
+        "output": 171,
+        "cachedInput": 0
+      },
+      {
+        "input": 1766,
+        "output": 223,
+        "cachedInput": 0
+      },
+      {
+        "input": 1766,
+        "output": 223,
+        "cachedInput": 0
+      },
+      {
+        "input": 1766,
+        "output": 1126,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-router-dom at 4:29\nSource line \"import { useNavigate } from \\\"react-router-dom\\\";\"",
+          "The benchmark entry cannot import react-hook-form at 5:25\nSource line \"import { useForm } from \\\"react-hook-form\\\";\"",
+          "The benchmark entry cannot import yup at 6:22\nSource line \"import * as yup from 'yup';\""
+        ],
+        "tokens": {
+          "input": 389,
+          "output": 1286,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1863,
+          "output": 171,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1766,
+          "output": 223,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1766,
+          "output": 223,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-router-dom at 4:29\nSource line \"import { useNavigate } from \\\"react-router-dom\\\";\"",
+          "The benchmark entry cannot import react-hook-form at 5:25\nSource line \"import { useForm } from \\\"react-hook-form\\\";\"",
+          "The benchmark entry cannot import yup at 6:22\nSource line \"import * as yup from 'yup';\""
+        ],
+        "tokens": {
+          "input": 1766,
+          "output": 1126,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/2/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 16757,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 358,
+        "output": 1799,
+        "cachedInput": 0
+      },
+      {
+        "input": 2453,
+        "output": 977,
+        "cachedInput": 0
+      },
+      {
+        "input": 2258,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2256,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2256,
+        "output": 65,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements #nav-booking, #nav-receipt, button.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Appointment receipt accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements #nav-booking, #nav-receipt."
+        ],
+        "tokens": {
+          "input": 358,
+          "output": 1799,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "app-container",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment Desk",
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email Booked: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "app-container",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment Desk",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field css."
+        ],
+        "tokens": {
+          "input": 2453,
+          "output": 977,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2258,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2256,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2256,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/2/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 9649,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 389,
+        "output": 897,
+        "cachedInput": 0
+      },
+      {
+        "input": 1438,
+        "output": 285,
+        "cachedInput": 0
+      },
+      {
+        "input": 1386,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 1384,
+        "output": 77,
+        "cachedInput": 0
+      },
+      {
+        "input": 1440,
+        "output": 386,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"useLocation\" at 3:63\nSource line \"import { Container, Typography, TextField, Button, Box, Link, useLocation } from '@mui/material';\""
+        ],
+        "tokens": {
+          "input": 389,
+          "output": 897,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 1438,
+          "output": 285,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1386,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"useLocation\" at 3:63\nSource line \"import { Container, Typography, TextField, Button, Box, Link, useLocation } from '@mui/material';\""
+        ],
+        "tokens": {
+          "input": 1384,
+          "output": 77,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-router-dom at 4:29\nSource line \"import { useLocation } from 'react-router-dom'; // Assuming react-router-dom is used for hash routing, or we need a different approach for hash routing if not using react-router-dom. Since the prompt implies simple hash routing, we'll adjus\""
+        ],
+        "tokens": {
+          "input": 1440,
+          "output": 386,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/2/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3741,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 737,
+        "output": 197,
+        "cachedInput": 0
+      },
+      {
+        "input": 94,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 737,
+          "output": 197,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 94,
+          "output": 47,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/3/react-mui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 9720,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 389,
+        "output": 981,
+        "cachedInput": 0
+      },
+      {
+        "input": 1522,
+        "output": 340,
+        "cachedInput": 0
+      },
+      {
+        "input": 1788,
+        "output": 195,
+        "cachedInput": 0
+      },
+      {
+        "input": 1718,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 1716,
+        "output": 150,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"useLocation\" at 3:63\nSource line \"import { Container, Typography, TextField, Button, Box, Link, useLocation } from '@mui/material';\""
+        ],
+        "tokens": {
+          "input": 389,
+          "output": 981,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-router-dom at 4:29\nSource line \"import { useLocation } from 'react-router-dom'; // Assuming react-router-dom is used for hash routing, or we need a different approach for hash routing if not using react-router-dom. Since the prompt implies simple hash routing, we'll adjus\""
+        ],
+        "tokens": {
+          "input": 1522,
+          "output": 340,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 1788,
+          "output": 195,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1718,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 1716,
+          "output": 150,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/3/solui",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3734,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 737,
+        "output": 197,
+        "cachedInput": 0
+      },
+      {
+        "input": 94,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 737,
+          "output": 197,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 94,
+          "output": 47,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/booking-generation-and-targeted-revision/3/html-css-js",
+    "task": "booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v15",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 14271,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 358,
+        "output": 1851,
+        "cachedInput": 0
+      },
+      {
+        "input": 2515,
+        "output": 436,
+        "cachedInput": 0
+      },
+      {
+        "input": 2307,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2305,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2305,
+        "output": 65,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements #nav-booking, #nav-receipt, button.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Appointment receipt accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements #nav-booking, #nav-receipt."
+        ],
+        "tokens": {
+          "input": 358,
+          "output": 1851,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "app-container",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment Desk",
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Appointment confirmed for: avery+desk@example.test on 2027-02-15."
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "app-container",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment Desk",
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "booking-form",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field css."
+        ],
+        "tokens": {
+          "input": 2515,
+          "output": 436,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2307,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2305,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2305,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  }
+]

@@ -83,6 +83,23 @@ test("rejects ambiguous declarations and invalid references before producing an 
   assert.throws(() => compile(board.replace("version=1", "version=1 lang=abcd")), /Invalid language tag/);
 });
 
+test("locates a mismatched field reference at the action value and reports choices from its form", () => {
+  const source = example.replace("from=email", "from=badField");
+  assert.throws(() => compile(source), error => {
+    if (!(error instanceof SourceError) || !error.detail) return false;
+    const { start, end } = error.location;
+    const form = error.detail.related[0].location;
+    return error.message.includes("requires form input badField") && source.slice(start, end) === "badField" &&
+      error.detail.hint === 'Read a field from the attached form. Available names ["date","email"].' &&
+      source.slice(form.start, form.end).startsWith("form bookingForm ");
+  });
+  const duplicate = example.replace('state confirmation value="";',
+    'state confirmation value="";\n  state confirmation value="";');
+  assert.throws(() => compile(duplicate), error =>
+    error instanceof SourceError && /Duplicate top-level ID confirmation/.test(error.message) &&
+    error.detail?.related.length === 1 && error.detail.related[0].location.line < error.location.line);
+});
+
 test("validates opt-in service deadlines", async () => {
   const directory = await readFile("examples/directory.solui", "utf8");
   assert.doesNotThrow(() => compile(directory));

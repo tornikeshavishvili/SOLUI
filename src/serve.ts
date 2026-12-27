@@ -37,6 +37,13 @@ export async function serve(dir: string, port = 0, api?: ApiHandler, live?: Live
       if (path.startsWith("/api/") && api) {
         response.setHeader("X-Content-Type-Options", "nosniff");
         response.setHeader("Cache-Control", "no-store");
+        const origin = request.headers.origin;
+        const site = request.headers["sec-fetch-site"];
+        if ((origin !== undefined && origin !== new URL("http://" + request.headers.host).origin) ||
+          (site !== undefined && site !== "same-origin" && site !== "none")) {
+          response.writeHead(403).end();
+          return;
+        }
         await api(request, response);
         if (!response.writableEnded) response.writeHead(404).end();
         return;

@@ -70,12 +70,18 @@ export function compile(source: string) {
   const styles = new Map<string, Element>();
   const assets = new Set<string>();
   const formInputs = new Map<string, Set<string>>();
-  const handlers: { node: Element; action: string; form?: string; repeat?: string }[] = [];
+  const handlers = new Map<string, { node: Element; form?: string; repeat?: string }[]>();
   const collectionViews = new Map<string, { node: Element; name: string; fields: Set<string> }>();
-  const globalIds = new Set<string>();
+  const globalIds = new Map<string, Element>();
   for (const node of root.children) {
-    if (globalIds.has(node.id)) fail(node, "Duplicate top-level ID " + node.id);
-    globalIds.add(node.id);
+    const original = globalIds.get(node.id);
+    if (original) {
+      throw new SourceError("Duplicate top-level ID " + node.id, node.identifier, undefined, {
+        hint: "Give separate top-level declarations distinct IDs. If both declare the same thing, keep one declaration.",
+        related: [{ location: original.identifier }],
+      });
+    }
+    globalIds.set(node.id, node);
     if (node.kind === "style") {
       styles.set(node.id, node);
       cssOverrides.push(styleDeclaration(node));
@@ -305,7 +311,9 @@ export function compile(source: string) {
     const action = (property = "action") => {
       const name = string(node, property);
       if (!Object.hasOwn(config.actions, name)) fail(node, "Unknown action " + name);
-      handlers.push({ node, action: name, form: node.kind === "form" ? id : formId, repeat: repeatId });
+      const references = handlers.get(name) ?? [];
+      references.push({ node, form: node.kind === "form" ? id : formId, repeat: repeatId });
+      handlers.set(name, references);
       return " data-" + property + '="' + name + '"';
     };
     const page = () => {
@@ -580,6 +588,7 @@ export function compile(source: string) {
     }
   }
   for (const action of root.children.filter(node => node.kind === "action")) {
+    const references = handlers.get(action.id) ?? [];
     for (const step of action.children) {
       const kind = sourceMap[step.id]?.kind;
       if ((step.kind === "open" || step.kind === "close") && kind !== "dialog") fail(step, "Unknown dialog " + step.id);
@@ -592,13 +601,26 @@ export function compile(source: string) {
         }
       }
       if (!["set", "append", "edit", "remove", "request"].includes(step.kind)) continue;
-      const values = step.kind === "set" && step.props.from !== undefined ? ["$form." + step.props.from] : Object.values(step.props);
-      for (const raw of values) {
+      const values = step.kind === "set" && step.props.from !== undefined
+        ? [["from", "$form." + step.props.from] as const] : Object.entries(step.props);
+      for (const [property, raw] of values) {
         if (typeof raw !== "string") continue;
         if (raw.startsWith("$state.")) stateExists(step, raw.slice(7));
-        for (const handler of handlers.filter(entry => entry.action === action.id)) {
-          if (raw.startsWith("$form.") && (!handler.form || !formInputs.get(handler.form)?.has(raw.slice(6)))) {
-            fail(handler.node, "Action " + action.id + " requires form input " + raw.slice(6));
+        for (const handler of references) {
+          if (raw.startsWith("$form.")) {
+            const name = raw.slice(6);
+            const fields = handler.form ? formInputs.get(handler.form) : undefined;
+            if (!fields?.has(name)) {
+              const choices = [...(fields ?? [])];
+              const hint = choices.length
+                ? "Read a field from the attached form. Available names " + JSON.stringify(choices.slice(0, 8)) +
+                  (choices.length > 8 ? " and " + (choices.length - 8) + " more." : ".")
+                : "This event has no form field to read. Attach the action to a form with a named input or use a state reference.";
+              throw new SourceError("Action " + action.id + " requires form input " + name,
+                step.values[property] ?? step.location, undefined, {
+                  hint, related: [{ location: handler.node.location }],
+                });
+            }
           }
           if (raw.startsWith("$item.") && !handler.repeat) fail(handler.node, "Action " + action.id + " requires a repeated row");
         }

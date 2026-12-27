@@ -16,6 +16,7 @@ import { bookingReferences, references } from "./references.mjs";
 import { assessBooking } from "./booking.mjs";
 import { bookingObservation } from "./booking-observation.mjs";
 import { applyArtifactEdits, artifactEditSchema, editsSchema } from "./repair-artifact.mjs";
+import { browserExamples } from "./booking-examples.mjs";
 
 const [binary, modelPath, model, repeatInput = "3"] = process.argv.slice(2);
 const repeats = Number(repeatInput);
@@ -30,16 +31,22 @@ if (requestedTask !== undefined && !["repair", "functional", "booking"].includes
   throw new Error("SOLUI_BENCH_TASK must be repair, functional or booking when set");
 }
 const bookingTask = requestedTask === "booking";
-const targetedRepair = bookingTask && process.env.SOLUI_BENCH_GUIDE === "targeted";
-const repairFeedback = targetedRepair || (bookingTask && process.env.SOLUI_BENCH_GUIDE === "rendered");
-const constrained = repairFeedback || (bookingTask && process.env.SOLUI_BENCH_GUIDE === "constrained");
-const preciseFeedback = bookingTask && (constrained || process.env.SOLUI_BENCH_GUIDE === "diagnostic");
-const focusedGuide = bookingTask && (preciseFeedback || process.env.SOLUI_BENCH_GUIDE === "focused");
+const guide = bookingTask ? process.env.SOLUI_BENCH_GUIDE : undefined;
+const comparableExamples = guide === "examples" || guide === "field-hints";
+const targetedRepair = comparableExamples || guide === "targeted";
+const repairFeedback = targetedRepair || guide === "rendered";
+const constrained = repairFeedback || guide === "constrained";
+const preciseFeedback = constrained || guide === "diagnostic";
+const focusedGuide = preciseFeedback || guide === "focused";
 const repairTask = requestedTask === "repair" || requestedTask === "functional";
 const task = requestedTask === "repair" ? "seeded-mobile-clipping-repair" :
   requestedTask === "functional" ? "seeded-form-state-repair" :
     bookingTask ? "booking-generation-and-targeted-revision" : "preferences-generation-and-revision";
-const protocol = bookingTask ? targetedRepair ? "paired-v15" : repairFeedback ? "paired-v14" : constrained ? "paired-v13" : preciseFeedback ? "paired-v12" : focusedGuide ? "paired-v11" : "paired-v10" :
+const bookingProtocols = {
+  focused: "paired-v11", diagnostic: "paired-v12", constrained: "paired-v13",
+  rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
+};
+const protocol = bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = bookingTask ? "Choose a date and enter your email to book." :
   "Save your preferred name. You can change it again any time.";
@@ -113,6 +120,11 @@ const stacks = {
   "html-css-js": webSyntax,
   "react-mui": reactSyntax,
 };
+if (comparableExamples) {
+  for (const [stack, example] of Object.entries(browserExamples)) {
+    stacks[stack] += "\nHere is a one-field museum pass example for the same stack. Use the booking brief for the requested app.\n" + JSON.stringify(example);
+  }
+}
 const patchInstructions = 'When asked for exact edits, return {"edits":[{"field":"the field name","find":"unique existing text","replace":"new text"}]}. ' +
   "Make only the edits needed by the diagnostics. Use each find string exactly once in its source field. Apply up to four edits in sequence.";
 
@@ -416,6 +428,7 @@ try {
         runner.update(await readFile(new URL(file, import.meta.url)));
       }
     }
+    if (comparableExamples) runner.update(await readFile(new URL("booking-examples.mjs", import.meta.url)));
     const version = spawnSync(binary, ["--version"], { encoding: "utf8", windowsHide: true });
     if (version.status !== 0) throw version.error ?? new Error("Could not identify the inference server version.");
     const metadata = {
@@ -427,6 +440,7 @@ try {
       views, maxCalls: 5, temperature: 0.15, maxOutputTokens,
       ...(constrained && { constraints: { solui: "booking.gbnf", browserStacks: "required JSON string fields", revision: "required JSON string fields" } }),
       ...(repairFeedback && { retries: "Exact artifact edits with compact observations from the rendered page." }),
+      ...(comparableExamples && { comparableExamples: "Each stack receives a one-field museum pass with two routes." }),
     };
     const originals = bookingTask ? bookingReferences(original) : references(original);
     const referenceManualChecks = {};
