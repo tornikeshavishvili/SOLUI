@@ -4,6 +4,8 @@ The exported directory runs behind Caddy over HTTPS. Caddy authenticates browser
 
 The Node service requires the configured HTTPS origin on writes and checks browser origin metadata when present. It accepts search and create requests at a single API path. The reference grants both operations to the configured directory account.
 
+The browser retains a request key in memory for the current add form submission and reuses it when the user retries an unchanged submission after a timeout or lost response. The API accepts the optional Idempotency-Key header with a quoted version 4 UUID. A matching normalized request returns the original 201 response. Reusing the key with a different name or team returns 409. SQLite records the request key and the new contact in the same transaction. Existing databases gain the receipt table on startup. [SQLite transaction behavior](https://www.sqlite.org/lang_transaction.html) · [HTTP idempotency key draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/)
+
 ## Build and start
 
 Use Node 24 and Caddy. Build the directory with its trusted browser host and export the files to a fresh public directory.
@@ -49,17 +51,19 @@ The extended workload uses four Chromium sessions. It measures navigation, creat
 
 After the HTTPS workload, the verifier takes an online SQLite snapshot into the private fixture workspace while the original service answers a search. It checks snapshot integrity, starts the service on the restored copy behind the same gateway, checks every workload record, and creates and finds a new contact in the browser. It then reopens the original database and verifies that the restore-only contact stayed in the copy. The gateway returns 404 for the backup path. [SQLite online backup](https://sqlite.org/backup.html) · [Node SQLite backup](https://nodejs.org/api/sqlite.html#sqlitebackupsource-db-path-options)
 
+Before the timed workload, the verifier lets an authenticated browser write commit and drops its response. It then restarts the service and verifies that the unchanged browser submission receives the original acknowledgement and finds one contact. It also verifies the response to a changed request with the same key and checks the original acknowledgement against the restored snapshot.
+
 ## Measured workload
 
-The Windows reference run used Caddy 2.11.9, Node 24.21.0 and Chromium 161.0.8219.4 on an Intel Core Ultra 9 285HX. Four browsers completed 500 cycles each against a directory seeded with 512 fixture contacts. Both the snapshot restore and the reopened original contained all 2,512 workload records. Browser errors and SOLUI runtime errors were both zero. [Snapshot restore run](../benchmark/results/directory-https-snapshot-restore.json) · [Prior workload](../benchmark/results/directory-https-soak.json)
+The Windows reference run used Caddy 2.11.9, Node 24.21.0 and Chromium 161.0.8219.4 on an Intel Core Ultra 9 285HX. Four browsers completed 500 cycles each against a directory seeded with 512 fixture contacts. Both the snapshot restore and the reopened original contained all 2,512 workload records and the separate retry fixture. Browser errors and SOLUI runtime errors were both zero. [Write recovery run](../benchmark/results/directory-https-write-recovery.json) · [Prior snapshot restore run](../benchmark/results/directory-https-snapshot-restore.json)
 
 | Check | Samples | Result |
 |---|---:|---:|
-| Initial navigation and visible search field | 4 | 51.02 ms maximum |
-| Create contact | 2,000 | 71.96 ms p95 |
-| Search for one match | 2,000 | 72.57 ms p95 |
-| Search returning 512 mounted results | 404 | 92.95 ms p95 |
+| Initial navigation and visible search field | 4 | 51.39 ms maximum |
+| Create contact | 2,000 | 72.47 ms p95 |
+| Search for one match | 2,000 | 71.01 ms p95 |
+| Search returning 512 mounted results | 404 | 94.27 ms p95 |
 | Browser DOM after the sampled full searches | 80 | 4,645 nodes at each sample |
-| SQLite service process RSS | 80 | 61.91 to 74.33 MiB |
+| SQLite service process RSS | 80 | 62.23 to 75.54 MiB |
 
-The timed workload took 136.636 seconds on loopback. The backup and concurrent search took 21 ms. The service restart and first successful browser search against the copy took 156 ms. These are individual recovery observations. The target deployment review needs measurements on the intended host and network.
+The timed workload took 135.008 seconds on loopback. The backup and concurrent search took 22 ms. The service restart and first successful browser search against the copy took 152 ms. The separate write retry took 120 ms through restart. These are individual recovery observations. The target deployment review needs measurements on the intended host and network.

@@ -3,6 +3,7 @@ import { execFile } from "node:child_process";
 import { mkdir, readFile, mkdtemp, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { performance } from "node:perf_hooks";
+import { DatabaseSync } from "node:sqlite";
 import { promisify } from "node:util";
 import test from "node:test";
 import { replaceProperty } from "../dist/repair.js";
@@ -351,6 +352,13 @@ test("directory calls its real HTTP API and mounts and removes a supplied compon
   await mkdir(".solui", { recursive: true });
   const output = await mkdtemp(join(".solui", "directory-"));
   const filename = join(output, "directory.sqlite");
+  const legacy = new DatabaseSync(filename);
+  try {
+    legacy.exec("CREATE TABLE contacts (id TEXT PRIMARY KEY, name TEXT NOT NULL, team TEXT NOT NULL, UNIQUE(name, team)) STRICT;");
+    legacy.prepare("INSERT INTO contacts (id, name, team) VALUES (?, ?, ?)").run("upgrade-fixture", "Existing Contact", "Operations");
+  } finally {
+    legacy.close();
+  }
   const store = openDirectory(filename);
   const directory = store.handler;
   await exec(process.execPath, [
@@ -390,6 +398,8 @@ test("directory calls its real HTTP API and mounts and removes a supplied compon
     const second = openDirectory(filename);
     const restarted = await serve(output, 0, second.handler);
     try {
+      const legacyResult = await fetch(restarted.url + "api/directory?q=Existing+Contact");
+      assert.deepEqual(await legacyResult.json(), [{ key: "upgrade-fixture", fields: { name: "Existing Contact", team: "Operations" } }]);
       const result = await fetch(restarted.url + "api/directory?q=" + encodeURIComponent("élodie"));
       assert.equal(result.status, 200);
       assert.deepEqual((await result.json()).map(row => row.fields.name), ["Élodie Martin"]);
@@ -399,6 +409,20 @@ test("directory calls its real HTTP API and mounts and removes a supplied compon
       });
       const responses = await Promise.all([create(), create()]);
       assert.deepEqual(responses.map(response => response.status).sort(), [201, 409]);
+      const keyed = (origin, name, key) => fetch(origin + "api/directory", {
+        method: "POST", headers: { "content-type": "application/json", "idempotency-key": key },
+        body: JSON.stringify({ name, team: "Operations" }),
+      });
+      const key = '"8f2fdecb-f3dd-431c-9afd-ed2c0296461b"';
+      const simultaneous = await Promise.all([keyed(url, "Retried Contact", key), keyed(restarted.url, " Retried Contact ", key.toUpperCase())]);
+      assert.deepEqual(simultaneous.map(response => response.status), [201, 201]);
+      assert.deepEqual(await Promise.all(simultaneous.map(response => response.json())), ["Retried Contact", "Retried Contact"]);
+      const conflict = await keyed(restarted.url, "Changed Payload", key);
+      assert.equal(conflict.status, 409);
+      assert.equal((await conflict.json()).code, "idempotency_conflict");
+      assert.equal((await keyed(url, "Invalid Key", "unquoted")).status, 400);
+      const retried = await fetch(restarted.url + "api/directory?q=Retried+Contact");
+      assert.deepEqual((await retried.json()).map(row => row.fields.name), ["Retried Contact"]);
     } finally {
       await new Promise(resolve => restarted.server.close(resolve));
       second.close();

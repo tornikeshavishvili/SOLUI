@@ -112,6 +112,9 @@ const deployed = await startSite();
 const { url } = deployed;
 const transportChecks = [];
 const proof = async (name, task) => { await task(); transportChecks.push(name); };
+const retryContact = { name: "Unacknowledged fixture write", team: "Retry verification" };
+let retryKey;
+let writeRecovery;
 let chromiumVersion;
 let elapsedMs;
 let recovery;
@@ -177,6 +180,54 @@ try {
           await page.getByRole("status").getByText("Search is temporarily unavailable. Try again.").waitFor();
           await deployed.startService();
           await search(page, "Soak fixture", "search-full", fixtureCount, fixtureName(fixtureCount - 1), false);
+        } finally {
+          await context.close();
+        }
+      });
+      await proof("a lost create response is recovered through a service restart", async () => {
+        const context = await connectBrowser();
+        try {
+          const page = await context.newPage();
+          await page.goto(url);
+          const endpoint = new URL("/api/directory", url).href;
+          const status = page.locator('[data-solui="saved"]');
+          const submit = page.getByRole("button", { name: "Add teammate" });
+          let firstStatus;
+          await page.getByRole("textbox", { name: "Full name" }).fill(retryContact.name);
+          await page.getByRole("textbox", { name: "Team" }).fill(retryContact.team);
+          await page.route(endpoint, async route => {
+            retryKey = await route.request().headerValue("idempotency-key");
+            const committed = await route.fetch();
+            firstStatus = committed.status();
+            await committed.dispose();
+            await route.abort();
+          }, { times: 1 });
+          await submit.click();
+          await status.getByText("Could not add this contact. Check the details and try again.").waitFor();
+          assert.ok(retryKey);
+          assert.equal(firstStatus, 201);
+          assert.deepEqual(await namesFrom(deployed, retryContact.name), [retryContact.name]);
+          const started = performance.now();
+          await deployed.stopService();
+          await deployed.startService();
+          const response = page.waitForResponse(reply => reply.url() === endpoint && reply.request().method() === "POST");
+          await submit.click();
+          await status.getByText(retryContact.name, { exact: true }).waitFor();
+          const acknowledged = await response;
+          const msThroughRestart = Math.round(performance.now() - started);
+          assert.equal(await acknowledged.request().headerValue("idempotency-key"), retryKey);
+          assert.equal(acknowledged.status(), 201);
+          assert.deepEqual(await namesFrom(deployed, retryContact.name), [retryContact.name]);
+          const conflict = await deployed.request("/api/directory", {
+            method: "POST",
+            headers: { "content-type": "application/json", origin: new URL(url).origin, "idempotency-key": retryKey },
+            body: JSON.stringify({ ...retryContact, name: "Conflicting fixture write" }),
+          });
+          assert.equal(conflict.status, 409);
+          assert.equal((await conflict.json()).code, "idempotency_conflict");
+          assert.deepEqual(await namesFrom(deployed, "Conflicting fixture write"), []);
+          writeRecovery = { firstCommitStatus: firstStatus, retryStatus: acknowledged.status(), conflictingRetryStatus: conflict.status,
+            persistedMatches: 1, msThroughRestart };
         } finally {
           await context.close();
         }
@@ -257,6 +308,15 @@ try {
           await search(page, contactName(0, cycles), "search-exact", 1, contactName(0, cycles), false);
           const restoreMs = Math.round(performance.now() - restoreStarted);
           await verifyPersisted(deployed);
+          const restoredRetry = await deployed.request("/api/directory", {
+            method: "POST",
+            headers: { "content-type": "application/json", origin: new URL(url).origin, "idempotency-key": retryKey },
+            body: JSON.stringify(retryContact),
+          });
+          assert.equal(restoredRetry.status, 201);
+          assert.equal(await restoredRetry.json(), retryContact.name);
+          assert.deepEqual(await namesFrom(deployed, retryContact.name), [retryContact.name]);
+          writeRecovery.snapshotRetryStatus = restoredRetry.status;
           const restoredContact = "Restored fixture write";
           await page.getByRole("textbox", { name: "Full name" }).fill(restoredContact);
           await page.getByRole("textbox", { name: "Team" }).fill("Restore verification");
@@ -280,12 +340,13 @@ const second = await startSite();
 try {
   await verifyPersisted(second);
   if (recovery) assert.deepEqual(await namesFrom(second, "Restored fixture write"), []);
+  if (writeRecovery) assert.deepEqual(await namesFrom(second, retryContact.name), [retryContact.name]);
 } finally {
   await second.close();
 }
 assert.deepEqual(await readFile(manifestPath), manifest, "Build changed during the workload");
 console.log(JSON.stringify({
-  protocol: caddy ? "directory-https-soak-v2" : "directory-soak-v1",
+  protocol: caddy ? "directory-https-soak-v3" : "directory-soak-v1",
   ...(caddy && { gateway: deployed.version, transportChecks, browserCertificateMode: "Isolated browser accepts the local test issuer. The Node client verifies TLS and the server name using the generated root." }),
   node: process.version,
   chromium: chromiumVersion,
@@ -294,6 +355,7 @@ console.log(JSON.stringify({
   clients, cyclesPerClient: cycles, fixtureCount, elapsedMs,
   persistedContactCount: clients * cycles + fixtureCount,
   ...(recovery && { recovery }),
+  ...(writeRecovery && { writeRecovery }),
   browserErrors: browserErrors.length,
   navigation: summarize(navigation),
   measurements: Object.fromEntries(Object.entries(bins).map(([name, values]) => [name, summarize(values)])),

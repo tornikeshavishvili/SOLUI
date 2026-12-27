@@ -10,7 +10,7 @@ app directory "Team directory" version=1 icon=groups theme=auto {
   state saveFeedback value="";
   collection people {}
   service search status=status result=people busy=busy error=issue feedback=searchFeedback loadingMessage="Searching…" emptyMessage="No teammates found." timeout=10000 failure="Search is temporarily unavailable. Try again.";
-  service create status=saveStatus result=savedName busy=saving error=saveIssue feedback=saveFeedback loadingMessage="Adding teammate…" announceResult=true failure="Could not add this contact. Check the details and try again.";
+  service create status=saveStatus result=savedName busy=saving error=saveIssue feedback=saveFeedback loadingMessage="Adding teammate…" announceResult=true timeout=10000 failure="Could not add this contact. Check the details and try again.";
 
   action lookup {
     request search query="$form.q";
