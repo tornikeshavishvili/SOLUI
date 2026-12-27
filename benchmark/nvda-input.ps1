@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory, ParameterSetName = 'Key')]
-    [ValidateSet('Return', 'Escape', 'ControlHome', 'HeadingLevelTwo', 'Tab', 'ShiftTab')]
+    [ValidateSet('Return', 'Escape', 'ControlHome', 'HeadingLevelOne', 'HeadingLevelTwo', 'HeadingNext', 'HeadingPrevious', 'Tab', 'ShiftTab')]
     [string]$Key,
     [Parameter(Mandatory, ParameterSetName = 'Focus')]
     [string]$Title
@@ -92,8 +92,11 @@ public static class SoluiDesktopKeyboard
     }
 }
 '@
-    $keys = @{ Return = 0x0D; Escape = 0x1B; ControlHome = 0x24; HeadingLevelTwo = 0x32; Tab = 0x09; ShiftTab = 0x09 }
-    $modifiers = @{ ControlHome = 0x11; ShiftTab = 0xA0 }
+    $keys = @{
+        Return = 0x0D; Escape = 0x1B; ControlHome = 0x24; HeadingLevelOne = 0x31; HeadingLevelTwo = 0x32
+        HeadingNext = 0x48; HeadingPrevious = 0x48; Tab = 0x09; ShiftTab = 0x09
+    }
+    $modifiers = @{ ControlHome = 0x11; HeadingPrevious = 0xA0; ShiftTab = 0xA0 }
     [SoluiDesktopKeyboard]::Press($keys[$Key], [System.UInt16]$modifiers[$Key])
 } else {
     $shell = New-Object -ComObject WScript.Shell

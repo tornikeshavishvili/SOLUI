@@ -107,8 +107,12 @@ function windowsInput(args) {
     throw new Error("Windows desktop " + operation + " failed: " + error.message, { cause: error });
   }
 }
+const orcaKeys = {
+  ControlHome: "Control+Home", HeadingLevelOne: "1", HeadingLevelTwo: "2",
+  HeadingNext: "h", HeadingPrevious: "Shift+h", ShiftTab: "Shift+Tab",
+};
 const key = nvda ? value => windowsInput(["-Key", value]) :
-  value => execFileSync("xdotool", ["key", "--clearmodifiers", value === "ShiftTab" ? "Shift+Tab" : value], { timeout: 5000 });
+  value => execFileSync("xdotool", ["key", "--clearmodifiers", orcaKeys[value] ?? value], { timeout: 5000 });
 let origin;
 await context.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
 
@@ -344,6 +348,19 @@ try {
       await element("searchStatus").getByText("No teammates found.").waitFor();
       return element("searchStatus").ariaSnapshot();
     });
+    await main.focus();
+    key("ControlHome");
+    for (const { movement, text, level, gesture } of [
+      { movement: "first", text: "Find a teammate", level: 1, gesture: "HeadingLevelOne" },
+      { movement: "next", text: "Add a teammate", level: 2, gesture: "HeadingNext" },
+      { movement: "previous", text: "Find a teammate", level: 1, gesture: "HeadingPrevious" },
+    ]) {
+      const heading = main.getByRole("heading", { name: text, level, exact: true });
+      await listen("Directory " + movement + " heading", new RegExp(RegExp.escape(text), "i"), async () => {
+        key(gesture);
+        return heading.ariaSnapshot();
+      });
+    }
   });
 } finally {
   const distribution = orca
