@@ -34,6 +34,12 @@ JSON
 fi
 
 pulseaudio --start --exit-idle-time=-1
+export PULSE_SINK=solui_audit
+pactl load-module module-null-sink sink_name="$PULSE_SINK" rate=16000 channels=1 >/dev/null
+pactl set-default-sink "$PULSE_SINK"
+parec --device="$PULSE_SINK.monitor" --raw --format=s16le --rate=16000 --channels=1 \
+  >"$workspace/speech.pcm" 2>"$workspace/audio.log" &
+recorder=$!
 openbox >"$workspace/openbox.log" 2>&1 &
 manager=$!
 # Orca uses a buffered Python file for --debug-file. A terminal line-buffers
@@ -42,11 +48,37 @@ printf -v reader_command '%q ' exec orca "${preferences[@]}" --debug-file=/dev/s
 SHELL=/bin/bash script --quiet --flush --return --command "$reader_command" \
   --log-out "$workspace/speech.log" >/dev/null 2>"$workspace/orca.log" &
 reader=$!
-trap 'kill "$reader" "$manager" 2>/dev/null || true; pulseaudio --kill || true' EXIT
+trap 'kill "$reader" "$manager" "$recorder" 2>/dev/null || true; pulseaudio --kill || true' EXIT
 
-if ! timeout --kill-after=10s 240s node benchmark/screen-reader.mjs "$workspace"; then
+result=0
+if timeout --kill-after=10s 240s node benchmark/screen-reader.mjs "$workspace"; then
+  :
+else
+  result=$?
   if ! kill -0 "$reader" 2>/dev/null; then
     tail -n 15 "$workspace/speech.log" "$workspace/orca.log"
   fi
-  exit 1
 fi
+sleep 1
+kill "$recorder" 2>/dev/null || true
+wait "$recorder" 2>/dev/null || true
+python3 - "$workspace" <<'PY'
+import json
+import struct
+import sys
+import wave
+from pathlib import Path
+
+directory = Path(sys.argv[1])
+pcm = (directory / "speech.pcm").read_bytes()
+peak = max((abs(sample) for sample, in struct.iter_unpack("<h", pcm)), default=0)
+with wave.open(str(directory / "speech.wav"), "wb") as audio:
+    audio.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+    audio.writeframes(pcm)
+result = {"sampleRate": 16000, "samples": len(pcm) // 2, "peak": peak}
+(directory / "audio.json").write_text(json.dumps(result) + "\n")
+print(json.dumps(result))
+if peak < 100:
+    raise SystemExit("The screen-reader output monitor did not receive an audible signal.")
+PY
+exit "$result"

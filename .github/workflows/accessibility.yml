@@ -43,7 +43,7 @@ jobs:
           npm ci
           npx playwright install --with-deps "$SOLUI_SCREEN_BROWSER"
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends orca speech-dispatcher-espeak-ng pulseaudio xvfb xauth dbus-x11 openbox xdotool
+          sudo apt-get install -y -qq --no-install-recommends orca speech-dispatcher-espeak-ng pulseaudio pulseaudio-utils xvfb xauth dbus-x11 openbox xdotool
           npm run compile
       - name: Observe announcements from the release apps
         run: xvfb-run -a -s '-screen 0 1366x900x24' dbus-run-session -- bash benchmark/orca.sh
@@ -56,6 +56,9 @@ jobs:
             .solui/orca-*/findings.json
             .solui/orca-*/orca.log
             .solui/orca-*/speech.log
+            .solui/orca-*/speech.wav
+            .solui/orca-*/audio.json
+            .solui/orca-*/audio.log
           include-hidden-files: true
           retention-days: 7
   nvda:
