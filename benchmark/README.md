@@ -28,6 +28,10 @@ The current protocol checks semantic roles, empty submission, two keyboard saves
 
 The integration test also bundles a real React component as a SOLUI host module. It verifies that the component updates declared SOLUI state and unmounts when its owning row is removed.
 
+## Default design review
+
+Run `npm run compile` and `node benchmark/review-defaults.mjs` to capture the four release apps with their default theme at phone and desktop widths. The packet under `.solui` covers initial views, invalid input, dialog focus, loading, successful responses and empty results where the app supplies those states. It exercises the real local availability and directory services. The sample manifest records 36 captures with browser focus, direction and viewport geometry. The packet is ready for independent review. [Capture manifest](results/release-default-design-review.json)
+
 Set SOLUI_BENCH_TASK to repair to run the clipping-repair task. The runner introduces the same visual defect in each reference app and verifies that clipping is the only failing check. The model receives the recorded diagnostics and an affected source excerpt. All three stacks use the same exact-substring patch contract, and the runner repeats the full checks after every accepted patch.
 
 Set SOLUI_BENCH_TASK to functional to repair a form action that leaves the status empty. The same browser checks protect layout, keyboard interaction and literal rendering after repair.

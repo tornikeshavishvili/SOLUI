@@ -1,0 +1,510 @@
+{
+  "browser": "161.0.8219.4",
+  "reproduction": "node benchmark/review-defaults.mjs",
+  "evidence": [
+    {
+      "app": "appointment",
+      "state": "initial",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "appointment-390-initial.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": null,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "appointment",
+      "state": "invalid email",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "appointment-390-invalid-email.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "email",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "appointment",
+      "state": "confirmation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "appointment-390-confirmation.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "receipt",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "appointment",
+      "state": "return with fields preserved",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "appointment-390-return-with-fields-preserved.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "booking",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "appointment",
+      "state": "initial",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "appointment-1280-initial.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": null,
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "appointment",
+      "state": "invalid email",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "appointment-1280-invalid-email.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "email",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "appointment",
+      "state": "confirmation",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "appointment-1280-confirmation.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "receipt",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "appointment",
+      "state": "return with fields preserved",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "appointment-1280-return-with-fields-preserved.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "booking",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "workboard",
+      "state": "initial",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "workboard-390-initial.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": null,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "workboard",
+      "state": "filtered projects",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "workboard-390-filtered-projects.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "search",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "workboard",
+      "state": "project dialog",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "workboard-390-project-dialog.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "name",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "workboard",
+      "state": "required name",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "workboard-390-required-name.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "name",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "workboard",
+      "state": "project added",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "workboard-390-project-added.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "create",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "workboard",
+      "state": "initial",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "workboard-1280-initial.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": null,
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "workboard",
+      "state": "filtered projects",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "workboard-1280-filtered-projects.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "search",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "workboard",
+      "state": "project dialog",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "workboard-1280-project-dialog.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "name",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "workboard",
+      "state": "required name",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "workboard-1280-required-name.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "name",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "workboard",
+      "state": "project added",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "workboard-1280-project-added.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "create",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "availability",
+      "state": "initial",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "availability-390-initial.png",
+      "language": "ar",
+      "direction": "rtl",
+      "focus": null,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "availability",
+      "state": "out of range",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "availability-390-out-of-range.png",
+      "language": "ar",
+      "direction": "rtl",
+      "focus": "lookupButton",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "availability",
+      "state": "retry succeeds",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "availability-390-retry-succeeds.png",
+      "language": "ar",
+      "direction": "rtl",
+      "focus": "lookupButton",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "availability",
+      "state": "no availability",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "availability-390-no-availability.png",
+      "language": "ar",
+      "direction": "rtl",
+      "focus": "lookupButton",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "availability",
+      "state": "initial",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "availability-1280-initial.png",
+      "language": "ar",
+      "direction": "rtl",
+      "focus": null,
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "availability",
+      "state": "out of range",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "availability-1280-out-of-range.png",
+      "language": "ar",
+      "direction": "rtl",
+      "focus": "lookupButton",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "availability",
+      "state": "retry succeeds",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "availability-1280-retry-succeeds.png",
+      "language": "ar",
+      "direction": "rtl",
+      "focus": "lookupButton",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "availability",
+      "state": "no availability",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "availability-1280-no-availability.png",
+      "language": "ar",
+      "direction": "rtl",
+      "focus": "lookupButton",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "directory",
+      "state": "initial",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "directory-390-initial.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": null,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "directory",
+      "state": "invalid search",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "directory-390-invalid-search.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "submit",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "directory",
+      "state": "search in progress",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "directory-390-search-in-progress.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "submit",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "directory",
+      "state": "search results",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "directory-390-search-results.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "submit",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "directory",
+      "state": "no results",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "directory-390-no-results.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "submit",
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    {
+      "app": "directory",
+      "state": "initial",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "directory-1280-initial.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": null,
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "directory",
+      "state": "invalid search",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "directory-1280-invalid-search.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "submit",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "directory",
+      "state": "search in progress",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "directory-1280-search-in-progress.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "submit",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "directory",
+      "state": "search results",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "directory-1280-search-results.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "submit",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "app": "directory",
+      "state": "no results",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "filename": "directory-1280-no-results.png",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "submit",
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    }
+  ]
+}
