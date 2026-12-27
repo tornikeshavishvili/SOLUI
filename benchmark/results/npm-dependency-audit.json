@@ -1,0 +1,95 @@
+{
+  "observedAt": "2026-12-27T06:09:42.3366638Z",
+  "registry": "https://registry.npmjs.org",
+  "node": "v24.21.0",
+  "npm": "11.19.0",
+  "checks": [
+    {
+      "scope": "production",
+      "command": "npm audit --json --omit=dev",
+      "lockfile": "package-lock.json",
+      "lockfileSha256": "4cd4075117ae7da40260fc9361ba14f9d3468132977e591d5a4bb18ff517f3ec",
+      "exitCode": 0,
+      "report": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 8,
+            "dev": 24,
+            "optional": 21,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 31
+          }
+        }
+      }
+    },
+    {
+      "scope": "project",
+      "command": "npm audit --json",
+      "lockfile": "package-lock.json",
+      "lockfileSha256": "4cd4075117ae7da40260fc9361ba14f9d3468132977e591d5a4bb18ff517f3ec",
+      "exitCode": 0,
+      "report": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 8,
+            "dev": 24,
+            "optional": 21,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 31
+          }
+        }
+      }
+    },
+    {
+      "scope": "benchmark",
+      "command": "npm audit --json --prefix benchmark",
+      "lockfile": "benchmark/package-lock.json",
+      "lockfileSha256": "83faeb59859bffcc2267ce58f4fb82e766280d71bef9cc8dce36e789d08c4f41",
+      "exitCode": 0,
+      "report": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 85,
+            "dev": 0,
+            "optional": 26,
+            "peer": 1,
+            "peerOptional": 0,
+            "total": 111
+          }
+        }
+      }
+    }
+  ]
+}
