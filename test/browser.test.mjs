@@ -412,7 +412,7 @@ test("a deadline releases a stalled service and ignores its eventual SQLite resp
   const source = join(output, "directory.solui");
   const host = join(output, "late.js");
   const example = await readFile("examples/directory.solui", "utf8");
-  await writeFile(source, example.replace("timeout=10000", "timeout=500"));
+  await writeFile(source, example.replace("timeout=10000", "timeout=1500"));
   const provider = await readFile("examples/directory.host.js", "utf8");
   await writeFile(host, provider
     .replace('fetch("/api/directory?" + params, { signal, credentials: "same-origin" })',
@@ -421,8 +421,10 @@ test("a deadline releases a stalled service and ignores its eventual SQLite resp
       'signal.addEventListener("abort", () => { window.directoryTimedOut = query; }, { once: true });\n  const params = new URLSearchParams')
     .replace("return response.json();", "const rows = await response.json(); window.directoryLastResponse = query; return rows;"));
   await exec(process.execPath, ["dist/cli.js", "build", source, output, "--host", host]);
+  let stalledRequests = 0;
   const { server, url } = await serve(output, 0, async (request, response) => {
     if (new URL(request.url, url).searchParams.get("q") === "design") {
+      stalledRequests++;
       entered.resolve();
       await release.promise;
     }
@@ -445,7 +447,13 @@ test("a deadline releases a stalled service and ignores its eventual SQLite resp
     await entered.promise;
     const feedback = page.locator('[data-solui="searchStatus"]');
     await feedback.getByText("Searching…").waitFor();
+    assert.ok(await search.isDisabled());
+    assert.ok(await search.evaluate(node => document.activeElement === node));
+    await page.keyboard.press("Enter");
+    await searchbox.press("Enter");
+    await page.locator('[data-solui="searchForm"]').evaluate(form => HTMLFormElement.prototype.requestSubmit.call(form));
     await page.getByText("The request timed out. Please try again.", { exact: true }).waitFor();
+    assert.equal(stalledRequests, 1);
     assert.ok(await search.isEnabled());
     assert.equal(await page.evaluate(() => window.directoryTimedOut), "design");
     await searchbox.fill("editorial");

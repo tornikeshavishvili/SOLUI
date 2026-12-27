@@ -23,7 +23,7 @@ app directory "Team directory" version=1 icon=groups theme=auto {
     heading title "Find a teammate";
     form searchForm action=lookup {
       input query "Name or team" name=q type=search required=true;
-      button submit "Search" submit=true disabledWhen=busy icon=search;
+      button submit "Search" submit=true disabledWhen=busy focusableWhenDisabled=true icon=search;
     }
     text searchStatus bind=searchFeedback live=true;
     when successState state=status equals=success {
@@ -40,7 +40,7 @@ app directory "Team directory" version=1 icon=groups theme=auto {
       form addForm action=addContact {
         input contactName "Full name" name=contact required=true minLength=2 maxLength=80;
         input contactTeam "Team" name=team required=true minLength=2 maxLength=80;
-        button add "Add teammate" submit=true disabledWhen=saving variant=tonal;
+        button add "Add teammate" submit=true disabledWhen=saving focusableWhenDisabled=true variant=tonal;
       }
       text saved bind=saveFeedback live=true;
     }

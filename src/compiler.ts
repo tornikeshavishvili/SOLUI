@@ -357,10 +357,14 @@ export function compile(source: string) {
       return ' data-field="' + field + '"';
     };
     const disabled = () => {
+      const focusable = flag(node, "focusableWhenDisabled");
+      if (focusable && node.props.disabledWhen === undefined) fail(node, "focusableWhenDisabled requires disabledWhen");
       if (node.props.disabledWhen === undefined) return flag(node, "disabled") ? " disabled" : "";
       const key = string(node, "disabledWhen");
       if (node.props.disabled !== undefined || typeof config.initial[key] !== "boolean") fail(node, "disabledWhen requires boolean state and excludes disabled");
-      return ' data-disabled-when="' + key + '"' + (config.initial[key] ? " disabled" : "");
+      return ' data-disabled-when="' + key + '"' + (focusable
+        ? " data-focusable-when-disabled" + (config.initial[key] ? ' aria-disabled="true"' : "")
+        : (config.initial[key] ? " disabled" : ""));
     };
     const layoutProps = layout.has(node.kind) ? " gap maxWidth clip" : "";
     if (layoutProps) {
@@ -570,7 +574,7 @@ export function compile(source: string) {
         return '<label class="field">' + label() + html + "</label>";
       }
       case "button": {
-        properties(node, "label message action submit disabled disabledWhen variant icon iconOnly");
+        properties(node, "label message action submit disabled disabledWhen focusableWhenDisabled variant icon iconOnly");
         requireLabel();
         const submit = flag(node, "submit");
         if (submit && (!formId || node.props.action !== undefined)) fail(node, "Submit buttons use their containing form action");

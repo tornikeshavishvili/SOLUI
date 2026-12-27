@@ -47,7 +47,11 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
     }
     if (when) setVisibility(node, state.get(when) !== JSON.parse(equals!));
     if (disabledWhen && (isControl(node) || node instanceof HTMLButtonElement)) {
-      node.disabled = Boolean(state.get(disabledWhen));
+      const disabled = Boolean(state.get(disabledWhen));
+      if (node.hasAttribute("data-focusable-when-disabled")) {
+        if (disabled) node.setAttribute("aria-disabled", "true");
+        else node.removeAttribute("aria-disabled");
+      } else node.disabled = disabled;
     }
   }
 
@@ -275,8 +279,13 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
 
   window.addEventListener("hashchange", () => route(true));
   document.addEventListener("click", event => {
-    const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>("button[data-action]");
-    if (button && !button.matches(":disabled")) dispatch(button.dataset.action!, button);
+    const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>("button");
+    if (!button) return;
+    if (button.getAttribute("aria-disabled") === "true") {
+      event.preventDefault();
+      return;
+    }
+    if (button.dataset.action && !button.matches(":disabled")) dispatch(button.dataset.action, button);
   });
   document.addEventListener("submit", event => {
     const form = event.target;
@@ -284,6 +293,8 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
     const action = Element.prototype.getAttribute.call(form, "data-action");
     if (!action) return;
     event.preventDefault();
+    const submitter = event.submitter ?? Element.prototype.querySelector.call(form, "button[type=submit],input[type=submit],input[type=image]");
+    if (submitter?.matches('button[aria-disabled="true"]')) return;
     dispatch(action, form);
   });
   for (const eventName of ["input", "change"]) {

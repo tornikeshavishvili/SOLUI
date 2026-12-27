@@ -16,7 +16,7 @@ app availability version=1 title="مواعيد الاستشارة" lang=ar dir=r
       text intro label="تحقق من توفر مواعيد الاستشارة.";
       form dates action=search {
         input requested label="تاريخ الاستشارة" name=day type=date required=true;
-        button lookupButton label="تحقق من المواعيد" submit=true disabledWhen=busy;
+        button lookupButton label="تحقق من المواعيد" submit=true disabledWhen=busy focusableWhenDisabled=true;
       }
       text result bind=feedback live=true;
     }

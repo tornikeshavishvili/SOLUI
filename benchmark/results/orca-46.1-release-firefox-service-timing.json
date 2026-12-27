@@ -1,0 +1,129 @@
+{
+  "commit": "64891ea",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52041101047",
+  "platform": "linux",
+  "engine": "firefox",
+  "browser": "162.0.1",
+  "screenReader": "46.1",
+  "findings": [
+    {
+      "check": "Booking email label",
+      "expected": "email address",
+      "announced": true,
+      "heard": [
+        "banner Appointment desk.",
+        "Book an appointment link.",
+        "Confirmation link.",
+        "main content Book an appointment",
+        "invalid entry",
+        "Email address entry required.",
+        "invalid entry.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Booking route focus",
+      "expected": "main content confirmation",
+      "announced": true,
+      "heard": [
+        "return",
+        "main content Confirmation."
+      ]
+    },
+    {
+      "check": "Workboard dialog opening",
+      "expected": "new project|project name",
+      "announced": true,
+      "heard": [
+        "return",
+        "Project name entry required.",
+        "invalid entry.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Workboard restored trigger focus",
+      "expected": "add project",
+      "announced": true,
+      "heard": [
+        "escape",
+        "main content Project board",
+        "Add project push button.",
+        "Browse mode"
+      ]
+    },
+    {
+      "check": "Workboard save status",
+      "expected": "project added",
+      "announced": false,
+      "heard": [
+        "return"
+      ]
+    },
+    {
+      "check": "Arabic date label",
+      "expected": "تاريخ الاستشارة",
+      "announced": false,
+      "heard": [
+        "main content المواعيد المتاحة",
+        "invalid entry",
+        "Month mm spin button.",
+        "Focus mode"
+      ],
+      "browserEvidence": "- textbox \"تاريخ الاستشارة\" [required]"
+    },
+    {
+      "check": "Arabic out-of-range status",
+      "expected": "التاريخ خارج نطاق الحجز",
+      "announced": false,
+      "heard": [
+        "return",
+        "leaving form.",
+        "leaving main content.",
+        "مواعيد الاستشارة read only document web."
+      ]
+    },
+    {
+      "check": "Arabic success status",
+      "expected": "يتوفر موعد واحد",
+      "announced": false,
+      "heard": [
+        "return",
+        "leaving form.",
+        "leaving main content.",
+        "مواعيد الاستشارة read only document web."
+      ],
+      "browserEvidence": "- status: يتوفر موعد واحد."
+    },
+    {
+      "check": "Directory search label",
+      "expected": "name or team",
+      "announced": true,
+      "heard": [
+        "banner Team directory.",
+        "main content Team directory",
+        "invalid entry",
+        "Name or team entry required.",
+        "invalid entry.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Directory invalid search status",
+      "expected": "enter at least two letters",
+      "announced": false,
+      "heard": [
+        "return"
+      ]
+    },
+    {
+      "check": "Directory empty search status",
+      "expected": "no teammates found",
+      "announced": true,
+      "heard": [
+        "return",
+        "No teammates found."
+      ]
+    }
+  ]
+}
