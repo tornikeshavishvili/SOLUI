@@ -156,6 +156,8 @@ async function nativeControls() {
       '<p id="polite" aria-live="polite" aria-atomic="true"></p>',
       '<button type="button" data-target="child">Update status text child</button>',
       '<p role="status" aria-live="polite" aria-atomic="true"><span id="child"></span></p>',
+      '<button type="button" data-target="isolated">Update polite child inside status</button>',
+      '<div role="status" aria-live="off"><p id="isolated" aria-live="polite" aria-atomic="true"></p></div>',
     ] : []),
     '</main><script type="module" src="/app.js"></script></body></html>',
   ].join("\n"));
@@ -193,7 +195,7 @@ async function nativeControls() {
         await page.waitForFunction(() => document.activeElement.id === "grouped-date");
         return grouped.ariaSnapshot();
       }, probes);
-      for (const target of ["polite", "child"]) {
+      for (const target of ["polite", "child", "isolated"]) {
         const button = page.locator('button[data-target="' + target + '"]');
         const status = page.locator("#" + target);
         await button.focus();

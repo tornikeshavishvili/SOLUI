@@ -42,7 +42,7 @@ class PreservationMismatch extends Error {
   }
 }
 
-const idPattern = /^[a-zA-Z_][\w-]*$/;
+const idPattern = /^[a-zA-Z_][\w~-]*$/;
 const preserveProperty = /^(width|height|visible|text|value|style:-?[a-z][a-z-]*)$/;
 
 export const defaultViews: View[] = [{ width: 390, height: 844 }, { width: 1280, height: 800 }, { width: 844, height: 390, scheme: "dark" }];

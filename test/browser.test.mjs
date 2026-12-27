@@ -133,8 +133,13 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
   const output = await mkdtemp(join(".solui", "engines-"));
   const source = join(output, "workboard.solui");
   const workboard = await readFile("examples/workboard.solui", "utf8");
-  await writeFile(source, workboard.replace("heading title level=2 field=name;",
-    'heading title level=2 field=name; input due "Due date" type=date;'));
+  const fixture = workboard.replace("card project variant=elevated", "card item variant=elevated")
+    .replace("heading title level=2 field=name;", 'heading title level=2 field=name; input due "Due date" type=date;');
+  const dateId = "cards--item~due--item--atlas";
+  const scenario = parseScenarios([{ name: "Edit a repeated date", steps: [{ op: "fill", id: dateId, value: "2027-01-15" }] }])[0];
+  const dateEdit = replaceProperty(fixture, dateId, "name", null, "dueDate");
+  assert.deepEqual(dateEdit.affected, ["cards--item~due"]);
+  await writeFile(source, fixture);
   await exec(process.execPath, ["dist/cli.js", "build", source, output]);
   const { server, url } = await serve(output);
   t.after(() => server.close());
@@ -174,6 +179,9 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
         assert.equal(dates.length, 4);
         assert.equal(new Set(dates.map(date => date.id)).size, 4);
         assert.ok(dates.every(date => date.linked));
+        const renderedDate = page.locator('[data-solui="' + scenario.steps[0].id + '"]');
+        await renderedDate.fill(scenario.steps[0].value);
+        assert.equal(await renderedDate.inputValue(), "2027-01-15");
         const result = await page.evaluate(() => {
           const api = window.solui;
           const board = api.rows("projects");

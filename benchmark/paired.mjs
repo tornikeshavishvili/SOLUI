@@ -35,7 +35,8 @@ if (requestedTask !== undefined && !["repair", "functional", "booking", "booking
   throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking, booking-brand or directory when set");
 }
 const directoryTask = requestedTask === "directory";
-const directoryPlaceholderScoped = directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-placeholder";
+const directoryResolvedIds = directoryTask && process.env.SOLUI_BENCH_GUIDE === "resolved-ids";
+const directoryPlaceholderScoped = directoryResolvedIds || directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-placeholder";
 const directoryInitialDiagnostics = directoryPlaceholderScoped || directoryTask && process.env.SOLUI_BENCH_GUIDE === "initial-diagnostics";
 const directoryDescriptionScoped = directoryInitialDiagnostics || directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-description";
 const directoryCopyDiagnostics = directoryDescriptionScoped || directoryTask && process.env.SOLUI_BENCH_GUIDE === "copy-diagnostics";
@@ -71,7 +72,7 @@ const bookingProtocols = {
   rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
   "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22", "route-focus": "paired-v23",
 };
-const directoryProtocol = directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
+const directoryProtocol = directoryResolvedIds ? "paired-v36" : directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
   directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
   directoryReferenceScoped ? "paired-v31" :
   directoryActionDiagnostics ? "paired-v30" :

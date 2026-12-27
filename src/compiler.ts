@@ -28,6 +28,12 @@ const staticLayout = new Set(["stack", "row", "card", "grid"]);
 const staticContent = new Set([...staticLayout, "heading", "text", "badge", "divider"]);
 const editableControls = new Set([...staticContent, "form", "input", "textarea", "select", "option", "button", "when"]);
 
+function nestedId(parent: string, child: string): string {
+  const joined = parent + "--" + child;
+  // A normal source ID such as "item" can form a reserved row separator when nested.
+  return joined.includes("--item--") ? parent + "~" + child : joined;
+}
+
 function isStaticTree(node: Element): boolean {
   return staticContent.has(node.kind) &&
     !["bind", "field", "live", "role", "private"].some(key => Object.hasOwn(node.props, key)) &&
@@ -338,7 +344,7 @@ export function compile(source: string) {
       }
       const child = component.children.find((entry) => entry.kind !== "param")!;
       return "<div" + attrs + ">" +
-        render(child, id + "--" + child.id, [...path, name], instance ?? node.location, id, formId, repeatId, args) + "</div>";
+        render(child, nestedId(id, child.id), [...path, name], instance ?? node.location, id, formId, repeatId, args) + "</div>";
     }
     if (!containers.has(node.kind) && node.children.length) fail(node, node.kind + " cannot contain children");
     const action = (property = "action") => {
@@ -355,7 +361,7 @@ export function compile(source: string) {
       return name;
     };
     const inner = () => node.children.map((child) =>
-      render(child, path.length || repeatId || node.kind === "repeat" ? id + "--" + child.id : child.id,
+      render(child, path.length || repeatId || node.kind === "repeat" ? nestedId(id, child.id) : child.id,
         path, instance, id, node.kind === "form" ? id : formId, node.kind === "repeat" ? id : repeatId, params)).join("\n");
     const labelValue = () => node.props.message === undefined ? string(node, "label") : translate(node, string(node, "message"));
     const label = () => escape(labelValue());
@@ -500,7 +506,7 @@ export function compile(source: string) {
           return '<th scope="col">' + escape(string(column, "label")) + "</th>";
         });
         const cells = node.children.map(column => {
-          const cell = id + "--" + column.id;
+          const cell = nestedId(id, column.id);
           if (Object.hasOwn(sourceMap, cell)) fail(column, "Duplicate rendered cell ID " + cell);
           sourceMap[cell] = { kind: "column", location: column.location, values: column.values, parent: id, repeat: id };
           return '<td data-solui="' + cell + '" data-field="' + column.id + '"' + (flag(column, "private") ? " data-private" : "") + "></td>";

@@ -49,7 +49,7 @@ app feedback "Feedback" version=1 theme=auto {
 | color | A color role with a light or dark six-digit hex override. |
 | style | Reusable styling. Child at declarations override it for compact, medium and expanded widths. |
 
-Top-level declarations and rendered elements have separate ID namespaces. Instances prefix rendered descendants with their instance path. Repeated children append the row key after the reserved separator --item--. Inspection and repair resolve repeated IDs to their template declarations.
+Top-level declarations and rendered elements have separate ID namespaces. Instances prefix rendered descendants with their instance path. Path segments normally join with --. A join that would form the reserved row separator uses ~ at that boundary, as in results--item~name. Repeated children append the row key after --item--. Inspection and repair resolve repeated IDs to their template declarations.
 
 ## Projects and modules
 
