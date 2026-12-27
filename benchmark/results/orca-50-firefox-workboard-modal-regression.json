@@ -26,5 +26,28 @@
       "07:21:44.413658 - EVENT MANAGER: object:text-changed:insert:system for [static (0x7f2580eb0b40)]  in Firefox (Gecko 162.0.1) (0, 13, Project added)",
       "07:21:44.413806 - EVENT_MANAGER: Ignoring object:text-changed:insert:system due to multiple instances in short time"
     ]
+  },
+  "retest": {
+    "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52075986240",
+    "commit": "27cde3c4895f04b83a34eeb15e793c010378c72a",
+    "distribution": "Ubuntu 26.04.1 LTS",
+    "engine": "firefox",
+    "browser": "162.0.1",
+    "screenReader": "Orca 50.3-0ubuntu0.1",
+    "finding": {
+      "check": "Workboard save status",
+      "announced": true,
+      "latencyMs": 337,
+      "heard": [
+        "return",
+        "leaving form.",
+        "main content",
+        "Project board",
+        "Add project",
+        "button.",
+        "Project added"
+      ],
+      "browserEvidence": "- status: Project added"
+    }
   }
 }

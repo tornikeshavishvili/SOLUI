@@ -10,7 +10,7 @@ Record the commit, reviewer, date and any failed or unverified check. Include th
 
 ## Screen-reader review
 
-Listen to the [Orca excerpts](https://github.com/tornikeshavishvili/SOLUI/actions/runs/52063200862) and record whether each expected phrase is complete, intelligible and spoken with appropriate Arabic pronunciation. The [clip manifest](../benchmark/results/orca-arabic-playback-clips.json) identifies the five checks in each recording.
+Listen to the five Orca excerpts per session and record whether each expected phrase is complete, intelligible and spoken with appropriate Arabic pronunciation. [Current Orca recordings](https://github.com/tornikeshavishvili/SOLUI/actions/runs/52075986240) · [Earlier clip manifest](../benchmark/results/orca-arabic-playback-clips.json)
 
 For Windows, use NVDA in an audio-capable desktop session. Record the browser, NVDA version, synthesizer and voice. Enable automatic language switching and use a synthesizer with Arabic support. Build the review apps from the repository root.
 
