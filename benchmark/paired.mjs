@@ -5,7 +5,7 @@ import { createServer as createHttpServer } from "node:http";
 import { createServer } from "node:net";
 import { arch, cpus, platform } from "node:os";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
@@ -758,6 +758,7 @@ try {
         }
         const record = {
           id: model + "/" + task + "/" + run + "/" + stack, pair: String(run), task, stack, model,
+          artifactDirectory: basename(dir),
           tokenizer: model + " GGUF", protocol, mode: "text",
           verified: !defects.length && (repairTask || rounds.at(-1).revision), elapsedMs: Math.round(performance.now() - started),
           defects: defects.length, repairIterations: repairs, regressions: regressions.size,

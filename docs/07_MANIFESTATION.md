@@ -128,6 +128,8 @@ Native HTML controls test both the implicit polite status role and an explicit p
 
 The Workboard save text now updates after the browser has rendered the restored live region. NVDA logged both native controls and all 11 release checks after that change. Orca 46.1 still missed several release messages. [NVDA after the modal change](../benchmark/results/nvda-2026.3.3-chromium-release-post-modal.json) · [Chromium and Orca](../benchmark/results/orca-46.1-chromium-release-post-modal.json) · [Firefox and Orca](../benchmark/results/orca-46.1-firefox-release-post-modal.json)
 
+Two later NVDA runs reproduced both native controls and all 11 release announcements. The latest Orca audit recorded 8 of 11 release phrases in Chromium and 7 of 11 in Firefox with Orca 46.1. Orca 50.3 started on Ubuntu 26.04 and logged focus and navigation speech, but neither native status message was captured in its check window. [Latest NVDA run](../benchmark/results/nvda-2026.3.3-chromium-release-current.json) · [NVDA replication](../benchmark/results/nvda-2026.3.3-chromium-release-replication.json) · [Orca 50.3 audit](../benchmark/results/orca-50-firefox-release-current.json)
+
 The guarded repair suite revises the wording in each release app, replays its existing scenarios, and compares protected properties and behavior with the original render. It passed 30 scenario runs and 30 preservation checkpoints across Chromium, Firefox and WebKit. Use npm run test:regression to repeat the check.
 
 ~~~sh

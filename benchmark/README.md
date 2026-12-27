@@ -116,6 +116,14 @@ The v30 action diagnostics located the unresolved action and named its candidate
 
 Set SOLUI_BENCH_GUIDE to scoped-description for v33. All stacks can return a single replacement when the browser reports one visible description and the existing text has a unique occurrence in the source. Both models passed all three SOLUI runs and all three native HTML/CSS/JS runs. Qwen's SOLUI runs used 4,690 tokens and 17.891 seconds versus 12,608 tokens and 27.383 seconds for native HTML/CSS/JS. Gemma's SOLUI runs used 5,667 tokens and 21.005 seconds versus 10,619 tokens and 26.516 seconds for native HTML/CSS/JS. Peak input tokens were 1,153 versus 2,159 for Qwen and 1,178 versus 2,640 for Gemma. Every accepted run finished with an empty automated accessibility follow-up list. The React + MUI runs had zero completions for both models. [Qwen v33 runs](results/qwen35-4b-directory-v33.runs.json) · [Qwen v33 configuration](results/qwen35-4b-directory-v33.metadata.json) · [Gemma v33 runs](results/gemma4-e2b-directory-v33.runs.json) · [Gemma v33 configuration](results/gemma4-e2b-directory-v33.metadata.json)
 
+All 12 accepted v33 revisions also passed the directory rubric at both viewport widths in Firefox and WebKit. Each engine recorded 24 passes and zero unresolved automated accessibility checks. The replay uses the same SQLite fixture, measures the same inputs and records fingerprints for the exact rendered browser files. [Cross-browser replay evidence](results/directory-v33-cross-browser.json)
+
+Run the replay against one or more completed directory benchmark workspaces. It reads the artifact directory from each run. For earlier cohorts it uses creation order and validates the sequence against the recorded stacks.
+
+~~~sh
+node benchmark/replay-directory.mjs .solui/directory-replay.json .solui/paired-bCZHGf .solui/paired-YQhIra
+~~~
+
 ## Runtime scale
 
 The directory workload also runs against an authenticated HTTPS gateway and a separate SQLite service. Set SOLUI_DIRECTORY_CADDY to a Caddy binary and use the same directory-soak command and workload sizes. The report includes initial navigation latency, service RSS, and checks for authorization, source and database exposure, and outage recovery. [Deployment reference](../docs/11_DIRECTORY_DEPLOYMENT.md)
