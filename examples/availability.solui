@@ -3,7 +3,7 @@ app availability version=1 title="مواعيد الاستشارة" lang=ar dir=r
   state message value="";
   state busy value=false;
   state problem value="";
-  service availability status=status result=message busy=busy error=problem failure="التاريخ خارج نطاق الحجز. اختر يومًا آخر.";
+  service availability status=status result=message busy=busy error=problem timeout=10000 timeoutMessage="انتهت مهلة الطلب. حاول مرة أخرى." failure="التاريخ خارج نطاق الحجز. اختر يومًا آخر.";
 
   action search {
     request availability day="$form.day";

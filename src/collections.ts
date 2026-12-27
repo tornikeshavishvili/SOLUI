@@ -21,6 +21,7 @@ export function collectionRenderer(
     };
   });
   const records = new Map<string, Row[]>();
+  const indexes = new Map<string, Map<string, Row>>();
 
   function copy(name: string, rows: readonly Row[]): Row[] {
     if (!Object.hasOwn(initial, name)) throw new Error("Unknown collection " + name);
@@ -100,7 +101,10 @@ export function collectionRenderer(
   }
 
   function commit(changes: ReadonlyMap<string, Row[]>, stateKeys: ReadonlySet<string>) {
-    for (const [name, rows] of changes) records.set(name, rows);
+    for (const [name, rows] of changes) {
+      records.set(name, rows);
+      indexes.delete(name);
+    }
     for (const view of views) {
       if (changes.has(view.name) || (view.filter && stateKeys.has(view.filter))) render(view);
     }
@@ -112,8 +116,17 @@ export function collectionRenderer(
     return rows;
   }
 
+  function lookup(name: string, key: string) {
+    let index = indexes.get(name);
+    if (!index) {
+      index = new Map(read(name).map(row => [row.key, row]));
+      indexes.set(name, index);
+    }
+    return index.get(key);
+  }
+
   const seed = new Map(Object.entries(initial).map(([key, rows]) => [key, copy(key, rows)]));
   checkSize(seed);
   commit(seed, new Set());
-  return { copy, read, checkSize, commit };
+  return { copy, read, lookup, checkSize, commit };
 }

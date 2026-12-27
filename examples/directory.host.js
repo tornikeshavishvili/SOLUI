@@ -18,7 +18,7 @@ window.solui.define("avatar", (root, { key }) => {
   const mark = document.createElement("span");
   mark.setAttribute("aria-hidden", "true");
   mark.className = "badge primary";
-  const name = window.solui.rows("people").find(row => row.key === key)?.fields.name ?? "";
+  const name = window.solui.row("people", key)?.fields.name ?? "";
   mark.textContent = name.split(/\s+/).map(word => [...word][0]).slice(0, 2).join("").toLocaleUpperCase();
   root.append(mark);
   return () => mark.remove();

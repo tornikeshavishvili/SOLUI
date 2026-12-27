@@ -8,6 +8,8 @@ export type Service = {
   error?: string;
   busy?: string;
   failure: string;
+  timeout?: number;
+  timeoutMessage?: string;
 };
 export type ComponentContext = { value: string; key?: string; signal: AbortSignal };
 export type Component = (element: HTMLElement, context: ComponentContext) => void | (() => void);
@@ -33,10 +35,10 @@ export function installExtensions(
     return () => {
       if (providers.get(name) !== registration) return;
       const request = active.get(name);
-      request?.abort();
       active.delete(name);
       providers.delete(name);
-      if (request) {
+      request?.abort();
+      if (request && !active.has(name)) {
         const service = services[name]!;
         const state = new Map<string, Scalar>([[service.status, "idle"]]);
         if (service.busy) state.set(service.busy, false);
@@ -56,13 +58,30 @@ export function installExtensions(
     if (service.busy) values.set(service.busy, true);
     if (service.error) values.set(service.error, "");
     return async () => {
-      active.get(name)?.abort();
+      const superseded = active.get(name);
       const controller = new AbortController();
       active.set(name, controller);
+      superseded?.abort();
+      if (controller.signal.aborted) return;
       const finish = new Map<string, Scalar>();
       if (service.busy) finish.set(service.busy, false);
+      let timer: number | undefined;
+      let timedOut = false;
       try {
-        const value = await provider.run(Object.freeze(params), controller.signal);
+        const run = () => provider.run(Object.freeze(params), controller.signal);
+        const value = service.timeout === undefined ? await run() : await Promise.race([
+          Promise.resolve().then(() => {
+            controller.signal.throwIfAborted();
+            return run();
+          }),
+          new Promise<never>((_, reject) => {
+            controller.signal.addEventListener("abort", () => reject(controller.signal.reason), { once: true });
+            timer = window.setTimeout(() => {
+              timedOut = true;
+              controller.abort();
+            }, service.timeout);
+          }),
+        ]);
         if (controller.signal.aborted) return;
         const rows = new Map<string, Row[]>();
         if (service.collection) {
@@ -76,12 +95,13 @@ export function installExtensions(
         finish.set(service.status, empty ? "empty" : "success");
         commit(finish, rows);
       } catch {
-        if (controller.signal.aborted) return;
+        if (active.get(name) !== controller || (controller.signal.aborted && !timedOut)) return;
         finish.delete(service.result);
         finish.set(service.status, "error");
-        if (service.error) finish.set(service.error, service.failure);
+        if (service.error) finish.set(service.error, timedOut ? service.timeoutMessage ?? service.failure : service.failure);
         commit(finish, new Map());
       } finally {
+        if (timer !== undefined) window.clearTimeout(timer);
         if (active.get(name) === controller) active.delete(name);
       }
     };

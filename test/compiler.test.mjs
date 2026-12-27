@@ -83,6 +83,15 @@ test("rejects ambiguous declarations and invalid references before producing an 
   assert.throws(() => compile(board.replace("version=1", "version=1 lang=abcd")), /Invalid language tag/);
 });
 
+test("validates opt-in service deadlines", async () => {
+  const directory = await readFile("examples/directory.solui", "utf8");
+  assert.doesNotThrow(() => compile(directory));
+  for (const timeout of ["0", "-1", "0.5", "2147483648", '"short"']) {
+    assert.throws(() => compile(directory.replace("timeout=10000", "timeout=" + timeout)), /positive integer in milliseconds/);
+  }
+  assert.throws(() => compile(directory.replace("timeout=10000", 'timeoutMessage="Try later"')), /timeoutMessage requires timeout/);
+});
+
 test("allows state and DOM IDs to use the same meaningful name without making lookups ambiguous", () => {
   const source = 'app demo "Example" version=1 { state result value=""; page home "Home" { text result bind=result role=status; } }';
   const output = compile(source);

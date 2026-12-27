@@ -145,6 +145,9 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
         const result = await page.evaluate(() => {
           const api = window.solui;
           const board = api.rows("projects");
+          const firstCopy = api.row("projects", "atlas");
+          firstCopy.fields.name = "Changed copy";
+          const lookupBefore = api.row("projects", "atlas").fields.name;
           const first = document.querySelector('[data-key="atlas"]');
           api.set("query", "Habitat");
           const filtered = first.hidden;
@@ -165,6 +168,8 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
           }
           return {
             retained, restored, filtered, rejected, escaped: !first.querySelector("img"),
+            lookupBefore, lookupAfter: api.row("projects", "atlas").fields.name,
+            missing: api.row("projects", "absent") === undefined,
             title: first.querySelector("h2").textContent,
             values: [...document.querySelectorAll("tbody tr[data-key] td:first-child")].map(cell => cell.textContent),
           };
@@ -174,6 +179,9 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
         assert.ok(result.filtered && result.restored);
         assert.ok(result.escaped);
         assert.equal(result.title, "<img src=x>");
+        assert.equal(result.lookupBefore, "Atlas map");
+        assert.equal(result.lookupAfter, "<img src=x>");
+        assert.ok(result.missing);
         assert.deepEqual(result.values, ["<img src=x>", "Dispatch newsletter", "Habitat field guide", "Sample"]);
         await page.getByRole("link", { name: "Directory" }).click();
         await page.getByRole("table").waitFor();
@@ -363,6 +371,65 @@ test("service and component re-registration preserve the latest live instance an
       names: window.solui.rows("people").map(row => row.fields.name),
     })), { status: "success", busy: false, names: ["Alex Reed", "Nina West"] });
     assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test("a deadline releases a stalled service and ignores its eventual SQLite response", async t => {
+  await mkdir(".solui", { recursive: true });
+  const output = await mkdtemp(join(".solui", "directory-deadline-"));
+  const directory = openDirectory(join(output, "directory.sqlite"));
+  const release = Promise.withResolvers();
+  const entered = Promise.withResolvers();
+  const source = join(output, "directory.solui");
+  const host = join(output, "late.js");
+  const example = await readFile("examples/directory.solui", "utf8");
+  await writeFile(source, example.replace("timeout=10000", "timeout=500"));
+  const provider = await readFile("examples/directory.host.js", "utf8");
+  await writeFile(host, provider
+    .replace('fetch("/api/directory?" + params, { signal, credentials: "same-origin" })',
+      'fetch("/api/directory?" + params, { credentials: "same-origin" })')
+    .replace('const params = new URLSearchParams',
+      'signal.addEventListener("abort", () => { window.directoryTimedOut = query; }, { once: true });\n  const params = new URLSearchParams')
+    .replace("return response.json();", "const rows = await response.json(); window.directoryLastResponse = query; return rows;"));
+  await exec(process.execPath, ["dist/cli.js", "build", source, output, "--host", host]);
+  const { server, url } = await serve(output, 0, async (request, response) => {
+    if (new URL(request.url, url).searchParams.get("q") === "design") {
+      entered.resolve();
+      await release.promise;
+    }
+    await directory.handler(request, response);
+  });
+  t.after(async () => {
+    release.resolve();
+    await new Promise(resolve => server.close(resolve));
+    directory.close();
+  });
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(5000);
+    await page.goto(url);
+    const searchbox = page.getByRole("searchbox");
+    const search = page.getByRole("button", { name: "Search" });
+    await searchbox.fill("design");
+    await search.click();
+    await entered.promise;
+    await page.getByText("The request timed out. Please try again.", { exact: true }).waitFor();
+    assert.ok(await search.isEnabled());
+    assert.equal(await page.evaluate(() => window.directoryTimedOut), "design");
+    await searchbox.fill("editorial");
+    await search.click();
+    await page.getByRole("heading", { name: "Alex Reed" }).waitFor();
+    release.resolve();
+    await page.waitForFunction(() => window.directoryLastResponse === "design");
+    assert.deepEqual(await page.evaluate(() => ({
+      status: window.solui.get("status"),
+      busy: window.solui.get("busy"),
+      names: window.solui.rows("people").map(row => row.fields.name),
+    })), { status: "success", busy: false, names: ["Alex Reed", "Nina West"] });
+    assert.equal(await page.getByRole("heading", { name: "Mia Chen" }).count(), 0);
   } finally {
     await browser.close();
   }

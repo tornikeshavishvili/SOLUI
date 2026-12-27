@@ -32,6 +32,7 @@ node dist/cli.js verify .solui/appointment examples/appointment.scenarios.json
 npm test
 npm run test:browser
 npm run test:release
+npm run test:regression
 ~~~
 
 [Prototype guide](docs/07_MANIFESTATION.md) covers the language, source lookup, targeted repair, the localized example, benchmark accounting, and current limits.

@@ -112,6 +112,8 @@ The browser tests use scripted actions. The separate paired evaluations record r
 
 The release suite builds the booking app, branded Workboard, Arabic availability app and persistent directory. It runs each scenario at three layouts in Chromium, Firefox and WebKit. All 54 scenario runs passed in the recorded release check. The verifier lists the page, selector and reason for accessibility checks that still need human review.
 
+The guarded repair suite revises the wording in each release app, replays its existing scenarios, and compares protected properties and behavior with the original render. It passed 30 scenario runs and 30 preservation checkpoints across Chromium, Firefox and WebKit. Use npm run test:regression to repeat the check.
+
 ~~~sh
 npm run test:release
 ~~~
@@ -120,7 +122,11 @@ npm run test:release
 
 A top-level service declares the state or collection that receives its result. Its status moves through loading, success, empty, or error. An action uses a request declaration to send explicitly named fields. A trusted host registers the provider with the exact list of accepted fields. The provider receives an abort signal and the runtime ignores results from superseded requests. A slot mounts a trusted component. Its renderer receives the mount element, the declared value, the enclosing row key when present, and an abort signal. The renderer can return a cleanup function.
 
+Host components can read one detached record with window.solui.row(collection, key). The runtime indexes the current collection when first needed and discards that index when the collection changes. This avoids copying a full collection for each row component. Use window.solui.rows(collection) to copy the whole collection.
+
 Provider and component registration return a cleanup function tied to that registration. Calling an earlier cleanup after re-registering the same function leaves the current registration active.
+
+The directory search and Arabic availability services declare a request deadline. A timeout clears busy state and signals cancellation. A real delayed SQLite response verified that the UI can retry and that the older response cannot overwrite the newer result.
 
 The directory uses Node's SQLite module and persists contacts in .solui/directory.sqlite by default. It searches and adds contacts over HTTP, reports input and duplicate errors, and displays matching rows with a host-supplied avatar. Use SOLUI_DIRECTORY_DATABASE to point the local preview at another database file. Application deployments supply their own authorization for changing shared data.
 

@@ -1,0 +1,159 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, readFile } from "node:fs/promises";
+import { cpus } from "node:os";
+import { join, resolve } from "node:path";
+import { chromium } from "playwright";
+import { buildFile, serve } from "../dist/index.js";
+import { openDirectory } from "../examples/directory-store.mjs";
+
+const [cycleCount = "30", fixtures = "512", builtSite] = process.argv.slice(2);
+const cycles = Number(cycleCount);
+const fixtureCount = Number(fixtures);
+if (!Number.isSafeInteger(cycles) || cycles < 1 || cycles > 100 ||
+  !Number.isSafeInteger(fixtureCount) || fixtureCount < 16 || fixtureCount > 1000) {
+  throw new Error("Usage: node benchmark/directory-soak.mjs [1–100 cycles] [16–1000 fixture contacts] [built site]");
+}
+
+const clients = 4;
+const bins = { create: [], "search-exact": [], "search-empty": [], "search-invalid": [], "search-full": [] };
+const browserErrors = [];
+const checkpoints = [];
+
+function summarize(samples) {
+  const sorted = [...samples].sort((a, b) => a - b);
+  const quantile = fraction => Math.round(sorted[Math.ceil(sorted.length * fraction) - 1] * 100) / 100;
+  return { samples: samples.length, p50Ms: quantile(0.5), p95Ms: quantile(0.95), maxMs: quantile(1) };
+}
+
+async function post(url, name, team) {
+  const response = await fetch(new URL("/api/directory", url), {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name, team }),
+    signal: AbortSignal.timeout(10000),
+  });
+  assert.equal(response.status, 201, name);
+  assert.equal(await response.json(), name);
+}
+
+async function search(page, query, bin, count, heading) {
+  await page.getByRole("searchbox").fill(query);
+  const started = performance.now();
+  await page.getByRole("button", { name: "Search" }).click();
+  if (bin === "search-invalid") {
+    await page.getByText("Enter at least two letters and try again.").waitFor();
+  } else if (bin === "search-empty") {
+    await page.getByText("No teammates found.").waitFor();
+  } else {
+    if (heading) await page.getByRole("heading", { name: heading, exact: true }).waitFor();
+    await page.waitForFunction(count => document.querySelectorAll("[data-slot=avatar][data-mounted=true]").length === count, count);
+  }
+  bins[bin].push(performance.now() - started);
+  assert.equal(await page.locator("[data-slot=avatar]").count(), count);
+}
+
+function observePage(page, client) {
+  page.on("pageerror", error => browserErrors.push({ client, message: error.message }));
+  return page.addInitScript(() => {
+    window.soakErrors = [];
+    document.addEventListener("solui:error", event => window.soakErrors.push(event.detail?.message));
+  });
+}
+
+const contactName = (client, cycle) => "Soak contact " + client + "-" + String(cycle).padStart(3, "0");
+const contactTeam = client => "Soak browser " + client;
+const fixtureName = index => "Fixture " + String(index).padStart(4, "0");
+await mkdir(".solui", { recursive: true });
+const work = await mkdtemp(join(".solui", "directory-soak-"));
+const site = builtSite ? resolve(builtSite) : join(work, "site");
+const databasePath = join(work, "contacts.sqlite");
+if (!builtSite) await buildFile("examples/directory.solui", site, { host: "examples/directory.host.js" });
+const manifestPath = join(site, "solui-build.json");
+const manifest = await readFile(manifestPath);
+const store = openDirectory(databasePath);
+const { server, url } = await serve(site, 0, store.handler);
+let chromiumVersion;
+let elapsedMs;
+try {
+  for (let start = 0; start < fixtureCount; start += clients) {
+    await Promise.all(Array.from({ length: Math.min(clients, fixtureCount - start) }, (_, position) =>
+      post(url, fixtureName(start + position), "Soak fixture")));
+  }
+  const browser = await chromium.launch();
+  try {
+    chromiumVersion = browser.version();
+    const started = performance.now();
+    const workload = Array.from({ length: clients }, async (_, client) => {
+      const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, serviceWorkers: "block" });
+      try {
+        const page = await context.newPage();
+        page.setDefaultTimeout(15000);
+        await observePage(page, client);
+        await page.goto(url);
+        await search(page, "Soak fixture", "search-full", fixtureCount, fixtureName(fixtureCount - 1));
+        for (let cycle = 1; cycle <= cycles; cycle++) {
+          const name = contactName(client, cycle);
+          await page.getByRole("textbox", { name: "Full name" }).fill(name);
+          await page.getByRole("textbox", { name: "Team" }).fill(contactTeam(client));
+          const started = performance.now();
+          await page.getByRole("button", { name: "Add teammate" }).click();
+          await page.getByRole("status").getByText(name, { exact: true }).waitFor();
+          bins.create.push(performance.now() - started);
+          assert.ok(await page.getByRole("button", { name: "Add teammate" }).isEnabled());
+          await search(page, name, "search-exact", 1, name);
+          await search(page, "No matching fixture " + client, "search-empty", 0);
+          await search(page, "x", "search-invalid", 0);
+          if (cycle % 5 === 0) {
+            await search(page, "Soak fixture", "search-full", fixtureCount, fixtureName(fixtureCount - 1));
+            checkpoints.push({ client, cycle, browserNodes: await page.locator("*").count(), nodeRssBytes: process.memoryUsage.rss() });
+          }
+        }
+        assert.deepEqual(await page.evaluate(() => window.soakErrors), []);
+      } finally { await context.close(); }
+    });
+    const outcomes = await Promise.allSettled(workload);
+    const rejected = outcomes.find(result => result.status === "rejected");
+    if (rejected) throw rejected.reason;
+    elapsedMs = Math.round(performance.now() - started);
+    assert.deepEqual(browserErrors, []);
+  } finally { await browser.close(); }
+} finally {
+  await new Promise(resolve => server.close(resolve));
+  store.close();
+}
+
+const reopened = openDirectory(databasePath);
+const second = await serve(site, 0, reopened.handler);
+try {
+  const namesFrom = async query => {
+    const endpoint = new URL("/api/directory", second.url);
+    endpoint.searchParams.set("q", query);
+    const response = await fetch(endpoint, { signal: AbortSignal.timeout(10000) });
+    assert.equal(response.status, 200);
+    const rows = await response.json();
+    assert.equal(new Set(rows.map(row => row.key)).size, rows.length);
+    return rows.map(row => row.fields.name).sort();
+  };
+  for (let client = 0; client < clients; client++) {
+    assert.deepEqual(await namesFrom(contactTeam(client)),
+      Array.from({ length: cycles }, (_, index) => contactName(client, index + 1)));
+  }
+  assert.deepEqual(await namesFrom("Soak fixture"), Array.from({ length: fixtureCount }, (_, index) => fixtureName(index)));
+} finally {
+  await new Promise(resolve => second.server.close(resolve));
+  reopened.close();
+}
+assert.deepEqual(await readFile(manifestPath), manifest, "Build changed during the workload");
+console.log(JSON.stringify({
+  protocol: "directory-soak-v1",
+  node: process.version,
+  chromium: chromiumVersion,
+  cpu: cpus()[0]?.model,
+  buildManifestSha256: createHash("sha256").update(manifest).digest("hex"),
+  clients, cyclesPerClient: cycles, fixtureCount, elapsedMs,
+  persistedContactCount: clients * cycles + fixtureCount,
+  browserErrors: browserErrors.length,
+  measurements: Object.fromEntries(Object.entries(bins).map(([name, values]) => [name, summarize(values)])),
+  checkpoints: checkpoints.sort((a, b) => a.cycle - b.cycle || a.client - b.client),
+}, null, 2));

@@ -289,6 +289,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
     get: (key: string) => state.get(key),
     set: update,
     rows: (key: string) => structuredClone(lists.read(key)),
+    row: (collection: string, key: string) => structuredClone(lists.lookup(collection, key)),
     replace: (key: string, data: Row[]) => commit(new Map(), new Map([[key, data]])),
     provide: extensions.provide,
     define: extensions.define,

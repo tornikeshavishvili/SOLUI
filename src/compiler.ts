@@ -120,7 +120,7 @@ export function compile(source: string) {
       properties(node, "");
       if (!node.children.length) fail(node, "Action requires at least one step");
     } else if (node.kind === "service") {
-      properties(node, "status result error busy failure", "status result");
+      properties(node, "status result error busy failure timeout timeoutMessage", "status result");
       if (node.children.length) fail(node, "Service cannot contain children");
     } else if (node.kind === "page") {
       config.pages.push(node.id);
@@ -141,6 +141,11 @@ export function compile(source: string) {
     const result = string(node, "result");
     const error = string(node, "error") || undefined;
     const busy = string(node, "busy") || undefined;
+    const timeout = node.props.timeout;
+    if (timeout !== undefined && (typeof timeout !== "number" || !Number.isInteger(timeout) || timeout < 1 || timeout > 2_147_483_647)) {
+      fail(node, "Service timeout must be a positive integer in milliseconds within the browser timer range");
+    }
+    if (node.props.timeoutMessage !== undefined && timeout === undefined) fail(node, "Service timeoutMessage requires timeout");
     const collection = Object.hasOwn(config.collections, result);
     if (typeof config.initial[status] !== "string" || (error && typeof config.initial[error] !== "string") ||
       (busy && typeof config.initial[busy] !== "boolean")) fail(node, "Service requires text status and error state and boolean busy state");
@@ -150,7 +155,11 @@ export function compile(source: string) {
       if (claimed.has(key)) fail(node, "Service outputs must be distinct: " + key);
       claimed.add(key);
     }
-    config.services[node.id] = { status, result, error, busy, collection, failure: string(node, "failure", "Request failed. Please try again.") };
+    config.services[node.id] = {
+      status, result, error, busy, collection, timeout,
+      failure: string(node, "failure", "Request failed. Please try again."),
+      timeoutMessage: timeout === undefined ? undefined : string(node, "timeoutMessage", "The request timed out. Please try again."),
+    };
   }
   const translate = (node: Element, key: string) => {
     const message = messages.get(key);

@@ -45,7 +45,7 @@ app feedback "Feedback" version=1 theme=auto {
 | message | Strings keyed by language. A regional tag can fall back to its primary language. |
 | component | A reusable subtree with one visual root and optional typed parameters. |
 | action | Ordered steps that update data or perform effects. |
-| service | A request contract with status, result and optional error, busy and failure properties. |
+| service | A request contract with status, result and optional error, busy, failure, timeout and timeoutMessage properties. |
 | color | A color role with a light or dark six-digit hex override. |
 | style | Reusable styling. Child at declarations override it for compact, medium and expanded widths. |
 
@@ -85,6 +85,8 @@ Dialog uses the browser modal and keyboard behavior. Menu uses native disclosure
 | go | Change the page and focus its main region. |
 | open, close, focus, reset | Control a dialog, focus an element or reset a form. |
 | request | Call a trusted provider with explicit named arguments. |
+
+A service can set timeout in milliseconds and provide a localized timeoutMessage. A timed-out request clears busy state, reports an error and aborts the provider signal. The browser ignores any later result from that request. The external system controls whether an operation that was already accepted can be canceled.
 
 A native number input keeps a numeric state numeric when binding directly or assigning through a form action. An empty or invalid draft in a bound field leaves the last valid numeric state in place. Native form validation still applies. A form action assigning an empty or invalid number to a numeric state reports an error. Reading the field into a text state or passing it as a request argument uses the input's text.
 | emit | Dispatch a named event for trusted host code. |
