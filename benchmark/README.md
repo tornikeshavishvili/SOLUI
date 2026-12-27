@@ -122,6 +122,8 @@ Set SOLUI_BENCH_GUIDE to date-fallback for v42. Every generation and revision mu
 
 Qwen and Gemma each passed all three SOLUI trials, using 4,767 and 9,961 total tokens respectively. None of the 12 native and React + MUI trials passed. Several Qwen native attempts repeated a truncated JSON draft. The six accepted SOLUI artifacts passed all 24 Firefox and Windows WebKit replay views. A matched token comparison for v42 needs successful baseline runs. [Qwen runs](results/qwen35-4b-mixed-locale-booking-v42.runs.json) · [Qwen configuration](results/qwen35-4b-mixed-locale-booking-v42.metadata.json) · [Gemma runs](results/gemma4-e2b-mixed-locale-booking-v42.runs.json) · [Gemma configuration](results/gemma4-e2b-mixed-locale-booking-v42.metadata.json) · [Cross-browser replay](results/mixed-locale-booking-v42-cross-browser.json)
 
+Set SOLUI_BENCH_GUIDE to fresh-draft for v43. When an initial response reaches the output limit and its JSON cannot be parsed, ask for a fresh, compact artifact using the complete brief. The failed response stays in the run archive and its tokens count in full. The existing repair flow keeps any available artifact, and the revision still requires a guarded exact-text edit. Both browser paths and the five-call budget follow v42.
+
 ### Targeted responsive branding
 
 Set SOLUI_BENCH_TASK to booking-brand and SOLUI_BENCH_GUIDE to typed for v20. The model receives the source excerpt for the confirmation button's style and makes one exact replacement. The browser verifies the target fill and both corner radii at 360px and 1,200px and repeats the booking workflow. The exploratory v18 cohorts used uneven patch response constraints. V20 applies the same JSON patch contract to each stack and supplies style syntax guidance.

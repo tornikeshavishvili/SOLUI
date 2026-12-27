@@ -44,7 +44,8 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
   try {
     const dateInputType = await probeDateInput(browser);
     for (const item of cases) {
-      const replayDateFallback = (allowDateFallback || item.protocol === "paired-v42") && dateInputType === "text";
+      const twoBrowserProtocol = ["paired-v42", "paired-v43"].includes(item.protocol);
+      const replayDateFallback = (allowDateFallback || twoBrowserProtocol) && dateInputType === "text";
       const boundary = await previewArtifact(item.output);
       try {
         for (const viewport of [{ width: 360, height: 780 }, { width: 1200, height: 800 }]) {
@@ -65,7 +66,7 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
             await page.goto(boundary.url);
             const manualChecks = new Set();
             const observations = new Set();
-            const focusPaint = ["paired-v41", "paired-v42"].includes(item.protocol);
+            const focusPaint = item.protocol === "paired-v41" || twoBrowserProtocol;
             const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, observations, {
               mixedLocale: true, routeFocus: true, targetedRepair: true, visualChecks: true,
               formDiagnostics: focusPaint || item.protocol === "paired-v40", focusPaint,

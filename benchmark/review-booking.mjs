@@ -52,7 +52,7 @@ try {
           });
           await page.goto(site.url);
           const manualChecks = new Set();
-          const focusPaint = ["paired-v41", "paired-v42"].includes(run.protocol);
+          const focusPaint = ["paired-v41", "paired-v42", "paired-v43"].includes(run.protocol);
           const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, undefined, {
             targetedRepair: true, visualChecks: true, routeFocus: true, mixedLocale: true,
             formDiagnostics: focusPaint || run.protocol === "paired-v40", focusPaint,

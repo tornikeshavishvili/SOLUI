@@ -53,7 +53,8 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const exactRevision = bookingTask || directoryTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const dateFallback = guide === "date-fallback";
+const freshDraft = guide === "fresh-draft";
+const dateFallback = freshDraft || guide === "date-fallback";
 const focusPaint = dateFallback || guide === "focus-paint";
 const formDiagnostics = focusPaint || guide === "form-diagnostics";
 const bookingRecovery = formDiagnostics || guide === "complete-booking";
@@ -84,6 +85,7 @@ const bookingProtocols = {
   "form-diagnostics": "paired-v40",
   "focus-paint": "paired-v41",
   "date-fallback": "paired-v42",
+  "fresh-draft": "paired-v43",
 };
 const directoryProtocol = directoryResolvedIds ? "paired-v36" : directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
   directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
@@ -578,6 +580,9 @@ try {
       ...(dateFallback && {
         dateFallback: "Run both widths on Chromium with a native date field and WebKit with a text fallback. Check the validation message, valid submission and preserved values before accepting each attempt.",
       }),
+      ...(freshDraft && {
+        freshDraft: "When the model reaches the output limit before returning a parseable initial artifact, send a fresh request with the same requirements and a compact output reminder. Save the failed output and count every call.",
+      }),
       ...(directoryTask && {
         service: "Read-only access to the project directory service on a fresh SQLite database with the checked-in directory seed on each verification.",
         sequence: ["invalid empty form", "held Editorial request", "one-character Arabic query", "Design recovery", "unmatched Arabic query", "Editorial recovery"],
@@ -723,6 +728,7 @@ try {
           const observations = repairFeedback ? new Set() : undefined;
           const previousDefects = defects;
           let rejectedEdit = false;
+          let parsed = false;
           try {
             const seed = preciseFeedback && attempt ? run * 100 + attempt : run;
             const constraint = fieldScope?.request ?? responseConstraint(stack, revising, repairing ? repairTarget : undefined);
@@ -734,6 +740,7 @@ try {
           }
           try {
             let candidate = artifactFrom(answer);
+            parsed = true;
             if (fieldScope) candidate = fieldScope.apply(candidate);
             else if (repairing) candidate = applyArtifactEdits(repairTarget, candidate, targetedRepair);
             if (repairFeedback && !revising && candidate && typeof candidate === "object") repairTarget = candidate;
@@ -770,6 +777,8 @@ try {
           }
           const missingScreen = defects.some(defect =>
             defect.startsWith("App requires at least one page") || defect.startsWith("Start on Booking"));
+          const retryTruncatedDraft = freshDraft && !revising && !repairTarget && !parsed &&
+            finish === "length" && attempt < 4;
           const regenerate = bookingRecovery && !regenerated && !revising && attempt < 4 &&
             (missingScreen || rejectedEdit);
           await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
@@ -778,11 +787,19 @@ try {
             ...(exactRevision ? { manualChecks: [...manualChecks] } : {}),
             ...(inputChecks && { inputContrast: inputChecks }),
             ...(observations && { repairing, observations: [...observations].map(value => JSON.parse(value)) }),
+            ...(freshDraft && finish === "length" && { outputTruncated: true }),
+            ...(retryTruncatedDraft && { freshAfterTruncation: true }),
             ...(regenerate && { regenerateNext: true }),
             ...(fieldScope && (fieldScope.kind === "placeholder" ? { placeholderScoped: true } :
               fieldScope.kind === "description" ? { descriptionScoped: true } :
               fieldScope.kind ? { referenceScoped: fieldScope.kind } : { fieldScoped: true })),
           });
+          if (retryTruncatedDraft) {
+            repairs++;
+            messages.splice(1, messages.length - 1, { role: "user", content: prompt + bookingConstraints +
+              "\nThe previous output reached the token limit before the JSON was complete. Return a complete, compact artifact. Implement each behavior once and use the stack's existing controls." });
+            continue;
+          }
           if (regenerate) {
             regenerated = true;
             repairTarget = undefined;
