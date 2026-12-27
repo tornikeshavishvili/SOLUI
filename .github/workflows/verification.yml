@@ -1,0 +1,51 @@
+name: SOLUI verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/verification.yml"
+      - "benchmark/*.mjs"
+      - "benchmark/*.gbnf"
+      - "benchmark/package*.json"
+      - "docs/09_LANGUAGE.md"
+      - "examples/**"
+      - "package*.json"
+      - "src/**"
+      - "styles/**"
+      - "test/**"
+      - "tsconfig.json"
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            benchmark/package-lock.json
+      - name: Install pinned dependencies
+        run: |
+          npm ci
+          npm ci --prefix benchmark
+      - name: Install browser engines
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Compiler and build tests
+        run: npm test
+      - name: Browser, release and repair tests
+        run: >-
+          node --test --test-concurrency=1
+          test/browser.test.mjs test/release.test.mjs test/repair-release.test.mjs
+          benchmark/integration.test.mjs benchmark/repair-artifact.test.mjs
