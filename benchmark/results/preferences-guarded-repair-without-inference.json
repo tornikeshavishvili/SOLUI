@@ -1,0 +1,24 @@
+{
+  "method": "Run verify and guarded repair on a seeded Preferences form without model inference.",
+  "change": {
+    "id": "action/store/0",
+    "op": "declaration",
+    "expected": "set saved value=\"\";",
+    "value": "set saved from=\"name\";"
+  },
+  "diagnosisMs": 2993,
+  "repairMs": 7383,
+  "staleChangeRejected": true,
+  "sourcePreserved": true,
+  "failingViews": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "passedViews": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "preservedChecks": 9
+}

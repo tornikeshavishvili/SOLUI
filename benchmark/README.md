@@ -78,6 +78,8 @@ Set SOLUI_BENCH_TASK to functional to repair a form action that leaves the statu
 
 The v9 functional trial supplies a concrete guarded patch for each stack. SOLUI derives its proposal using a browser echo assertion and an action source trace. The baseline fixture supplies equivalent targeted patches. This trial measures applying and verifying a diagnostic proposal. The earlier v7 and v8 runs tested repair with less guidance.
 
+A local CLI replay applied the verifier's exact form repair without a model call. Chromium, Firefox and WebKit reproduced the failure and passed after repair. All nine preservation checks passed, the original source stayed intact, and the same patch was rejected when applied again. This is evidence for the deterministic SOLUI workflow. [Guarded repair replay](results/preferences-guarded-repair-without-inference.json)
+
 Qwen3.5-9B completed all 27 clipping, form and branding trials across the three stacks. Each number below includes all calls for three verified runs under that task's rubric.
 
 | Task | SOLUI tokens | Native HTML/CSS/JS tokens | React + MUI tokens |
