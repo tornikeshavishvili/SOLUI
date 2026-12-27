@@ -20,6 +20,7 @@ if (engine !== "chromium" && engine !== "firefox") throw new Error("Select chrom
 const log = join(workspace, "speech.log");
 const findings = [];
 const controls = [];
+const failures = [];
 const screenReader = nvda ? "NVDA " + nvda : execFileSync("orca", ["--version"], { encoding: "utf8" }).trim();
 const readLog = () => readFile(log, "utf8").catch(error => {
   if (error.code === "ENOENT") return "";
@@ -96,8 +97,12 @@ async function openPage(output, api, checks) {
 
 async function open(app, options, api, checks) {
   const output = join(workspace, app);
-  await buildFile("examples/" + app + ".solui", output, options);
-  await openPage(output, api, checks);
+  try {
+    await buildFile("examples/" + app + ".solui", output, options);
+    await openPage(output, api, checks);
+  } catch (error) {
+    failures.push({ app, message: error.message });
+  }
 }
 
 async function nativeStatusControl() {
@@ -137,7 +142,7 @@ async function nativeStatusControl() {
 }
 
 try {
-  await nativeStatusControl();
+  await nativeStatusControl().catch(error => failures.push({ app: "native-status", message: error.message }));
   await open("appointment", {}, undefined, async () => {
     await listen("Booking email label", /email address/i, () => element("email").focus());
     await element("receiptLink").focus();
@@ -155,6 +160,11 @@ try {
     });
     await listen("Workboard restored trigger focus", /add project/i, async () => {
       key("Escape");
+      if (nvda && await element("composer").isVisible()) {
+        // NVDA may use the first Escape to return to browse mode.
+        await delay(150);
+        if (await element("composer").isVisible()) key("Escape");
+      }
       await element("composer").waitFor({ state: "hidden" });
       assert.ok(await element("create").evaluate(node => node === document.activeElement));
     });
@@ -209,11 +219,11 @@ try {
     });
   });
 } finally {
-  const result = { platform: process.platform, engine, browser: browser.version(), screenReader, controls, findings };
+  const result = { platform: process.platform, engine, browser: browser.version(), screenReader, controls, findings, failures };
   await writeFile(join(workspace, "findings.json"), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result, null, 2));
   await browser.close();
   directory.close();
 }
-assert.deepEqual([...controls, ...findings].filter(item => !item.announced).map(item => item.check), [],
+assert.deepEqual([...failures.map(item => item.app), ...[...controls, ...findings].filter(item => !item.announced).map(item => item.check)], [],
   "The screen reader must announce the native controls and every audited release label, focus transition and status.");
