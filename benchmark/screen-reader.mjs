@@ -26,6 +26,7 @@ const pageLoads = [];
 const probes = [];
 const screenReader = nvda ? "NVDA " + nvda : "Orca " + (process.env.SOLUI_ORCA_VERSION ?? "unknown version");
 const firefoxProbes = orca && engine === "firefox";
+const arabicStaticText = "تفتح المكتبة صباحًا.";
 const logSize = () => stat(log).then(info => info.size).catch(error => {
   if (error.code === "ENOENT") return 0;
   throw error;
@@ -139,12 +140,32 @@ async function open(app, options, api, checks) {
   }
 }
 
+async function readArabicHeading(check, heading) {
+  assert.equal(await heading.evaluate(node => node.closest("[lang]")?.lang), "ar");
+  key("ControlHome");
+  await listen(check, /تفتح\s+المكتبة\s+صباح/u, async () => {
+    key("HeadingLevelTwo");
+    return heading.ariaSnapshot();
+  }, probes);
+}
+
+async function compiledLocaleProbe() {
+  const input = join(workspace, "locale-probe.solui");
+  const output = join(workspace, "locale-probe");
+  await writeFile(input, 'app probe "Compiled language reference" version=1 lang=en { ' +
+    'page home "Compiled language reference" { heading title "Compiled language reference"; ' +
+    'heading arabic ' + JSON.stringify(arabicStaticText) + ' level=2 lang=ar dir=rtl; } }');
+  await buildFile(input, output);
+  await openPage(output, undefined, () => readArabicHeading("Compiled Arabic heading in browse mode", element("arabic")));
+}
+
 async function nativeControls() {
   const output = join(workspace, "native-controls");
   await mkdir(output);
   await writeFile(join(output, "index.html"), [
     '<!doctype html><html lang="en"><head><title>Native accessibility reference</title></head>',
     '<body><main><h1>Native accessibility reference</h1>',
+    ...(nvda ? ['<h2 lang="ar" dir="rtl">' + arabicStaticText + '</h2>'] : []),
     '<button type="button" data-target="implicit">Update implicit status</button>',
     '<p id="implicit" role="status" aria-atomic="true"></p>',
     '<button type="button" data-target="explicit">Update explicit status</button>',
@@ -176,6 +197,7 @@ async function nativeControls() {
     '}',
   ].join("\n"));
   await openPage(output, undefined, async () => {
+    if (nvda) await readArabicHeading("Native Arabic heading in browse mode", page.getByRole("heading", { level: 2 }));
     const checkStatus = async (target, report, text = target + " control updated.") => {
       const button = page.locator('button[data-target="' + target + '"]');
       const status = page.locator("#" + target);
@@ -206,6 +228,7 @@ async function nativeControls() {
 
 try {
   await nativeControls().catch(error => failures.push({ app: "native-controls", message: error.message }));
+  if (nvda) await compiledLocaleProbe().catch(error => failures.push({ app: "locale-probe", message: error.message }));
   await open("appointment", {}, undefined, async () => {
     await listen("Booking email label", /email address/i, () => element("email").focus());
     await element("receiptLink").focus();

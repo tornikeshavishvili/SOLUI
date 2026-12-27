@@ -64,6 +64,12 @@ jobs:
   nvda:
     runs-on: windows-2025
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    env:
+      SOLUI_SCREEN_BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -75,7 +81,7 @@ jobs:
       - name: Install the browser
         run: |
           npm ci
-          npx playwright install chromium
+          npx playwright install $env:SOLUI_SCREEN_BROWSER
           npm run compile
       - name: Observe announcements from the release apps
         run: ./benchmark/nvda.ps1 -Version '2026.3.3' -Checksum '30825468ff67afa161c7be0ba28560faa5a93a16a99f7e374a0f966612aeeb8e'
