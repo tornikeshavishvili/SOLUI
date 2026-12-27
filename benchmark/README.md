@@ -106,6 +106,8 @@ All 22 Firefox replays passed. The 22 Windows WebKit replays failed the native d
 
 The review packet also measures whether the focused main's outline paints over Arabic text pixels. It compares the focused render with the outline hidden and with both the outline and text ink hidden. The Qwen seed-three React + MUI output had nine overlapping pixels on Booking and Return at both widths in Chromium. Firefox did not reproduce the overlap. A trial repair moved the outline 3px outward, yielding zero overlaps while preserving visible focus and passing the original browser rubric at both widths in Chromium and Firefox. The historical v40 run retains its original protocol and result. [Focus paint and repair evidence](results/mixed-locale-booking-v40-focus-paint.json)
 
+Set SOLUI_BENCH_GUIDE to focus-paint for v41. Every stack receives the same failure and repair feedback when the main focus outline paints over Arabic text, including after keyboard navigation. The preflight references keep their focus cues and move the native and React outlines outside the text. The remaining acceptance checks and call budget follow v40.
+
 ### Targeted responsive branding
 
 Set SOLUI_BENCH_TASK to booking-brand and SOLUI_BENCH_GUIDE to typed for v20. The model receives the source excerpt for the confirmation button's style and makes one exact replacement. The browser verifies the target fill and both corner radii at 360px and 1,200px and repeats the booking workflow. The exploratory v18 cohorts used uneven patch response constraints. V20 applies the same JSON patch contract to each stack and supplies style syntax guidance.

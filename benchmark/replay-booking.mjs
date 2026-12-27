@@ -67,8 +67,11 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
             });
             await page.goto(boundary.url);
             const manualChecks = new Set();
-            const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, new Set(),
-              { mixedLocale: true, routeFocus: true, targetedRepair: true, visualChecks: true, formDiagnostics: item.protocol === "paired-v40" })
+            const focusPaint = item.protocol === "paired-v41";
+            const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, new Set(), {
+              mixedLocale: true, routeFocus: true, targetedRepair: true, visualChecks: true,
+              formDiagnostics: focusPaint || item.protocol === "paired-v40", focusPaint,
+            })
               .catch(error => [error.message.split("\n")[0]]);
             const policyViolations = await page.evaluate(() => [...new Set(window.replayPolicyViolations)]);
             results.push({ id: item.id, protocol: item.protocol, width: viewport.width, height: viewport.height,

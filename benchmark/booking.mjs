@@ -2,9 +2,10 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { describeUnboundLabel, findDateLabelOverlaps, findUnboundLabels } from "../dist/input-layout.js";
 import { bookingObservation } from "./booking-observation.mjs";
 import { checkBookingLanguages } from "./booking-locale.mjs";
+import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
 
 export async function assessBooking(page, viewport, expected, manualChecks, observations, {
-  targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics,
+  targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint,
 }) {
   const failures = new Set();
   const main = page.getByRole("main");
@@ -33,6 +34,19 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
         return region.contains(document.activeElement);
       });
       if (!focused) failures.add("Move keyboard focus into " + name + " after " + trigger + ".");
+    }
+    if (focusPaint && name === booking) {
+      const notice = main.getByText(expected, { exact: true });
+      if (await notice.count() !== 1 || !await notice.isVisible()) return;
+      await page.evaluate(() => document.fonts.ready);
+      const paint = await checkBookingFocusPaint(page, expected);
+      const state = trigger ? " after " + trigger : " on initial display";
+      if (paint?.overlappingPixels) {
+        failures.add("The Booking main focus outline paints over the Arabic notice at " + viewport.width + "px" +
+          state + ". Keep the focus cue visible and move the outline outside the text.");
+      } else if (paint && !paint.noticeInkPixels) {
+        manualChecks.add("Booking at " + viewport.width + "px" + state + ": focus outline versus Arabic text.");
+      }
     }
   }
 

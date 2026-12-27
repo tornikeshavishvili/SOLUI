@@ -31,7 +31,7 @@ export function references(description) {
   };
 }
 
-export function bookingReferences(description, notice) {
+export function bookingReferences(description, notice, { focusPaint = false } = {}) {
   return {
     solui: {
       source: 'app booking "Appointment desk" version=1 { state booked value=""; ' +
@@ -57,7 +57,7 @@ export function bookingReferences(description, notice) {
       css: "body{font-family:system-ui,sans-serif;margin:1rem;color:#252530;background:#fff}" +
         "main,nav{max-width:36rem;margin:auto}nav{display:flex;flex-wrap:wrap;gap:1rem;padding-block:.5rem}" +
         "form,label{display:grid;gap:.5rem}button,input{font:inherit;padding:.6rem;max-width:100%}" +
-        "a{color:#34347e}p{overflow-wrap:anywhere}",
+        "a{color:#34347e}p{overflow-wrap:anywhere}" + (focusPaint ? "main:focus-visible{outline-offset:3px}" : ""),
       js: 'const pages=[...document.querySelectorAll("main")];function route(focus=false){' +
         'const active=location.hash==="#receipt"?"receipt":"booking";for(const page of pages)page.hidden=page.id!==active;' +
         'for(const link of document.querySelectorAll("nav a")){if(link.hash==="#"+active)link.setAttribute("aria-current","page");' +
@@ -76,7 +76,8 @@ export function bookingReferences(description, notice) {
         'return <Container maxWidth="sm" sx={{py:3}}><Stack component="nav" direction="row" spacing={2} aria-label="Appointment pages">' +
         '<Link href="#booking" aria-current={route==="booking"?"page":undefined}>Booking</Link>' +
         '<Link href="#receipt" aria-current={route==="receipt"?"page":undefined}>Receipt</Link></Stack>' +
-        '<Box component="main" id="booking" tabIndex={-1} hidden={route!=="booking"} sx={{mt:3}}>' +
+        '<Box component="main" id="booking" tabIndex={-1} hidden={route!=="booking"} sx={{mt:3' +
+        (focusPaint ? ', "&:focus-visible":{outlineOffset:"3px"}' : "") + '}}>' +
         '<Typography component="h1" variant="h4">Book an appointment</Typography><p>' + description + '</p>' +
         (notice ? localizedParagraph("react-mui", notice) : "") +
         '<Stack component="form" spacing={2} onSubmit={event=>{event.preventDefault();' +

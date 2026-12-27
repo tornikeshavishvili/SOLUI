@@ -53,7 +53,8 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const exactRevision = bookingTask || directoryTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const formDiagnostics = guide === "form-diagnostics";
+const focusPaint = guide === "focus-paint";
+const formDiagnostics = focusPaint || guide === "form-diagnostics";
 const bookingRecovery = formDiagnostics || guide === "complete-booking";
 const mixedLocale = bookingRecovery || guide === "mixed-locale";
 const routeFocus = mixedLocale || guide === "route-focus";
@@ -80,6 +81,7 @@ const bookingProtocols = {
   "mixed-locale": "paired-v38",
   "complete-booking": "paired-v39",
   "form-diagnostics": "paired-v40",
+  "focus-paint": "paired-v41",
 };
 const directoryProtocol = directoryResolvedIds ? "paired-v36" : directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
   directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
@@ -381,7 +383,7 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
         }
         if (bookingTask) {
           const defects = await assessBooking(page, viewport, expected, manualChecks, observations, {
-            targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics,
+            targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint,
           });
           if (checkBrand && defects.length === 0) defects.push(...await assessBrand(page, viewport, scopedBrand));
           for (const defect of defects) failures.add(defect);
@@ -498,7 +500,8 @@ try {
     compiler.update(await readFile(new URL("../styles/material.css", import.meta.url)));
     const runner = createHash("sha256");
     runner.update(await readFile(new URL("../dist/input-layout.js", import.meta.url)));
-    for (const file of ["paired.mjs", "references.mjs", "booking.mjs", "artifact-preview.mjs"]) {
+    for (const file of ["paired.mjs", "references.mjs", "booking.mjs", "artifact-preview.mjs",
+      ...(focusPaint ? ["booking-focus-paint.mjs"] : [])]) {
       runner.update(await readFile(new URL(file, import.meta.url)));
     }
     if (mixedLocale) runner.update(await readFile(new URL("booking-locale.mjs", import.meta.url)));
@@ -554,6 +557,9 @@ try {
       ...(formDiagnostics && {
         formDiagnostics: "Report explicit labels with a broken target and an Arabic notice visible on the wrong route. The brief explicitly locates the notice inside Booking.",
       }),
+      ...(focusPaint && {
+        focusPaint: "Check whether the visible main focus outline changes Arabic notice glyph pixels on Booking. Give every stack the same repair feedback.",
+      }),
       ...(directoryTask && {
         service: "Read-only access to the project directory service on a fresh SQLite database with the checked-in directory seed on each verification.",
         sequence: ["invalid empty form", "held Editorial request", "one-character Arabic query", "Design recovery", "unmatched Arabic query", "Editorial recovery"],
@@ -589,7 +595,7 @@ try {
       }),
     };
     const originals = directoryTask ? directoryReferences(original, directoryContrast, directoryFeedback, directoryBounded) :
-      bookingTask ? bookingReferences(bookingDescription, mixedLocale ? bookingNotice : undefined) : references(original);
+      bookingTask ? bookingReferences(bookingDescription, mixedLocale ? bookingNotice : undefined, { focusPaint }) : references(original);
     const referenceManualChecks = {};
     for (const [stack, reference] of Object.entries(originals)) {
       const directory = await mkdtemp(join(work, "reference-" + stack + "-"));

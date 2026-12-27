@@ -52,8 +52,10 @@ try {
           });
           await page.goto(site.url);
           const manualChecks = new Set();
+          const focusPaint = run.protocol === "paired-v41";
           const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, undefined, {
-            targetedRepair: true, visualChecks: true, routeFocus: true, mixedLocale: true, formDiagnostics: run.protocol === "paired-v40",
+            targetedRepair: true, visualChecks: true, routeFocus: true, mixedLocale: true,
+            formDiagnostics: focusPaint || run.protocol === "paired-v40", focusPaint,
           });
           if (defects.length) throw new Error("Replay failed for " + variant + ": " + defects.join(" "));
           const replayBlocked = await page.evaluate(() => window.reviewBlockedAssets);
