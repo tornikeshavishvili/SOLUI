@@ -35,7 +35,8 @@ if (requestedTask !== undefined && !["repair", "functional", "booking", "booking
   throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking, booking-brand or directory when set");
 }
 const directoryTask = requestedTask === "directory";
-const directoryContrast = directoryTask && process.env.SOLUI_BENCH_GUIDE === "audited-contrast";
+const directoryFeedback = directoryTask && process.env.SOLUI_BENCH_GUIDE === "persistent-status";
+const directoryContrast = directoryFeedback || directoryTask && process.env.SOLUI_BENCH_GUIDE === "audited-contrast";
 const directoryGuide = directoryContrast || directoryTask && process.env.SOLUI_BENCH_GUIDE === "catalogue-example";
 const brandTask = requestedTask === "booking-brand";
 const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
@@ -63,7 +64,7 @@ const bookingProtocols = {
   rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
   "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22", "route-focus": "paired-v23",
 };
-const protocol = directoryTask ? (directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24") : brandTask ? typedBrand ? "paired-v20" : "paired-v18" : bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
+const protocol = directoryTask ? (directoryFeedback ? "paired-v28" : directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24") : brandTask ? typedBrand ? "paired-v20" : "paired-v18" : bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = directoryTask ? directoryCopy.description : bookingTask ? "Choose a date and enter your email to book." :
   "Save your preferred name. You can change it again any time.";
@@ -71,11 +72,15 @@ const revision = directoryTask ? directoryCopy.revision : bookingTask ? "Choose 
   "Set the name you want us to use. Saving a new name replaces the previous preference.";
 const maxOutputTokens = constrained ? 5000 : bookingTask ? 3000 : 2000;
 const bookingGrammar = constrained && bookingTask ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
-const directoryGrammar = directoryGuide ? await readFile(new URL("./directory.gbnf", import.meta.url), "utf8") : undefined;
+const directoryGrammarSource = directoryGuide ? await readFile(new URL("./directory.gbnf", import.meta.url), "utf8") : undefined;
+const directoryGrammar = directoryFeedback
+  ? directoryGrammarSource.replace('"error" | "failure"', '"error" | "failure" | "feedback" | "loadingMessage" | "emptyMessage"')
+  : directoryGrammarSource;
 const prompt = directoryTask ? directoryPrompt + (directoryGuide ?
   "\nUse type=search. Send any nonempty query, including one character. The service returns HTTP 422 for a one-character query, and the browser will check recovery from that response. " +
     "Keep the label, status messages and results visibly readable. Display status text in a role=status or role=alert element." : "") +
-  (directoryContrast ? "\nGive the search field text a solid background with at least 4.5:1 contrast. An opaque app background can supply it." : "") : bookingTask ? [
+  (directoryContrast ? "\nGive the search field text a solid background with at least 4.5:1 contrast. An opaque app background can supply it." : "") +
+  (directoryFeedback ? "\nUse one initially empty status region. Keep that element mounted while changing its text for loading, errors, and empty results. Clear its text when results are shown." : "") : bookingTask ? [
   "Build a working accessible two-screen Appointment desk with a Booking and Receipt navigation landmark and two links, Booking and Receipt. Start on Booking.",
   "Booking has a single visible main landmark with a level-one heading Book an appointment, description " + JSON.stringify(original) +
     " as a literal string exactly once in the source, two labeled native required inputs Appointment date (type=date) and Email address (type=email), and a Confirm appointment submit button.",
@@ -139,7 +144,7 @@ const reactSyntax = [
   'Use semantic HTML and keep all processing local to the browser. The JSX can import only the named packages.',
 ].join("\n");
 const stacks = {
-  solui: directoryTask ? directorySoluiGuide : soluiSyntax,
+  solui: directoryTask ? directorySoluiGuide(directoryFeedback) : soluiSyntax,
   "html-css-js": webSyntax,
   "react-mui": reactSyntax,
 };
@@ -149,7 +154,7 @@ if (directoryTask) {
   stacks["react-mui"] += advice + " Set document.documentElement.lang and .dir and use a separate visible label paired with OutlinedInput.";
 }
 if (directoryGuide) {
-  for (const [stack, sample] of Object.entries(catalogueExamples(directoryContrast))) {
+  for (const [stack, sample] of Object.entries(catalogueExamples(directoryContrast, directoryFeedback))) {
     stacks[stack] += "\nThe example below is a German museum catalogue. Use the Arabic directory brief and its endpoint for the actual task.\n" + JSON.stringify(sample);
   }
 }
@@ -358,7 +363,7 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
         await page.goto(preview.url, { timeout: 2500 });
         if (directoryTask) {
           const checks = { checkRenderedText: directoryGuide, inputChecks: directoryContrast ? inputChecks ?? [] : undefined,
-            holdEditorial: preview.directory.holdEditorial };
+            holdEditorial: preview.directory.holdEditorial, persistentStatus: directoryFeedback };
           for (const defect of await assessDirectory(page, viewport, expected, manualChecks, observations, checks)) failures.add(defect);
           continue;
         }
@@ -506,7 +511,8 @@ try {
       repeats, task, stackVersions: JSON.parse(await readFile(new URL("./package.json", import.meta.url), "utf8")).dependencies,
       views, maxCalls: 5, temperature: 0.15, maxOutputTokens,
       ...(constrained && { constraints: {
-        solui: directoryGuide ? "directory.gbnf" : bookingGrammar ? "booking.gbnf" : "required JSON string fields",
+        solui: directoryFeedback ? "directory.gbnf plus service feedback properties" :
+          directoryGuide ? "directory.gbnf" : bookingGrammar ? "booking.gbnf" : "required JSON string fields",
         browserStacks: "required JSON string fields", revision: "required JSON string fields",
       } }),
       ...(repairFeedback && { retries: "Exact artifact edits with compact observations from the rendered page." }),
@@ -529,8 +535,12 @@ try {
       ...(directoryContrast && {
         inputContrast: "At least 4.5:1 for search input text against a measurable solid background.",
       }),
+      ...(directoryFeedback && {
+        persistentStatus: "One initially empty accessible status element must stay mounted while showing each required message.",
+      }),
     };
-    const originals = directoryTask ? directoryReferences(original, directoryContrast) : bookingTask ? bookingReferences(original) : references(original);
+    const originals = directoryTask ? directoryReferences(original, directoryContrast, directoryFeedback) :
+      bookingTask ? bookingReferences(original) : references(original);
     const referenceManualChecks = {};
     for (const [stack, reference] of Object.entries(originals)) {
       const directory = await mkdtemp(join(work, "reference-" + stack + "-"));

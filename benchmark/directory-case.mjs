@@ -25,12 +25,16 @@ export const directoryPrompt = [
   "Use a coherent layout with no page overflow or clipped content at 360px and 1200px. Use only the supplied service and local assets.",
 ].join("\n");
 
-export const directorySoluiGuide = [
+export const directorySoluiGuide = persistentStatus => [
   'Return one JSON object with string fields "source" (SOLUI code) and "host" (browser JavaScript).',
   'Use app appId "Title" version=1 lang=ar dir=rtl { ... }. Inside it declare state stateId value=idle;, state busyId value=false;, state errorId value=""; and collection rowId {}.',
-  'A service connects them, e.g. service lookup status=stateId result=rowId busy=busyId error=errorId failure="Error";. Use action search { request lookup q="$form.query"; } with the actual input name.',
+  persistentStatus
+    ? 'Declare service lookup status=stateId result=rowId busy=busyId feedback=errorId loadingMessage="Loading" emptyMessage="Empty" failure="Error";. Use action search { request lookup q="$form.query"; } with the actual input name.'
+    : 'A service connects them, e.g. service lookup status=stateId result=rowId busy=busyId error=errorId failure="Error";. Use action search { request lookup q="$form.query"; } with the actual input name.',
   'A page is page pageId "Title" { ... }. Declare heading headingId "Title";, text introId "Copy"; and form formId action=search { input query "Label" type=search required=true; button submitId "Send" submit=true disabledWhen=busyId; }.',
-  'Render status with when waiting state=stateId equals=loading { text waitingLabel "Loading" live=true; }. Use analogous when blocks for error and empty, and text alertId bind=errorId live=true; for the error. A condition can contain repeat and other elements.',
+  persistentStatus
+    ? 'Bind the feedback state with text feedbackText bind=errorId live=true; outside every condition.'
+    : 'Render status with when waiting state=stateId equals=loading { text waitingLabel "Loading" live=true; }. Use analogous when blocks for error and empty, and text alertId bind=errorId live=true; for the error. A condition can contain repeat and other elements.',
   'For results use when ready state=stateId equals=success { repeat items collection=rowId { card entry { heading nameId field=name level=2; text teamId field=team; } } }. IDs for nodes must be unique.',
   'In host use window.solui.provide("lookup", ["q"], async ({q}, signal) => { const response = await fetch(URL, {signal}); if (!response.ok) throw new Error("Search failed"); return response.json(); });. Use the service ID and request field name from your source and build the URL with URLSearchParams.',
 ].join("\n");
@@ -113,7 +117,7 @@ function inputTextContrast(node) {
   }));
 }
 
-export async function assessDirectory(page, viewport, expected, manualChecks, observations, { checkRenderedText, inputChecks, holdEditorial }) {
+export async function assessDirectory(page, viewport, expected, manualChecks, observations, { checkRenderedText, inputChecks, holdEditorial, persistentStatus }) {
   const copy = directoryCopy;
   const failures = new Set();
   const main = page.getByRole("main");
@@ -121,11 +125,15 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
   const submit = main.getByRole("button", { name: copy.submit, exact: true });
   const endpoint = url => url.origin === new URL(page.url()).origin && url.pathname === "/api/directory";
   const headings = main.getByRole("heading", { level: 2 });
+  let liveRegion;
   const status = message => main.getByText(message, { exact: true }).and(main.getByRole("status").or(main.getByRole("alert")));
   const requireStatus = async (message, timeout) => {
     const node = status(message);
     await node.waitFor({ state: "visible", timeout });
     if (checkRenderedText && !await node.evaluate(renderedText)) failures.add("Display the status visibly: " + message);
+    if (persistentStatus && !await node.evaluate((current, initial) => current === initial, liveRegion ?? null)) {
+      failures.add("Use the same live status element throughout the search.");
+    }
   };
   const width = viewport.width;
   const layout = async state => {
@@ -180,6 +188,13 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
       if (!await label.isVisible() || !await label.evaluate(renderedText)) failures.add("Display the search field label visibly.");
     }
     if (!await submit.isEnabled() || await headings.count()) failures.add("Start ready to search without any results.");
+    if (persistentStatus) {
+      const initial = main.getByRole("status");
+      if (await initial.count() === 1) liveRegion = await initial.elementHandle();
+      if (!liveRegion || !await liveRegion.evaluate(node => !node.textContent.trim() && node.getAttribute("aria-live") !== "off")) {
+        failures.add("Start with one empty live status element in the main landmark.");
+      }
+    }
     await audit(stage);
     const requested = [];
     page.on("request", request => { if (endpoint(new URL(request.url()))) requested.push(request.url()); });
@@ -213,6 +228,9 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
       if (!await submit.isEnabled() || !await query.isEditable()) failures.add("Release the form after a successful response.");
       if (await status(copy.loading).isVisible() || await status(copy.error).isVisible() || await status(copy.empty).isVisible()) {
         failures.add("Clear the previous status after a successful match.");
+      }
+      if (liveRegion && !await liveRegion.evaluate(node => node.isConnected && !node.textContent.trim())) {
+        failures.add("Keep the same live status element mounted and empty after a successful match.");
       }
     };
 
@@ -251,6 +269,8 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
     if (requested.length !== 5) failures.add("Send exactly one GET request per valid form submission throughout recovery.");
   } catch (error) {
     failures.add(stage + " at " + width + "px: " + error.message.split("\n")[0]);
+  } finally {
+    await liveRegion?.dispose();
   }
   if (observations && failures.size) {
     observations.add(JSON.stringify(await page.evaluate(() => ({

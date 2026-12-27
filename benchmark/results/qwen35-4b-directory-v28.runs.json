@@ -1,0 +1,1643 @@
+[
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+    "pair": "1",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v28",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 79929,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1153,
+        "output": 5000,
+        "cachedInput": 0
+      },
+      {
+        "input": 1326,
+        "output": 5000,
+        "cachedInput": 0
+      },
+      {
+        "input": 1312,
+        "output": 261,
+        "cachedInput": 0
+      },
+      {
+        "input": 1517,
+        "output": 23,
+        "cachedInput": 0
+      },
+      {
+        "input": 1539,
+        "output": 32,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 426 (line 1 column 427) Output reached the token budget. Return a smaller complete artifact with all required fields."
+        ],
+        "tokens": {
+          "input": 1153,
+          "output": 5000,
+          "cachedInput": 0
+        },
+        "elapsedMs": 38128,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 372 (line 1 column 373) Output reached the token budget. Return a smaller complete artifact with all required fields."
+        ],
+        "tokens": {
+          "input": 1326,
+          "output": 5000,
+          "cachedInput": 0
+        },
+        "elapsedMs": 38247,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unknown property action on service at 1:155"
+        ],
+        "tokens": {
+          "input": 1312,
+          "output": 261,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2417,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property action at 1:353 Use one identifier after service. Put any quoted title or label directly after the ID. Write each property as name=value."
+        ],
+        "tokens": {
+          "input": 1517,
+          "output": 23,
+          "cachedInput": 0
+        },
+        "elapsedMs": 542,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property action at 1:353 Use one identifier after service. Put any quoted title or label directly after the ID. Write each property as name=value."
+        ],
+        "tokens": {
+          "input": 1539,
+          "output": 32,
+          "cachedInput": 0
+        },
+        "elapsedMs": 594,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+    "pair": "1",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v28",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 9084,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1253,
+        "output": 627,
+        "cachedInput": 0
+      },
+      {
+        "input": 2159,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: search input text contrast is 1.00:1. Use at least 4.5:1.",
+          "results at 360px: search input text contrast is 1.00:1. Use at least 4.5:1.",
+          "initial view at 1200px: search input text contrast is 1.00:1. Use at least 4.5:1.",
+          "results at 1200px: search input text contrast is 1.00:1. Use at least 4.5:1."
+        ],
+        "tokens": {
+          "input": 1253,
+          "output": 627,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5969,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 1
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 1
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 1
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 1
+          }
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 2159,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1683,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 21
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 21
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 21
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 21
+          }
+        ],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1432,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 21
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 21
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 21
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 21
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/react-mui",
+    "pair": "1",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v28",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 13706,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1213,
+        "output": 850,
+        "cachedInput": 0
+      },
+      {
+        "input": 2279,
+        "output": 66,
+        "cachedInput": 0
+      },
+      {
+        "input": 2163,
+        "output": 64,
+        "cachedInput": 0
+      },
+      {
+        "input": 2161,
+        "output": 43,
+        "cachedInput": 0
+      },
+      {
+        "input": 2276,
+        "output": 181,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: search input text contrast is 2.00:1. Use at least 4.5:1.",
+          "initial view at 1200px: search input text contrast is 2.00:1. Use at least 4.5:1."
+        ],
+        "tokens": {
+          "input": 1213,
+          "output": 850,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7951,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 1.9998773811986268
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 4.601895875436464
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 1.9998773811986268
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 4.601895875436464
+          }
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2279,
+          "output": 66,
+          "cachedInput": 0
+        },
+        "elapsedMs": 981,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2163,
+          "output": 64,
+          "cachedInput": 0
+        },
+        "elapsedMs": 929,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: search input text contrast is 2.00:1. Use at least 4.5:1.",
+          "initial view at 1200px: search input text contrast is 2.00:1. Use at least 4.5:1."
+        ],
+        "tokens": {
+          "input": 2161,
+          "output": 43,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2023,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 1.9998773811986268
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 4.601895875436464
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 1.9998773811986268
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 4.601895875436464
+          }
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2276,
+          "output": 181,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1822,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+    "pair": "2",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v28",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 9059,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1253,
+        "output": 627,
+        "cachedInput": 0
+      },
+      {
+        "input": 2159,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: search input text contrast is 1.00:1. Use at least 4.5:1.",
+          "results at 360px: search input text contrast is 1.00:1. Use at least 4.5:1.",
+          "initial view at 1200px: search input text contrast is 1.00:1. Use at least 4.5:1.",
+          "results at 1200px: search input text contrast is 1.00:1. Use at least 4.5:1."
+        ],
+        "tokens": {
+          "input": 1253,
+          "output": 627,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5957,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 1
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 1
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 1
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 1
+          }
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 2159,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1686,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 21
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 21
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 21
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 21
+          }
+        ],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1416,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 21
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 21
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 21
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 21
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/react-mui",
+    "pair": "2",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v28",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 14064,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1213,
+        "output": 907,
+        "cachedInput": 0
+      },
+      {
+        "input": 2325,
+        "output": 113,
+        "cachedInput": 0
+      },
+      {
+        "input": 2329,
+        "output": 82,
+        "cachedInput": 0
+      },
+      {
+        "input": 2213,
+        "output": 74,
+        "cachedInput": 0
+      },
+      {
+        "input": 2211,
+        "output": 33,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: locator.evaluate: Error: strict mode violation: getByRole('main') resolved to 2 elements:",
+          "initial view at 1200px: locator.evaluate: Error: strict mode violation: getByRole('main') resolved to 2 elements:"
+        ],
+        "tokens": {
+          "input": 1213,
+          "output": 907,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7463,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: search input text contrast is 3.00:1. Use at least 4.5:1.",
+          "initial view at 1200px: search input text contrast is 3.00:1. Use at least 4.5:1."
+        ],
+        "tokens": {
+          "input": 2325,
+          "output": 113,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2535,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 3.00111078766338
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 19.261973035868383
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 3.00111078766338
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 19.261973035868383
+          }
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2329,
+          "output": 82,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1104,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2213,
+          "output": 74,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1014,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: search input text contrast is 3.00:1. Use at least 4.5:1.",
+          "initial view at 1200px: search input text contrast is 3.00:1. Use at least 4.5:1."
+        ],
+        "tokens": {
+          "input": 2211,
+          "output": 33,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1947,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 3.00111078766338
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 19.261973035868383
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 3.00111078766338
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 19.261973035868383
+          }
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+    "pair": "2",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v28",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 79996,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1153,
+        "output": 5000,
+        "cachedInput": 0
+      },
+      {
+        "input": 1326,
+        "output": 5000,
+        "cachedInput": 0
+      },
+      {
+        "input": 1312,
+        "output": 259,
+        "cachedInput": 0
+      },
+      {
+        "input": 1515,
+        "output": 21,
+        "cachedInput": 0
+      },
+      {
+        "input": 1512,
+        "output": 46,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 426 (line 1 column 427) Output reached the token budget. Return a smaller complete artifact with all required fields."
+        ],
+        "tokens": {
+          "input": 1153,
+          "output": 5000,
+          "cachedInput": 0
+        },
+        "elapsedMs": 38253,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 372 (line 1 column 373) Output reached the token budget. Return a smaller complete artifact with all required fields."
+        ],
+        "tokens": {
+          "input": 1326,
+          "output": 5000,
+          "cachedInput": 0
+        },
+        "elapsedMs": 38175,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unknown property action on service at 1:155"
+        ],
+        "tokens": {
+          "input": 1312,
+          "output": 259,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2380,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field source."
+        ],
+        "tokens": {
+          "input": 1515,
+          "output": 21,
+          "cachedInput": 0
+        },
+        "elapsedMs": 519,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unexpected character at 1:458"
+        ],
+        "tokens": {
+          "input": 1512,
+          "output": 46,
+          "cachedInput": 0
+        },
+        "elapsedMs": 668,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/react-mui",
+    "pair": "3",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v28",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 13161,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1213,
+        "output": 811,
+        "cachedInput": 0
+      },
+      {
+        "input": 2240,
+        "output": 80,
+        "cachedInput": 0
+      },
+      {
+        "input": 2124,
+        "output": 74,
+        "cachedInput": 0
+      },
+      {
+        "input": 2122,
+        "output": 43,
+        "cachedInput": 0
+      },
+      {
+        "input": 2237,
+        "output": 140,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: search input text contrast is 2.00:1. Use at least 4.5:1.",
+          "initial view at 1200px: search input text contrast is 2.00:1. Use at least 4.5:1."
+        ],
+        "tokens": {
+          "input": 1213,
+          "output": 811,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7583,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 1.9998773811986268
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 4.601895875436464
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 1.9998773811986268
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 4.601895875436464
+          }
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2240,
+          "output": 80,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1049,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2124,
+          "output": 74,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1002,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: search input text contrast is 2.00:1. Use at least 4.5:1.",
+          "initial view at 1200px: search input text contrast is 2.00:1. Use at least 4.5:1."
+        ],
+        "tokens": {
+          "input": 2122,
+          "output": 43,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2015,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 1.9998773811986268
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 4.601895875436464
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 1.9998773811986268
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 4.601895875436464
+          }
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2237,
+          "output": 140,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1512,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+    "pair": "3",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v28",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 200395,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1153,
+        "output": 5000,
+        "cachedInput": 0
+      },
+      {
+        "input": 6233,
+        "output": 5000,
+        "cachedInput": 0
+      },
+      {
+        "input": 6233,
+        "output": 5000,
+        "cachedInput": 0
+      },
+      {
+        "input": 6233,
+        "output": 5000,
+        "cachedInput": 0
+      },
+      {
+        "input": 6233,
+        "output": 5000,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 18076 (line 1 column 18077) Output reached the token budget. Return a smaller complete artifact with all required fields."
+        ],
+        "tokens": {
+          "input": 1153,
+          "output": 5000,
+          "cachedInput": 0
+        },
+        "elapsedMs": 38617,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 23318 (line 1 column 23319) Output reached the token budget. Return a smaller complete artifact with all required fields."
+        ],
+        "tokens": {
+          "input": 6233,
+          "output": 5000,
+          "cachedInput": 0
+        },
+        "elapsedMs": 40541,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 23318 (line 1 column 23319) Output reached the token budget. Return a smaller complete artifact with all required fields."
+        ],
+        "tokens": {
+          "input": 6233,
+          "output": 5000,
+          "cachedInput": 0
+        },
+        "elapsedMs": 40600,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 23318 (line 1 column 23319) Output reached the token budget. Return a smaller complete artifact with all required fields."
+        ],
+        "tokens": {
+          "input": 6233,
+          "output": 5000,
+          "cachedInput": 0
+        },
+        "elapsedMs": 40280,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unterminated string in JSON at position 23318 (line 1 column 23319) Output reached the token budget. Return a smaller complete artifact with all required fields."
+        ],
+        "tokens": {
+          "input": 6233,
+          "output": 5000,
+          "cachedInput": 0
+        },
+        "elapsedMs": 40357,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+    "pair": "3",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v28",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 9165,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1253,
+        "output": 610,
+        "cachedInput": 0
+      },
+      {
+        "input": 2142,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: search input text contrast is 1.00:1. Use at least 4.5:1.",
+          "results at 360px: search input text contrast is 1.00:1. Use at least 4.5:1.",
+          "initial view at 1200px: search input text contrast is 1.00:1. Use at least 4.5:1.",
+          "results at 1200px: search input text contrast is 1.00:1. Use at least 4.5:1."
+        ],
+        "tokens": {
+          "input": 1253,
+          "output": 610,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6031,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "results at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query",
+          "results at 1200px: color-contrast for #query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 1
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 1
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 1
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 1
+          }
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 2142,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1701,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 21
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 21
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 21
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 21
+          }
+        ],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1433,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 21
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 21
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 21
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 21
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  }
+]

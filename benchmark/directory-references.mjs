@@ -1,20 +1,24 @@
 import { directoryCopy as copy } from "./directory-case.mjs";
 
-export function directoryReferences(description, explicitContrast = false) {
+export function directoryReferences(description, explicitContrast = false, persistentStatus = false) {
   return {
     solui: {
       source: [
         'app directory "' + copy.title + '" version=1 lang=ar dir=rtl {',
         '  state status value=idle; state busy value=false; state problem value=""; collection people {}',
-        '  service directorySearch status=status busy=busy error=problem result=people failure="' + copy.error + '";',
+        '  service directorySearch status=status busy=busy ' + (persistentStatus
+          ? 'feedback=problem loadingMessage="' + copy.loading + '" emptyMessage="' + copy.empty + '"'
+          : 'error=problem') + ' result=people failure="' + copy.error + '";',
         '  action lookup { request directorySearch q="$form.term"; }',
         '  page home "' + copy.title + '" {',
         '    heading title "' + copy.title + '"; text description "' + description + '";',
         '    form search action=lookup { input term "' + copy.field + '" type=search required=true;',
         '      button submit "' + copy.submit + '" submit=true disabledWhen=busy; }',
-        '    when waiting state=status equals=loading { text loadMessage "' + copy.loading + '" live=true; }',
-        '    when invalid state=status equals=error { text errorMessage bind=problem live=true; }',
-        '    when noResults state=status equals=empty { text emptyMessage "' + copy.empty + '" live=true; }',
+        ...(persistentStatus ? ['    text feedbackText bind=problem live=true;'] : [
+          '    when waiting state=status equals=loading { text loadMessage "' + copy.loading + '" live=true; }',
+          '    when invalid state=status equals=error { text errorMessage bind=problem live=true; }',
+          '    when noResults state=status equals=empty { text emptyMessage "' + copy.empty + '" live=true; }',
+        ]),
         '    when ready state=status equals=success { repeat results collection=people {',
         '      card person { heading name field=name level=2; text team field=team; } } }',
         '  }',
@@ -101,7 +105,7 @@ export function directoryReferences(description, explicitContrast = false) {
   };
 }
 
-export function catalogueExamples(explicitContrast) {
+export function catalogueExamples(explicitContrast, persistentStatus) {
   const description = "Suche nach einem Ausstellungsstück oder einem Saal.";
   const substitutions = [
     [copy.title, "Museumskatalog"],
@@ -117,7 +121,7 @@ export function catalogueExamples(explicitContrast) {
     ['lang = "ar"', 'lang = "de"'],
     ['dir = "rtl"', 'dir = "ltr"'],
   ];
-  return Object.fromEntries(Object.entries(directoryReferences(copy.description, explicitContrast)).map(([stack, artifact]) =>
+  return Object.fromEntries(Object.entries(directoryReferences(copy.description, explicitContrast, persistentStatus)).map(([stack, artifact]) =>
     [stack, Object.fromEntries(Object.entries(artifact).map(([field, source]) =>
       [field, substitutions.reduce((text, [from, to]) => text.replaceAll(from, to), source)]))]));
 }

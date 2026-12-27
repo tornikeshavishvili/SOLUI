@@ -57,10 +57,11 @@ test("a bundled React component integrates with SOLUI state and unmounts with it
   }
 });
 
-test("directory benchmark verifies SQLite recovery, result visibility, and input contrast", async () => {
+test("directory benchmark verifies SQLite recovery, result visibility, input contrast, and live regions", async () => {
   await mkdir(".solui", { recursive: true });
   const work = await mkdtemp(join(".solui", "paired-directory-check-"));
   const artifact = directoryReferences(directoryCopy.description).solui;
+  const persistent = directoryReferences(directoryCopy.description, true, true).solui;
   const host = join(work, "host.js");
   await writeFile(host, artifact.host);
   const browser = await chromium.launch();
@@ -70,6 +71,8 @@ test("directory benchmark verifies SQLite recovery, result visibility, and input
       { name: "valid" },
       { name: "hidden", css: "main h2 { opacity: 0 }", defect: /Show each matching name and team visibly/ },
       { name: "low-contrast", css: 'input[data-solui="term"] { color: #ccc; background: #fff }', defect: /search input text contrast/ },
+      { name: "persistent-status", source: persistent.source, persistentStatus: true },
+      { name: "conditional-status", persistentStatus: true, defect: /Use the same live status element throughout the search/ },
     ]) {
       const output = join(work, trial.name);
       const options = { host };
@@ -77,7 +80,7 @@ test("directory benchmark verifies SQLite recovery, result visibility, and input
         options.css = join(work, trial.name + ".css");
         await writeFile(options.css, trial.css);
       }
-      await publish(output, await prepareBuild(artifact.source, options));
+      await publish(output, await prepareBuild(trial.source ?? artifact.source, options));
       const fixture = await openDirectoryFixture();
       const boundary = await serve(output, 0, fixture.search);
       const context = await browser.newContext({ viewport: view });
@@ -87,7 +90,7 @@ test("directory benchmark verifies SQLite recovery, result visibility, and input
         await page.goto(boundary.url);
         const inputChecks = [];
         const defects = await assessDirectory(page, view, directoryCopy.description, new Set(), undefined, {
-          checkRenderedText: true, inputChecks, holdEditorial: fixture.holdEditorial,
+          checkRenderedText: true, inputChecks, holdEditorial: fixture.holdEditorial, persistentStatus: trial.persistentStatus,
         });
         assert.equal(inputChecks.length, 2);
         if (trial.defect) assert.match(defects.join("\n"), trial.defect);
