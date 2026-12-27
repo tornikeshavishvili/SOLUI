@@ -1,0 +1,377 @@
+{
+  "commit": "9542faf",
+  "method": "Use actual Tab and Shift+Tab in clean browser contexts and check that viewport hit testing reaches the focused control after scrolling.",
+  "summary": {
+    "views": 24,
+    "visibleFocusChecks": 156,
+    "failures": 0
+  },
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "views": [
+        {
+          "app": "Appointment",
+          "width": 390,
+          "height": 844,
+          "scale": 1,
+          "visibleFocusOrder": [
+            "bookingLink",
+            "receiptLink",
+            "receipt",
+            "back",
+            "booking",
+            "date"
+          ]
+        },
+        {
+          "app": "Workboard",
+          "width": 390,
+          "height": 844,
+          "scale": 1,
+          "visibleFocusOrder": [
+            "create",
+            "name",
+            "owner",
+            "group",
+            "submitProject",
+            "dismiss",
+            "submitProject",
+            "create"
+          ]
+        },
+        {
+          "app": "Arabic Availability",
+          "width": 390,
+          "height": 844,
+          "scale": 1,
+          "visibleFocusOrder": [
+            "requested",
+            "lookupButton",
+            "requested"
+          ]
+        },
+        {
+          "app": "Directory",
+          "width": 390,
+          "height": 844,
+          "scale": 1,
+          "visibleFocusOrder": [
+            "query",
+            "submit",
+            "contactName",
+            "contactTeam",
+            "add",
+            "contactTeam",
+            "contactName",
+            "submit",
+            "query"
+          ]
+        },
+        {
+          "app": "Appointment",
+          "width": 320,
+          "height": 400,
+          "scale": 2,
+          "visibleFocusOrder": [
+            "bookingLink",
+            "receiptLink",
+            "receipt",
+            "back",
+            "booking",
+            "date"
+          ]
+        },
+        {
+          "app": "Workboard",
+          "width": 320,
+          "height": 400,
+          "scale": 2,
+          "visibleFocusOrder": [
+            "create",
+            "name",
+            "owner",
+            "group",
+            "submitProject",
+            "dismiss",
+            "submitProject",
+            "create"
+          ]
+        },
+        {
+          "app": "Arabic Availability",
+          "width": 320,
+          "height": 400,
+          "scale": 2,
+          "visibleFocusOrder": [
+            "requested",
+            "lookupButton",
+            "requested"
+          ]
+        },
+        {
+          "app": "Directory",
+          "width": 320,
+          "height": 400,
+          "scale": 2,
+          "visibleFocusOrder": [
+            "query",
+            "submit",
+            "contactName",
+            "contactTeam",
+            "add",
+            "contactTeam",
+            "contactName",
+            "submit",
+            "query"
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "views": [
+        {
+          "app": "Appointment",
+          "width": 390,
+          "height": 844,
+          "scale": 1,
+          "visibleFocusOrder": [
+            "bookingLink",
+            "receiptLink",
+            "receipt",
+            "back",
+            "booking",
+            "date"
+          ]
+        },
+        {
+          "app": "Workboard",
+          "width": 390,
+          "height": 844,
+          "scale": 1,
+          "visibleFocusOrder": [
+            "create",
+            "name",
+            "owner",
+            "group",
+            "submitProject",
+            "dismiss",
+            "submitProject",
+            "create"
+          ]
+        },
+        {
+          "app": "Arabic Availability",
+          "width": 390,
+          "height": 844,
+          "scale": 1,
+          "visibleFocusOrder": [
+            "requested",
+            "lookupButton",
+            "requested"
+          ]
+        },
+        {
+          "app": "Directory",
+          "width": 390,
+          "height": 844,
+          "scale": 1,
+          "visibleFocusOrder": [
+            "query",
+            "submit",
+            "contactName",
+            "contactTeam",
+            "add",
+            "contactTeam",
+            "contactName",
+            "submit",
+            "query"
+          ]
+        },
+        {
+          "app": "Appointment",
+          "width": 320,
+          "height": 400,
+          "scale": 2,
+          "visibleFocusOrder": [
+            "bookingLink",
+            "receiptLink",
+            "receipt",
+            "back",
+            "booking",
+            "date"
+          ]
+        },
+        {
+          "app": "Workboard",
+          "width": 320,
+          "height": 400,
+          "scale": 2,
+          "visibleFocusOrder": [
+            "create",
+            "name",
+            "owner",
+            "group",
+            "submitProject",
+            "dismiss",
+            "submitProject",
+            "create"
+          ]
+        },
+        {
+          "app": "Arabic Availability",
+          "width": 320,
+          "height": 400,
+          "scale": 2,
+          "visibleFocusOrder": [
+            "requested",
+            "lookupButton",
+            "requested"
+          ]
+        },
+        {
+          "app": "Directory",
+          "width": 320,
+          "height": 400,
+          "scale": 2,
+          "visibleFocusOrder": [
+            "query",
+            "submit",
+            "contactName",
+            "contactTeam",
+            "add",
+            "contactTeam",
+            "contactName",
+            "submit",
+            "query"
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "views": [
+        {
+          "app": "Appointment",
+          "width": 390,
+          "height": 844,
+          "scale": 1,
+          "visibleFocusOrder": [
+            "bookingLink",
+            "receiptLink",
+            "receipt",
+            "back",
+            "booking",
+            "date"
+          ]
+        },
+        {
+          "app": "Workboard",
+          "width": 390,
+          "height": 844,
+          "scale": 1,
+          "visibleFocusOrder": [
+            "create",
+            "name",
+            "owner",
+            "group",
+            "submitProject",
+            "dismiss",
+            "submitProject",
+            "create"
+          ]
+        },
+        {
+          "app": "Arabic Availability",
+          "width": 390,
+          "height": 844,
+          "scale": 1,
+          "visibleFocusOrder": [
+            "requested",
+            "lookupButton",
+            "requested"
+          ]
+        },
+        {
+          "app": "Directory",
+          "width": 390,
+          "height": 844,
+          "scale": 1,
+          "visibleFocusOrder": [
+            "query",
+            "submit",
+            "contactName",
+            "contactTeam",
+            "add",
+            "contactTeam",
+            "contactName",
+            "submit",
+            "query"
+          ]
+        },
+        {
+          "app": "Appointment",
+          "width": 320,
+          "height": 400,
+          "scale": 2,
+          "visibleFocusOrder": [
+            "bookingLink",
+            "receiptLink",
+            "receipt",
+            "back",
+            "booking",
+            "date"
+          ]
+        },
+        {
+          "app": "Workboard",
+          "width": 320,
+          "height": 400,
+          "scale": 2,
+          "visibleFocusOrder": [
+            "create",
+            "name",
+            "owner",
+            "group",
+            "submitProject",
+            "dismiss",
+            "submitProject",
+            "create"
+          ]
+        },
+        {
+          "app": "Arabic Availability",
+          "width": 320,
+          "height": 400,
+          "scale": 2,
+          "visibleFocusOrder": [
+            "requested",
+            "lookupButton",
+            "requested"
+          ]
+        },
+        {
+          "app": "Directory",
+          "width": 320,
+          "height": 400,
+          "scale": 2,
+          "visibleFocusOrder": [
+            "query",
+            "submit",
+            "contactName",
+            "contactTeam",
+            "add",
+            "contactTeam",
+            "contactName",
+            "submit",
+            "query"
+          ]
+        }
+      ]
+    }
+  ]
+}
