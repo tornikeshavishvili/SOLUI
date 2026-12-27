@@ -117,11 +117,13 @@ An unknown action, page or state reference can report `reference.kind`, `referen
 
 A scenario step like `{"op":"rendered","id":"summary","value":true}` requires a rendered box with visible CSS, nonzero opacity through its ancestors and a nonempty area after overflow clipping. An expected value of false also accepts an absent element. The verifier waits for the requested state and reports the element and requirement if it fails.
 
-A failed scenario can include up to six recent click, submit and invalid events from the current document. Each entry reports the rendered ID, the submitter ID when available, and whether the browser event was canceled. Events inside private regions stay out of the report.
+A failed scenario can include up to six recent browser events from the current document. The trace records pointer arrival coordinates, click and submit targets, and native validation events. Events inside private regions stay out of the report.
 
 Browser verification checks visible HTML labels that explicitly reference a form control. A broken association reports the label target and identifies a nested native control when present. For a trusted component, the finding links to the owning slot.
 
 A scenario step like `{"op":"accessible","id":"email","role":"textbox","name":"Email address"}` checks the browser's computed role and accessible name. Omit the name to check the role alone. Set lang to check the declared language after inheritance. Use this to verify labels, landmarks, dialogs and live regions in the relevant interaction state.
+
+A scenario step like `{"op":"tab","id":"email"}` presses Tab from the browser's current focus and requires focus to land on email. Set `"value":"previous"` to use Shift+Tab. This checks the order selected by the browser, including tab order inside native dialogs.
 
 The `text` step waits for an element's trimmed text to match. Pair it with `rendered` when the text must also be visible to the user.
 

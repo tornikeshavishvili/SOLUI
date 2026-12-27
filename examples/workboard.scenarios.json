@@ -36,7 +36,13 @@
       { "op": "visible", "id": "composer", "value": true },
       { "op": "accessible", "id": "composer", "role": "dialog", "name": "New project" },
       { "op": "accessible", "id": "name", "role": "textbox", "name": "Project name" },
-      { "op": "press", "id": "name", "value": "Escape" },
+      { "op": "focused", "id": "name", "value": true },
+      { "op": "tab", "id": "owner" },
+      { "op": "tab", "id": "group" },
+      { "op": "tab", "id": "submitProject" },
+      { "op": "tab", "id": "dismiss" },
+      { "op": "tab", "id": "submitProject", "value": "previous" },
+      { "op": "press", "id": "submitProject", "value": "Escape" },
       { "op": "visible", "id": "composer", "value": false },
       { "op": "focused", "id": "create", "value": true }
     ]

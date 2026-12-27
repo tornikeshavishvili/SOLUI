@@ -84,7 +84,9 @@ test("reports a functional regression when confirmation binds the wrong form fie
   const output = join(work, "output");
   await writeFile(input, original.replace("set confirmation from=email", "set confirmation from=date"));
   await exec(process.execPath, ["dist/cli.js", "build", input, output]);
-  const report = await verify(output, [views[0]], scenarios);
+  const pointerScenarios = scenarios.map(scenario => ({ ...scenario, steps: scenario.steps.map(step =>
+    step.op === "press" && step.id === "email" ? { op: "click", id: "confirm" } : step) }));
+  const report = await verify(output, [views[0]], pointerScenarios);
   assert.equal(report.passed, false);
   const failures = report.results[0].diagnostics;
   assert.equal(failures.length, 1, JSON.stringify(failures));
@@ -94,6 +96,8 @@ test("reports a functional regression when confirmation binds the wrong form fie
   assert.equal(failures[0].writes[0].id, "action/book/0");
   assert.ok(failures[0].interactions.some(event =>
     event.event === "submit" && event.id === "bookingForm" && event.submitter === "confirm" && event.prevented));
+  assert.ok(failures[0].interactions.some(event =>
+    event.event === "pointerdown" && event.id === "confirm" && event.pointer.every(Number.isInteger)));
   assert.doesNotMatch(JSON.stringify(failures[0].interactions), /case@example\.test|2027-01-15/);
   const withEcho = scenarios.map(scenario => ({
     ...scenario, steps: scenario.steps.map(step => step.id === "confirmationResult" ?

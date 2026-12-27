@@ -19,6 +19,7 @@ export type View = {
 };
 export type Step =
   | { op: "fill" | "press"; id: string; value: string }
+  | { op: "tab"; id: string; value?: "next" | "previous" }
   | { op: "click"; id: string }
   | { op: "checkpoint"; id: string; value: string }
   | { op: "css"; id: string; property: string; value: string }
@@ -34,7 +35,7 @@ export type Step =
 export type Scenario = { name: string; steps: Step[]; requirement?: string };
 export type Exception = { id: string; code: string; reason: string; page?: string; maxWidth?: number };
 export type InspectOptions = { id?: string; route?: string; offset?: number; limit?: number; scenario?: Scenario; accessibility?: boolean };
-type Interaction = { event: string; id?: string; submitter?: string; prevented: boolean };
+type Interaction = { event: string; id?: string; submitter?: string; target?: string; pointer?: [number, number]; prevented?: boolean };
 type ScenarioWindow = Window & { __soluiScenarioInteractions?: Interaction[] };
 type Diagnostic = { code: string; id?: string; message: string; page?: string; checkpoint?: string; requirement?: string; step?: number;
   formField?: { name: string; action?: string }; interactions?: Interaction[] };
@@ -91,6 +92,7 @@ export function parseScenarios(input: unknown): Scenario[] {
       const { id, op } = step;
       if (op === "click") return { id, op };
       const value = "value" in step ? step.value : undefined;
+      if (op === "tab" && (value === undefined || value === "next" || value === "previous")) return { id, op, value };
       if (op === "css" && typeof value === "string" && "property" in step &&
         typeof step.property === "string" && /^-?[a-z][a-z-]*$/.test(step.property)) return { id, op, property: step.property, value };
       if (op === "preserve" && "properties" in step && Array.isArray(step.properties)) {
@@ -280,6 +282,22 @@ async function stepThrough(page: Page, step: Exclude<Step, { op: "preserve" }>) 
   if (step.op === "checkpoint") return element.waitFor({ state: "visible" });
   if (step.op === "fill") return element.fill(step.value);
   if (step.op === "press") return element.press(step.value);
+  if (step.op === "tab") {
+    const key = step.value === "previous" ? "Shift+Tab" : "Tab";
+    await page.keyboard.press(key);
+    try {
+      await page.waitForFunction(id => document.activeElement?.getAttribute("data-solui") === id, step.id);
+    } catch (error) {
+      if (!(error instanceof Error) || error.name !== "TimeoutError") throw error;
+      const focused = await page.evaluate(() => {
+        const active = document.activeElement;
+        if (active?.closest("[data-private]")) return "a private control";
+        return active?.getAttribute("data-solui") ?? active?.localName ?? "none";
+      });
+      throw new Error(key + " moved focus to " + focused + ". Expected " + step.id + ".");
+    }
+    return;
+  }
   if (step.op === "select") return element.selectOption(step.value);
   if (step.op === "check") return element.setChecked(step.value);
   if (step.op === "accessible") {
@@ -508,13 +526,18 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
             const button = event instanceof SubmitEvent ? event.submitter : null;
             if (!(node instanceof Element) || node.closest("[data-private]") || button?.closest("[data-private]")) return;
             const name = id(node);
-            if (!name) return;
-            interactions.push({ event: event.type, id: name, submitter: id(button), prevented: event.defaultPrevented });
+            const pointer = event instanceof PointerEvent && (event.type === "pointerdown" || event.type === "pointerup");
+            if (!name && !pointer) return;
+            interactions.push({ event: event.type, id: name, submitter: id(button),
+              ...(pointer ? { pointer: [Math.round(event.clientX), Math.round(event.clientY)] as [number, number],
+                ...(!name && { target: node.localName }) } : { prevented: event.defaultPrevented }) });
             if (interactions.length > 6) interactions.shift();
           };
           window.addEventListener("click", record);
           window.addEventListener("submit", record);
           window.addEventListener("invalid", record, true);
+          window.addEventListener("pointerdown", record, true);
+          window.addEventListener("pointerup", record, true);
         });
         const manualAccessibility = new Set<string>();
         const accessibilityReview = new Map<string, { rule: string; selector?: string; checkpoint?: string; page?: string; reason: string }>();

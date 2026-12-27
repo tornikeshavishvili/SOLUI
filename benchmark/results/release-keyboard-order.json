@@ -1,0 +1,240 @@
+{
+  "platform": "win32",
+  "node": "v24.21.0",
+  "examples": [
+    {
+      "app": "workboard-branded",
+      "build": "091f322a1dd4a248ec740ec3e90ea6afb04151bc55ff328490850719a11dc1bd",
+      "scenarios": [
+        {
+          "view": {
+            "width": 390,
+            "height": 844,
+            "engine": "chromium"
+          },
+          "scenario": {
+            "name": "Cancel a dialog with Escape and return keyboard focus",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 1280,
+            "height": 800,
+            "engine": "chromium"
+          },
+          "scenario": {
+            "name": "Cancel a dialog with Escape and return keyboard focus",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 844,
+            "height": 390,
+            "scheme": "dark",
+            "engine": "chromium"
+          },
+          "scenario": {
+            "name": "Cancel a dialog with Escape and return keyboard focus",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 390,
+            "height": 844,
+            "engine": "firefox"
+          },
+          "scenario": {
+            "name": "Cancel a dialog with Escape and return keyboard focus",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 1280,
+            "height": 800,
+            "engine": "firefox"
+          },
+          "scenario": {
+            "name": "Cancel a dialog with Escape and return keyboard focus",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 844,
+            "height": 390,
+            "scheme": "dark",
+            "engine": "firefox"
+          },
+          "scenario": {
+            "name": "Cancel a dialog with Escape and return keyboard focus",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 390,
+            "height": 844,
+            "engine": "webkit"
+          },
+          "scenario": {
+            "name": "Cancel a dialog with Escape and return keyboard focus",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 1280,
+            "height": 800,
+            "engine": "webkit"
+          },
+          "scenario": {
+            "name": "Cancel a dialog with Escape and return keyboard focus",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 844,
+            "height": 390,
+            "scheme": "dark",
+            "engine": "webkit"
+          },
+          "scenario": {
+            "name": "Cancel a dialog with Escape and return keyboard focus",
+            "passed": true
+          },
+          "manualAccessibility": []
+        }
+      ]
+    },
+    {
+      "app": "directory",
+      "build": "4dba1fa62d84aed5d09ee0fcca581efd17fbf3c663a84b79022816c6d71baf1c",
+      "scenarios": [
+        {
+          "view": {
+            "width": 390,
+            "height": 844,
+            "engine": "chromium"
+          },
+          "scenario": {
+            "name": "Tab through directory search and create controls in reading order",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 1280,
+            "height": 800,
+            "engine": "chromium"
+          },
+          "scenario": {
+            "name": "Tab through directory search and create controls in reading order",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 844,
+            "height": 390,
+            "scheme": "dark",
+            "engine": "chromium"
+          },
+          "scenario": {
+            "name": "Tab through directory search and create controls in reading order",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 390,
+            "height": 844,
+            "engine": "firefox"
+          },
+          "scenario": {
+            "name": "Tab through directory search and create controls in reading order",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 1280,
+            "height": 800,
+            "engine": "firefox"
+          },
+          "scenario": {
+            "name": "Tab through directory search and create controls in reading order",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 844,
+            "height": 390,
+            "scheme": "dark",
+            "engine": "firefox"
+          },
+          "scenario": {
+            "name": "Tab through directory search and create controls in reading order",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 390,
+            "height": 844,
+            "engine": "webkit"
+          },
+          "scenario": {
+            "name": "Tab through directory search and create controls in reading order",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 1280,
+            "height": 800,
+            "engine": "webkit"
+          },
+          "scenario": {
+            "name": "Tab through directory search and create controls in reading order",
+            "passed": true
+          },
+          "manualAccessibility": []
+        },
+        {
+          "view": {
+            "width": 844,
+            "height": 390,
+            "scheme": "dark",
+            "engine": "webkit"
+          },
+          "scenario": {
+            "name": "Tab through directory search and create controls in reading order",
+            "passed": true
+          },
+          "manualAccessibility": []
+        }
+      ]
+    }
+  ]
+}
