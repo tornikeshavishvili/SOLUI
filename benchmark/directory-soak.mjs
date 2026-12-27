@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readFile } from "node:fs/promises";
 import { cpus } from "node:os";
 import { join, resolve } from "node:path";
-import { backup, DatabaseSync } from "node:sqlite";
+import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { chromium } from "playwright";
 import { buildFile, exportSite, serve } from "../dist/index.js";
 import { openDirectory } from "../examples/directory-store.mjs";
@@ -24,6 +27,8 @@ const browserErrors = [];
 const checkpoints = [];
 const navigation = [];
 const caddy = process.env.SOLUI_DIRECTORY_CADDY;
+const run = promisify(execFile);
+const backupScript = fileURLToPath(new URL("../examples/directory-backup.mjs", import.meta.url));
 
 function summarize(samples) {
   const sorted = [...samples].sort((a, b) => a - b);
@@ -80,6 +85,7 @@ async function namesFrom(site, query) {
 }
 
 async function verifyPersisted(site) {
+  if (caddy) assert.deepEqual(await namesFrom(site, "Design"), []);
   for (let client = 0; client < clients; client++) {
     assert.deepEqual(await namesFrom(site, contactTeam(client)),
       Array.from({ length: cycles }, (_, index) => contactName(client, index + 1)).sort());
@@ -226,6 +232,15 @@ try {
   if (caddy) {
     await proof("authorization required for application and API", async () => {
       for (const path of ["/", "/api/directory?q=Design"]) assert.equal((await deployed.request(path, { anonymous: true })).status, 401);
+    });
+    await proof("production startup leaves an empty directory unseeded", async () => {
+      const database = new DatabaseSync(databasePath, { readOnly: true });
+      try {
+        assert.equal(database.prepare("SELECT count(*) AS count FROM contacts").get().count, 0);
+      } finally {
+        database.close();
+      }
+      assert.deepEqual(await namesFrom(deployed, "Design"), []);
     });
     await proof("HTTPS certificate validated by the Node client and security headers present", async () => {
       const response = await deployed.request("/");
@@ -382,26 +397,20 @@ try {
     if (caddy) {
       await proof("an online SQLite snapshot restores read and write access behind the same HTTPS gateway", async () => {
         const restored = join(work, "restored.sqlite");
-        const source = new DatabaseSync(databasePath, { readOnly: true });
         const beforeBackup = performance.now();
-        let pages;
-        try {
-          const name = contactName(0, cycles);
-          const [copy, read] = await Promise.allSettled([backup(source, restored), namesFrom(deployed, name)]);
-          if (copy.status === "rejected") throw copy.reason;
-          if (read.status === "rejected") throw read.reason;
-          assert.deepEqual(read.value, [name]);
-          pages = copy.value;
-        } finally {
-          source.close();
-        }
+        const name = contactName(0, cycles);
+        const backupArgs = [backupScript, databasePath, restored];
+        const [copy, read] = await Promise.allSettled([run(process.execPath, backupArgs), namesFrom(deployed, name)]);
+        if (copy.status === "rejected") throw copy.reason;
+        if (read.status === "rejected") throw read.reason;
+        assert.deepEqual(read.value, [name]);
+        const { pages, contacts } = JSON.parse(copy.value.stdout);
         const backupMs = Math.round(performance.now() - beforeBackup);
-        const snapshot = new DatabaseSync(restored, { readOnly: true });
-        try {
-          assert.equal(snapshot.prepare("PRAGMA integrity_check").get().integrity_check, "ok");
-        } finally {
-          snapshot.close();
-        }
+        assert.ok(pages > 0);
+        assert.equal(contacts, clients * cycles + fixtureCount + 1 + concurrentWriteRecovery.persistedAfterRetry);
+        const savedSnapshot = await readFile(restored);
+        await assert.rejects(run(process.execPath, backupArgs), { code: 1, stderr: /EEXIST/ });
+        assert.deepEqual(await readFile(restored), savedSnapshot);
         assert.equal((await deployed.request("/restored.sqlite")).status, 404);
         const context = await connectBrowser();
         try {
@@ -434,7 +443,7 @@ try {
           await page.getByRole("status").getByText(restoredContact, { exact: true }).waitFor();
           await search(page, restoredContact, "search-exact", 1, restoredContact, false);
           assert.deepEqual(await page.evaluate(() => window.soakErrors), []);
-          recovery = { pages, backupMs, restoreMs, recoveredWorkloadContacts: clients * cycles + fixtureCount };
+          recovery = { pages, contacts, backupMs, keptExistingSnapshot: true, restoreMs, recoveredWorkloadContacts: clients * cycles + fixtureCount };
         } finally {
           await context.close();
         }
@@ -459,7 +468,7 @@ try {
 }
 assert.deepEqual(await readFile(manifestPath), manifest, "Build changed during the workload");
 console.log(JSON.stringify({
-  protocol: caddy ? "directory-https-soak-v4" : "directory-soak-v1",
+  protocol: caddy ? "directory-https-soak-v5" : "directory-soak-v1",
   ...(caddy && { gateway: deployed.version, transportChecks, browserCertificateMode: "Isolated browser accepts the local test issuer. The Node client verifies TLS and the server name using the generated root." }),
   node: process.version,
   chromium: chromiumVersion,

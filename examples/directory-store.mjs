@@ -2,7 +2,6 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
-const seed = JSON.parse(readFileSync(new URL("./directory.data.json", import.meta.url), "utf8"));
 const writeKey = /^"([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})"$/i;
 
 function textField(value, maximum) {
@@ -11,15 +10,18 @@ function textField(value, maximum) {
   if (text.length >= 2 && text.length <= maximum && !/[\u0000-\u001f\u007f]/.test(text)) return text;
 }
 
-export function openDirectory(filename) {
+export function openDirectory(filename, { sampleContacts = true } = {}) {
   const database = new DatabaseSync(filename);
   database.function("directory_fold", { deterministic: true }, text => String(text).toLocaleLowerCase("und"));
   database.exec("PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;");
   database.exec("CREATE TABLE IF NOT EXISTS contacts (id TEXT PRIMARY KEY, name TEXT NOT NULL, team TEXT NOT NULL, UNIQUE(name, team)) STRICT;");
   database.exec("CREATE TABLE IF NOT EXISTS contact_creations (request_key TEXT PRIMARY KEY, " +
     "contact_id TEXT NOT NULL REFERENCES contacts(id) ON DELETE CASCADE) STRICT;");
-  const addSeed = database.prepare("INSERT OR IGNORE INTO contacts (id, name, team) VALUES (?, ?, ?)");
-  for (const { key, fields } of seed) addSeed.run(key, fields.name, fields.team);
+  if (sampleContacts) {
+    const contacts = JSON.parse(readFileSync(new URL("./directory.data.json", import.meta.url), "utf8"));
+    const addSeed = database.prepare("INSERT OR IGNORE INTO contacts (id, name, team) VALUES (?, ?, ?)");
+    for (const { key, fields } of contacts) addSeed.run(key, fields.name, fields.team);
+  }
   const contacts = database.prepare("SELECT id AS key, name, team FROM contacts WHERE instr(directory_fold(name), directory_fold(?)) > 0 OR instr(directory_fold(team), directory_fold(?)) > 0 ORDER BY name, id LIMIT 1000");
   const insert = database.prepare("INSERT OR IGNORE INTO contacts (id, name, team) VALUES (?, ?, ?)");
   const previous = database.prepare("SELECT name, team FROM contact_creations JOIN contacts ON id = contact_id WHERE request_key = ?");

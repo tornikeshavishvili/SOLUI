@@ -4,6 +4,8 @@ The exported directory runs behind Caddy over HTTPS. Caddy authenticates browser
 
 The Node service requires the configured HTTPS origin on writes and checks browser origin metadata when present. It accepts search and create requests at a single API path. The reference grants both operations to the configured directory account.
 
+A fresh production database starts empty. Existing rows remain in place when the service starts. The local preview loads the sample contacts for demonstrations and browser review.
+
 The browser retains a request key in memory for the current add form submission and reuses it when the user retries an unchanged submission after a timeout or lost response. The API accepts the optional Idempotency-Key header with a quoted version 4 UUID. A matching normalized request returns the original 201 response. Reusing the key with a different name or team returns 409. SQLite records the request key and the new contact in the same transaction. Existing databases gain the receipt table on startup. [SQLite transaction behavior](https://www.sqlite.org/lang_transaction.html) · [HTTP idempotency key draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/)
 
 ## Build and start
@@ -38,6 +40,16 @@ node examples/directory-service.mjs
 caddy run --config examples/directory.Caddyfile --adapter caddyfile
 ~~~
 
+## Back up and verify recovery
+
+Run the backup command on the service host while the directory is running. Choose a fresh filename in a private directory on a filesystem that supports hard links.
+
+~~~sh
+node examples/directory-backup.mjs "/srv/solui/contacts.sqlite" "/srv/solui/backups/contacts-2026-12-27.sqlite"
+~~~
+
+The command takes an online SQLite snapshot and checks its integrity, foreign keys and contacts table before publishing it under the requested filename. It reports the page and contact counts. A repeated command with the same destination preserves the original snapshot. To verify recovery, make a private copy of the snapshot and start a staging service with its database path set to the copy. Check that contacts are searchable and a new staging contact can be saved. [SQLite online backup](https://www.sqlite.org/backup.html)
+
 ## Verify the deployment
 
 Set SOLUI_DIRECTORY_CADDY to the absolute path of a Caddy binary. The benchmark creates an independent loopback deployment, SQLite file and short-lived local certificate state under .solui. The Node HTTPS client verifies the certificate and hostname with the generated root. The isolated browser context allows the fixture certificate and limits its requests to the local gateway. The test includes authenticated access, denial of anonymous requests and wrong-origin writes, exclusion of private files, failure and recovery after a service restart, and persistence after reopening SQLite.
@@ -49,7 +61,7 @@ node benchmark/directory-soak.mjs 500 512
 
 The extended workload uses four Chromium sessions. It measures navigation, create and search latency, mounted nodes and service memory. The production release review still needs the intended host, expected demand, account policy, and performance and availability budgets.
 
-After the HTTPS workload, the verifier takes an online SQLite snapshot into the private fixture workspace while the original service answers a search. It checks snapshot integrity, starts the service on the restored copy behind the same gateway, checks every workload record, and creates and finds a new contact in the browser. It then reopens the original database and verifies that the restore-only contact stayed in the copy. The gateway returns 404 for the backup path. [SQLite online backup](https://sqlite.org/backup.html) · [Node SQLite backup](https://nodejs.org/api/sqlite.html#sqlitebackupsource-db-path-options)
+After the HTTPS workload, the verifier runs the backup command while the original service answers a search. It checks that rerunning the command preserves the snapshot, starts the service on the restored copy behind the same gateway, checks every workload record, and creates and finds a new contact in the browser. It then reopens the original database and verifies that the restore-only contact stayed in the copy. The gateway returns 404 for the backup path. [Node SQLite backup](https://nodejs.org/api/sqlite.html#sqlitebackupsource-db-path-options)
 
 Before the timed workload, the verifier lets an authenticated browser write commit and drops its response. It then restarts the service and verifies that the unchanged browser submission receives the original acknowledgement and finds one contact. It also verifies the response to a changed request with the same key and checks the original acknowledgement against the restored snapshot.
 
@@ -73,5 +85,7 @@ The timed workload took 135.008 seconds on loopback. The backup and concurrent s
 The v4 run completed the four-session restart and all 2,000 workload cycles with zero browser errors. The four retries succeeded in 48–53 ms after the service returned. The interval from requesting shutdown to service readiness was 101 ms, including the two outage responses. Both SQLite copies held the four recovered contacts and all 2,512 workload contacts. The 2,000 timed creates had a 72.72 ms p95 on loopback. [Concurrent restart run](../benchmark/results/directory-https-concurrent-write-recovery.json)
 
 The Ubuntu 24.04 CI smoke run also used four browsers. All 12 workload cycles passed, with 28 persisted fixture and workload contacts, four recovered restart writes and zero browser errors. [Linux report](../benchmark/results/directory-https-linux-ci.json)
+
+The v5 Windows replay started with an empty production database. Four browsers completed 120 cycles against 512 fixture contacts. The backup command verified 637 rows, including 632 fixture and workload contacts plus five retry records. A second backup attempt preserved the first file, and the restored service passed the browser search and save checks. Browser errors were zero. [Unseeded startup and backup replay](../benchmark/results/directory-https-unseeded-backup.json)
 
 On December 27, 2026, npm reported zero advisories for the locked production, development and benchmark dependencies. The timestamped report records each command and the lockfile digest. Deployment acceptance also depends on the intended host, account policy and operational review. [Dependency audit](../benchmark/results/npm-dependency-audit.json)

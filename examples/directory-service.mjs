@@ -20,7 +20,7 @@ const port = Number(portSetting ?? 4100);
 if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error("Invalid directory port.");
 
 const expected = Buffer.from(serviceToken);
-const directory = openDirectory(filename);
+const directory = openDirectory(filename, { sampleContacts: false });
 const server = createServer({ headersTimeout: 5000, requestTimeout: 10000, connectionsCheckingInterval: 1000, maxHeaderSize: 8192 },
   async (request, response) => {
     response.setHeader("Cache-Control", "no-store");
