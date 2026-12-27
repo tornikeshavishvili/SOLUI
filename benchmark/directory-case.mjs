@@ -73,7 +73,47 @@ function renderedText(node) {
   return true;
 }
 
-export async function assessDirectory(page, viewport, expected, manualChecks, observations, { checkRenderedText, holdEditorial }) {
+function inputTextContrast(node) {
+  const color = value => {
+    const matches = /^rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)$/.exec(value);
+    return matches && [Number(matches[1]), Number(matches[2]), Number(matches[3]), Number(matches[4] ?? 1)];
+  };
+  const composite = ([r, g, b, alpha], under) => [r, g, b].map((channel, index) => channel * alpha + under[index] * (1 - alpha));
+  const luminance = rgb => rgb.map(channel => {
+    const linear = channel / 255;
+    return linear <= 0.04045 ? linear / 12.92 : ((linear + 0.055) / 1.055) ** 2.4;
+  }).reduce((total, channel, index) => total + channel * [0.2126, 0.7152, 0.0722][index], 0);
+  const layers = [];
+  const styles = getComputedStyle(node);
+  for (let ancestor = node; ancestor; ancestor = ancestor.parentElement) {
+    const style = getComputedStyle(ancestor);
+    if (style.opacity !== "1" || style.filter !== "none" || style.mixBlendMode !== "normal") return null;
+    if (layers.at(-1)?.[3] === 1) continue;
+    if (style.backgroundImage !== "none") return null;
+    const layer = color(style.backgroundColor);
+    if (!layer) return null;
+    layers.push(layer);
+  }
+  if (layers.at(-1)?.[3] !== 1) return null;
+  const background = layers.reduceRight((under, layer) => composite(layer, under), [0, 0, 0]);
+  const foreground = color(styles.webkitTextFillColor || styles.color);
+  if (!foreground) return null;
+  const inks = [foreground];
+  if (node.placeholder && !node.value) {
+    const style = getComputedStyle(node, "::placeholder");
+    const placeholder = color(style.color);
+    if (!placeholder) return null;
+    placeholder[3] *= Number(style.opacity);
+    inks.push(placeholder);
+  }
+  const shade = luminance(background);
+  return Math.min(...inks.map(ink => {
+    const text = luminance(composite(ink, background));
+    return (Math.max(text, shade) + 0.05) / (Math.min(text, shade) + 0.05);
+  }));
+}
+
+export async function assessDirectory(page, viewport, expected, manualChecks, observations, { checkRenderedText, inputChecks, holdEditorial }) {
   const copy = directoryCopy;
   const failures = new Set();
   const main = page.getByRole("main");
@@ -109,6 +149,12 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
 
   const audit = async state => {
     await layout(state);
+    if (inputChecks) {
+      const ratio = await query.evaluate(inputTextContrast);
+      inputChecks.push({ state, width, ratio });
+      if (ratio === null) failures.add(state + " at " + width + "px: provide a measurable solid background for the search input.");
+      else if (ratio < 4.5) failures.add(state + " at " + width + "px: search input text contrast is " + ratio.toFixed(2) + ":1. Use at least 4.5:1.");
+    }
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     for (const rule of result.violations) failures.add(state + " at " + width + "px accessibility: " + rule.id + ".");
     for (const rule of result.incomplete) manualChecks.add(state + " at " + width + "px: " + rule.id + " for " +

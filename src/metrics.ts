@@ -26,6 +26,15 @@ function count(value: unknown, name: string): number {
   return value;
 }
 
+function readCall(entry: unknown): Call {
+  const call = object(entry);
+  const input = count(call.input, "input");
+  const output = count(call.output, "output");
+  const cachedInput = count(call.cachedInput ?? 0, "cachedInput");
+  if (cachedInput > input) throw new Error("Cached input exceeds total input");
+  return { input, output, cachedInput };
+}
+
 function readRun(json: unknown): Run {
   const row = object(json);
   function label(name: string): string {
@@ -38,14 +47,7 @@ function readRun(json: unknown): Run {
   if (!Array.isArray(row.calls) || (row.verified && row.calls.length === 0)) throw new Error("Expected model calls with reported token usage");
   const usageComplete = row.usageComplete ?? (row.calls.length > 0);
   if (typeof usageComplete !== "boolean" || (usageComplete && !row.calls.length)) throw new Error("Invalid model usage coverage");
-  const calls = row.calls.map((entry: unknown) => {
-    const call = object(entry);
-    const input = count(call.input, "input");
-    const output = count(call.output, "output");
-    const cachedInput = count(call.cachedInput ?? 0, "cachedInput");
-    if (cachedInput > input) throw new Error("Cached input exceeds total input");
-    return { input, output, cachedInput };
-  });
+  const calls = row.calls.map(readCall);
   return {
     id: label("id"), task: label("task"), stack: label("stack"),
     model: label("model"), tokenizer: label("tokenizer"), protocol: label("protocol"),
@@ -56,15 +58,22 @@ function readRun(json: unknown): Run {
   };
 }
 
-export function summarizeRuns(json: unknown) {
+function readRuns(json: unknown) {
   if (!Array.isArray(json) || !json.length) throw new Error("Expected at least one benchmark run");
-  const groups = new Map<string, Run[]>();
   const seen = new Set<string>();
-  for (const row of json) {
+  return json.map((entry: unknown) => {
+    const row = object(entry);
     const run = readRun(row);
     const identity = JSON.stringify([run.protocol, run.id]);
     if (seen.has(identity)) throw new Error("Duplicate run ID " + run.id + " in " + run.protocol);
     seen.add(identity);
+    return { row, run };
+  });
+}
+
+export function summarizeRuns(json: unknown) {
+  const groups = new Map<string, Run[]>();
+  for (const { run } of readRuns(json)) {
     const key = JSON.stringify([run.task, run.stack, run.model, run.tokenizer, run.protocol, run.mode]);
     const group = groups.get(key) ?? [];
     group.push(run);
@@ -107,4 +116,108 @@ export function summarizeRuns(json: unknown) {
       repairIterations, defects, regressions,
     };
   });
+}
+
+function pairKey(run: Run, row: Record<string, unknown>) {
+  if (typeof row.pair === "string" && row.pair.trim()) return row.pair;
+  if (row.pair !== undefined) throw new Error("Expected a pair identifier for " + run.id);
+  const suffix = "/" + run.stack;
+  for (const prefix of [run.model + "/" + run.task + "/", run.model + "/"]) {
+    if (run.id.startsWith(prefix) && run.id.endsWith(suffix)) {
+      const seed = run.id.slice(prefix.length, -suffix.length);
+      if (/^[1-9]\d*$/.test(seed)) return seed;
+    }
+  }
+  throw new Error("Missing pair identifier for " + run.id);
+}
+
+function labels(value: unknown) {
+  if (!Array.isArray(value) || value.some(label => typeof label !== "string")) throw new Error("Expected diagnostic messages");
+  return value as string[];
+}
+
+function roundEvidence(value: unknown) {
+  if (value === undefined) return null;
+  if (!Array.isArray(value) || !value.length) throw new Error("Expected benchmark rounds");
+  const rounds = value.map((entry: unknown) => {
+    const round = object(entry);
+    if (typeof round.revision !== "boolean") throw new Error("Expected a revision phase");
+    const tokens = round.tokens == null ? null : readCall(round.tokens);
+    return {
+      revision: round.revision,
+      defects: labels(round.defects),
+      manual: round.manualChecks === undefined ? null : labels(round.manualChecks),
+      tokens: tokens && tokens.input + tokens.output,
+      elapsedMs: round.elapsedMs === undefined ? null : count(round.elapsedMs, "round elapsedMs"),
+    };
+  });
+  const revision = rounds.filter(round => round.revision);
+  const accepted = rounds.filter(round => !round.defects.length);
+  return {
+    failedRounds: rounds.filter(round => round.defects.length).length,
+    defectReports: rounds.reduce((sum, round) => sum + round.defects.length, 0),
+    manualChecks: [...new Set(accepted.flatMap(round => round.manual ?? []))],
+    manualCoverageComplete: accepted.length > 0 && accepted.every(round => round.manual !== null),
+    revision: revision.length ? {
+      rounds: revision.length,
+      totalTokens: revision.every(round => round.tokens !== null) ? revision.reduce((sum, round) => sum + round.tokens!, 0) : null,
+      elapsedMs: revision.every(round => round.elapsedMs !== null) ? revision.reduce((sum, round) => sum + round.elapsedMs!, 0) : null,
+    } : null,
+  };
+}
+
+function outcome(run: Run, row: Record<string, unknown>) {
+  return {
+    id: run.id, verified: run.verified, usageComplete: run.usageComplete,
+    observedTokens: run.calls.reduce((sum, call) => sum + call.input + call.output, 0),
+    peakInputTokens: run.calls.length ? run.calls.reduce((peak, call) => Math.max(peak, call.input), 0) : null,
+    elapsedMs: run.elapsedMs, defects: run.defects, repairIterations: run.repairIterations, regressions: run.regressions,
+    evidence: roundEvidence(row.rounds),
+  };
+}
+
+export function compareRuns(json: unknown, candidate = "solui") {
+  const data = readRuns(json);
+  type Outcome = ReturnType<typeof outcome>;
+  const trials = new Map<string, Map<string, Map<string, Outcome>>>();
+  for (const { row, run } of data) {
+    const key = JSON.stringify([run.task, run.model, run.tokenizer, run.protocol, run.mode]);
+    const stacks = trials.get(key) ?? new Map<string, Map<string, Outcome>>();
+    const pairs = stacks.get(run.stack) ?? new Map<string, Outcome>();
+    const pair = pairKey(run, row);
+    if (pairs.has(pair)) throw new Error("Duplicate benchmark pair " + pair + " for " + run.stack + " in " + run.protocol);
+    pairs.set(pair, outcome(run, row));
+    stacks.set(run.stack, pairs);
+    trials.set(key, stacks);
+  }
+  const comparisons = [];
+  for (const [key, stacks] of trials) {
+    const reference = stacks.get(candidate);
+    if (!reference) continue;
+    const [task, model, tokenizer, protocol, mode] = JSON.parse(key) as string[];
+    for (const [baseline, other] of stacks) {
+      if (baseline === candidate) continue;
+      const pairs = [...new Set([...reference.keys(), ...other.keys()])].map(pair => ({
+        pair, candidate: reference.get(pair) ?? null, baseline: other.get(pair) ?? null,
+      }));
+      const verifiedPairs = pairs.filter(pair => pair.candidate?.verified && pair.baseline?.verified);
+      const exactUsage = verifiedPairs.length > 0 &&
+        verifiedPairs.every(pair => pair.candidate!.usageComplete && pair.baseline!.usageComplete);
+      comparisons.push({
+        task, model, tokenizer, protocol, mode, candidate, baseline,
+        pairedRuns: pairs.filter(pair => pair.candidate && pair.baseline).length,
+        verifiedPairs: verifiedPairs.length,
+        verifiedPairTokens: exactUsage ? {
+          candidate: verifiedPairs.reduce((sum, pair) => sum + pair.candidate!.observedTokens, 0),
+          baseline: verifiedPairs.reduce((sum, pair) => sum + pair.baseline!.observedTokens, 0),
+        } : null,
+        verifiedPairElapsedMs: verifiedPairs.length ? {
+          candidate: verifiedPairs.reduce((sum, pair) => sum + pair.candidate!.elapsedMs, 0),
+          baseline: verifiedPairs.reduce((sum, pair) => sum + pair.baseline!.elapsedMs, 0),
+        } : null,
+        pairs,
+      });
+    }
+  }
+  return { totals: summarizeRuns(json), comparisons };
 }

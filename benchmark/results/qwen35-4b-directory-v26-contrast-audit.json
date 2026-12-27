@@ -1,0 +1,1355 @@
+{
+  "protocol": "paired-v26",
+  "model": "Qwen3.5-4B-Q4_K_M",
+  "stack": "react-mui",
+  "browser": "161.0.8219.4",
+  "method": "Computed CSS for the search input and its ancestors. Contrast examples use light and dark user canvas colors where no opaque author background was found.",
+  "criterion": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+  "technique": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F24",
+  "results": [
+    {
+      "provenance": "model-output",
+      "artifactSha256": "412636ccb8e7f45442835ddfd036e93e8531fb811c8ebf049574b06b03f0d6ac",
+      "inspected": [
+        {
+          "width": 360,
+          "state": "initial",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 360,
+          "state": "results",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 360,
+          "state": "focused",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 1200,
+          "state": "initial",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 1200,
+          "state": "results",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 1200,
+          "state": "focused",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        }
+      ]
+    },
+    {
+      "provenance": "model-output",
+      "artifactSha256": "6afc26997ab9895aad3c875b9ca41264005008b198bd78d0fbd78697a800469d",
+      "inspected": [
+        {
+          "width": 360,
+          "state": "initial",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 360,
+          "state": "results",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 360,
+          "state": "focused",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 1200,
+          "state": "initial",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 1200,
+          "state": "results",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 1200,
+          "state": "focused",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        }
+      ]
+    },
+    {
+      "provenance": "model-output",
+      "artifactSha256": "ff6b35b85d9a0734ba03a5673838ab3ecfc53ec62b1dd19ee6fd0ce779226625",
+      "inspected": [
+        {
+          "width": 360,
+          "state": "initial",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 360,
+          "state": "results",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 360,
+          "state": "focused",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 1200,
+          "state": "initial",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 1200,
+          "state": "results",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 1200,
+          "state": "focused",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": true,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        }
+      ]
+    },
+    {
+      "provenance": "authored-reference",
+      "artifactSha256": "d6fc74fee5aa282fbbb1dc93ae240c57f1894430f286226023ad18a0cb25026a",
+      "inspected": [
+        {
+          "width": 360,
+          "state": "initial",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": false,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 360,
+          "state": "results",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": false,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 360,
+          "state": "focused",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": false,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 1200,
+          "state": "initial",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": false,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 1200,
+          "state": "results",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": false,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        },
+        {
+          "width": 1200,
+          "state": "focused",
+          "foreground": "rgba(0, 0, 0, 0.87)",
+          "fontSize": "16px",
+          "placeholder": false,
+          "placeholderColor": "rgba(0, 0, 0, 0.87)",
+          "backgrounds": [
+            {
+              "element": "input",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "form",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "main",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "div",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "body",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            },
+            {
+              "element": "html",
+              "color": "rgba(0, 0, 0, 0)",
+              "image": "none",
+              "opacity": "1"
+            }
+          ],
+          "backgroundSpecified": false,
+          "contrastOnLightCanvas": 16.07342873234395,
+          "contrastOnDarkCanvas": 1.1052761433956118
+        }
+      ]
+    }
+  ]
+}

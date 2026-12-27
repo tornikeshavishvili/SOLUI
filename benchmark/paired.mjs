@@ -35,7 +35,8 @@ if (requestedTask !== undefined && !["repair", "functional", "booking", "booking
   throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking, booking-brand or directory when set");
 }
 const directoryTask = requestedTask === "directory";
-const directoryGuide = directoryTask && process.env.SOLUI_BENCH_GUIDE === "catalogue-example";
+const directoryContrast = directoryTask && process.env.SOLUI_BENCH_GUIDE === "audited-contrast";
+const directoryGuide = directoryContrast || directoryTask && process.env.SOLUI_BENCH_GUIDE === "catalogue-example";
 const brandTask = requestedTask === "booking-brand";
 const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
@@ -62,7 +63,7 @@ const bookingProtocols = {
   rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
   "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22", "route-focus": "paired-v23",
 };
-const protocol = directoryTask ? (directoryGuide ? "paired-v26" : "paired-v24") : brandTask ? typedBrand ? "paired-v20" : "paired-v18" : bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
+const protocol = directoryTask ? (directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24") : brandTask ? typedBrand ? "paired-v20" : "paired-v18" : bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = directoryTask ? directoryCopy.description : bookingTask ? "Choose a date and enter your email to book." :
   "Save your preferred name. You can change it again any time.";
@@ -73,7 +74,8 @@ const bookingGrammar = constrained && bookingTask ? await readFile(new URL("./bo
 const directoryGrammar = directoryGuide ? await readFile(new URL("./directory.gbnf", import.meta.url), "utf8") : undefined;
 const prompt = directoryTask ? directoryPrompt + (directoryGuide ?
   "\nUse type=search. Send any nonempty query, including one character. The service returns HTTP 422 for a one-character query, and the browser will check recovery from that response. " +
-    "Keep the label, status messages and results visibly readable. Display status text in a role=status or role=alert element." : "") : bookingTask ? [
+    "Keep the label, status messages and results visibly readable. Display status text in a role=status or role=alert element." : "") +
+  (directoryContrast ? "\nGive the search field text a solid background with at least 4.5:1 contrast. An opaque app background can supply it." : "") : bookingTask ? [
   "Build a working accessible two-screen Appointment desk with a Booking and Receipt navigation landmark and two links, Booking and Receipt. Start on Booking.",
   "Booking has a single visible main landmark with a level-one heading Book an appointment, description " + JSON.stringify(original) +
     " as a literal string exactly once in the source, two labeled native required inputs Appointment date (type=date) and Email address (type=email), and a Confirm appointment submit button.",
@@ -147,7 +149,7 @@ if (directoryTask) {
   stacks["react-mui"] += advice + " Set document.documentElement.lang and .dir and use a separate visible label paired with OutlinedInput.";
 }
 if (directoryGuide) {
-  for (const [stack, sample] of Object.entries(catalogueExamples())) {
+  for (const [stack, sample] of Object.entries(catalogueExamples(directoryContrast))) {
     stacks[stack] += "\nThe example below is a German museum catalogue. Use the Arabic directory brief and its endpoint for the actual task.\n" + JSON.stringify(sample);
   }
 }
@@ -339,7 +341,7 @@ async function build(dir, stack, artifact) {
   }
 }
 
-async function assess(browser, dir, expected, manualChecks = new Set(), observations, checkBrand = false) {
+async function assess(browser, dir, expected, manualChecks = new Set(), observations, checkBrand = false, inputChecks) {
   const preview = await previewArtifact(dir);
   try {
     const failures = new Set();
@@ -355,7 +357,8 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
         page.on("pageerror", () => failures.add("Browser JavaScript produced an uncaught error."));
         await page.goto(preview.url, { timeout: 2500 });
         if (directoryTask) {
-          const checks = { checkRenderedText: directoryGuide, holdEditorial: preview.directory.holdEditorial };
+          const checks = { checkRenderedText: directoryGuide, inputChecks: directoryContrast ? inputChecks ?? [] : undefined,
+            holdEditorial: preview.directory.holdEditorial };
           for (const defect of await assessDirectory(page, viewport, expected, manualChecks, observations, checks)) failures.add(defect);
           continue;
         }
@@ -523,8 +526,11 @@ try {
         comparableExamples: "Each stack receives a German museum catalogue with the same service response shape.",
         visualChecks: ["visible-search-label", "visible-status-text", "visible-result-text"],
       }),
+      ...(directoryContrast && {
+        inputContrast: "At least 4.5:1 for search input text against a measurable solid background.",
+      }),
     };
-    const originals = directoryTask ? directoryReferences(original) : bookingTask ? bookingReferences(original) : references(original);
+    const originals = directoryTask ? directoryReferences(original, directoryContrast) : bookingTask ? bookingReferences(original) : references(original);
     const referenceManualChecks = {};
     for (const [stack, reference] of Object.entries(originals)) {
       const directory = await mkdtemp(join(work, "reference-" + stack + "-"));
@@ -616,9 +622,11 @@ try {
         let repairTarget;
         let pendingFieldRepair;
         for (let attempt = 0; attempt < 5; attempt++) {
+          const roundStarted = performance.now();
           let answer;
           let finish;
           const manualChecks = new Set();
+          const inputChecks = directoryContrast ? [] : undefined;
           const revising = expected === revision;
           const repairing = repairFeedback && !revising && repairTarget !== undefined;
           const fieldScope = pendingFieldRepair;
@@ -630,7 +638,7 @@ try {
             ({ answer, finish } = await ask(fieldScope?.messages ?? messages, calls, seed, constraint));
           } catch (error) {
             defects = ["Inference transport failed: " + error.message];
-            rounds.push({ revision: expected === revision, defects, tokens: null });
+            rounds.push({ revision: revising, defects, tokens: null, elapsedMs: Math.round(performance.now() - roundStarted) });
             break;
           }
           try {
@@ -649,7 +657,7 @@ try {
             }
             if (exactRevision && expected === revision) candidate = replaceDescription(working, candidate);
             await build(dir, stack, candidate);
-            defects = await assess(browser, dir, expected, manualChecks, observations, brandTask);
+            defects = await assess(browser, dir, expected, manualChecks, observations, brandTask, inputChecks);
             if (exactRevision && !brandTask && expected === original && !defects.length) {
               replaceDescription(candidate, { find: original, replace: revision });
               working = candidate;
@@ -660,8 +668,9 @@ try {
           }
           await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
           rounds.push({
-            revision: expected === revision, defects, tokens: calls.at(-1),
+            revision: revising, defects, tokens: calls.at(-1), elapsedMs: Math.round(performance.now() - roundStarted),
             ...(exactRevision ? { manualChecks: [...manualChecks] } : {}),
+            ...(inputChecks && { inputContrast: inputChecks }),
             ...(observations && { repairing, observations: [...observations].map(value => JSON.parse(value)) }),
             ...(fieldScope && { fieldScoped: true }),
           });
@@ -705,7 +714,7 @@ try {
           }
         }
         const record = {
-          id: model + "/" + task + "/" + run + "/" + stack, task, stack, model,
+          id: model + "/" + task + "/" + run + "/" + stack, pair: String(run), task, stack, model,
           tokenizer: model + " GGUF", protocol, mode: "text",
           verified: !defects.length && (repairTask || rounds.at(-1).revision), elapsedMs: Math.round(performance.now() - started),
           defects: defects.length, repairIterations: repairs, regressions: regressions.size,

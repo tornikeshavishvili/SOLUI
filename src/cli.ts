@@ -9,7 +9,7 @@ import { languageGuide } from "./guide.js";
 import { loadProject } from "./project.js";
 import { SourceError } from "./language.js";
 import { watchApp } from "./live.js";
-import { summarizeRuns } from "./metrics.js";
+import { compareRuns, summarizeRuns } from "./metrics.js";
 import { replaceProperty, sourceEntry } from "./repair.js";
 import { serve, type ApiHandler } from "./serve.js";
 import { defaultViews, parseScenarios, parseSuite, verify } from "./verify.js";
@@ -34,8 +34,9 @@ async function main() {
     console.log(JSON.stringify(await languageGuide(input), null, 2));
     return;
   }
-  if (command === "metrics" && input && !output) {
-    console.log(JSON.stringify(summarizeRuns(JSON.parse(await readFile(input, "utf8"))), null, 2));
+  if (command === "metrics" && input && (!output || output === "--paired" && !flags.length)) {
+    const runs = JSON.parse(await readFile(input, "utf8"));
+    console.log(JSON.stringify(output === "--paired" ? compareRuns(runs) : summarizeRuns(runs), null, 2));
     return;
   }
   if (command === "export" && input && output && (!flags.length || flags.length === 2 && flags[0] === "--proof")) {
@@ -124,7 +125,7 @@ async function main() {
       "  solui patch <source.solui> <change.json> <new-source.solui>",
       "  solui repair <source.solui> <repair.json> <new-source.solui> [build options] [--api <trusted.mjs>]",
       "  solui repair-project <entry.solui> <repair.json> <new-source-directory> [build options] [--api <trusted.mjs>]",
-      "  solui metrics <runs.json>",
+      "  solui metrics <runs.json> [--paired]",
       "  solui export <build-directory> <new-public-directory> [--proof report.json]",
       "  solui guide [topic]",
     ].join("\n"));

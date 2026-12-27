@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { compile } from "../dist/compiler.js";
 import { SourceError } from "../dist/language.js";
-import { summarizeRuns } from "../dist/metrics.js";
+import { compareRuns, summarizeRuns } from "../dist/metrics.js";
 import { replaceDeclaration, replaceProperty } from "../dist/repair.js";
 import { languageGuide } from "../dist/guide.js";
 
@@ -55,6 +55,44 @@ test("benchmark accounting includes failed runs and counts cached input once", (
   const next = { ...first, protocol: "revised-trial", calls: [{ input: 20, output: 10 }] };
   assert.deepEqual(summarizeRuns([first, next]).map(group => group.totalTokens), [50, 30]);
   assert.throws(() => summarizeRuns([first, first]), /Duplicate run ID a in trial/);
+});
+
+test("paired benchmark accounting retains failures, missing partners, and quality gaps", () => {
+  const record = {
+    task: "booking", stack: "solui", model: "example", tokenizer: "example",
+    protocol: "trial", mode: "text", elapsedMs: 100, repairIterations: 0, defects: 0, regressions: 0,
+    calls: [{ input: 40, output: 10 }], verified: true,
+  };
+  const paired = [
+    { ...record, id: "candidate-a", pair: "a", elapsedMs: 200, calls: [{ input: 40, output: 10 }, { input: 10, output: 2 }], rounds: [
+      { revision: false, defects: [], manualChecks: [], tokens: { input: 40, output: 10 }, elapsedMs: 160 },
+      { revision: true, defects: [], manualChecks: [], tokens: { input: 10, output: 2 }, elapsedMs: 39 },
+    ] },
+    { ...record, id: "baseline-a", pair: "a", stack: "html-css-js", rounds: [
+      { revision: false, defects: [], manualChecks: ["Check label contrast"], tokens: { input: 40, output: 10 } },
+    ] },
+    { ...record, id: "example/booking/2/solui", verified: false, repairIterations: 1, defects: 1, rounds: [
+      { revision: false, defects: ["Compile failed", "Invalid input"], tokens: { input: 40, output: 10 } },
+      { revision: false, defects: ["Still fails"], tokens: null },
+    ], usageComplete: false },
+    { ...record, id: "example/2/html-css-js", stack: "html-css-js" },
+    { ...record, id: "candidate-c", pair: "c", verified: false, calls: [] },
+  ];
+  const report = compareRuns(paired);
+  const [comparison] = report.comparisons;
+  assert.equal(comparison.pairedRuns, 2);
+  assert.equal(comparison.verifiedPairs, 1);
+  assert.deepEqual(comparison.verifiedPairTokens, { candidate: 62, baseline: 50 });
+  assert.deepEqual(comparison.verifiedPairElapsedMs, { candidate: 200, baseline: 100 });
+  assert.deepEqual(comparison.pairs[0].candidate.evidence.revision, { rounds: 1, totalTokens: 12, elapsedMs: 39 });
+  assert.deepEqual(comparison.pairs[0].baseline.evidence.manualChecks, ["Check label contrast"]);
+  assert.equal(comparison.pairs[1].candidate.evidence.defectReports, 3);
+  assert.equal(comparison.pairs[1].candidate.evidence.failedRounds, 2);
+  assert.equal(comparison.pairs[2].baseline, null);
+  assert.equal(report.totals[0].tokensPerVerifiedTask, null);
+  assert.equal(compareRuns([paired[0], { ...paired[1], usageComplete: false }]).comparisons[0].verifiedPairTokens, null);
+  assert.throws(() => compareRuns([...paired, { ...paired[0], id: "different-run" }]), /Duplicate benchmark pair/);
+  assert.throws(() => compareRuns([{ ...record, id: "opaque" }]), /Missing pair identifier/);
 });
 
 const board = await readFile("examples/workboard.solui", "utf8");

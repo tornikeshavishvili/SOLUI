@@ -19,7 +19,10 @@ The runner writes provider token usage, defect reports, model artifacts, runtime
 
 ~~~sh
 node dist/cli.js metrics .solui/paired-example/runs.json
+node dist/cli.js metrics .solui/paired-example/runs.json --paired
 ~~~
+
+The paired report keeps the all-attempt totals and lists results matched by seed within the same task, model, tokenizer, protocol and mode. It shows missing partners, failed rounds, repeated defect reports, unresolved manual checks from accepted rounds, and revision token use. New runs record per-round elapsed time. Older artifacts report unavailable timings as null. The token comparison for pairs that both pass requires complete token records for every included pair. A shared automated pass still leaves any recorded manual checks open.
 
 The current protocol checks semantic roles, empty submission, two keyboard saves, literal rendering, layout at 360 and 1,200 pixels, and automated accessibility. A hand-authored reference for each stack passes the same checks before model runs begin. The model receives neither the reference source nor its result.
 
@@ -92,6 +95,10 @@ Set SOLUI_BENCH_GUIDE to catalogue-example for v26. The example uses fully trans
 Qwen v26 passed all three runs on each stack. SOLUI used 4,839 tokens and 16.307 seconds, native HTML/CSS/JS used 5,866 tokens and 22.211 seconds, and React + MUI used 6,037 tokens and 25.714 seconds. Peak context was 1,165, 1,192 and 1,144 tokens, respectively. The React + MUI runs still had unresolved automated contrast checks for the search input. [Qwen v26 runs](results/qwen35-4b-directory-v26.runs.json) · [Qwen v26 configuration](results/qwen35-4b-directory-v26.metadata.json)
 
 Gemma v26 passed all three SOLUI runs, one native HTML/CSS/JS run and zero React + MUI runs. One SOLUI run used the compiler's diagnostic to rename a reserved ID before it passed. Across all three seeds, SOLUI used 6,700 tokens and 14.385 seconds. The native and React + MUI cohorts used 30,106 and 35,068 tokens, including failed runs. The browser recorded stale status messages in a native run and unavailable MUI imports in React runs. [Gemma v26 runs](results/gemma4-e2b-directory-v26.runs.json) · [Gemma v26 configuration](results/gemma4-e2b-directory-v26.metadata.json)
+
+The v26 contrast audit inspected all three accepted Qwen React + MUI outputs and the React reference, at both widths and in three input states. All 24 observations used fixed foreground colors on a transparent stack of input backgrounds. The computed contrast was about 16.07:1 on a white canvas and 1.11:1 on a dark user canvas. The v26 automated passes stand under their original rubric, with the color issue recorded separately. [Contrast audit](results/qwen35-4b-directory-v26-contrast-audit.json) · [W3C contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) · [W3C technique F24](https://www.w3.org/WAI/WCAG22/Techniques/failures/F24)
+
+Set SOLUI_BENCH_GUIDE to audited-contrast for v27. The shared brief asks for a solid background behind the search text. The reference and catalogue example for React + MUI use CssBaseline. The runner records the measured sRGB text contrast in the initial and results states at both widths. It leaves axe findings in the manual review list.
 
 ## Runtime scale
 

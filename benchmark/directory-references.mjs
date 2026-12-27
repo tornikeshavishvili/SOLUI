@@ -1,6 +1,6 @@
 import { directoryCopy as copy } from "./directory-case.mjs";
 
-export function directoryReferences(description) {
+export function directoryReferences(description, explicitContrast = false) {
   return {
     solui: {
       source: [
@@ -64,7 +64,7 @@ export function directoryReferences(description) {
       jsx: [
         'import React, {useState} from "react";',
         'import {createRoot} from "react-dom/client";',
-        'import {Box, Button, Container, OutlinedInput, Paper, Stack, Typography} from "@mui/material";',
+        'import {Box, Button, Container, OutlinedInput, Paper, Stack, Typography' + (explicitContrast ? ', CssBaseline' : '') + '} from "@mui/material";',
         'document.documentElement.lang = "ar"; document.documentElement.dir = "rtl";',
         'function App() {',
         '  const [busy, setBusy] = useState(false);',
@@ -95,13 +95,13 @@ export function directoryReferences(description) {
         '    </Paper>)}</Stack>',
         '  </Container>;',
         '}',
-        'createRoot(document.getElementById("root")).render(<App/>);',
+        'createRoot(document.getElementById("root")).render(' + (explicitContrast ? '<><CssBaseline/><App/></>' : '<App/>') + ');',
       ].join("\n"),
     },
   };
 }
 
-export function catalogueExamples() {
+export function catalogueExamples(explicitContrast) {
   const description = "Suche nach einem Ausstellungsstück oder einem Saal.";
   const substitutions = [
     [copy.title, "Museumskatalog"],
@@ -117,7 +117,7 @@ export function catalogueExamples() {
     ['lang = "ar"', 'lang = "de"'],
     ['dir = "rtl"', 'dir = "ltr"'],
   ];
-  return Object.fromEntries(Object.entries(directoryReferences(copy.description)).map(([stack, artifact]) =>
+  return Object.fromEntries(Object.entries(directoryReferences(copy.description, explicitContrast)).map(([stack, artifact]) =>
     [stack, Object.fromEntries(Object.entries(artifact).map(([field, source]) =>
       [field, substitutions.reduce((text, [from, to]) => text.replaceAll(from, to), source)]))]));
 }

@@ -25,7 +25,7 @@ export type Step =
 export type Scenario = { name: string; steps: Step[]; requirement?: string };
 export type Exception = { id: string; code: string; reason: string; page?: string; maxWidth?: number };
 export type InspectOptions = { id?: string; route?: string; offset?: number; limit?: number; scenario?: Scenario; accessibility?: boolean };
-type Diagnostic = { code: string; id?: string; message: string; page?: string; checkpoint?: string; requirement?: string;
+type Diagnostic = { code: string; id?: string; message: string; page?: string; checkpoint?: string; requirement?: string; step?: number;
   formField?: { name: string; action?: string } };
 type Measurement = Record<string, string | number | boolean>;
 export type Preservation = { mode: "capture" | "compare"; readings: Map<string, Measurement> };
@@ -507,7 +507,7 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
               const message = error instanceof Error ? error.message.split("\n")[0]! : String(error);
               const node = await target(page, step.id).and(page.locator("[data-private], [data-private] *")).count() > 0;
               diagnostics.push({ code: error instanceof PreservationMismatch ? "regression" : "scenario",
-                id: step.id, requirement: scenario.requirement,
+                id: step.id, requirement: scenario.requirement, step: stepIndex + 1,
                 message: scenario.name + " / " + step.op + ": " + (node ? "Assertion failed for private content" : message),
                 ...(!node && error instanceof EchoMismatch && { formField: error.field }) });
               passed = false;

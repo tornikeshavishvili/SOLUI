@@ -57,20 +57,27 @@ test("a bundled React component integrates with SOLUI state and unmounts with it
   }
 });
 
-test("directory benchmark verifies SQLite recovery and rejects visually hidden result text", async () => {
+test("directory benchmark verifies SQLite recovery, result visibility, and input contrast", async () => {
   await mkdir(".solui", { recursive: true });
   const work = await mkdtemp(join(".solui", "paired-directory-check-"));
   const artifact = directoryReferences(directoryCopy.description).solui;
   const host = join(work, "host.js");
-  const css = join(work, "hidden.css");
   await writeFile(host, artifact.host);
-  await writeFile(css, "main h2 { opacity: 0 }");
   const browser = await chromium.launch();
   const view = { width: 360, height: 780 };
   try {
-    for (const hidden of [false, true]) {
-      const output = join(work, hidden ? "hidden" : "valid");
-      await publish(output, await prepareBuild(artifact.source, { host, ...(hidden && { css }) }));
+    for (const trial of [
+      { name: "valid" },
+      { name: "hidden", css: "main h2 { opacity: 0 }", defect: /Show each matching name and team visibly/ },
+      { name: "low-contrast", css: 'input[data-solui="term"] { color: #ccc; background: #fff }', defect: /search input text contrast/ },
+    ]) {
+      const output = join(work, trial.name);
+      const options = { host };
+      if (trial.css) {
+        options.css = join(work, trial.name + ".css");
+        await writeFile(options.css, trial.css);
+      }
+      await publish(output, await prepareBuild(artifact.source, options));
       const fixture = await openDirectoryFixture();
       const boundary = await serve(output, 0, fixture.search);
       const context = await browser.newContext({ viewport: view });
@@ -78,10 +85,16 @@ test("directory benchmark verifies SQLite recovery and rejects visually hidden r
         const page = await context.newPage();
         page.setDefaultTimeout(1500);
         await page.goto(boundary.url);
+        const inputChecks = [];
         const defects = await assessDirectory(page, view, directoryCopy.description, new Set(), undefined, {
-          checkRenderedText: true, holdEditorial: fixture.holdEditorial,
+          checkRenderedText: true, inputChecks, holdEditorial: fixture.holdEditorial,
         });
-        assert.deepEqual(defects, hidden ? ["Show each matching name and team visibly."] : []);
+        assert.equal(inputChecks.length, 2);
+        if (trial.defect) assert.match(defects.join("\n"), trial.defect);
+        else {
+          assert.deepEqual(defects, []);
+          assert.ok(inputChecks.every(check => check.ratio >= 4.5));
+        }
       } finally {
         await context.close();
         await new Promise(resolve => boundary.server.close(resolve));
