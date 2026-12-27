@@ -55,7 +55,11 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const compactPreferences = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-compact";
 const preferencesIdExample = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-id-example";
-const preferencesExample = preferencesIdExample || requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-example";
+const preferencesFieldScope = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-field-scope";
+const preferencesAdaptExample = preferencesFieldScope ||
+  requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-adapt-example";
+const preferencesExample = preferencesIdExample || preferencesAdaptExample ||
+  requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-example";
 const preferencesGrammar = compactPreferences || preferencesExample ||
   requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-grammar";
 const exactRevision = bookingTask || directoryTask || preferencesGrammar;
@@ -113,6 +117,7 @@ const directoryProtocol = directoryDescribeState ? "paired-v46" : directoryResol
   directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24";
 const protocol = directoryTask ? directoryProtocol : brandTask ? scopedBrand ? "paired-v37" : typedBrand ? "paired-v20" : "paired-v18" :
   bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
+  preferencesFieldScope ? "paired-v55" : preferencesAdaptExample ? "paired-v54" :
   preferencesIdExample ? "paired-v53" : preferencesExample ? "paired-v52" : compactPreferences ? "paired-v51" :
   preferencesGrammar ? "paired-v50" : requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = directoryTask ? directoryCopy.description : mixedLocale ? bookingNotice : bookingTask ? bookingDescription :
@@ -201,7 +206,9 @@ const soluiSyntax = (preferencesIdExample ? [
     'form response action=send { input comment "Comment" required=true; button submit "Send" submit=true; } ' +
     'text confirmation bind=saved live=true; } }',
 ] : preferencesExample ? [
-  'Return JSON with one "source" string. A titled page supplies main. Use the requested copy.',
+  preferencesAdaptExample
+    ? 'Return JSON with one "source" string. A titled page supplies main. Build the requested UI using its exact labels and text. Give each rendered element a distinct ID. The set action copies from the input ID.'
+    : 'Return JSON with one "source" string. A titled page supplies main. Use the requested copy.',
   syntax.at(-1),
 ] : compactPreferences ? [
   "A titled SOLUI page supplies main. Use form action=save, input required=true and button submit=true.",
@@ -534,7 +541,7 @@ try {
     }
     if (comparableExamples) runner.update(await readFile(new URL("booking-examples.mjs", import.meta.url)));
     if (brandTask) runner.update(await readFile(new URL("booking-brand.mjs", import.meta.url)));
-    if (scopedFields || directoryReferenceScoped) runner.update(await readFile(new URL("repair-field.mjs", import.meta.url)));
+    if (scopedFields || directoryReferenceScoped || preferencesFieldScope) runner.update(await readFile(new URL("repair-field.mjs", import.meta.url)));
     if (directoryTask) {
       for (const file of ["directory-case.mjs", "directory-references.mjs", "../examples/directory-store.mjs", "../examples/directory.data.json"]) {
         runner.update(await readFile(new URL(file, import.meta.url)));
@@ -562,14 +569,16 @@ try {
         preferencesGrammar: "Constrain one page in SOLUI and require an exact description edit after the keyboard, validation, layout and accessibility checks pass. All stacks retain the previous draft for a targeted repair.",
       }),
       ...((compactPreferences || preferencesExample) && {
-        initialPrompt: preferencesIdExample
+        initialPrompt: preferencesAdaptExample
+          ? "SOLUI receives the v52 form example with stronger instructions to use the requested content, distinct rendered IDs and the actual input ID."
+          : preferencesIdExample
           ? "SOLUI receives a short form example with a separate description and explicit identity and input-reference guidance. Every stack sees the exact patch instructions when a repair is needed."
           : preferencesExample
           ? "SOLUI receives one complete example of a different form. Every stack sees the exact patch instructions when a repair is needed."
           : "SOLUI receives the compact form-action and live-text instructions. Every stack sees the exact patch instructions when a repair is needed.",
       }),
       ...(comparableExamples && { comparableExamples: "Each stack receives a one-field museum pass with two routes." }),
-      ...(scopedFields && { fieldRepair: "SOLUI can repair a form reference through the compiler's scoped field choices." }),
+      ...((scopedFields || preferencesFieldScope) && { fieldRepair: "SOLUI can repair a form reference through the compiler's scoped field choices." }),
       ...(typedBrand && { brandGuidance: "Style-specific guidance for pixel radii and both widths." }),
       ...(scopedBrand && {
         brandGuidance: "All stacks expose the same three scalar operands in a guarded style edit. The browser also checks the preserved text color.",
@@ -804,7 +813,10 @@ try {
             rejectedEdit = error instanceof ArtifactEditError;
             if (stack === "solui" && !revising) {
               if (directoryReferenceScoped) pendingFieldRepair = directoryReferenceRepair(repairTarget, error);
-              else if (scopedFields) pendingFieldRepair = fieldRepair(repairTarget, error);
+              else if (scopedFields || preferencesFieldScope) {
+                pendingFieldRepair = fieldRepair(repairTarget, error,
+                  preferencesFieldScope ? "Saving must display the submitted Name verbatim in the status." : undefined);
+              }
             }
             defects = (keepDraft || preferencesGrammar) && rejectedEdit
               ? rejectedEditFeedback(error, previousDefects) : buildFeedback(error, finish, repairTarget);

@@ -1,6 +1,6 @@
 import { parse } from "../dist/index.js";
 
-export function fieldRepair(artifact, error) {
+export function fieldRepair(artifact, error, intent = "This booking action must display the submitted email address on the receipt.") {
   const reference = error.detail?.formReference;
   if (!reference || typeof artifact?.source !== "string") return;
   const { source } = artifact;
@@ -19,7 +19,7 @@ export function fieldRepair(artifact, error) {
     messages: [
       { role: "system", content: 'Select an existing form field and return {"field":"name"}.' },
       { role: "user", content:
-        "This booking action must display the submitted email address on the receipt. " +
+        intent + " " +
         error.message + ". The invalid reference is " + JSON.stringify(current) +
         ". Choose its replacement from the attached form fields " + JSON.stringify(reference.names) + "." },
     ],

@@ -6,7 +6,7 @@ Record the commit, reviewer, date and any failed or unverified check. Include th
 
 1. Run `npm run compile` and `node benchmark/review-defaults.mjs`. Open the printed review index. It has 36 captures from Appointment, Workboard, Arabic Availability and Directory at phone and desktop widths.
 2. Check hierarchy, readable labels, visible focus, separation between controls, and whether feedback makes the next step clear. Review the invalid, busy, empty and recovery states in the index. Use the live app for focus or browser validation messages that a screenshot cannot show.
-3. For the blinded benchmark review, use the booking and directory screenshot indexes and the same criteria for each variant. Record issues and whether they hinder task completion before opening the directory key or booking capture manifest. The results apply to the reviewed artifacts. [Directory review](../benchmark/README.md#arabic-directory) · [Booking review](../benchmark/README.md#mixed-language-booking)
+3. For the blinded benchmark review, use the booking, directory and Preferences screenshot indexes and the same criteria for each variant. Record issues and whether they hinder task completion before opening the key or capture manifest. The results apply to the reviewed artifacts. [Preferences review evidence](../benchmark/README.md#reproduce) · [Directory review](../benchmark/README.md#arabic-directory) · [Booking review](../benchmark/README.md#mixed-language-booking)
 
 ## Screen-reader review
 
