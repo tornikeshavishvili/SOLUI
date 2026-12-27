@@ -54,7 +54,8 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const exactRevision = bookingTask || directoryTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const submitDiagnostics = guide === "submit-diagnostics";
+const focusDiagnostics = guide === "focus-diagnostics";
+const submitDiagnostics = focusDiagnostics || guide === "submit-diagnostics";
 const calendarGuidance = submitDiagnostics || guide === "calendar-guidance";
 const routeDiagnostics = calendarGuidance || guide === "route-diagnostics";
 const freshDraft = routeDiagnostics || guide === "fresh-draft";
@@ -93,6 +94,7 @@ const bookingProtocols = {
   "route-diagnostics": "paired-v44",
   "calendar-guidance": "paired-v45",
   "submit-diagnostics": "paired-v47",
+  "focus-diagnostics": "paired-v48",
 };
 const directoryProtocol = directoryDescribeState ? "paired-v46" : directoryResolvedIds ? "paired-v36" :
   directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
@@ -412,7 +414,8 @@ async function assess(targets, dir, expected, manualChecks = new Set(), observat
         }
         if (bookingTask) {
           const defects = await assessBooking(page, viewport, expected, manualChecks, observations, {
-            targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback, routeDiagnostics, submitDiagnostics,
+            targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback,
+            routeDiagnostics, submitDiagnostics, focusDiagnostics,
           });
           if (checkBrand && defects.length === 0) defects.push(...await assessBrand(page, viewport, scopedBrand));
           for (const defect of defects) failures.add(allowDateFallback ? "WebKit date fallback. " + defect : defect);
@@ -614,6 +617,9 @@ try {
       }),
       ...(submitDiagnostics && {
         submitDiagnostics: "Explain that the calendar helper has one target input. When a valid submission fails, report invalid controls, validity flags and browser validation messages.",
+      }),
+      ...(focusDiagnostics && {
+        focusDiagnostics: "Identify the affected main landmark and its computed outline style, width and offset when the pixel check finds obscured notice text.",
       }),
       ...(directoryTask && {
         service: "Read-only access to the project directory service on a fresh SQLite database with the checked-in directory seed on each verification.",

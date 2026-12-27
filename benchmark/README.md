@@ -142,6 +142,10 @@ Qwen3.5-9B v45 completed three SOLUI runs for 3,964 tokens and passed all 12 Fir
 
 Set SOLUI_BENCH_GUIDE to submit-diagnostics for v47. The browser examples scope the calendar validation helper to the date field. A failed valid submission reports the invalid control, its native type and its validation message. Valid inputs, route behavior and the original verification budget still apply. [Browser regression](integration.test.mjs)
 
+Qwen3.5-9B v47 passed all three SOLUI runs and 12 browser replay views. All six baseline runs failed. The native drafts reached the form flow, and all three ended with focus paint overlapping Arabic notice text. Their attempted styles targeted the input while the browser measurement identified a 1 px automatic outline on the Booking main. [9B runs](results/qwen35-9b-mixed-locale-booking-v47.runs.json) · [Configuration](results/qwen35-9b-mixed-locale-booking-v47.metadata.json) · [Browser replay](results/qwen35-9b-mixed-locale-booking-v47-cross-browser.json)
+
+Set SOLUI_BENCH_GUIDE to focus-diagnostics for v48. When the existing pixel check detects focus paint over text, each stack sees the affected main selector and the computed outline style, width and offset. Both browser paths, the five-call budget and the exact revision contract still apply. [Focus paint regression](integration.test.mjs)
+
 ### Targeted responsive branding
 
 Set SOLUI_BENCH_TASK to booking-brand and SOLUI_BENCH_GUIDE to typed for v20. The model receives the source excerpt for the confirmation button's style and makes one exact replacement. The browser verifies the target fill and both corner radii at 360px and 1,200px and repeats the booking workflow. The exploratory v18 cohorts used uneven patch response constraints. V20 applies the same JSON patch contract to each stack and supplies style syntax guidance.

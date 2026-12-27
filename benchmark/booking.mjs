@@ -18,7 +18,8 @@ export async function probeDateInput(browser) {
 }
 
 export async function assessBooking(page, viewport, expected, manualChecks, observations, {
-  targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback, routeDiagnostics, submitDiagnostics,
+  targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback, routeDiagnostics,
+  submitDiagnostics, focusDiagnostics,
 }) {
   const failures = new Set();
   const main = page.getByRole("main");
@@ -55,8 +56,13 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
       const paint = await checkBookingFocusPaint(page, expected);
       const state = trigger ? " after " + trigger : " on initial display";
       if (paint?.overlappingPixels) {
+        const detail = focusDiagnostics
+          ? " On " + paint.outline.selector + ":focus-visible, computed outline style is " + paint.outline.style +
+            ", width is " + paint.outline.width + ", and offset is " + paint.outline.offset +
+            ". Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges."
+          : "";
         failures.add("The Booking main focus outline paints over the Arabic notice at " + viewport.width + "px" +
-          state + ". Keep the focus cue visible and move the outline outside the text.");
+          state + ". Keep the focus cue visible and move the outline outside the text." + detail);
       } else if (paint && !paint.noticeInkPixels) {
         manualChecks.add("Booking at " + viewport.width + "px" + state + ": focus outline versus Arabic text.");
       }

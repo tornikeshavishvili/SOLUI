@@ -7,9 +7,11 @@ const hideRtlInk = `main p:dir(rtl) {
 
 export async function checkBookingFocusPaint(page, notice) {
   const main = page.getByRole("main");
-  const clip = await main.getByText(notice, { exact: true }).evaluate(node => {
+  const measurement = await main.getByText(notice, { exact: true }).evaluate(node => {
     const main = node.closest("main");
-    if (!main?.matches(":focus-visible") || getComputedStyle(main).outlineStyle === "none") return null;
+    if (!main?.matches(":focus-visible")) return null;
+    const style = getComputedStyle(main);
+    if (style.outlineStyle === "none") return null;
     const text = document.createRange();
     text.selectNodeContents(node);
     const box = text.getBoundingClientRect();
@@ -17,9 +19,16 @@ export async function checkBookingFocusPaint(page, notice) {
     const y = Math.max(0, Math.floor(box.top));
     const width = Math.min(innerWidth, Math.ceil(box.right)) - x;
     const height = Math.min(innerHeight, Math.ceil(box.bottom)) - y;
-    return width > 0 && height > 0 ? { x, y, width, height } : null;
+    return width > 0 && height > 0 ? {
+      clip: { x, y, width, height },
+      outline: {
+        selector: main.id ? "#" + CSS.escape(main.id) : "main",
+        style: style.outlineStyle, width: style.outlineWidth, offset: style.outlineOffset,
+      },
+    } : null;
   });
-  if (!clip) return null;
+  if (!measurement) return null;
+  const { clip, outline } = measurement;
 
   const screenshots = [];
   for (const style of ["", hideOutline, hideOutline + hideRtlInk]) {
@@ -54,7 +63,7 @@ export async function checkBookingFocusPaint(page, notice) {
       }
       return { noticeInkPixels, overlappingPixels };
     }, { screenshots, width: clip.width, height: clip.height });
-    return { clip, ...counts };
+    return { clip, outline, ...counts };
   } finally {
     await reader.close();
   }

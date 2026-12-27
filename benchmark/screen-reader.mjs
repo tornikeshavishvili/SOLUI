@@ -117,6 +117,7 @@ const directory = openDirectory(join(workspace, "directory.sqlite"));
 const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, serviceWorkers: "block" });
 const page = await context.newPage();
 page.setDefaultTimeout(4000);
+page.setDefaultNavigationTimeout(10000);
 const element = id => page.locator('[data-solui="' + id + '"]');
 const windowsInputPath = fileURLToPath(new URL("./nvda-input.ps1", import.meta.url));
 function windowsInput(args) {
@@ -143,7 +144,7 @@ async function openPage(output, api, checks) {
   try {
     origin = new URL(url).origin;
     const before = orca ? await logSize() : 0;
-    await page.goto(url);
+    await page.goto(url, { waitUntil: "domcontentloaded" });
     await page.bringToFront();
     if (nvda) windowsInput(["-Title", await page.title()]);
     else execFileSync("xdotool", ["search", "--onlyvisible", "--class", engine === "firefox" ? "firefox" : "chrom",
@@ -158,7 +159,7 @@ async function openPage(output, api, checks) {
     }
     await checks();
   } finally {
-    await page.goto("about:blank").catch(() => {});
+    await page.goto("about:blank", { waitUntil: "commit" }).catch(() => {});
     await new Promise(resolve => server.close(resolve));
   }
 }

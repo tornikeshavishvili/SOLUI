@@ -140,15 +140,17 @@ test("booking focus paint detects an outline over Arabic text and verifies an of
     const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
     await page.setContent('<style>main { margin:16px; }' +
       'main:focus-visible { outline:3px solid #111; outline-offset:-3px; }' +
-      'p { font:20px sans-serif; }</style><main tabindex="-1">' +
+      'p { font:20px sans-serif; }</style><main id="booking" tabindex="-1">' +
       '<h1>Booking</h1><p lang="ar" dir="rtl">' + bookingNotice + '</p></main>');
     const main = page.getByRole("main");
     await main.focus();
     const before = await checkBookingFocusPaint(page, bookingNotice);
+    assert.deepEqual(before.outline, { selector: "#booking", style: "solid", width: "3px", offset: "-3px" });
     assert.ok(before.noticeInkPixels > 0);
     assert.ok(before.overlappingPixels > 0);
     await page.addStyleTag({ content: "main:focus-visible { outline-offset: 3px; }" });
     const after = await checkBookingFocusPaint(page, bookingNotice);
+    assert.equal(after.outline.offset, "3px");
     assert.equal(after.noticeInkPixels, before.noticeInkPixels);
     assert.equal(after.overlappingPixels, 0);
     assert.equal(await main.evaluate(node => node.matches(":focus-visible") && getComputedStyle(node).outlineStyle), "solid");
