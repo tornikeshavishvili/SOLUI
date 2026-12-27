@@ -42,6 +42,16 @@ Set SOLUI_BENCH_TASK to functional to repair a form action that leaves the statu
 
 The v9 functional trial supplies a concrete guarded patch for each stack. SOLUI derives its proposal using a browser echo assertion and an action source trace. The baseline fixture supplies equivalent targeted patches. This trial measures applying and verifying a diagnostic proposal. The earlier v7 and v8 runs tested repair with less guidance.
 
+Qwen3.5-9B completed all 27 clipping, form and branding trials across the three stacks. Each number below includes all calls for three verified runs under that task's rubric.
+
+| Task | SOLUI tokens | Native HTML/CSS/JS tokens | React + MUI tokens |
+| --- | ---: | ---: | ---: |
+| Clipping repair v7 | 771 | 738 | 931 |
+| Form repair v9 | 684 | 734 | 684 |
+| Branding v37 | 780 | 780 | 780 |
+
+Use `node benchmark/replay-preferences.mjs <report.json> <paired-workspace> [...]` to repeat the Preferences checks in Firefox and WebKit. All 76 views passed across 18 repaired artifacts and the one accepted legacy Preferences revision. An initial WebKit probe checked four React views before their main landmark mounted. The replay now waits for the visible landmark before applying the same checks. React + MUI had 24 replay views with unresolved automated accessibility checks. [Clipping trials](results/qwen35-9b-clipping-v7.runs.json) · [Form repair trials](results/qwen35-9b-functional-v9.runs.json) · [Branding trials](results/qwen35-9b-booking-brand-v37.runs.json) · [Cross-browser evidence](results/qwen35-9b-preferences-repair-cross-browser.json)
+
 ## Screen-reader voice selection
 
 The Windows workflow retains the NVDA findings and speech trace for Chromium and Firefox, including failed checks when the trace is available. Both hosted sessions passed 22 release announcement checks and recorded that eSpeak failed to initialize because there was no audio device. NVDA then loaded OneCore. Playback and pronunciation require audio evidence. [Windows audio endpoint evidence](results/nvda-hosted-audio-endpoint.json)

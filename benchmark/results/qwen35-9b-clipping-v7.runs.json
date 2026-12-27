@@ -1,0 +1,326 @@
+[
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-mobile-clipping-repair/1/solui",
+    "pair": "1",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-FuZl9P",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2293,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 225,
+        "output": 32,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 225,
+          "output": 32,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1653
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-mobile-clipping-repair/1/html-css-js",
+    "pair": "1",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-WgtEfJ",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1727,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 218,
+        "output": 28,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 218,
+          "output": 28,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1151
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-mobile-clipping-repair/1/react-mui",
+    "pair": "1",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-Q4E7aC",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3044,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 235,
+        "output": 88,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 235,
+          "output": 88,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2219
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-mobile-clipping-repair/2/html-css-js",
+    "pair": "2",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-wnWEXn",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1751,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 218,
+        "output": 28,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 218,
+          "output": 28,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1166
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-mobile-clipping-repair/2/react-mui",
+    "pair": "2",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-QvgK8l",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2563,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 235,
+        "output": 50,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 235,
+          "output": 50,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1716
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-mobile-clipping-repair/2/solui",
+    "pair": "2",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-O7tezc",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1872,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 225,
+        "output": 32,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 225,
+          "output": 32,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1231
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-mobile-clipping-repair/3/react-mui",
+    "pair": "3",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-zSAGoY",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3044,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 235,
+        "output": 88,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 235,
+          "output": 88,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2219
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-mobile-clipping-repair/3/solui",
+    "pair": "3",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-FBSG0h",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1923,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 225,
+        "output": 32,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 225,
+          "output": 32,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1286
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-mobile-clipping-repair/3/html-css-js",
+    "pair": "3",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-wh8Sed",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v7",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1728,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 218,
+        "output": 28,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 218,
+          "output": 28,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1153
+      }
+    ]
+  }
+]

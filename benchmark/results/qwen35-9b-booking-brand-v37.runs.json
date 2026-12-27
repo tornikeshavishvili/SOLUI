@@ -1,0 +1,344 @@
+[
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/booking-brand-revision/1/solui",
+    "pair": "1",
+    "task": "booking-brand-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-2IVRlf",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3271,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 224,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 224,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2103,
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/booking-brand-revision/1/html-css-js",
+    "pair": "1",
+    "task": "booking-brand-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-p9N0ie",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2807,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 224,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 224,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1667,
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/booking-brand-revision/1/react-mui",
+    "pair": "1",
+    "task": "booking-brand-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-dTPgay",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3563,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 224,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 224,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2149,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/booking-brand-revision/2/html-css-js",
+    "pair": "2",
+    "task": "booking-brand-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-fobB2R",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2768,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 224,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 224,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1679,
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/booking-brand-revision/2/react-mui",
+    "pair": "2",
+    "task": "booking-brand-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-Nt93NU",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3320,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 224,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 224,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1939,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/booking-brand-revision/2/solui",
+    "pair": "2",
+    "task": "booking-brand-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-jXfT6R",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2961,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 224,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 224,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1738,
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/booking-brand-revision/3/react-mui",
+    "pair": "3",
+    "task": "booking-brand-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-SAr42U",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3312,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 224,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 224,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1997,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/booking-brand-revision/3/solui",
+    "pair": "3",
+    "task": "booking-brand-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-zejW4a",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3056,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 224,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 224,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1844,
+        "manualChecks": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/booking-brand-revision/3/html-css-js",
+    "pair": "3",
+    "task": "booking-brand-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-fyyTXZ",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v37",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2760,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 224,
+        "output": 36,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 224,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1681,
+        "manualChecks": []
+      }
+    ]
+  }
+]

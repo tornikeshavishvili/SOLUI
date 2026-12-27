@@ -1,0 +1,39 @@
+{
+  "protocol": "paired-v7",
+  "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+  "device": "Vulkan1",
+  "modelSha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+  "compilerSha256": "02d4d715310a8493758e16b6b93ca2b5423bc9e10c77c74a7cf0ef7b88c70e59",
+  "runnerSha256": "03f2ab62b435c3a36a7dc53a0823c9d98051ec0ddafe6821d3c019e83af5f39c",
+  "browser": "161.0.8219.4",
+  "node": "v24.21.0",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX"
+  },
+  "inference": "version: 1.2.0-dev (build 13723, commit a08d6ab72)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "repeats": 3,
+  "task": "seeded-mobile-clipping-repair",
+  "stackVersions": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 780
+    },
+    {
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "maxCalls": 5,
+  "temperature": 0.15,
+  "maxOutputTokens": 2000
+}

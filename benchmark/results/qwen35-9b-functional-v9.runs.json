@@ -1,0 +1,326 @@
+[
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-form-state-repair/1/solui",
+    "pair": "1",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-pzLSsU",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3007,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 199,
+        "output": 29,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 199,
+          "output": 29,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1761
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-form-state-repair/1/html-css-js",
+    "pair": "1",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-UzwvCy",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1600,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 212,
+        "output": 26,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 212,
+          "output": 26,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1042
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-form-state-repair/1/react-mui",
+    "pair": "1",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-8sqfLB",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2332,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 193,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 193,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1459
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-form-state-repair/2/html-css-js",
+    "pair": "2",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-o5ZtTP",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1945,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 212,
+        "output": 46,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 212,
+          "output": 46,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1316
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-form-state-repair/2/react-mui",
+    "pair": "2",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-7DeAi6",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2279,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 193,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 193,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1438
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-form-state-repair/2/solui",
+    "pair": "2",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-wLt1z3",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2309,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 199,
+        "output": 29,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 199,
+          "output": 29,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1137
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-form-state-repair/3/react-mui",
+    "pair": "3",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-yrCrp4",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2199,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 193,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 193,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1364
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-form-state-repair/3/solui",
+    "pair": "3",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-P1MIQ6",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2211,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 199,
+        "output": 29,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 199,
+          "output": 29,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1125
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/seeded-form-state-repair/3/html-css-js",
+    "pair": "3",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-KJ8cEw",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v9",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 1677,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 212,
+        "output": 26,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 212,
+          "output": 26,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1083
+      }
+    ]
+  }
+]
