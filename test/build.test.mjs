@@ -147,3 +147,24 @@ test("builds nested modules and reports source locations in their original files
   await writeFile(input, 'app example "Modules" version=1 { include bad file="../outside.solui"; }');
   await assert.rejects(loadProject(input), /leaves the project directory/);
 });
+
+test("counts original source bytes across all included documents", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "project-budget-"));
+  const input = join(work, "app.solui");
+  const comments = "# " + "文".repeat(3_600_000) + "\n";
+  const names = ["intro", "reference", "notes"];
+  const declarations = names.map(id => 'include ' + id + ' file="' + id + '.solui";');
+  const module = id => 'module ' + id + ' version=1 {\n' + comments + '}';
+  const page = 'page home "Home" { heading headline "Project"; }';
+  const app = includes => 'app example "Project" version=1 { ' + includes.join(" ") + " " + page + " }";
+  for (const name of names) await writeFile(join(work, name + ".solui"), module(name));
+  await writeFile(input, app(declarations.slice(0, 2)));
+  const result = await loadProject(input);
+  assert.equal(result.documents.size, 3);
+  await writeFile(input, app(declarations));
+  await assert.rejects(loadProject(input), /exceeds 32 million source bytes while reading notes\.solui/);
+  await writeFile(join(work, "notes.solui"), "module notes version=1 {}");
+  await assert.rejects(loadProject(input, new Map([["notes.solui", module("notes")]])),
+    /exceeds 32 million source bytes while reading notes\.solui/);
+});

@@ -1,4 +1,4 @@
-import { readFile, realpath, stat } from "node:fs/promises";
+import { open, realpath, stat } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { compile, type SourceEntry } from "./compiler.js";
 import { parse, SourceError, type Location } from "./language.js";
@@ -6,6 +6,41 @@ import { fail, properties, string } from "./values.js";
 
 type Document = { filename: string; requested: string; source: string; name: string; lines: number[] };
 type Segment = { document: Document; offset: number; start: number; end: number };
+
+const maxFileBytes = 16_000_000;
+const maxProjectBytes = 32_000_000;
+
+function linesOf(source: string) {
+  const lines = [0];
+  const breaks = /\r\n|\n|\r/g;
+  for (let line = breaks.exec(source); line; line = breaks.exec(source)) lines.push(breaks.lastIndex);
+  return lines;
+}
+
+function checkSourceSize(size: number, remaining: number, name: string) {
+  if (size > maxFileBytes) throw new Error("Source file is too large: " + name);
+  if (size > remaining) throw new Error("SOLUI project exceeds 32 million source bytes while reading " + name);
+}
+
+async function readSource(filename: string, remaining: number, name: string) {
+  if (!(await stat(filename)).isFile()) throw new Error("Expected a regular SOLUI source file: " + name);
+  const file = await open(filename, "r");
+  try {
+    const info = await file.stat();
+    if (!info.isFile()) throw new Error("Expected a regular SOLUI source file: " + name);
+    checkSourceSize(info.size, remaining, name);
+    let size = 0;
+    const chunks: Buffer[] = [];
+    for await (const chunk of file.createReadStream({ autoClose: false, end: Math.min(maxFileBytes, remaining) })) {
+      size += chunk.length;
+      checkSourceSize(size, remaining, name);
+      chunks.push(chunk);
+    }
+    return { source: Buffer.concat(chunks, size).toString("utf8"), size };
+  } finally {
+    await file.close();
+  }
+}
 
 function sourceLocation(document: Document, start: number, end: number): Location {
   let low = 0;
@@ -26,6 +61,7 @@ export async function loadProject(input: string, changes: ReadonlyMap<string, st
   const segments: Segment[] = [];
   const chunks: string[] = [];
   let length = 0;
+  let sourceBytes = 0;
 
   function add(document: Document, start: number, end: number) {
     if (end <= start) return;
@@ -42,14 +78,15 @@ export async function loadProject(input: string, changes: ReadonlyMap<string, st
     used.add(filename);
     const name = relative(root, filename).split(sep).join("/");
     const overridden = changes.get(name);
-    if (overridden === undefined && (await stat(filename)).size > 16_000_000) throw new Error("Source file is too large: " + name);
-    const source = overridden ?? await readFile(filename, "utf8");
-    const document: Document = {
-      filename, requested, name, source, lines: [0, ...[...source.matchAll(/\r\n|\n|\r/g)].map(match => match.index + match[0].length)],
-    };
-    documents.set(name, document);
+    const remaining = maxProjectBytes - sourceBytes;
+    const { source, size } = overridden === undefined ? await readSource(filename, remaining, name) :
+      { source: overridden, size: Buffer.byteLength(overridden, "utf8") };
+    if (overridden !== undefined) checkSourceSize(size, remaining, name);
+    sourceBytes += size;
     try {
       const tree = parse(source);
+      const document: Document = { filename, requested, name, source, lines: linesOf(source) };
+      documents.set(name, document);
       let start = 0;
       let end = source.length;
       if (stack.length) {
