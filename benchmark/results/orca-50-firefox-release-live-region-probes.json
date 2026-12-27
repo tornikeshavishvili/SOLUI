@@ -1,0 +1,511 @@
+{
+  "commit": "cfc677b",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52047488353",
+  "platform": "linux",
+  "distribution": "Ubuntu 26.04.1 LTS",
+  "engine": "firefox",
+  "browser": "162.0.1",
+  "screenReader": "Orca 50.3-0ubuntu0.1",
+  "pageLoads": [
+    {
+      "title": "Native accessibility reference",
+      "finishedAnnounced": true,
+      "heard": [
+        "Nightly",
+        "Search with Google or enter address",
+        "editable combo box.",
+        "opens popup",
+        "Native accessibility reference",
+        "read only document web",
+        "Browse mode",
+        "Finished loading Native accessibility reference."
+      ]
+    },
+    {
+      "title": "Appointment desk",
+      "finishedAnnounced": true,
+      "heard": [
+        "read only document web",
+        "Appointment desk",
+        "read only document web",
+        "Finished loading Appointment desk.",
+        "banner",
+        "Appointment desk."
+      ]
+    },
+    {
+      "title": "Studio",
+      "finishedAnnounced": true,
+      "heard": [
+        "document web",
+        "Studio",
+        "read only document web",
+        "Finished loading Studio.",
+        "banner",
+        "Studio."
+      ]
+    },
+    {
+      "title": "مواعيد الاستشارة",
+      "finishedAnnounced": true,
+      "heard": [
+        "document web",
+        "مواعيد الاستشارة",
+        "read only document web",
+        "Finished loading مواعيد الاستشارة."
+      ]
+    },
+    {
+      "title": "Team directory",
+      "finishedAnnounced": true,
+      "heard": [
+        "leaving form.",
+        "document web",
+        "Team directory",
+        "read only document web",
+        "Finished loading Team directory."
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "check": "Grouped native date label",
+      "expected": "تاريخ الموعد",
+      "attemptedAt": "2026-12-27T02:59:07.620Z",
+      "announced": true,
+      "latencyMs": 120,
+      "heard": [
+        "تاريخ الموعد",
+        "panel",
+        "تاريخ الموعد",
+        "panel",
+        "Month",
+        "spin button",
+        "mm."
+      ],
+      "browserEvidence": "- textbox \"تاريخ الموعد\" [required]"
+    },
+    {
+      "check": "Native live region polite",
+      "expected": "polite control updated",
+      "attemptedAt": "2026-12-27T02:59:08.248Z",
+      "announced": true,
+      "latencyMs": 246,
+      "heard": [
+        "return",
+        "polite control updated."
+      ],
+      "browserEvidence": "- paragraph: polite control updated."
+    },
+    {
+      "check": "Native live region child",
+      "expected": "child control updated",
+      "attemptedAt": "2026-12-27T02:59:09.003Z",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "02:59:09.021646 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe872b300)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'child control updated.' (0x7fcbe8773300)])",
+        "02:59:09.022036 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar (0x7fcbe86e4dc0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'child control updated.' (0x7fcbe88a2100)])",
+        "02:59:09.022355 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe872b300)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'child control updated.' (0x7fcbe89581c0)]) has priority level: 6",
+        "02:59:09.022422 - EVENT MANAGER: Queued object:children-changed:add:system for [status bar (0x7fcbe872b300)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'child control updated.' (0x7fcbe8773300)]) priority: 6, counter: 42",
+        "02:59:09.022522 - CLIPBOARD PRESENTER: Possible change event object:text-changed:insert:system for [status bar (0x7fcbe8785100)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.)",
+        "02:59:09.022628 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe8785100)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.)",
+        "02:59:09.023198 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar (0x7fcbe86e5140)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.)",
+        "02:59:09.023358 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe86e5140)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.) has priority level: 4",
+        "02:59:09.023417 - EVENT MANAGER: Queued object:text-changed:insert:system for [status bar (0x7fcbe8785080)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.) priority: 4, counter: 43",
+        "02:59:09.023503 - EVENT MANAGER: Dequeueing object:text-changed:insert:system for [status bar (0x7fcbe86e5140)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.)",
+        "02:59:09.023559 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar (0x7fcbe86e51c0)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.) priority: 4, counter: 43",
+        "vvvvv START PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM (queue size: 1) vvvvv",
+        "02:59:09.025445 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "02:59:09.025565 - AXUtilitiesEvent: Reason for object:text-changed:insert:system for [status bar (0x7fcbe86e5140)]  in Firefox (Gecko 162.0.1) (0, 22, child control updated.): TextEventReason.UI_UPDATE",
+        "^^^^^ FINISHED PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM ^^^^^",
+        "02:59:09.030816 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [status bar (0x7fcbe86e4e80)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'child control updated.' (0x7fcbe8784e80)])",
+        "02:59:09.030967 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar (0x7fcbe86e4e80)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'child control updated.' (0x7fcbe8784e80)]) priority: 6, counter: 42",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 0) vvvvv",
+        "02:59:09.037980 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:59:09.040092 - WEB: Ignoring event from live region.",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^"
+      ],
+      "browserEvidence": "- text: child control updated."
+    },
+    {
+      "check": "Native live region isolated",
+      "expected": "isolated control updated",
+      "attemptedAt": "2026-12-27T02:59:18.600Z",
+      "announced": true,
+      "latencyMs": 147,
+      "heard": [
+        "return",
+        "isolated control updated."
+      ],
+      "browserEvidence": "- paragraph: isolated control updated."
+    }
+  ],
+  "controls": [
+    {
+      "check": "Native implicit status",
+      "expected": "implicit control updated",
+      "attemptedAt": "2026-12-27T02:58:38.822Z",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "02:58:38.853713 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe8a86540)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'implicit control updated.' (0x7fcbe880e680)])",
+        "02:58:38.854223 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar (0x7fcbe88acac0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'implicit control updated.' (0x7fcbe86e4ac0)])",
+        "02:58:38.856155 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe88a2340)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'implicit control updated.' (0x7fcbe86e4e80)]) has priority level: 6",
+        "02:58:38.856230 - EVENT MANAGER: Queued object:children-changed:add:system for [status bar (0x7fcbe891a380)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'implicit control updated.' (0x7fcbe86e4e40)]) priority: 6, counter: 31",
+        "02:58:38.856337 - CLIPBOARD PRESENTER: Possible change event object:text-changed:insert:system for [status bar (0x7fcbf02ccc80)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.)",
+        "02:58:38.856704 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe8854ec0)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.)",
+        "02:58:38.857104 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar (0x7fcbe86e4f00)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.)",
+        "02:58:38.857580 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe8870440)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.) has priority level: 4",
+        "02:58:38.857673 - EVENT MANAGER: Queued object:text-changed:insert:system for [status bar (0x7fcbe86e4f80)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.) priority: 4, counter: 32",
+        "02:58:38.857808 - EVENT MANAGER: Dequeueing object:text-changed:insert:system for [status bar (0x7fcbf02ccc80)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.)",
+        "02:58:38.857932 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar (0x7fcbe86e4c40)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.) priority: 4, counter: 32",
+        "vvvvv START PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM (queue size: 1) vvvvv",
+        "02:58:38.859918 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "02:58:38.860029 - AXUtilitiesEvent: Reason for object:text-changed:insert:system for [status bar (0x7fcbe86e4f00)]  in Firefox (Gecko 162.0.1) (0, 25, implicit control updated.): TextEventReason.UI_UPDATE",
+        "^^^^^ FINISHED PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM ^^^^^",
+        "02:58:38.862041 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [status bar (0x7fcbe86e4e00)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'implicit control updated.' (0x7fcbe86e4980)])",
+        "02:58:38.862808 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar (0x7fcbe88a0880)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'implicit control updated.' (0x7fcbe8ac0880)]) priority: 6, counter: 31",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 0) vvvvv",
+        "02:58:38.868662 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:58:38.870465 - WEB: Ignoring event from live region.",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^"
+      ],
+      "browserEvidence": "- status: implicit control updated."
+    },
+    {
+      "check": "Native explicit status",
+      "expected": "explicit control updated",
+      "attemptedAt": "2026-12-27T02:58:48.344Z",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "02:58:48.366515 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe86ff640)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'explicit control updated.' (0x7fcbe8870340)])",
+        "02:58:48.367178 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar (0x7fcbe86ff880)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'explicit control updated.' (0x7fcbe894d0c0)])",
+        "02:58:48.368170 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe86ffa40)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'explicit control updated.' (0x7fcbe86ffac0)]) has priority level: 6",
+        "02:58:48.368244 - EVENT MANAGER: Queued object:children-changed:add:system for [status bar (0x7fcbe894fb00)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'explicit control updated.' (0x7fcbe86ffb00)]) priority: 6, counter: 34",
+        "02:58:48.368331 - CLIPBOARD PRESENTER: Possible change event object:text-changed:insert:system for [status bar (0x7fcbe894f880)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.)",
+        "02:58:48.368423 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe894fb00)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.)",
+        "02:58:48.368593 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar (0x7fcbf0137b40)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.)",
+        "02:58:48.368744 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe894f880)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.) has priority level: 4",
+        "02:58:48.369468 - EVENT MANAGER: Queued object:text-changed:insert:system for [status bar (0x7fcbe894f880)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.) priority: 4, counter: 35",
+        "02:58:48.369878 - EVENT MANAGER: Dequeueing object:text-changed:insert:system for [status bar (0x7fcbe86ff880)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.)",
+        "02:58:48.369996 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar (0x7fcbe86ffb40)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.) priority: 4, counter: 35",
+        "vvvvv START PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM (queue size: 1) vvvvv",
+        "02:58:48.373614 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "02:58:48.373718 - AXUtilitiesEvent: Reason for object:text-changed:insert:system for [status bar (0x7fcbe86ffa40)]  in Firefox (Gecko 162.0.1) (0, 25, explicit control updated.): TextEventReason.UI_UPDATE",
+        "^^^^^ FINISHED PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM ^^^^^",
+        "02:58:48.381136 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [status bar (0x7fcbe894f8c0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'explicit control updated.' (0x7fcbe86ff8c0)])",
+        "02:58:48.381812 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar (0x7fcbe894f980)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'explicit control updated.' (0x7fcbe86ff980)]) priority: 6, counter: 34",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 0) vvvvv",
+        "02:58:48.395662 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:58:48.396540 - WEB: Ignoring event from live region.",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^"
+      ],
+      "browserEvidence": "- status: explicit control updated."
+    },
+    {
+      "check": "Native Arabic date label",
+      "expected": "تاريخ الزيارة",
+      "attemptedAt": "2026-12-27T02:58:57.844Z",
+      "announced": false,
+      "heard": [
+        "Month",
+        "spin button",
+        "mm.",
+        "Focus mode"
+      ],
+      "events": [
+        "02:58:57.856872 - EVENT MANAGER: object:state-changed:focused for [spin button: 'Month' (0x7fcbe894d0c0)]  in Firefox (Gecko 162.0.1) (1, 0, 0)",
+        "02:58:57.857884 - EVENT_MANAGER: Not ignoring object:state-changed:focused due to source being focused",
+        "02:58:57.857972 - EVENT MANAGER: Queueing object:state-changed:focused for [spin button: 'Month' (0x7fcbe86ffbc0)]  in Firefox (Gecko 162.0.1) (1, 0, 0)",
+        "02:58:57.858697 - EVENT MANAGER: object:state-changed:focused for [spin button: 'Month' (0x7fcbe894fa00)]  in Firefox (Gecko 162.0.1) (1, 0, 0) has priority level: 3",
+        "02:58:57.858800 - EVENT MANAGER: Queued object:state-changed:focused for [spin button: 'Month' (0x7fcbe86fee80)]  in Firefox (Gecko 162.0.1) (1, 0, 0) priority: 3, counter: 36",
+        "02:58:57.858973 - EVENT MANAGER: Dequeueing object:state-changed:focused for [spin button: 'Month' (0x7fcbe86ffa00)]  in Firefox (Gecko 162.0.1) (1, 0, 0)",
+        "02:58:57.859067 - EVENT MANAGER: Dequeued object:state-changed:focused for [spin button: 'Month' (0x7fcbe893d0c0)]  in Firefox (Gecko 162.0.1) (1, 0, 0) priority: 3, counter: 36",
+        "vvvvv START PRIORITY-3 OBJECT EVENT OBJECT:STATE-CHANGED:FOCUSED (queue size: 0) vvvvv",
+        "02:58:57.862968 - EVENT MANAGER: Processing object:state-changed:focused: script for event is active",
+        "^^^^^ FINISHED PRIORITY-3 OBJECT EVENT OBJECT:STATE-CHANGED:FOCUSED ^^^^^"
+      ],
+      "browserEvidence": "- textbox \"تاريخ الزيارة\" [required]"
+    }
+  ],
+  "findings": [
+    {
+      "check": "Booking email label",
+      "expected": "email address",
+      "attemptedAt": "2026-12-27T02:59:20.037Z",
+      "announced": true,
+      "latencyMs": 109,
+      "heard": [
+        "main content",
+        "Book an appointment",
+        "Email address",
+        "entry required.",
+        "invalid entry.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Booking route focus",
+      "expected": "main content confirmation",
+      "attemptedAt": "2026-12-27T02:59:20.755Z",
+      "announced": true,
+      "latencyMs": 152,
+      "heard": [
+        "return",
+        "main content",
+        "Confirmation."
+      ]
+    },
+    {
+      "check": "Workboard dialog opening",
+      "expected": "new project|project name",
+      "attemptedAt": "2026-12-27T02:59:22.165Z",
+      "announced": true,
+      "latencyMs": 140,
+      "heard": [
+        "return",
+        "New project Project nameOwnerTeam",
+        "Project name",
+        "entry required.",
+        "invalid entry."
+      ]
+    },
+    {
+      "check": "Workboard restored trigger focus",
+      "expected": "add project",
+      "attemptedAt": "2026-12-27T02:59:22.808Z",
+      "announced": true,
+      "latencyMs": 145,
+      "heard": [
+        "escape",
+        "leaving form.",
+        "main content",
+        "Project board",
+        "Add project",
+        "button.",
+        "Browse mode"
+      ]
+    },
+    {
+      "check": "Workboard save status",
+      "expected": "project added",
+      "attemptedAt": "2026-12-27T02:59:23.829Z",
+      "announced": false,
+      "heard": [
+        "return",
+        "leaving form.",
+        "main content",
+        "Project board",
+        "Add project",
+        "button."
+      ],
+      "events": [
+        "02:59:23.992456 - AXUtilitiesEvent: Reason for object:text-changed:insert:system for [document web: 'Studio' (0x7fcbe85e4740)]  in Firefox (Gecko 162.0.1) (1, 1, [OBJ]): TextEventReason.SYSTEM_UPDATE",
+        "^^^^^ FINISHED PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM ^^^^^",
+        "02:59:23.993140 - EVENT MANAGER: Dequeueing object:text-changed:insert:system for [status bar (0x7fcbe870eb40)]  in Firefox (Gecko 162.0.1) (0, 13, Project added)",
+        "02:59:23.993201 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar (0x7fcbe870e2c0)]  in Firefox (Gecko 162.0.1) (0, 13, Project added) priority: 4, counter: 164",
+        "vvvvv START PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM (queue size: 4) vvvvv",
+        "02:59:23.994770 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "02:59:23.994838 - AXUtilitiesEvent: Reason for object:text-changed:insert:system for [status bar (0x7fcbe852dcc0)]  in Firefox (Gecko 162.0.1) (0, 13, Project added): TextEventReason.UI_UPDATE",
+        "^^^^^ FINISHED PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM ^^^^^",
+        "02:59:24.000961 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [document web: 'Studio' (0x7fcbe85e4740)]  in Firefox (Gecko 162.0.1) (0, 0, [landmark (0x7fcbe852dcc0)])",
+        "02:59:24.001009 - EVENT MANAGER: Dequeued object:children-changed:add:system for [document web: 'Studio' (0x7fcbe85e4740)]  in Firefox (Gecko 162.0.1) (0, 0, [landmark (0x7fcbe852dcc0)]) priority: 6, counter: 158",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 2) vvvvv",
+        "02:59:24.001124 - EVENT MANAGER: object:children-changed:add:system for [document web: 'Studio' (0x7fcbe85e4740)]  in Firefox (Gecko 162.0.1) (0, 0, [landmark (0x7fcbe8770c40)]) obsoleted by object:children-changed:add:system for [document web: 'Studio' (0x7fcbe85e4740)]  in Firefox (Gecko 162.0.1) (1, 0, [landmark: 'Project board' (0x7fcbe8570dc0)]) more recent event of same type for same object",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^",
+        "02:59:24.001202 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [document web: 'Studio' (0x7fcbe85e4740)]  in Firefox (Gecko 162.0.1) (1, 0, [landmark: 'Project board' (0x7fcbe852dcc0)])",
+        "02:59:24.001247 - EVENT MANAGER: Dequeued object:children-changed:add:system for [document web: 'Studio' (0x7fcbe85e4740)]  in Firefox (Gecko 162.0.1) (1, 0, [landmark: 'Project board' (0x7fcbe852dcc0)]) priority: 6, counter: 160",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 1) vvvvv",
+        "02:59:24.003295 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^",
+        "02:59:24.004296 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [status bar (0x7fcbe87aaf40)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'Project added' (0x7fcbe8605540)])",
+        "02:59:24.004346 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar (0x7fcbe8570880)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'Project added' (0x7fcbe8570dc0)]) priority: 6, counter: 163",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 0) vvvvv",
+        "02:59:24.007464 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:59:24.008408 - WEB: Ignoring event from live region.",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^"
+      ],
+      "browserEvidence": "- status: Project added"
+    },
+    {
+      "check": "Arabic date label",
+      "expected": "تاريخ الاستشارة",
+      "attemptedAt": "2026-12-27T02:59:34.116Z",
+      "announced": true,
+      "latencyMs": 119,
+      "heard": [
+        "main content",
+        "المواعيد المتاحة",
+        "تاريخ الاستشارة",
+        "panel",
+        "main content",
+        "المواعيد المتاحة",
+        "تاريخ الاستشارة",
+        "panel",
+        "Month",
+        "spin button",
+        "mm.",
+        "Focus mode"
+      ],
+      "browserEvidence": "- textbox \"تاريخ الاستشارة\" [required]"
+    },
+    {
+      "check": "Arabic out-of-range status",
+      "expected": "التاريخ خارج نطاق الحجز",
+      "attemptedAt": "2026-12-27T02:59:34.952Z",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "02:59:34.992413 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe89c77c0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.' (0x7fcbe89c7080)])",
+        "02:59:34.992882 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar (0x7fcbe89c77c0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.' (0x7fcbe870ec40)])",
+        "02:59:34.993188 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe8544040)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.' (0x7fcbf016fe80)]) has priority level: 6",
+        "02:59:34.993251 - EVENT MANAGER: Queued object:children-changed:add:system for [status bar (0x7fcbe8544040)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.' (0x7fcbe861c040)]) priority: 6, counter: 210",
+        "02:59:34.993323 - CLIPBOARD PRESENTER: Possible change event object:text-changed:insert:system for [status bar (0x7fcbe8545fc0)]  in Firefox (Gecko 162.0.1) (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.)",
+        "02:59:34.993402 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe86e5d40)]  in Firefox (Gecko 162.0.1) (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.)",
+        "02:59:34.993537 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar (0x7fcbe8544040)]  in Firefox (Gecko 162.0.1) (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.)",
+        "02:59:34.993689 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe8547d40)]  in Firefox (Gecko 162.0.1) (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.) has priority level: 4",
+        "02:59:34.993740 - EVENT MANAGER: Queued object:text-changed:insert:system for [status bar (0x7fcbe8546a00)]  in Firefox (Gecko 162.0.1) (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.) priority: 4, counter: 211",
+        "02:59:34.993886 - EVENT MANAGER: Dequeueing object:text-changed:insert:system for [status bar (0x7fcbe8546a00)]  in Firefox (Gecko 162.0.1) (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.)",
+        "02:59:34.993950 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar (0x7fcbe86e5d40)]  in Firefox (Gecko 162.0.1) (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.) priority: 4, counter: 211",
+        "vvvvv START PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM (queue size: 1) vvvvv",
+        "02:59:34.998320 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "02:59:34.998417 - AXUtilitiesEvent: Reason for object:text-changed:insert:system for [status bar (0x7fcbe86e7ac0)]  in Firefox (Gecko 162.0.1) (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.): TextEventReason.UI_UPDATE",
+        "^^^^^ FINISHED PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM ^^^^^",
+        "02:59:35.004389 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [status bar (0x7fcbe87f6b80)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.' (0x7fcbe87f4040)])",
+        "02:59:35.004458 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar (0x7fcbe87f7bc0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.' (0x7fcbe87bad80)]) priority: 6, counter: 210",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 0) vvvvv",
+        "02:59:35.011864 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:59:35.013199 - WEB: Ignoring event from live region.",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^"
+      ],
+      "browserEvidence": "- status: التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+    },
+    {
+      "check": "Arabic success status",
+      "expected": "يتوفر موعد واحد",
+      "attemptedAt": "2026-12-27T02:59:44.674Z",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "02:59:44.715691 - WEB: Ignoring removal from live region.",
+        "02:59:44.718417 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe8958440)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'يتوفر موعد واحد.' (0x7fcbe8558dc0)])",
+        "02:59:44.718781 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar (0x7fcbe8958440)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'يتوفر موعد واحد.' (0x7fcbe8ac1780)])",
+        "02:59:44.718949 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe86be180)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'يتوفر موعد واحد.' (0x7fcbe8ac1780)]) has priority level: 6",
+        "02:59:44.719018 - EVENT MANAGER: Queued object:children-changed:add:system for [status bar (0x7fcbe8546180)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'يتوفر موعد واحد.' (0x7fcbe8ac1780)]) priority: 6, counter: 228",
+        "02:59:44.719099 - CLIPBOARD PRESENTER: Possible change event object:text-changed:insert:system for [status bar (0x7fcbe86be180)]  in Firefox (Gecko 162.0.1) (0, 16, يتوفر موعد واحد.)",
+        "02:59:44.719180 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe86bf100)]  in Firefox (Gecko 162.0.1) (0, 16, يتوفر موعد واحد.)",
+        "02:59:44.719340 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar (0x7fcbe86bed00)]  in Firefox (Gecko 162.0.1) (0, 16, يتوفر موعد واحد.)",
+        "02:59:44.719572 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe8607580)]  in Firefox (Gecko 162.0.1) (0, 16, يتوفر موعد واحد.) has priority level: 4",
+        "02:59:44.719623 - EVENT MANAGER: Queued object:text-changed:insert:system for [status bar (0x7fcbe86be280)]  in Firefox (Gecko 162.0.1) (0, 16, يتوفر موعد واحد.) priority: 4, counter: 229",
+        "02:59:44.722077 - EVENT MANAGER: Dequeueing object:text-changed:insert:system for [status bar (0x7fcbe861c400)]  in Firefox (Gecko 162.0.1) (0, 16, يتوفر موعد واحد.)",
+        "02:59:44.722142 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar (0x7fcbe861c400)]  in Firefox (Gecko 162.0.1) (0, 16, يتوفر موعد واحد.) priority: 4, counter: 229",
+        "vvvvv START PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM (queue size: 2) vvvvv",
+        "02:59:44.728247 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "02:59:44.728394 - AXUtilitiesEvent: Reason for object:text-changed:insert:system for [status bar (0x7fcbe86bc400)]  in Firefox (Gecko 162.0.1) (0, 16, يتوفر موعد واحد.): TextEventReason.UI_UPDATE",
+        "^^^^^ FINISHED PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM ^^^^^",
+        "02:59:44.732708 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [status bar (0x7fcbf018d8c0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'يتوفر موعد واحد.' (0x7fcbe861c400)])",
+        "02:59:44.732773 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar (0x7fcbe8ac0f40)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'يتوفر موعد واحد.' (0x7fcbe861c400)]) priority: 6, counter: 228",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 0) vvvvv",
+        "02:59:44.737310 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:59:44.738022 - WEB: Ignoring event from live region.",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^"
+      ],
+      "browserEvidence": "- status: يتوفر موعد واحد."
+    },
+    {
+      "check": "Directory search label",
+      "expected": "name or team",
+      "attemptedAt": "2026-12-27T02:59:54.887Z",
+      "announced": true,
+      "latencyMs": 109,
+      "heard": [
+        "main content",
+        "Team directory",
+        "Name or team",
+        "entry required.",
+        "invalid entry.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Directory invalid search status",
+      "expected": "enter at least two letters",
+      "attemptedAt": "2026-12-27T02:59:55.638Z",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "02:59:55.669488 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe8526700)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'Enter at least two letters and try again.' (0x7fcbe88acdc0)])",
+        "02:59:55.670251 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar (0x7fcbe870f780)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'Enter at least two letters and try again.' (0x7fcbe870c9c0)])",
+        "02:59:55.670866 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe870f6c0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'Enter at least two letters and try again.' (0x7fcbe870f300)]) has priority level: 6",
+        "02:59:55.670933 - EVENT MANAGER: Queued object:children-changed:add:system for [status bar (0x7fcbe870ef40)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'Enter at least two letters and try again.' (0x7fcbe870ea00)]) priority: 6, counter: 272",
+        "02:59:55.671071 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [status bar (0x7fcbe893cb40)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'Enter at least two letters and try again.' (0x7fcbe870cb40)])",
+        "02:59:55.671128 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar (0x7fcbf01e34c0)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'Enter at least two letters and try again.' (0x7fcbe88a0f00)]) priority: 6, counter: 272",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 0) vvvvv",
+        "02:59:55.671371 - CLIPBOARD PRESENTER: Possible change event object:text-changed:insert:system for [status bar (0x7fcbe870f6c0)]  in Firefox (Gecko 162.0.1) (0, 41, Enter at least two letters and try again.)",
+        "02:59:55.671485 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe870f6c0)]  in Firefox (Gecko 162.0.1) (0, 41, Enter at least two letters and try again.)",
+        "02:59:55.671665 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar (0x7fcbe870f6c0)]  in Firefox (Gecko 162.0.1) (0, 41, Enter at least two letters and try again.)",
+        "02:59:55.671876 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe870f6c0)]  in Firefox (Gecko 162.0.1) (0, 41, Enter at least two letters and try again.) has priority level: 4",
+        "02:59:55.671951 - EVENT MANAGER: Queued object:text-changed:insert:system for [status bar (0x7fcbe870f6c0)]  in Firefox (Gecko 162.0.1) (0, 41, Enter at least two letters and try again.) priority: 4, counter: 273",
+        "02:59:55.676047 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:59:55.677115 - WEB: Ignoring event from live region.",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^",
+        "02:59:55.677321 - EVENT MANAGER: Dequeueing object:text-changed:insert:system for [status bar (0x7fcbe870ea00)]  in Firefox (Gecko 162.0.1) (0, 41, Enter at least two letters and try again.)",
+        "02:59:55.677394 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar (0x7fcbe870ea00)]  in Firefox (Gecko 162.0.1) (0, 41, Enter at least two letters and try again.) priority: 4, counter: 273",
+        "vvvvv START PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM (queue size: 1) vvvvv",
+        "02:59:55.678860 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "02:59:55.678958 - AXUtilitiesEvent: Reason for object:text-changed:insert:system for [status bar (0x7fcbe870ea00)]  in Firefox (Gecko 162.0.1) (0, 41, Enter at least two letters and try again.): TextEventReason.UI_UPDATE",
+        "^^^^^ FINISHED PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM ^^^^^"
+      ],
+      "browserEvidence": "- status: Enter at least two letters and try again."
+    },
+    {
+      "check": "Directory empty search status",
+      "expected": "no teammates found",
+      "attemptedAt": "2026-12-27T03:00:05.573Z",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "03:00:05.616257 - WEB: Ignoring removal from live region.",
+        "03:00:05.620323 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe8770e00)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'No teammates found.' (0x7fcbe8770e00)])",
+        "03:00:05.621118 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar (0x7fcbe8773700)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'No teammates found.' (0x7fcbe8773340)])",
+        "03:00:05.621282 - EVENT MANAGER: object:children-changed:add:system for [status bar (0x7fcbe8773700)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'No teammates found.' (0x7fcbe8773340)]) has priority level: 6",
+        "03:00:05.621350 - EVENT MANAGER: Queued object:children-changed:add:system for [status bar (0x7fcbe8773700)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'No teammates found.' (0x7fcbe8773340)]) priority: 6, counter: 286",
+        "03:00:05.621436 - CLIPBOARD PRESENTER: Possible change event object:text-changed:insert:system for [status bar (0x7fcbe8773700)]  in Firefox (Gecko 162.0.1) (0, 19, No teammates found.)",
+        "03:00:05.621520 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe8771cc0)]  in Firefox (Gecko 162.0.1) (0, 19, No teammates found.)",
+        "03:00:05.621686 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar (0x7fcbe8772940)]  in Firefox (Gecko 162.0.1) (0, 19, No teammates found.)",
+        "03:00:05.622446 - EVENT MANAGER: object:text-changed:insert:system for [status bar (0x7fcbe8770b00)]  in Firefox (Gecko 162.0.1) (0, 19, No teammates found.) has priority level: 4",
+        "03:00:05.622725 - EVENT MANAGER: Queued object:text-changed:insert:system for [status bar (0x7fcbe8870a80)]  in Firefox (Gecko 162.0.1) (0, 19, No teammates found.) priority: 4, counter: 287",
+        "03:00:05.624567 - EVENT MANAGER: Dequeueing object:text-changed:insert:system for [status bar (0x7fcbe8728a80)]  in Firefox (Gecko 162.0.1) (0, 19, No teammates found.)",
+        "03:00:05.624642 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar (0x7fcbf02c7a00)]  in Firefox (Gecko 162.0.1) (0, 19, No teammates found.) priority: 4, counter: 287",
+        "vvvvv START PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM (queue size: 2) vvvvv",
+        "03:00:05.629986 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "03:00:05.630081 - AXUtilitiesEvent: Reason for object:text-changed:insert:system for [status bar (0x7fcbe88a1340)]  in Firefox (Gecko 162.0.1) (0, 19, No teammates found.): TextEventReason.UI_UPDATE",
+        "^^^^^ FINISHED PRIORITY-4 OBJECT EVENT OBJECT:TEXT-CHANGED:INSERT:SYSTEM ^^^^^",
+        "03:00:05.633231 - EVENT MANAGER: Dequeueing object:children-changed:add:system for [status bar (0x7fcbe872b700)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'No teammates found.' (0x7fcbf02c7e80)])",
+        "03:00:05.633280 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar (0x7fcbe872b700)]  in Firefox (Gecko 162.0.1) (-1, 0, [unknown: 'No teammates found.' (0x7fcbf02c7e80)]) priority: 6, counter: 286",
+        "vvvvv START PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM (queue size: 0) vvvvv",
+        "03:00:05.637695 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "03:00:05.638444 - WEB: Ignoring event from live region.",
+        "^^^^^ FINISHED PRIORITY-6 OBJECT EVENT OBJECT:CHILDREN-CHANGED:ADD:SYSTEM ^^^^^"
+      ],
+      "browserEvidence": "- status: No teammates found."
+    }
+  ],
+  "failures": []
+}
