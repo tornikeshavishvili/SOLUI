@@ -276,6 +276,8 @@ test("directory calls its real HTTP API and mounts and removes a supplied compon
     await page.getByRole("textbox", { name: "Team" }).fill("Operations");
     await page.getByRole("button", { name: "Add teammate" }).click();
     await page.getByRole("status").getByText("Élodie Martin").waitFor();
+    await page.getByRole("button", { name: "Add teammate" }).click();
+    await page.getByRole("status").getByText("This teammate is already listed in that team.").waitFor();
     await page.reload();
     await page.getByRole("searchbox").fill("ÉLODIE");
     await page.getByRole("button", { name: "Search" }).click();

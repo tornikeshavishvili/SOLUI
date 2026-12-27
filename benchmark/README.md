@@ -106,6 +106,8 @@ Gemma v27 passed none of the nine runs. SOLUI output included invalid declaratio
 
 ## Runtime scale
 
+The directory workload also runs against an authenticated HTTPS gateway and a separate SQLite service. Set SOLUI_DIRECTORY_CADDY to a Caddy binary and use the same directory-soak command and workload sizes. The report includes initial navigation latency, service RSS, and checks for authorization, source and database exposure, and outage recovery. [Deployment reference](../docs/11_DIRECTORY_DEPLOYMENT.md)
+
 The runtime benchmark measures build preparation, browser load, collection mutation and bundle size on generated tables. It checks row identity and the displayed result after every update.
 
 ~~~sh

@@ -24,6 +24,16 @@ export function installExtensions(
   const active = new Map<string, AbortController>();
   const components = new Map<string, { mount: Component }>();
   const mounted = new Map<HTMLElement, { controller: AbortController; cleanup: void | (() => void) }>();
+  const serviceMessages = new WeakMap<object, string>();
+
+  function serviceError(message: string) {
+    if (typeof message !== "string" || !message.trim() || message.length > 256) {
+      throw new Error("A service error message requires 1 to 256 characters.");
+    }
+    const error = new Error("The service request failed.");
+    serviceMessages.set(error, message);
+    return error;
+  }
 
   function provide(name: string, fields: string[], run: Provider) {
     if (!Object.hasOwn(services, name) || providers.has(name) || !Array.isArray(fields) || typeof run !== "function" ||
@@ -94,11 +104,14 @@ export function installExtensions(
         const empty = Array.isArray(value) ? value.length === 0 : value === "";
         finish.set(service.status, empty ? "empty" : "success");
         commit(finish, rows);
-      } catch {
+      } catch (error) {
         if (active.get(name) !== controller || (controller.signal.aborted && !timedOut)) return;
         finish.delete(service.result);
         finish.set(service.status, "error");
-        if (service.error) finish.set(service.error, timedOut ? service.timeoutMessage ?? service.failure : service.failure);
+        if (service.error) {
+          const message = error instanceof Error ? serviceMessages.get(error) : undefined;
+          finish.set(service.error, timedOut ? service.timeoutMessage ?? service.failure : message ?? service.failure);
+        }
         commit(finish, new Map());
       } finally {
         if (timer !== undefined) window.clearTimeout(timer);
@@ -184,5 +197,5 @@ export function installExtensions(
     };
   }
 
-  return { provide, prepare, define };
+  return { provide, prepare, define, serviceError };
 }

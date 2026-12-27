@@ -88,6 +88,8 @@ Dialog uses the browser modal and keyboard behavior. Menu uses native disclosure
 
 A service can set timeout in milliseconds and provide a localized timeoutMessage. A timed-out request clears busy state, reports an error and aborts the provider signal. The browser ignores any later result from that request. The external system controls whether an operation that was already accepted can be canceled.
 
+A trusted provider can throw the result of window.solui.serviceError with a localized message up to 256 characters. The runtime uses it as the service's displayed error text. Use fixed messages chosen by the host for known outcomes such as invalid input or a duplicate record. The service's failure text covers other failures.
+
 A native number input keeps a numeric state numeric when binding directly or assigning through a form action. An empty or invalid draft in a bound field leaves the last valid numeric state in place. Native form validation still applies. A form action assigning an empty or invalid number to a numeric state reports an error. Reading the field into a text state or passing it as a request argument uses the input's text.
 | emit | Dispatch a named event for trusted host code. |
 

@@ -132,6 +132,8 @@ The loopback preview checks the request host and browser origin before calling a
 
 The directory uses Node's SQLite module and persists contacts in .solui/directory.sqlite by default. It searches and adds contacts over HTTP, reports input and duplicate errors, and displays matching rows with a host-supplied avatar. Use SOLUI_DIRECTORY_DATABASE to point the local preview at another database file. Application deployments supply their own authorization for changing shared data.
 
+The directory deployment reference serves the static export through an authenticated HTTPS gateway and runs its SQLite API in a separate loopback process. The deployment workload exercises the gateway, restart recovery and persistent storage. [Directory deployment reference](11_DIRECTORY_DEPLOYMENT.md)
+
 ~~~sh
 npm run compile
 node dist/cli.js build examples/directory.solui .solui/directory --host examples/directory.host.js

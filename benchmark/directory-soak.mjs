@@ -4,8 +4,9 @@ import { mkdir, mkdtemp, readFile } from "node:fs/promises";
 import { cpus } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright";
-import { buildFile, serve } from "../dist/index.js";
+import { buildFile, exportSite, serve } from "../dist/index.js";
 import { openDirectory } from "../examples/directory-store.mjs";
+import { launchDirectoryDeployment } from "./directory-deployment.mjs";
 
 const [cycleCount = "30", fixtures = "512", builtSite] = process.argv.slice(2);
 const cycles = Number(cycleCount);
@@ -20,6 +21,8 @@ const checkpointEvery = Math.max(5, Math.ceil(cycles / 100) * 5);
 const bins = { create: [], "search-exact": [], "search-empty": [], "search-invalid": [], "search-full": [] };
 const browserErrors = [];
 const checkpoints = [];
+const navigation = [];
+const caddy = process.env.SOLUI_DIRECTORY_CADDY;
 
 function summarize(samples) {
   const sorted = [...samples].sort((a, b) => a - b);
@@ -27,18 +30,17 @@ function summarize(samples) {
   return { samples: samples.length, p50Ms: quantile(0.5), p95Ms: quantile(0.95), maxMs: quantile(1) };
 }
 
-async function post(url, name, team) {
-  const response = await fetch(new URL("/api/directory", url), {
+async function post(site, name, team) {
+  const response = await site.request("/api/directory", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", origin: new URL(site.url).origin },
     body: JSON.stringify({ name, team }),
-    signal: AbortSignal.timeout(10000),
   });
   assert.equal(response.status, 201, name);
   assert.equal(await response.json(), name);
 }
 
-async function search(page, query, bin, count, heading) {
+async function search(page, query, bin, count, heading, measure = true) {
   await page.getByRole("searchbox").fill(query);
   const started = performance.now();
   await page.getByRole("button", { name: "Search" }).click();
@@ -50,7 +52,7 @@ async function search(page, query, bin, count, heading) {
     if (heading) await page.getByRole("heading", { name: heading, exact: true }).waitFor();
     await page.waitForFunction(count => document.querySelectorAll("[data-slot=avatar][data-mounted=true]").length === count, count);
   }
-  bins[bin].push(performance.now() - started);
+  if (measure) bins[bin].push(performance.now() - started);
   assert.equal(await page.locator("[data-slot=avatar]").count(), count);
 }
 
@@ -72,26 +74,105 @@ const databasePath = join(work, "contacts.sqlite");
 if (!builtSite) await buildFile("examples/directory.solui", site, { host: "examples/directory.host.js" });
 const manifestPath = join(site, "solui-build.json");
 const manifest = await readFile(manifestPath);
-const store = openDirectory(databasePath);
-const { server, url } = await serve(site, 0, store.handler);
+const exported = join(work, "public");
+if (caddy) await exportSite(site, exported);
+async function startSite() {
+  if (caddy) return launchDirectoryDeployment({ caddy, site: exported, database: databasePath, workspace: work });
+  const store = openDirectory(databasePath);
+  const { server, url } = await serve(site, 0, store.handler);
+  return {
+    url,
+    request: (path, options) => fetch(new URL(path, url), { ...options, signal: AbortSignal.timeout(10000) }),
+    async close() {
+      await new Promise(resolve => server.close(resolve));
+      store.close();
+    },
+  };
+}
+const deployed = await startSite();
+const { url } = deployed;
+const transportChecks = [];
+const proof = async (name, task) => { await task(); transportChecks.push(name); };
 let chromiumVersion;
 let elapsedMs;
 try {
+  if (caddy) {
+    await proof("authorization required for application and API", async () => {
+      for (const path of ["/", "/api/directory?q=Design"]) assert.equal((await deployed.request(path, { anonymous: true })).status, 401);
+    });
+    await proof("HTTPS certificate validated by the Node client and security headers present", async () => {
+      const response = await deployed.request("/");
+      assert.equal(response.status, 200);
+      assert.equal(response.headers["cache-control"], "private, no-store");
+      assert.match(response.headers["strict-transport-security"], /max-age=/);
+      assert.match(response.headers["content-security-policy"], /frame-ancestors 'none'/);
+      assert.equal(response.headers["x-content-type-options"], "nosniff");
+    });
+    await proof("deployment paths exclude source and SQLite data", async () => {
+      for (const path of ["/solui-map.json", "/solui-build.json", "/contacts.sqlite", "/directory.solui"]) {
+        assert.equal((await deployed.request(path)).status, 404);
+      }
+    });
+    await proof("upstream requires gateway credentials", async () => {
+      const response = await fetch("http://127.0.0.1:" + deployed.servicePort + "/api/directory?q=Design", {
+        signal: AbortSignal.timeout(10000),
+      });
+      assert.equal(response.status, 403);
+    });
+    await proof("write requires the site origin", async () => {
+      const response = await deployed.request("/api/directory", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: "No-origin check", team: "Deployment verification" }),
+      });
+      assert.equal(response.status, 403);
+      const query = await deployed.request("/api/directory?q=No-origin+check");
+      assert.deepEqual(await query.json(), []);
+    });
+  }
   for (let start = 0; start < fixtureCount; start += clients) {
     await Promise.all(Array.from({ length: Math.min(clients, fixtureCount - start) }, (_, position) =>
-      post(url, fixtureName(start + position), "Soak fixture")));
+      post(deployed, fixtureName(start + position), "Soak fixture")));
   }
   const browser = await chromium.launch();
   try {
     chromiumVersion = browser.version();
+    const connectBrowser = async () => {
+      const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, serviceWorkers: "block", ...deployed.httpsOptions });
+      const origin = new URL(url).origin;
+      await context.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+      return context;
+    };
+    if (caddy) {
+      await proof("same browser recovers after the separate service restarts", async () => {
+        const context = await connectBrowser();
+        try {
+          const page = await context.newPage();
+          await page.goto(url);
+          assert.ok(await page.evaluate(() => isSecureContext));
+          await deployed.stopService();
+          await page.getByRole("searchbox").fill("Soak fixture");
+          const response = page.waitForResponse(reply => new URL(reply.url()).pathname === "/api/directory");
+          await page.getByRole("button", { name: "Search" }).click();
+          assert.equal((await response).status(), 502);
+          await page.getByRole("status").getByText("Search is temporarily unavailable. Try again.").waitFor();
+          await deployed.startService();
+          await search(page, "Soak fixture", "search-full", fixtureCount, fixtureName(fixtureCount - 1), false);
+        } finally {
+          await context.close();
+        }
+      });
+    }
     const started = performance.now();
     const workload = Array.from({ length: clients }, async (_, client) => {
-      const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, serviceWorkers: "block" });
+      const context = await connectBrowser();
       try {
         const page = await context.newPage();
         page.setDefaultTimeout(15000);
         await observePage(page, client);
+        const initial = performance.now();
         await page.goto(url);
+        await page.getByRole("searchbox").waitFor();
+        navigation.push(performance.now() - initial);
         await search(page, "Soak fixture", "search-full", fixtureCount, fixtureName(fixtureCount - 1));
         for (let cycle = 1; cycle <= cycles; cycle++) {
           const name = contactName(client, cycle);
@@ -109,7 +190,8 @@ try {
             await search(page, "Soak fixture", "search-full", fixtureCount, fixtureName(fixtureCount - 1));
           }
           if (cycle % checkpointEvery === 0 || cycle === cycles) {
-            checkpoints.push({ client, cycle, browserNodes: await page.locator("*").count(), nodeRssBytes: process.memoryUsage.rss() });
+            checkpoints.push({ client, cycle, browserNodes: await page.locator("*").count(), nodeRssBytes: process.memoryUsage.rss(),
+              ...(caddy && { serviceRssBytes: (await deployed.measureService()).rssBytes }) });
           }
         }
         assert.deepEqual(await page.evaluate(() => window.soakErrors), []);
@@ -122,17 +204,15 @@ try {
     assert.deepEqual(browserErrors, []);
   } finally { await browser.close(); }
 } finally {
-  await new Promise(resolve => server.close(resolve));
-  store.close();
+  await deployed.close();
 }
 
-const reopened = openDirectory(databasePath);
-const second = await serve(site, 0, reopened.handler);
+const second = await startSite();
 try {
   const namesFrom = async query => {
     const endpoint = new URL("/api/directory", second.url);
     endpoint.searchParams.set("q", query);
-    const response = await fetch(endpoint, { signal: AbortSignal.timeout(10000) });
+    const response = await second.request(endpoint.pathname + endpoint.search);
     assert.equal(response.status, 200);
     const rows = await response.json();
     assert.equal(new Set(rows.map(row => row.key)).size, rows.length);
@@ -144,12 +224,12 @@ try {
   }
   assert.deepEqual(await namesFrom("Soak fixture"), Array.from({ length: fixtureCount }, (_, index) => fixtureName(index)));
 } finally {
-  await new Promise(resolve => second.server.close(resolve));
-  reopened.close();
+  await second.close();
 }
 assert.deepEqual(await readFile(manifestPath), manifest, "Build changed during the workload");
 console.log(JSON.stringify({
-  protocol: "directory-soak-v1",
+  protocol: caddy ? "directory-https-soak-v1" : "directory-soak-v1",
+  ...(caddy && { gateway: deployed.version, transportChecks, browserCertificateMode: "Isolated browser accepts the local test issuer. The Node client verifies TLS and the server name using the generated root." }),
   node: process.version,
   chromium: chromiumVersion,
   cpu: cpus()[0]?.model,
@@ -157,6 +237,7 @@ console.log(JSON.stringify({
   clients, cyclesPerClient: cycles, fixtureCount, elapsedMs,
   persistedContactCount: clients * cycles + fixtureCount,
   browserErrors: browserErrors.length,
+  navigation: summarize(navigation),
   measurements: Object.fromEntries(Object.entries(bins).map(([name, values]) => [name, summarize(values)])),
   checkpoints: checkpoints.sort((a, b) => a.cycle - b.cycle || a.client - b.client),
 }, null, 2));

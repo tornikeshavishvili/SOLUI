@@ -292,6 +292,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
     row: (collection: string, key: string) => structuredClone(lists.lookup(collection, key)),
     replace: (key: string, data: Row[]) => commit(new Map(), new Map([[key, data]])),
     provide: extensions.provide,
+    serviceError: extensions.serviceError,
     define: extensions.define,
     batch: (values: Record<string, Scalar>, rows: Record<string, Row[]> = {}) =>
       commit(new Map(Object.entries(values)), new Map(Object.entries(rows))),

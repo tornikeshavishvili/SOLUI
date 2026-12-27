@@ -7,7 +7,7 @@ app directory "Team directory" version=1 icon=groups theme=auto {
   state savedName value="";
   state saveIssue value="";
   collection people {}
-  service search status=status result=people busy=busy error=issue timeout=10000 failure="Enter at least two letters and try again.";
+  service search status=status result=people busy=busy error=issue timeout=10000 failure="Search is temporarily unavailable. Try again.";
   service create status=saveStatus result=savedName busy=saving error=saveIssue failure="Could not add this contact. Check the details and try again.";
 
   action lookup {
