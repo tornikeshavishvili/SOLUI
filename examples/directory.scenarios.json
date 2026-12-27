@@ -19,6 +19,7 @@
       { "op": "text", "id": "searchStatus", "value": "" },
       { "op": "fill", "id": "query", "value": "community" },
       { "op": "value", "id": "query", "value": "community" },
+      { "op": "disabled", "id": "submit", "value": false },
       { "op": "click", "id": "submit" },
       { "op": "text", "id": "searchStatus", "value": "No teammates found." },
       { "op": "rendered", "id": "searchStatus", "value": true },

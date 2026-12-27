@@ -22,7 +22,7 @@ app directory "Team directory" version=1 icon=groups theme=auto {
   page main "Team directory" {
     heading title "Find a teammate";
     form searchForm action=lookup {
-      input query "Name or team" name=q type=search required=true;
+      input query "Name or team" name=q type=search required=true autocomplete=off;
       button submit "Search" submit=true disabledWhen=busy focusableWhenDisabled=true icon=search;
     }
     text searchStatus bind=searchFeedback live=true;

@@ -98,6 +98,10 @@ test("reports a functional regression when confirmation binds the wrong form fie
     event.event === "submit" && event.id === "bookingForm" && event.submitter === "confirm" && event.prevented));
   assert.ok(failures[0].interactions.some(event =>
     event.event === "pointerdown" && event.id === "confirm" && event.pointer.every(Number.isInteger)));
+  for (const type of ["mousedown", "mouseup"]) {
+    assert.ok(failures[0].interactions.some(event => event.event === type && event.id === "confirm"));
+  }
+  assert.ok(failures[0].interactions.some(event => event.event === "click" && event.id === "confirm" && event.detail > 0));
   assert.doesNotMatch(JSON.stringify(failures[0].interactions), /case@example\.test|2027-01-15/);
   const withEcho = scenarios.map(scenario => ({
     ...scenario, steps: scenario.steps.map(step => step.id === "confirmationResult" ?

@@ -35,7 +35,7 @@ export type Step =
 export type Scenario = { name: string; steps: Step[]; requirement?: string };
 export type Exception = { id: string; code: string; reason: string; page?: string; maxWidth?: number };
 export type InspectOptions = { id?: string; route?: string; offset?: number; limit?: number; scenario?: Scenario; accessibility?: boolean };
-type Interaction = { event: string; id?: string; submitter?: string; target?: string; pointer?: [number, number]; prevented?: boolean };
+type Interaction = { event: string; id?: string; submitter?: string; target?: string; pointer?: [number, number]; detail?: number; prevented?: boolean };
 type ScenarioWindow = Window & { __soluiScenarioInteractions?: Interaction[] };
 type Diagnostic = { code: string; id?: string; message: string; page?: string; checkpoint?: string; requirement?: string; step?: number;
   formField?: { name: string; action?: string }; interactions?: Interaction[] };
@@ -529,18 +529,21 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
             const button = event instanceof SubmitEvent ? event.submitter : null;
             if (!(node instanceof Element) || node.closest("[data-private]") || button?.closest("[data-private]")) return;
             const name = id(node);
-            const pointer = event instanceof PointerEvent && (event.type === "pointerdown" || event.type === "pointerup");
-            if (!name && !pointer) return;
+            const mouse = event instanceof MouseEvent && event.type !== "click";
+            if (!name && !mouse) return;
             interactions.push({ event: event.type, id: name, submitter: id(button),
-              ...(pointer ? { pointer: [Math.round(event.clientX), Math.round(event.clientY)] as [number, number],
-                ...(!name && { target: node.localName }) } : { prevented: event.defaultPrevented }) });
-            if (interactions.length > 6) interactions.shift();
+              ...(mouse ? { pointer: [Math.round(event.clientX), Math.round(event.clientY)] as [number, number],
+                ...(!name && { target: node.localName }) } : { prevented: event.defaultPrevented,
+                ...(event instanceof MouseEvent && { detail: event.detail }) }) });
+            if (interactions.length > 10) interactions.shift();
           };
           window.addEventListener("click", record);
           window.addEventListener("submit", record);
           window.addEventListener("invalid", record, true);
           window.addEventListener("pointerdown", record, true);
           window.addEventListener("pointerup", record, true);
+          window.addEventListener("mousedown", record, true);
+          window.addEventListener("mouseup", record, true);
         });
         const manualAccessibility = new Set<string>();
         const accessibilityReview = new Map<string, { rule: string; selector?: string; checkpoint?: string; page?: string; reason: string }>();

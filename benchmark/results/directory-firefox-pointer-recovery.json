@@ -1,0 +1,488 @@
+{
+  "earlierFailure": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52069167683",
+  "platform": "win32",
+  "node": "v24.21.0",
+  "scope": "Real Firefox activations with the SQLite directory service and the checked-in release search scenario.",
+  "cases": 24,
+  "finalSearches": 24,
+  "passed": true,
+  "build": "40f5ed1aa53d5f9ad5832d39e59e1f3a1f7bfe62612c8bececc8207b70a1613a",
+  "results": [
+    {
+      "view": {
+        "width": 1280,
+        "height": 800,
+        "engine": "firefox"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390,
+        "engine": "firefox",
+        "scheme": "dark"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 1280,
+        "height": 800,
+        "engine": "firefox"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390,
+        "engine": "firefox",
+        "scheme": "dark"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 1280,
+        "height": 800,
+        "engine": "firefox"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390,
+        "engine": "firefox",
+        "scheme": "dark"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 1280,
+        "height": 800,
+        "engine": "firefox"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390,
+        "engine": "firefox",
+        "scheme": "dark"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 1280,
+        "height": 800,
+        "engine": "firefox"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390,
+        "engine": "firefox",
+        "scheme": "dark"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 1280,
+        "height": 800,
+        "engine": "firefox"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390,
+        "engine": "firefox",
+        "scheme": "dark"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 1280,
+        "height": 800,
+        "engine": "firefox"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390,
+        "engine": "firefox",
+        "scheme": "dark"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 1280,
+        "height": 800,
+        "engine": "firefox"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390,
+        "engine": "firefox",
+        "scheme": "dark"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 1280,
+        "height": 800,
+        "engine": "firefox"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390,
+        "engine": "firefox",
+        "scheme": "dark"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 1280,
+        "height": 800,
+        "engine": "firefox"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390,
+        "engine": "firefox",
+        "scheme": "dark"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 1280,
+        "height": 800,
+        "engine": "firefox"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390,
+        "engine": "firefox",
+        "scheme": "dark"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 1280,
+        "height": 800,
+        "engine": "firefox"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390,
+        "engine": "firefox",
+        "scheme": "dark"
+      },
+      "manualAccessibility": [],
+      "accessibilityReview": [],
+      "scenarios": [
+        {
+          "name": "HTTP validation failure, retry, populated result and empty search",
+          "passed": true
+        }
+      ],
+      "diagnostics": []
+    }
+  ],
+  "unverified": [
+    "subjective visual quality",
+    "intent behind clipping or overflow",
+    "manual accessibility",
+    "interaction paths and browser states outside the supplied scenarios"
+  ],
+  "requests": [
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community",
+    "m",
+    "design",
+    "community"
+  ]
+}

@@ -54,7 +54,9 @@ const scopedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "scoped-style
 const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const compactPreferences = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-compact";
-const preferencesGrammar = compactPreferences || requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-grammar";
+const preferencesExample = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-example";
+const preferencesGrammar = compactPreferences || preferencesExample ||
+  requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-grammar";
 const exactRevision = bookingTask || directoryTask || preferencesGrammar;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
 const keepDraft = guide === "keep-draft";
@@ -110,7 +112,8 @@ const directoryProtocol = directoryDescribeState ? "paired-v46" : directoryResol
   directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24";
 const protocol = directoryTask ? directoryProtocol : brandTask ? scopedBrand ? "paired-v37" : typedBrand ? "paired-v20" : "paired-v18" :
   bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
-  compactPreferences ? "paired-v51" : preferencesGrammar ? "paired-v50" : requestedTask === "functional" ? "paired-v9" : "paired-v7";
+  preferencesExample ? "paired-v52" : compactPreferences ? "paired-v51" :
+  preferencesGrammar ? "paired-v50" : requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = directoryTask ? directoryCopy.description : mixedLocale ? bookingNotice : bookingTask ? bookingDescription :
   preferencesCopy.original;
 const revision = directoryTask ? directoryCopy.revision : mixedLocale ? revisedBookingNotice :
@@ -190,7 +193,10 @@ if (preciseFeedback) focusedSyntax.push(
   'The form action can contain these two steps: set receiptText from=guestEmail; go receiptDetails; Substitute the actual input and page IDs.',
   "SOLUI supplies native required and email validation. The form action only runs after validation. SOLUI actions use declarations, with no JavaScript statements inside.",
 );
-const soluiSyntax = (compactPreferences ? [
+const soluiSyntax = (preferencesExample ? [
+  'Return JSON with one "source" string. A titled page supplies main. Use the requested copy.',
+  syntax.at(-1),
+] : compactPreferences ? [
   "A titled SOLUI page supplies main. Use form action=save, input required=true and button submit=true.",
   "In the action use set status from=field; with the actual input ID. Render text feedback bind=status live=true from an empty state.",
 ] : preferencesGrammar ? [...syntax,
@@ -548,8 +554,10 @@ try {
       ...(preferencesGrammar && {
         preferencesGrammar: "Constrain one page in SOLUI and require an exact description edit after the keyboard, validation, layout and accessibility checks pass. All stacks retain the previous draft for a targeted repair.",
       }),
-      ...(compactPreferences && {
-        initialPrompt: "SOLUI receives the compact form-action and live-text instructions. Every stack sees the exact patch instructions when a repair is needed.",
+      ...((compactPreferences || preferencesExample) && {
+        initialPrompt: preferencesExample
+          ? "SOLUI receives one complete example of a different form. Every stack sees the exact patch instructions when a repair is needed."
+          : "SOLUI receives the compact form-action and live-text instructions. Every stack sees the exact patch instructions when a repair is needed.",
       }),
       ...(comparableExamples && { comparableExamples: "Each stack receives a one-field museum pass with two routes." }),
       ...(scopedFields && { fieldRepair: "SOLUI can repair a form reference through the compiler's scoped field choices." }),
@@ -680,7 +688,8 @@ try {
             : "A Preferences screen clips its description. Let the full description wrap on narrow screens while retaining its exact wording. The source excerpt is ") +
               (scopedBrand ? "" : (brandTask ? " The source excerpt is " : "") + seeded.excerpt) },
         ] : [
-          { role: "system", content: stacks[stack] + (repairFeedback && !bookingRecovery && !compactPreferences ? "\n" + patchInstructions : "") },
+          { role: "system", content: stacks[stack] +
+            (repairFeedback && !bookingRecovery && !compactPreferences && !preferencesExample ? "\n" + patchInstructions : "") },
           { role: "user", content: prompt + bookingConstraints },
         ];
         const calls = [];
