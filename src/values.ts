@@ -7,10 +7,24 @@ export function fail(node: Element, message: string): never {
 export const escape = (value: Scalar) => String(value).replace(/[&<>"']/g, (char) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
 
-export function properties(node: Element, allowed: string, required = "") {
+export function properties(node: Element, allowed: string, required = "", hints?: ReadonlyMap<string, string>) {
   const names = allowed.split(" ");
   for (const key of Object.keys(node.props)) {
-    if (!names.includes(key)) fail(node, "Unknown property " + key + " on " + node.kind);
+    if (names.includes(key)) continue;
+    const assignment = node.assignments[key];
+    const value = node.values[key];
+    const location = assignment && value && assignment.start < value.start
+      ? { ...assignment, end: assignment.start + key.length }
+      : assignment ?? node.location;
+    const choices = allowed ? names.slice(0, 12) : [];
+    const remaining = allowed ? names.length - choices.length : 0;
+    const hint = hints?.get(key) ?? (choices.length
+      ? "Recognized properties include " + choices.join(", ") + (remaining ? " and " + remaining + " more." : ".")
+      : "This declaration accepts no properties.");
+    throw new SourceError("Unknown property " + key + " on " + node.kind, location, undefined, {
+      hint, related: [{ location: node.identifier }],
+      property: { name: key, choices, remaining },
+    });
   }
   for (const key of required.split(" ").filter(Boolean)) {
     if (!Object.hasOwn(node.props, key)) fail(node, "Missing property " + key + " on " + node.kind);

@@ -27,6 +27,9 @@ const layout = new Set(["stack", "row", "card", "grid", "form", "text", "repeat"
 const staticLayout = new Set(["stack", "row", "card", "grid"]);
 const staticContent = new Set([...staticLayout, "heading", "text", "badge", "divider"]);
 const editableControls = new Set([...staticContent, "form", "input", "textarea", "select", "option", "button", "when"]);
+const textPropertyHints = new Map([
+  ["value", 'Use bind=stateId to display state or label="literal text" to display fixed text.'],
+]);
 
 function nestedId(parent: string, child: string): string {
   const joined = parent + "--" + child;
@@ -170,12 +173,14 @@ export function compile(source: string) {
       fail(node, "Invalid top-level declaration " + node.kind);
     }
   }
-  if (!config.pages.length) fail(root, "App requires at least one page");
-  const unknownReference = (node: Element, kind: "action" | "state", target: string, property: string): never => {
+  if (!config.pages.length) throw new SourceError("App requires at least one page", root.location, undefined, {
+    hint: 'Add a top-level page declaration such as page home "Home" { heading title "Home"; }. Put visible controls in a page.',
+    related: [{ location: root.identifier }],
+  });
+  const unknownReference = (kind: "action" | "page" | "state", target: string, location: Location): never => {
     const declarations = root.children.filter(child => child.kind === kind);
     const choices = declarations.slice(0, 8);
     const names = choices.map(choice => choice.id);
-    const location = node.values[property] ?? node.location;
     const expected = source.slice(location.start, location.end);
     const hint = names.length
       ? "Reference a declared " + kind + ". Available names " + JSON.stringify(names) +
@@ -189,7 +194,7 @@ export function compile(source: string) {
   };
   const stateExists = (node: Element, target: string, property?: string) => {
     if (Object.hasOwn(config.initial, target)) return;
-    if (property) unknownReference(node, "state", target, property);
+    if (property) unknownReference("state", target, node.values[property] ?? node.location);
     fail(node, "Unknown state " + target);
   };
   const writes = new Map<string, NonNullable<SourceEntry["writes"]>>();
@@ -255,7 +260,7 @@ export function compile(source: string) {
           break;
         case "go":
           properties(step, "");
-          if (!config.pages.includes(step.id)) fail(step, "Unknown page " + step.id);
+          if (!config.pages.includes(step.id)) unknownReference("page", step.id, step.identifier);
           break;
         case "request":
           if (!Object.hasOwn(config.services, step.id)) fail(step, "Unknown service " + step.id);
@@ -387,7 +392,7 @@ export function compile(source: string) {
     if (!containers.has(node.kind) && node.children.length) fail(node, node.kind + " cannot contain children");
     const action = (property = "action") => {
       const name = string(node, property);
-      if (!Object.hasOwn(config.actions, name)) unknownReference(node, "action", name, property);
+      if (!Object.hasOwn(config.actions, name)) unknownReference("action", name, node.values[property] ?? node.location);
       const references = handlers.get(name) ?? [];
       references.push({ node, form: node.kind === "form" ? id : formId, repeat: repeatId });
       handlers.set(name, references);
@@ -395,7 +400,7 @@ export function compile(source: string) {
     };
     const page = () => {
       const name = string(node, "to");
-      if (!config.pages.includes(name)) fail(node, "Unknown page " + name);
+      if (!config.pages.includes(name)) unknownReference("page", name, node.values.to ?? node.location);
       return name;
     };
     const inner = () => node.children.map((child) =>
@@ -566,7 +571,7 @@ export function compile(source: string) {
       }
       case "badge":
       case "text": {
-        properties(node, "label message bind field live role variant" + layoutProps);
+        properties(node, "label message bind field live role variant" + layoutProps, "", textPropertyHints);
         const badge = node.kind === "badge";
         const variant = string(node, "variant", "default");
         const variants = badge ? ["default", "primary", "tertiary", "error"] : ["default", "display", "supporting", "label"];

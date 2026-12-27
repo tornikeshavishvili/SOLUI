@@ -151,6 +151,35 @@ test("locates an unknown action reference and reports available declarations", a
   });
 });
 
+test("points at an unsupported text property and explains the binding syntax", () => {
+  const source = example.replace("bind=confirmation", "value = confirmation");
+  assert.throws(() => compile(source), error => {
+    assert.ok(error instanceof SourceError);
+    assert.equal(error.message, "Unknown property value on text");
+    assert.equal(source.slice(error.location.start, error.location.end), "value");
+    assert.match(error.detail.hint, /bind=stateId.*label=/);
+    assert.equal(error.detail.property.name, "value");
+    assert.ok(error.detail.property.choices.includes("bind"));
+    return true;
+  });
+});
+
+test("points at unknown navigation targets in both actions and links", () => {
+  for (const [from, to, expected] of [["go receipt", "go missing", "missing"], ["to=receipt", 'to="missing"', '"missing"']]) {
+    const source = example.replace(from, to);
+    assert.throws(() => compile(source), error => {
+      assert.ok(error instanceof SourceError);
+      assert.equal(error.message, "Unknown page missing");
+      assert.equal(source.slice(error.location.start, error.location.end), expected);
+      assert.deepEqual(error.detail.reference, { kind: "page", names: ["booking", "receipt"], expected });
+      for (const [index, item] of error.detail.related.entries()) {
+        assert.equal(source.slice(item.location.start, item.location.end), error.detail.reference.names[index]);
+      }
+      return true;
+    });
+  }
+});
+
 test("validates opt-in service deadlines", async () => {
   const directory = await readFile("examples/directory.solui", "utf8");
   assert.doesNotThrow(() => compile(directory));

@@ -109,7 +109,7 @@ A requirement property associates a rendered element with an externally defined 
 
 For a failed assertion on bound text, the verifier lists the action steps that write the value. Use their addresses in the source and repair commands. For example, action/book/0 refers to the first step in the book action. Guard the present property value before editing a step.
 
-An unknown action or state reference can report `reference.kind`, `reference.names` and `reference.expected` alongside the source location. Use these fields to propose a declared ID for the in-scope literal, then rebuild and verify the result.
+An unknown action, page or state reference can report `reference.kind`, `reference.names` and `reference.expected` alongside the source location. Use these fields to propose a declared ID for the in-scope literal, then rebuild and verify the result. Unknown properties report the property token, its enclosing declaration and a bounded list of recognized properties under `property.choices`.
 
 A scenario step like `{"op":"rendered","id":"summary","value":true}` requires a rendered box with visible CSS, nonzero opacity through its ancestors and a nonempty area after overflow clipping. An expected value of false also accepts an absent element. The verifier waits for the requested state and reports the element and requirement if it fails.
 

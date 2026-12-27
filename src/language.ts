@@ -16,7 +16,8 @@ export class SourceError extends Error {
     hint: string;
     related: { location: Location; file?: string }[];
     formReference?: { names: string[]; prefix: "" | "$form." };
-    reference?: { kind: "action" | "state"; names: string[]; expected: string };
+    reference?: { kind: "action" | "page" | "state"; names: string[]; expected: string };
+    property?: { name: string; choices: string[]; remaining: number };
   }) {
     super(message);
   }
