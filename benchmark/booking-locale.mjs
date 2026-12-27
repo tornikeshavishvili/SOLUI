@@ -9,8 +9,9 @@ export function localizedParagraph(stack, text) {
 }
 
 export async function checkBookingLanguages(main, notice, failures, observations) {
-  if (!await main.count()) return;
-  const report = await main.evaluate((region, { description, notice }) => {
+  const report = await main.evaluateAll((regions, { description, notice }) => {
+    if (regions.length !== 1) return null;
+    const [region] = regions;
     const locale = element => ({
       lang: element.closest("[lang]")?.getAttribute("lang") ?? "",
       dir: element.closest("[dir]")?.getAttribute("dir") ?? "",
@@ -39,6 +40,10 @@ export async function checkBookingLanguages(main, notice, failures, observations
         .map(paragraph => ({ ...paragraph, text: paragraph.text.slice(0, 140) })),
     };
   }, { description: bookingDescription, notice });
+  if (!report) {
+    failures.add("Expected one visible main landmark while checking the booking languages.");
+    return;
+  }
   const matches = (values, language, direction) =>
     values.lang.toLowerCase().split("-")[0] === language && values.computedDir === direction;
   const previousSize = failures.size;

@@ -15,7 +15,7 @@ import { bookingReferences, references } from "./references.mjs";
 import { assessBooking } from "./booking.mjs";
 import { bookingObservation } from "./booking-observation.mjs";
 import { bookingDescription, bookingNotice, revisedBookingNotice, localizedParagraph } from "./booking-locale.mjs";
-import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, editsSchema } from "./repair-artifact.mjs";
+import { applyArtifactEdits, ArtifactEditError, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, editsSchema } from "./repair-artifact.mjs";
 import { browserExamples, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
 import { assessBrand, brandGuidance, brandSeed, brandStyleExcerpt, brandValueSchema } from "./booking-brand.mjs";
 import { directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
@@ -53,7 +53,8 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const exactRevision = bookingTask || directoryTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const mixedLocale = guide === "mixed-locale";
+const bookingRecovery = guide === "complete-booking";
+const mixedLocale = bookingRecovery || guide === "mixed-locale";
 const routeFocus = mixedLocale || guide === "route-focus";
 const separateLabels = routeFocus || guide === "external-labels";
 const visualChecks = separateLabels || guide === "visual";
@@ -76,6 +77,7 @@ const bookingProtocols = {
   rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
   "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22", "route-focus": "paired-v23",
   "mixed-locale": "paired-v38",
+  "complete-booking": "paired-v39",
 };
 const directoryProtocol = directoryResolvedIds ? "paired-v36" : directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
   directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
@@ -92,7 +94,10 @@ const revision = directoryTask ? directoryCopy.revision : mixedLocale ? revisedB
   bookingTask ? "Choose a date first, then enter the email address to show on your receipt." :
   "Set the name you want us to use. Saving a new name replaces the previous preference.";
 const maxOutputTokens = constrained ? 5000 : bookingTask ? 3000 : 2000;
-const bookingGrammar = constrained && bookingTask ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
+const baseBookingGrammar = constrained && bookingTask ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
+const bookingSetup = "((state | action | navigation) ws)*";
+const bookingGrammar = bookingRecovery ? baseBookingGrammar.replace("(declaration ws)+",
+  [bookingSetup, "page ws", bookingSetup, "page ws", bookingSetup].join(" ")) : baseBookingGrammar;
 const directoryGrammarName = directoryBounded ? "directory-feedback.gbnf" : "directory.gbnf";
 const directoryGrammarSource = directoryGuide ? await readFile(new URL(directoryGrammarName, import.meta.url), "utf8") : undefined;
 const directoryGrammar = directoryFeedback && !directoryBounded
@@ -517,7 +522,8 @@ try {
       views, maxCalls: 5, temperature: 0.15, maxOutputTokens,
       ...(constrained && { constraints: {
         solui: directoryBounded ? directoryGrammarName : directoryFeedback ? "directory.gbnf plus service feedback properties" :
-          directoryGuide ? directoryGrammarName : bookingGrammar ? "booking.gbnf" : "required JSON string fields",
+          directoryGuide ? directoryGrammarName : bookingRecovery ? "booking.gbnf with two required pages" :
+            bookingGrammar ? "booking.gbnf" : "required JSON string fields",
         browserStacks: "required JSON string fields", revision: "required JSON string fields",
       } }),
       ...(repairFeedback && { retries: "Exact artifact edits with compact observations from the rendered page." }),
@@ -535,6 +541,9 @@ try {
       ...(mixedLocale && {
         comparableExamples: "Each stack receives a one-field museum pass with two routes and a scoped Arabic paragraph.",
         mixedLocale: "Both widths check English LTR and scoped Arabic lang and RTL direction after navigation and revision. Revise only the Arabic notice.",
+      }),
+      ...(bookingRecovery && {
+        generationRecovery: "Allow one complete generation retry in every stack after an absent initial screen or a rejected exact repair, within the original five calls.",
       }),
       ...(directoryTask && {
         service: "Read-only access to the project directory service on a fresh SQLite database with the checked-in directory seed on each verification.",
@@ -618,7 +627,7 @@ try {
             : "A Preferences screen clips its description. Let the full description wrap on narrow screens while retaining its exact wording. The source excerpt is ") +
               (scopedBrand ? "" : (brandTask ? " The source excerpt is " : "") + seeded.excerpt) },
         ] : [
-          { role: "system", content: stacks[stack] + (repairFeedback ? "\n" + patchInstructions : "") },
+          { role: "system", content: stacks[stack] + (repairFeedback && !bookingRecovery ? "\n" + patchInstructions : "") },
           { role: "user", content: prompt + bookingConstraints },
         ];
         const calls = [];
@@ -667,6 +676,7 @@ try {
         let regressions = new Set();
         let repairTarget;
         let pendingFieldRepair;
+        let regenerated = false;
         for (let attempt = 0; attempt < 5; attempt++) {
           const roundStarted = performance.now();
           let answer;
@@ -678,6 +688,8 @@ try {
           const fieldScope = pendingFieldRepair;
           pendingFieldRepair = undefined;
           const observations = repairFeedback ? new Set() : undefined;
+          const previousDefects = defects;
+          let rejectedEdit = false;
           try {
             const seed = preciseFeedback && attempt ? run * 100 + attempt : run;
             const constraint = fieldScope?.request ?? responseConstraint(stack, revising, repairing ? repairTarget : undefined);
@@ -716,22 +728,37 @@ try {
               working = candidate;
             }
           } catch (error) {
+            rejectedEdit = error instanceof ArtifactEditError;
             if (stack === "solui" && !revising) {
               if (directoryReferenceScoped) pendingFieldRepair = directoryReferenceRepair(repairTarget, error);
               else if (scopedFields) pendingFieldRepair = fieldRepair(repairTarget, error);
             }
             defects = buildFeedback(error, finish, repairTarget);
           }
+          const missingScreen = defects.some(defect =>
+            defect.startsWith("App requires at least one page") || defect.startsWith("Start on Booking"));
+          const regenerate = bookingRecovery && !regenerated && !revising && attempt < 4 &&
+            (missingScreen || rejectedEdit);
           await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
           rounds.push({
             revision: revising, defects, tokens: calls.at(-1), elapsedMs: Math.round(performance.now() - roundStarted),
             ...(exactRevision ? { manualChecks: [...manualChecks] } : {}),
             ...(inputChecks && { inputContrast: inputChecks }),
             ...(observations && { repairing, observations: [...observations].map(value => JSON.parse(value)) }),
+            ...(regenerate && { regenerateNext: true }),
             ...(fieldScope && (fieldScope.kind === "placeholder" ? { placeholderScoped: true } :
               fieldScope.kind === "description" ? { descriptionScoped: true } :
               fieldScope.kind ? { referenceScoped: fieldScope.kind } : { fieldScoped: true })),
           });
+          if (regenerate) {
+            regenerated = true;
+            repairTarget = undefined;
+            pendingFieldRepair = undefined;
+            repairs++;
+            messages.splice(1, messages.length - 1, { role: "user", content: prompt + bookingConstraints +
+              "\nReturn a complete artifact that resolves these diagnostics " + JSON.stringify(rejectedEdit ? previousDefects : defects) });
+            continue;
+          }
           const artifactContext = repairFeedback && !revising && repairTarget && defects.length ? JSON.stringify(repairTarget) : answer ?? "";
           messages.splice(2, messages.length - 2, { role: "assistant", content: artifactContext });
           if (seeded) {

@@ -1,0 +1,1612 @@
+[
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "artifactDirectory": "solui-lidkXP",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v39",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 4896,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 793,
+        "output": 206,
+        "cachedInput": 0
+      },
+      {
+        "input": 101,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 793,
+          "output": 206,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3338,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 101,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1558,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "artifactDirectory": "html-css-js-mP4Te7",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v39",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 14192,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 850,
+        "output": 496,
+        "cachedInput": 0
+      },
+      {
+        "input": 1512,
+        "output": 102,
+        "cachedInput": 0
+      },
+      {
+        "input": 1573,
+        "output": 186,
+        "cachedInput": 0
+      },
+      {
+        "input": 1512,
+        "output": 208,
+        "cachedInput": 0
+      },
+      {
+        "input": 1619,
+        "output": 258,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 850,
+          "output": 496,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4647,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1512,
+          "output": 102,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1742,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1573,
+          "output": 186,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2382,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility label: Form elements must have labels Affected elements p:nth-child(3) > input[type=\"date\"][name=\"date\"], p:nth-child(4) > input[type=\"email\"][name=\"email\"], p:nth-child(1) > input[type=\"date\"][name=\"date\"].",
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1512,
+          "output": 208,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2502,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1619,
+          "output": 258,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2919,
+        "manualChecks": [
+          "Book an appointment at 360px: duplicate-id-aria for p:nth-child(3) > input[type=\"date\"][name=\"date\"], p:nth-child(4) > input[type=\"email\"][name=\"email\"]",
+          "Book an appointment at 360px: form-field-multiple-labels for p:nth-child(3) > input[type=\"date\"][name=\"date\"], p:nth-child(4) > input[type=\"email\"][name=\"email\"], p:nth-child(1) > input[type=\"date\"][name=\"date\"], p:nth-child(2) > input[type=\"email\"][name=\"email\"]",
+          "Book an appointment at 1200px: duplicate-id-aria for p:nth-child(3) > input[type=\"date\"][name=\"date\"], p:nth-child(4) > input[type=\"email\"][name=\"email\"]",
+          "Book an appointment at 1200px: form-field-multiple-labels for p:nth-child(3) > input[type=\"date\"][name=\"date\"], p:nth-child(4) > input[type=\"email\"][name=\"email\"], p:nth-child(1) > input[type=\"date\"][name=\"date\"], p:nth-child(2) > input[type=\"email\"][name=\"email\"]"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "artifactDirectory": "react-mui-FG8Igv",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v39",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 24304,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 996,
+        "output": 955,
+        "cachedInput": 0
+      },
+      {
+        "input": 2236,
+        "output": 200,
+        "cachedInput": 0
+      },
+      {
+        "input": 1077,
+        "output": 901,
+        "cachedInput": 0
+      },
+      {
+        "input": 2260,
+        "output": 58,
+        "cachedInput": 0
+      },
+      {
+        "input": 2265,
+        "output": 95,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The description must show the exact Arabic privacy notice once in a visible, unclipped paragraph on Booking.",
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking."
+        ],
+        "tokens": {
+          "input": 996,
+          "output": 955,
+          "cachedInput": 0
+        },
+        "elapsedMs": 9346,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "documentLanguage": {
+              "lang": "en",
+              "dir": "",
+              "computedDir": "ltr"
+            },
+            "mainLanguage": {
+              "lang": "en",
+              "dir": "",
+              "computedDir": "ltr"
+            },
+            "paragraphs": [
+              {
+                "text": "Choose a date and enter your email to book.",
+                "lang": "en",
+                "dir": "",
+                "computedDir": "ltr",
+                "visible": true,
+                "fits": true
+              }
+            ]
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking-main",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2236,
+          "output": 200,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2212,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [],
+        "regenerateNext": true
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Receipt must have an initially empty status region.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Move keyboard focus into Book an appointment after activating Back to booking."
+        ],
+        "tokens": {
+          "input": 1077,
+          "output": 901,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8853,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt-main",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking-main",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Receipt must have an initially empty status region.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Move keyboard focus into Book an appointment after activating Back to booking."
+        ],
+        "tokens": {
+          "input": 2260,
+          "output": 58,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2717,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt-main",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking-main",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2265,
+          "output": 95,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1176,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/html-css-js",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "artifactDirectory": "html-css-js-34npU0",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v39",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 12750,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 850,
+        "output": 496,
+        "cachedInput": 0
+      },
+      {
+        "input": 1512,
+        "output": 102,
+        "cachedInput": 0
+      },
+      {
+        "input": 1573,
+        "output": 186,
+        "cachedInput": 0
+      },
+      {
+        "input": 1512,
+        "output": 102,
+        "cachedInput": 0
+      },
+      {
+        "input": 1573,
+        "output": 186,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 850,
+          "output": 496,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4584,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1512,
+          "output": 102,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1720,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1573,
+          "output": 186,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2353,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1512,
+          "output": 102,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1718,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              },
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1573,
+          "output": 186,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2374,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/react-mui",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "artifactDirectory": "react-mui-ruAwly",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v39",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 22225,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 996,
+        "output": 878,
+        "cachedInput": 0
+      },
+      {
+        "input": 2035,
+        "output": 61,
+        "cachedInput": 0
+      },
+      {
+        "input": 2068,
+        "output": 62,
+        "cachedInput": 0
+      },
+      {
+        "input": 2075,
+        "output": 45,
+        "cachedInput": 0
+      },
+      {
+        "input": 1117,
+        "output": 807,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Confirm appointment must submit the form containing both native required inputs without a validation override."
+        ],
+        "tokens": {
+          "input": 996,
+          "output": 878,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8226,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking-main",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Confirm appointment must submit the form containing both native required inputs without a validation override.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link."
+        ],
+        "tokens": {
+          "input": 2035,
+          "output": 61,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4786,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking-main",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unexpected closing \"Button\" tag does not match opening \"Box\" tag at 84:11\nSource line \"        </Button>\"",
+          "Unexpected closing \"Box\" tag does not match opening \"Container\" tag at 85:9\nSource line \"      </Box>\"",
+          "Expected \")\" but found \"component\" at 87:12\nSource line \"      <Box component=\\\"main\\\" id=\\\"receipt-main\\\" tabIndex={-1} hidden={!showReceipt}>\""
+        ],
+        "tokens": {
+          "input": 2068,
+          "output": 62,
+          "cachedInput": 0
+        },
+        "elapsedMs": 873,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2075,
+          "output": 45,
+          "cachedInput": 0
+        },
+        "elapsedMs": 770,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [],
+        "regenerateNext": true
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have an initially empty status region.",
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 1117,
+          "output": 807,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7570,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt-main",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking-main",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "artifactDirectory": "solui-Qe0gT8",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v39",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 4931,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 793,
+        "output": 206,
+        "cachedInput": 0
+      },
+      {
+        "input": 1115,
+        "output": 26,
+        "cachedInput": 0
+      },
+      {
+        "input": 101,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unknown page receiptDetails at 1:150 Reference a declared page. Available names [\"booking\",\"receipt\"]."
+        ],
+        "tokens": {
+          "input": 793,
+          "output": 206,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1776,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1115,
+          "output": 26,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1653,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 101,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1502,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "artifactDirectory": "react-mui-T5KDxv",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v39",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 10139,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 996,
+        "output": 910,
+        "cachedInput": 0
+      },
+      {
+        "input": 101,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 996,
+          "output": 910,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8485,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 101,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1654,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "artifactDirectory": "solui-UTN0m1",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v39",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 4646,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 793,
+        "output": 217,
+        "cachedInput": 0
+      },
+      {
+        "input": 75,
+        "output": 7,
+        "cachedInput": 0
+      },
+      {
+        "input": 101,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Action confirmAppointment requires form input emailText at 1:178 Read a field from the attached form. Available names [\"dateInput\",\"emailInput\"]."
+        ],
+        "tokens": {
+          "input": 793,
+          "output": 217,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1818,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 75,
+          "output": 7,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1316,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [],
+        "fieldScoped": true
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 101,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1513,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "artifactDirectory": "html-css-js-G4TxvX",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v39",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 14324,
+    "defects": 3,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 850,
+        "output": 480,
+        "cachedInput": 0
+      },
+      {
+        "input": 1496,
+        "output": 208,
+        "cachedInput": 0
+      },
+      {
+        "input": 1603,
+        "output": 254,
+        "cachedInput": 0
+      },
+      {
+        "input": 1672,
+        "output": 231,
+        "cachedInput": 0
+      },
+      {
+        "input": 1534,
+        "output": 86,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 850,
+          "output": 480,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4484,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility label: Form elements must have labels Affected elements p:nth-child(3) > input[type=\"date\"][name=\"date\"], p:nth-child(4) > input[type=\"email\"][name=\"email\"], p:nth-child(1) > input[type=\"date\"][name=\"date\"].",
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1496,
+          "output": 208,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2541,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility label: Form elements must have labels Affected elements p:nth-child(3) > label[for=\"date\"] > input[type=\"date\"][name=\"date\"], p:nth-child(4) > label[for=\"email\"] > input[type=\"email\"][name=\"email\"], p:nth-child(1) > label[for=\"date\"] > input[type=\"date\"][name=\"date\"].",
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1603,
+          "output": 254,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2923,
+        "manualChecks": [
+          "Book an appointment at 360px: duplicate-id-aria for p:nth-child(3) > label[for=\"date\"] > input[type=\"date\"][name=\"date\"], p:nth-child(4) > label[for=\"email\"] > input[type=\"email\"][name=\"email\"]",
+          "Book an appointment at 360px: form-field-multiple-labels for p:nth-child(3) > label[for=\"date\"] > input[type=\"date\"][name=\"date\"], p:nth-child(4) > label[for=\"email\"] > input[type=\"email\"][name=\"email\"], p:nth-child(1) > label[for=\"date\"] > input[type=\"date\"][name=\"date\"], p:nth-child(2) > label[for=\"email\"] > input[type=\"email\"][name=\"email\"]",
+          "Book an appointment at 1200px: duplicate-id-aria for p:nth-child(3) > label[for=\"date\"] > input[type=\"date\"][name=\"date\"], p:nth-child(4) > label[for=\"email\"] > input[type=\"email\"][name=\"email\"]",
+          "Book an appointment at 1200px: form-field-multiple-labels for p:nth-child(3) > label[for=\"date\"] > input[type=\"date\"][name=\"date\"], p:nth-child(4) > label[for=\"email\"] > input[type=\"email\"][name=\"email\"], p:nth-child(1) > label[for=\"date\"] > input[type=\"date\"][name=\"date\"], p:nth-child(2) > label[for=\"email\"] > input[type=\"email\"][name=\"email\"]"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Book an appointment accessibility label: Form elements must have labels Affected elements #date, #email.",
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1672,
+          "output": 231,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2762,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Book an appointment accessibility label: Form elements must have labels Affected elements #date, #email.",
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1534,
+          "output": 86,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1613,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,573 @@
+{
+  "experiments": [
+    {
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "protocol": "paired-v38",
+      "compilerSha256": "db1829e1e42e17d7b3774114018bcb3cee18eb99fe0cf0961b89eb2ede9afd9f",
+      "runnerSha256": "12625643d4911bd409d92c1096f0252eababd3aef9efbc8ff1712fa2f8bdf7c6",
+      "accepted": 5
+    },
+    {
+      "model": "Gemma4-E2B-Q4_K_M",
+      "protocol": "paired-v38",
+      "compilerSha256": "db1829e1e42e17d7b3774114018bcb3cee18eb99fe0cf0961b89eb2ede9afd9f",
+      "runnerSha256": "12625643d4911bd409d92c1096f0252eababd3aef9efbc8ff1712fa2f8bdf7c6",
+      "accepted": 0
+    },
+    {
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "protocol": "paired-v39",
+      "compilerSha256": "964bf140dfb759ec717051644d19f387e74d09da411ec8ba9d6b2b846a34b0ea",
+      "runnerSha256": "2b9c7355fd5292f403d40c31f09ff8c5f41829c75d8f4ce9903f5aad59735d0b",
+      "accepted": 4
+    },
+    {
+      "model": "Gemma4-E2B-Q4_K_M",
+      "protocol": "paired-v39",
+      "compilerSha256": "964bf140dfb759ec717051644d19f387e74d09da411ec8ba9d6b2b846a34b0ea",
+      "runnerSha256": "2b9c7355fd5292f403d40c31f09ff8c5f41829c75d8f4ce9903f5aad59735d0b",
+      "accepted": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+      "protocol": "paired-v38",
+      "stack": "solui",
+      "pair": "1",
+      "files": {
+        "index.html": "2baf4b431d8d799e4a50064f8d1593785494af77fd8b174ff95ba3e49e494e4e",
+        "app.js": "f3bda973a215565fb60ed7139c5998772b65476bb9f3c4f96463c78c294a43db",
+        "app.css": "4560e85ec5dd1e0118899ce40da814f5e50a952ed3fc8a997844f13b0487b5dc",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "protocol": "paired-v38",
+      "stack": "react-mui",
+      "pair": "1",
+      "files": {
+        "index.html": "57f759c705b17ed191404a377ec1ace954bccb7d5f6d48e02f8a5000c537d880",
+        "app.js": "39e5d3162a21fd219e86e714baefe0b240c533dcc77f621795aa30731be64b22"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+      "protocol": "paired-v38",
+      "stack": "solui",
+      "pair": "2",
+      "files": {
+        "index.html": "7739137c07ce0d84b1afe215ffbc902b0ddc0a4c295e3822172df52a9a9b7959",
+        "app.js": "f3bda973a215565fb60ed7139c5998772b65476bb9f3c4f96463c78c294a43db",
+        "app.css": "4560e85ec5dd1e0118899ce40da814f5e50a952ed3fc8a997844f13b0487b5dc",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+      "protocol": "paired-v38",
+      "stack": "react-mui",
+      "pair": "3",
+      "files": {
+        "index.html": "57f759c705b17ed191404a377ec1ace954bccb7d5f6d48e02f8a5000c537d880",
+        "app.js": "896b846afa4e19a9d0423e5a0807dbe2fe0848d0a687f439a0c676618b09c2f4"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+      "protocol": "paired-v38",
+      "stack": "html-css-js",
+      "pair": "3",
+      "files": {
+        "index.html": "b692cff23eb9733bb955b05ddb7c528b3ceeff7ab4e304b3edbd7aae6b375c2e",
+        "app.js": "5a9d7fe1248f976a81836b83850bc0c5c8b6eac10dc3d5044914b5a034100ac2",
+        "app.css": "a2a51361214ba88827efa9239f1950960cac1d0a509e490aea1cde8f5b69641a"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+      "protocol": "paired-v39",
+      "stack": "solui",
+      "pair": "1",
+      "files": {
+        "index.html": "2baf4b431d8d799e4a50064f8d1593785494af77fd8b174ff95ba3e49e494e4e",
+        "app.js": "f3bda973a215565fb60ed7139c5998772b65476bb9f3c4f96463c78c294a43db",
+        "app.css": "4560e85ec5dd1e0118899ce40da814f5e50a952ed3fc8a997844f13b0487b5dc",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+      "protocol": "paired-v39",
+      "stack": "solui",
+      "pair": "2",
+      "files": {
+        "index.html": "3c8506e9598f7796154dce7e99d82d81bfdee296e507395a0d0170ba0a54d593",
+        "app.js": "f3bda973a215565fb60ed7139c5998772b65476bb9f3c4f96463c78c294a43db",
+        "app.css": "4560e85ec5dd1e0118899ce40da814f5e50a952ed3fc8a997844f13b0487b5dc",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+      "protocol": "paired-v39",
+      "stack": "react-mui",
+      "pair": "3",
+      "files": {
+        "index.html": "57f759c705b17ed191404a377ec1ace954bccb7d5f6d48e02f8a5000c537d880",
+        "app.js": "93057e0419efed5bff8928d3ccf5834906f9c987a0ea3ce1a7ff8270d8a2ea77"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+      "protocol": "paired-v39",
+      "stack": "solui",
+      "pair": "3",
+      "files": {
+        "index.html": "f41d423d22cd90aa430a4dbb4422141c89228b40e0dc784891bd461d78008c2a",
+        "app.js": "3da3f1b2c6baba3b0e06ec37891407cb743afa69b6526c78c2e5d5b4ee9a4c59",
+        "app.css": "4560e85ec5dd1e0118899ce40da814f5e50a952ed3fc8a997844f13b0487b5dc",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "dateInputType": "date",
+      "results": [
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v38",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v38",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+          "protocol": "paired-v38",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+          "protocol": "paired-v38",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 1200px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v38",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v38",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+          "protocol": "paired-v38",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+          "protocol": "paired-v38",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 1200px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+          "protocol": "paired-v38",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for p[lang=\"ar\"]"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+          "protocol": "paired-v38",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v39",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v39",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v39",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v39",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+          "protocol": "paired-v39",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+          "protocol": "paired-v39",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 1200px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v39",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v39",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "dateInputType": "text",
+      "results": [
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v38",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v38",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+          "protocol": "paired-v38",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+          "protocol": "paired-v38",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [
+            "Book an appointment at 1200px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v38",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v38",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+          "protocol": "paired-v38",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+          "protocol": "paired-v38",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [
+            "Book an appointment at 1200px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+          "protocol": "paired-v38",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+          "protocol": "paired-v38",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v39",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v39",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v39",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v39",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+          "protocol": "paired-v39",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+          "protocol": "paired-v39",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [
+            "Book an appointment at 1200px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v39",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v39",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        }
+      ]
+    }
+  ]
+}
