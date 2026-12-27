@@ -1,0 +1,1193 @@
+[
+  {
+    "id": "Gemma4-E2B-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+    "pair": "1",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v29",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5389,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1178,
+        "output": 282,
+        "cachedInput": 0
+      },
+      {
+        "input": 1561,
+        "output": 74,
+        "cachedInput": 0
+      },
+      {
+        "input": 1558,
+        "output": 160,
+        "cachedInput": 0
+      },
+      {
+        "input": 1558,
+        "output": 160,
+        "cachedInput": 0
+      },
+      {
+        "input": 1558,
+        "output": 115,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unknown action search at 1:493"
+        ],
+        "tokens": {
+          "input": 1178,
+          "output": 282,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2133,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1561,
+          "output": 74,
+          "cachedInput": 0
+        },
+        "elapsedMs": 592,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1558,
+          "output": 160,
+          "cachedInput": 0
+        },
+        "elapsedMs": 982,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1558,
+          "output": 160,
+          "cachedInput": 0
+        },
+        "elapsedMs": 949,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1558,
+          "output": 115,
+          "cachedInput": 0
+        },
+        "elapsedMs": 732,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+    "pair": "1",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v29",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 8275,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1327,
+        "output": 1145,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1327,
+          "output": 1145,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6890,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1385,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/react-mui",
+    "pair": "1",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v29",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 11434,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1252,
+        "output": 1156,
+        "cachedInput": 0
+      },
+      {
+        "input": 2568,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2495,
+        "output": 61,
+        "cachedInput": 0
+      },
+      {
+        "input": 2497,
+        "output": 53,
+        "cachedInput": 0
+      },
+      {
+        "input": 2495,
+        "output": 61,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "initial view at 360px: locator.waitFor: Timeout 1500ms exceeded.",
+          "initial view at 1200px: locator.waitFor: Timeout 1500ms exceeded."
+        ],
+        "tokens": {
+          "input": 1252,
+          "output": 1156,
+          "cachedInput": 0
+        },
+        "elapsedMs": 9267,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [],
+            "fields": [],
+            "buttons": [],
+            "status": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2568,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "elapsedMs": 691,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2495,
+          "output": 61,
+          "cachedInput": 0
+        },
+        "elapsedMs": 506,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2497,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "elapsedMs": 491,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2495,
+          "output": 61,
+          "cachedInput": 0
+        },
+        "elapsedMs": 479,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+    "pair": "2",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v29",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 8298,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1327,
+        "output": 1168,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1327,
+          "output": 1168,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6965,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1333,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/react-mui",
+    "pair": "2",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v29",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 24248,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1252,
+        "output": 1072,
+        "cachedInput": 0
+      },
+      {
+        "input": 2475,
+        "output": 59,
+        "cachedInput": 0
+      },
+      {
+        "input": 2478,
+        "output": 62,
+        "cachedInput": 0
+      },
+      {
+        "input": 2478,
+        "output": 73,
+        "cachedInput": 0
+      },
+      {
+        "input": 2490,
+        "output": 73,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: locator.waitFor: Timeout 1500ms exceeded.",
+          "initial view at 1200px: locator.waitFor: Timeout 1500ms exceeded."
+        ],
+        "tokens": {
+          "input": 1252,
+          "output": 1072,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8792,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [],
+            "fields": [],
+            "buttons": [],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: locator.waitFor: Timeout 1500ms exceeded.",
+          "initial view at 1200px: locator.waitFor: Timeout 1500ms exceeded."
+        ],
+        "tokens": {
+          "input": 2475,
+          "output": 59,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3919,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [],
+            "fields": [],
+            "buttons": [],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: locator.waitFor: Timeout 1500ms exceeded.",
+          "initial view at 1200px: locator.waitFor: Timeout 1500ms exceeded."
+        ],
+        "tokens": {
+          "input": 2478,
+          "output": 62,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3791,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [],
+            "fields": [],
+            "buttons": [],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: locator.waitFor: Timeout 1500ms exceeded.",
+          "initial view at 1200px: locator.waitFor: Timeout 1500ms exceeded."
+        ],
+        "tokens": {
+          "input": 2478,
+          "output": 73,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3838,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [],
+            "fields": [],
+            "buttons": [],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: locator.waitFor: Timeout 1500ms exceeded.",
+          "initial view at 1200px: locator.waitFor: Timeout 1500ms exceeded."
+        ],
+        "tokens": {
+          "input": 2490,
+          "output": 73,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3907,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [],
+            "fields": [],
+            "buttons": [],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+    "pair": "2",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v29",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5455,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1178,
+        "output": 282,
+        "cachedInput": 0
+      },
+      {
+        "input": 1561,
+        "output": 74,
+        "cachedInput": 0
+      },
+      {
+        "input": 1558,
+        "output": 160,
+        "cachedInput": 0
+      },
+      {
+        "input": 1558,
+        "output": 160,
+        "cachedInput": 0
+      },
+      {
+        "input": 1558,
+        "output": 160,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unknown action search at 1:493"
+        ],
+        "tokens": {
+          "input": 1178,
+          "output": 282,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1964,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1561,
+          "output": 74,
+          "cachedInput": 0
+        },
+        "elapsedMs": 528,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1558,
+          "output": 160,
+          "cachedInput": 0
+        },
+        "elapsedMs": 983,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1558,
+          "output": 160,
+          "cachedInput": 0
+        },
+        "elapsedMs": 989,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1558,
+          "output": 160,
+          "cachedInput": 0
+        },
+        "elapsedMs": 989,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/react-mui",
+    "pair": "3",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v29",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 9070,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1252,
+        "output": 1303,
+        "cachedInput": 0
+      },
+      {
+        "input": 2659,
+        "output": 52,
+        "cachedInput": 0
+      },
+      {
+        "input": 2644,
+        "output": 53,
+        "cachedInput": 0
+      },
+      {
+        "input": 2642,
+        "output": 71,
+        "cachedInput": 0
+      },
+      {
+        "input": 2641,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"}\" at 97:11\nSource line \"          }>\""
+        ],
+        "tokens": {
+          "input": 1252,
+          "output": 1303,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7068,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2659,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 502,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2644,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "elapsedMs": 473,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"}\" at 97:11\nSource line \"          }>\""
+        ],
+        "tokens": {
+          "input": 2642,
+          "output": 71,
+          "cachedInput": 0
+        },
+        "elapsedMs": 570,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2641,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 456,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+    "pair": "3",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v29",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 5288,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1178,
+        "output": 282,
+        "cachedInput": 0
+      },
+      {
+        "input": 1561,
+        "output": 74,
+        "cachedInput": 0
+      },
+      {
+        "input": 1558,
+        "output": 153,
+        "cachedInput": 0
+      },
+      {
+        "input": 1558,
+        "output": 160,
+        "cachedInput": 0
+      },
+      {
+        "input": 1558,
+        "output": 160,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unknown action search at 1:493"
+        ],
+        "tokens": {
+          "input": 1178,
+          "output": 282,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1827,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1561,
+          "output": 74,
+          "cachedInput": 0
+        },
+        "elapsedMs": 536,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1558,
+          "output": 153,
+          "cachedInput": 0
+        },
+        "elapsedMs": 933,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1558,
+          "output": 160,
+          "cachedInput": 0
+        },
+        "elapsedMs": 990,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1558,
+          "output": 160,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1002,
+        "manualChecks": [],
+        "inputContrast": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+    "pair": "3",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v29",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 10536,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1327,
+        "output": 1154,
+        "cachedInput": 0
+      },
+      {
+        "input": 2640,
+        "output": 78,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keep the same live status element mounted and empty after a successful match."
+        ],
+        "tokens": {
+          "input": 1327,
+          "output": 1154,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7326,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          }
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              "تم العثور على نتائج."
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 2640,
+          "output": 78,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1769,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          }
+        ],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1441,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 19.946130734663996
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  }
+]

@@ -35,7 +35,8 @@ if (requestedTask !== undefined && !["repair", "functional", "booking", "booking
   throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking, booking-brand or directory when set");
 }
 const directoryTask = requestedTask === "directory";
-const directoryFeedback = directoryTask && process.env.SOLUI_BENCH_GUIDE === "persistent-status";
+const directoryBounded = directoryTask && process.env.SOLUI_BENCH_GUIDE === "bounded-service";
+const directoryFeedback = directoryBounded || directoryTask && process.env.SOLUI_BENCH_GUIDE === "persistent-status";
 const directoryContrast = directoryFeedback || directoryTask && process.env.SOLUI_BENCH_GUIDE === "audited-contrast";
 const directoryGuide = directoryContrast || directoryTask && process.env.SOLUI_BENCH_GUIDE === "catalogue-example";
 const brandTask = requestedTask === "booking-brand";
@@ -64,7 +65,9 @@ const bookingProtocols = {
   rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
   "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22", "route-focus": "paired-v23",
 };
-const protocol = directoryTask ? (directoryFeedback ? "paired-v28" : directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24") : brandTask ? typedBrand ? "paired-v20" : "paired-v18" : bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
+const directoryProtocol = directoryBounded ? "paired-v29" : directoryFeedback ? "paired-v28" :
+  directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24";
+const protocol = directoryTask ? directoryProtocol : brandTask ? typedBrand ? "paired-v20" : "paired-v18" : bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = directoryTask ? directoryCopy.description : bookingTask ? "Choose a date and enter your email to book." :
   "Save your preferred name. You can change it again any time.";
@@ -72,8 +75,9 @@ const revision = directoryTask ? directoryCopy.revision : bookingTask ? "Choose 
   "Set the name you want us to use. Saving a new name replaces the previous preference.";
 const maxOutputTokens = constrained ? 5000 : bookingTask ? 3000 : 2000;
 const bookingGrammar = constrained && bookingTask ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
-const directoryGrammarSource = directoryGuide ? await readFile(new URL("./directory.gbnf", import.meta.url), "utf8") : undefined;
-const directoryGrammar = directoryFeedback
+const directoryGrammarName = directoryBounded ? "directory-feedback.gbnf" : "directory.gbnf";
+const directoryGrammarSource = directoryGuide ? await readFile(new URL(directoryGrammarName, import.meta.url), "utf8") : undefined;
+const directoryGrammar = directoryFeedback && !directoryBounded
   ? directoryGrammarSource.replace('"error" | "failure"', '"error" | "failure" | "feedback" | "loadingMessage" | "emptyMessage"')
   : directoryGrammarSource;
 const prompt = directoryTask ? directoryPrompt + (directoryGuide ?
@@ -154,7 +158,7 @@ if (directoryTask) {
   stacks["react-mui"] += advice + " Set document.documentElement.lang and .dir and use a separate visible label paired with OutlinedInput.";
 }
 if (directoryGuide) {
-  for (const [stack, sample] of Object.entries(catalogueExamples(directoryContrast, directoryFeedback))) {
+  for (const [stack, sample] of Object.entries(catalogueExamples(directoryContrast, directoryFeedback, directoryBounded))) {
     stacks[stack] += "\nThe example below is a German museum catalogue. Use the Arabic directory brief and its endpoint for the actual task.\n" + JSON.stringify(sample);
   }
 }
@@ -511,8 +515,8 @@ try {
       repeats, task, stackVersions: JSON.parse(await readFile(new URL("./package.json", import.meta.url), "utf8")).dependencies,
       views, maxCalls: 5, temperature: 0.15, maxOutputTokens,
       ...(constrained && { constraints: {
-        solui: directoryFeedback ? "directory.gbnf plus service feedback properties" :
-          directoryGuide ? "directory.gbnf" : bookingGrammar ? "booking.gbnf" : "required JSON string fields",
+        solui: directoryBounded ? directoryGrammarName : directoryFeedback ? "directory.gbnf plus service feedback properties" :
+          directoryGuide ? directoryGrammarName : bookingGrammar ? "booking.gbnf" : "required JSON string fields",
         browserStacks: "required JSON string fields", revision: "required JSON string fields",
       } }),
       ...(repairFeedback && { retries: "Exact artifact edits with compact observations from the rendered page." }),
@@ -539,7 +543,7 @@ try {
         persistentStatus: "One initially empty accessible status element must stay mounted while showing each required message.",
       }),
     };
-    const originals = directoryTask ? directoryReferences(original, directoryContrast, directoryFeedback) :
+    const originals = directoryTask ? directoryReferences(original, directoryContrast, directoryFeedback, directoryBounded) :
       bookingTask ? bookingReferences(original) : references(original);
     const referenceManualChecks = {};
     for (const [stack, reference] of Object.entries(originals)) {

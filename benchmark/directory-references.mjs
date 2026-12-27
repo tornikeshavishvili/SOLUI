@@ -1,14 +1,17 @@
 import { directoryCopy as copy } from "./directory-case.mjs";
 
-export function directoryReferences(description, explicitContrast = false, persistentStatus = false) {
+export function directoryReferences(description, explicitContrast = false, persistentStatus = false, canonicalService = false) {
   return {
     solui: {
       source: [
         'app directory "' + copy.title + '" version=1 lang=ar dir=rtl {',
         '  state status value=idle; state busy value=false; state problem value=""; collection people {}',
-        '  service directorySearch status=status busy=busy ' + (persistentStatus
-          ? 'feedback=problem loadingMessage="' + copy.loading + '" emptyMessage="' + copy.empty + '"'
-          : 'error=problem') + ' result=people failure="' + copy.error + '";',
+        (canonicalService
+          ? '  service directorySearch status=status result=people busy=busy feedback=problem loadingMessage="' + copy.loading +
+            '" emptyMessage="' + copy.empty + '" failure="' + copy.error + '";'
+          : '  service directorySearch status=status busy=busy ' + (persistentStatus
+            ? 'feedback=problem loadingMessage="' + copy.loading + '" emptyMessage="' + copy.empty + '"'
+            : 'error=problem') + ' result=people failure="' + copy.error + '";'),
         '  action lookup { request directorySearch q="$form.term"; }',
         '  page home "' + copy.title + '" {',
         '    heading title "' + copy.title + '"; text description "' + description + '";',
@@ -105,7 +108,7 @@ export function directoryReferences(description, explicitContrast = false, persi
   };
 }
 
-export function catalogueExamples(explicitContrast, persistentStatus) {
+export function catalogueExamples(explicitContrast, persistentStatus, canonicalService) {
   const description = "Suche nach einem Ausstellungsstück oder einem Saal.";
   const substitutions = [
     [copy.title, "Museumskatalog"],
@@ -121,7 +124,7 @@ export function catalogueExamples(explicitContrast, persistentStatus) {
     ['lang = "ar"', 'lang = "de"'],
     ['dir = "rtl"', 'dir = "ltr"'],
   ];
-  return Object.fromEntries(Object.entries(directoryReferences(copy.description, explicitContrast, persistentStatus)).map(([stack, artifact]) =>
+  return Object.fromEntries(Object.entries(directoryReferences(copy.description, explicitContrast, persistentStatus, canonicalService)).map(([stack, artifact]) =>
     [stack, Object.fromEntries(Object.entries(artifact).map(([field, source]) =>
       [field, substitutions.reduce((text, [from, to]) => text.replaceAll(from, to), source)]))]));
 }
