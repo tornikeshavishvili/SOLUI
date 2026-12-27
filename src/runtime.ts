@@ -1,6 +1,7 @@
 import type { Element as Declaration, Scalar } from "./language.js";
 import type { collectionRenderer, Row } from "./collections.js";
 import type { installExtensions, Service } from "./extensions.js";
+import type { temporalInputFallback } from "./temporal-input.js";
 
 export type RuntimeConfig = {
   initial: Record<string, Scalar>;
@@ -10,13 +11,15 @@ export type RuntimeConfig = {
   pages: string[];
 };
 
-export function browserRuntime(config: RuntimeConfig, makeCollections: typeof collectionRenderer, makeExtensions: typeof installExtensions) {
+export function browserRuntime(config: RuntimeConfig, makeCollections: typeof collectionRenderer, makeExtensions: typeof installExtensions,
+  makeTemporalFallback: typeof temporalInputFallback) {
   type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
   type Effect = () => void;
   const state = new Map(Object.entries(config.initial));
   const pages = [...document.querySelectorAll<HTMLElement>("[data-page]")];
   const bindings = new Map<string, Set<HTMLElement>>();
   const deferredLiveText = new Set<HTMLElement>();
+  const temporalInputs = makeTemporalFallback();
   let nextKey = 0;
 
   function isControl(node: unknown): node is Control {
@@ -36,7 +39,8 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
       else if (node instanceof HTMLInputElement && node.type === "checkbox") node.checked = Boolean(value);
       else if (isControl(node)) {
         const representsNumber = node instanceof HTMLInputElement && node.type === "number" && node.valueAsNumber === value;
-        if (!representsNumber && node.value !== String(value)) node.value = String(value);
+        if (!representsNumber && (temporalInputs.read(node) ?? node.value) !== String(value)) node.value = String(value);
+        temporalInputs.validate(node);
       } else if (node.textContent !== String(value)) {
         const modal = node.matches('[role="status"],[role="alert"],[role="log"]')
           ? document.activeElement?.closest("dialog:modal") ?? document.querySelector("dialog:modal")
@@ -60,6 +64,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
   }
 
   function register(root: ParentNode, attach: boolean) {
+    if (attach) temporalInputs.prepare(root);
     for (const node of root.querySelectorAll<HTMLElement>("[data-bind],[data-when],[data-disabled-when]")) {
       for (const key of [node.dataset.bind, node.dataset.when, node.dataset.disabledWhen]) {
         if (!key) continue;
@@ -134,7 +139,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
 
   function controlValue(control: Control): Scalar {
     if (control instanceof HTMLInputElement && control.type === "checkbox") return control.checked;
-    return control.value;
+    return temporalInputs.read(control) ?? control.value;
   }
 
   function formNumber(control: HTMLInputElement) {
@@ -255,6 +260,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
             if (kind === "reset" && target instanceof HTMLFormElement) {
               HTMLFormElement.prototype.reset.call(target);
               for (const node of target.querySelectorAll<Control>("[data-bind]")) refresh(node);
+              temporalInputs.prepare(target);
             }
           });
           break;
@@ -292,6 +298,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
       event.preventDefault();
       return;
     }
+    if (button.type === "submit" && button.form) temporalInputs.prepare(button.form);
     if (button.dataset.action && !button.matches(":disabled")) dispatch(button.dataset.action, button);
   });
   document.addEventListener("submit", event => {
@@ -302,12 +309,23 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
     event.preventDefault();
     const submitter = event.submitter ?? Element.prototype.querySelector.call(form, "button[type=submit],input[type=submit],input[type=image]");
     if (submitter?.matches('button[aria-disabled="true"]')) return;
+    const bypass = Element.prototype.hasAttribute.call(form, "novalidate") ||
+      submitter?.matches("button[formnovalidate],input[formnovalidate]");
+    if (temporalInputs.prepare(form) && !bypass) {
+      HTMLFormElement.prototype.reportValidity.call(form);
+      return;
+    }
     dispatch(action, form);
+  });
+  document.addEventListener("reset", event => {
+    const form = event.target;
+    if (form instanceof HTMLFormElement) queueMicrotask(() => temporalInputs.prepare(form));
   });
   for (const eventName of ["input", "change"]) {
     document.addEventListener(eventName, event => {
       const control = event.target;
       if (!isControl(control) || control.matches(":disabled")) return;
+      temporalInputs.validate(control);
       const key = control.dataset.bind;
       if (key) {
         const value = control instanceof HTMLInputElement && control.type === "number" && typeof config.initial[key] === "number"

@@ -282,6 +282,71 @@ test("native number controls preserve numeric state through editing, validation 
   }
 });
 
+test("native and fallback date and time controls reject invalid values and preserve valid submissions", async t => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "date-time-"));
+  const input = join(work, "schedule.solui");
+  const output = join(work, "site");
+  await writeFile(input, 'app schedule version=1 { state selectedDay value=""; state selectedTime value=""; ' +
+    'action confirm { set selectedDay from=day; set selectedTime from=hour; go saved; } ' +
+    'page booking "Booking" { heading bookingTitle "Book a visit"; form bookingForm action=confirm { ' +
+    'input day "Day" type=date required=true min="2028-02-27" max="2028-03-11" step=2; ' +
+    'input hour "Time" type=time required=true min="22:30" max="02:30" step=1800; ' +
+    'button submit "Confirm visit" submit=true; } } page saved "Saved" { heading savedTitle "Saved visit"; ' +
+    'text confirmedDay bind=selectedDay; text confirmedTime bind=selectedTime; } }');
+  await exec(process.execPath, ["dist/cli.js", "build", input, output]);
+  const preview = await serve(output);
+  try {
+    for (const engine of [chromium, firefox, webkit]) await t.test(engine.name(), async () => {
+      const browser = await engine.launch();
+      try {
+        const page = await browser.newPage();
+        await page.goto(preview.url);
+        const day = page.getByLabel("Day", { exact: true });
+        const hour = page.getByLabel("Time", { exact: true });
+        const submit = page.getByRole("button", { name: "Confirm visit" });
+        const enter = (field, value) => field.evaluate((node, value) => {
+          node.value = value;
+          node.dispatchEvent(new Event("input", { bubbles: true }));
+          return node.validity.valid;
+        }, value);
+        for (const [field, format] of [[day, "YYYY-MM-DD"], [hour, "HH:MM"]]) {
+          if (await field.evaluate(node => node.type === "text")) {
+            assert.equal(await field.getAttribute("placeholder"), format);
+            assert.ok((await field.getAttribute("aria-description")).startsWith(format));
+          }
+        }
+        assert.equal(await enter(hour, "00:30"), true);
+        await day.evaluate(node => node.setCustomValidity("This date is unavailable."));
+        assert.equal(await enter(day, "2028-02-29"), false);
+        assert.equal(await day.evaluate(node => node.validationMessage), "This date is unavailable.");
+        await day.evaluate(node => node.setCustomValidity(""));
+        for (const invalid of ["2028-02-30", "2028-03-12", "2028-02-28"]) {
+          assert.equal(await enter(day, invalid), false, invalid);
+          await submit.press("Enter");
+          assert.equal(await page.getByRole("heading", { name: "Book a visit" }).isVisible(), true);
+        }
+        await day.fill("2028-02-29");
+        assert.equal(await day.evaluate(node => node.validity.valid), true);
+        for (const invalid of ["24:00", "13:00", "23:10"]) {
+          assert.equal(await enter(hour, invalid), false, invalid);
+          await submit.press("Enter");
+          assert.equal(await page.getByRole("heading", { name: "Book a visit" }).isVisible(), true);
+        }
+        assert.equal(await enter(hour, "00:30"), true);
+        await submit.press("Enter");
+        await page.getByRole("heading", { name: "Saved visit" }).waitFor();
+        assert.equal(await page.locator('[data-solui="confirmedDay"]').textContent(), "2028-02-29");
+        assert.equal(await page.locator('[data-solui="confirmedTime"]').textContent(), "00:30");
+      } finally {
+        await browser.close();
+      }
+    });
+  } finally {
+    await new Promise(resolve => preview.server.close(resolve));
+  }
+});
+
 test("directory calls its real HTTP API and mounts and removes a supplied component", async t => {
   await mkdir(".solui", { recursive: true });
   const output = await mkdtemp(join(".solui", "directory-"));

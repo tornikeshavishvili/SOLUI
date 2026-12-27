@@ -5,6 +5,7 @@ import { escape, fail, flag, properties, string } from "./values.js";
 import { icon, palette, styleDeclaration } from "./theme.js";
 import { renderMedia } from "./assets.js";
 import { installExtensions } from "./extensions.js";
+import { temporalInputFallback } from "./temporal-input.js";
 
 export type SourceEntry = {
   kind: string;
@@ -740,7 +741,7 @@ export function compile(source: string) {
     '<title>' + title + '</title><link rel="stylesheet" href="app.css"><script type="module" src="app.js"></script>\n' +
     "<body>" + header + '<div role="alert" data-solui-error hidden></div>' + body + "</body>\n</html>\n";
   const js = "(" + browserRuntime.toString() + ")(JSON.parse(" + JSON.stringify(JSON.stringify(config)) + "), " +
-    collectionRenderer.toString() + ", " + installExtensions.toString() + ");\n";
+    collectionRenderer.toString() + ", " + installExtensions.toString() + ", " + temporalInputFallback.toString() + ");\n";
   const colors = palette(accent, root.children.filter(node => node.kind === "color"));
   let compatibleHtml = html.replace(/(<(?:p|span|h[1-6]) data-solui="([^"]+)"[^>]*>)(<span data-solui-status-text[^>]*>)?[^<]*/g,
     (markup, start: string, id: string, liveText?: string) =>
