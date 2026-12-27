@@ -130,6 +130,8 @@ The v43 pilot ran one seed per model and stack. Both SOLUI trials passed, and th
 
 Set SOLUI_BENCH_GUIDE to route-diagnostics for v44. If a route's heading is present in the DOM, report its enclosing main, any nested landmark, and the demonstrated cause of hidden content. Keep a parsed draft available for exact edits when these findings identify a repair target. Browser exceptions include a bounded message. The task, call budget, and two-browser acceptance checks remain the same.
 
+The v44 one-seed pilot passed both SOLUI trials and all eight replay views. Qwen's native draft progressed from a hidden Booking main to a visible initial screen and exposed additional label, receipt, and script errors. The failed run used 12,897 tokens, compared with 25,207 in v43. The Gemma native and both React + MUI trials also failed the full rubric, so v44 has no matched successes. [Qwen pilot](results/qwen35-4b-mixed-locale-booking-v44.runs.json) · [Gemma pilot](results/gemma4-e2b-mixed-locale-booking-v44.runs.json) · [Browser replay](results/mixed-locale-booking-v44-cross-browser.json)
+
 ### Targeted responsive branding
 
 Set SOLUI_BENCH_TASK to booking-brand and SOLUI_BENCH_GUIDE to typed for v20. The model receives the source excerpt for the confirmation button's style and makes one exact replacement. The browser verifies the target fill and both corner radii at 360px and 1,200px and repeats the booking workflow. The exploratory v18 cohorts used uneven patch response constraints. V20 applies the same JSON patch contract to each stack and supplies style syntax guidance.

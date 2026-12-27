@@ -1,0 +1,898 @@
+[
+  {
+    "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-a9olqF",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v44",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 10705,
+    "defects": 0,
+    "repairIterations": 3,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 862,
+        "output": 238,
+        "cachedInput": 0
+      },
+      {
+        "input": 1223,
+        "output": 143,
+        "cachedInput": 0
+      },
+      {
+        "input": 1225,
+        "output": 75,
+        "cachedInput": 0
+      },
+      {
+        "input": 909,
+        "output": 229,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 53,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Duplicate rendered ID localNotice at 1:554 Every rendered element needs a distinct ID, including on different pages. Rename one declaration and update its references."
+        ],
+        "tokens": {
+          "input": 862,
+          "output": 238,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1871,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected = after property text at 1:549 Use one identifier after text. Put any quoted title or label directly after the ID. Write each property as name=value."
+        ],
+        "tokens": {
+          "input": 1223,
+          "output": 143,
+          "cachedInput": 0
+        },
+        "elapsedMs": 882,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1225,
+          "output": 75,
+          "cachedInput": 0
+        },
+        "elapsedMs": 544,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [],
+        "regenerateNext": true
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 909,
+          "output": 229,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4120,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3288,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-KInkZO",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v44",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 34921,
+    "defects": 10,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 962,
+        "output": 1404,
+        "cachedInput": 0
+      },
+      {
+        "input": 2925,
+        "output": 264,
+        "cachedInput": 0
+      },
+      {
+        "input": 3031,
+        "output": 215,
+        "cachedInput": 0
+      },
+      {
+        "input": 1151,
+        "output": 1256,
+        "cachedInput": 0
+      },
+      {
+        "input": 3055,
+        "output": 496,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px on initial display. Keep the focus cue visible and move the outline outside the text.",
+          "Receipt must have its own URL fragment.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px on initial display. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. Receipt must have its own URL fragment.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 962,
+          "output": 1404,
+          "cachedInput": 0
+        },
+        "elapsedMs": 12939,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email booked: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          },
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description must show the exact Arabic privacy notice once in a visible, unclipped paragraph on Booking.",
+          "Receipt must have its own URL fragment.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "WebKit date fallback. The description must show the exact Arabic privacy notice once in a visible, unclipped paragraph on Booking.",
+          "WebKit date fallback. Receipt must have its own URL fragment.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2925,
+          "output": 264,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6315,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "documentLanguage": {
+              "lang": "en",
+              "dir": "",
+              "computedDir": "ltr"
+            },
+            "mainLanguage": {
+              "lang": "en",
+              "dir": "",
+              "computedDir": "ltr"
+            },
+            "paragraphs": [
+              {
+                "text": "Choose a date and enter your email to book.",
+                "lang": "en",
+                "dir": "",
+                "computedDir": "ltr",
+                "visible": true,
+                "fits": true
+              },
+              {
+                "text": "يظهر عنوان بريدك الإلكتروني على إيصال الموعد.",
+                "lang": "ar",
+                "dir": "rtl",
+                "computedDir": "rtl",
+                "visible": true,
+                "fits": true
+              },
+              {
+                "text": "يظهر عنوان بريدك الإلكتروني على إيصال الموعد.",
+                "lang": "en",
+                "dir": "",
+                "computedDir": "ltr",
+                "visible": true,
+                "fits": true
+              }
+            ]
+          },
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email booked: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          },
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field html."
+        ],
+        "tokens": {
+          "input": 3031,
+          "output": 215,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1602,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [],
+        "regenerateNext": true
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px on initial display. Keep the focus cue visible and move the outline outside the text.",
+          "Receipt must have its own URL fragment.",
+          "Receipt must have an initially empty status region.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px on initial display. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. Receipt must have its own URL fragment.",
+          "WebKit date fallback. Receipt must have an initially empty status region.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 1151,
+          "output": 1256,
+          "cachedInput": 0
+        },
+        "elapsedMs": 9357,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          },
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description must show the exact Arabic privacy notice once in a visible, unclipped paragraph on Booking.",
+          "Receipt must have its own URL fragment.",
+          "Receipt must have an initially empty status region.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. The description must show the exact Arabic privacy notice once in a visible, unclipped paragraph on Booking.",
+          "WebKit date fallback. Receipt must have its own URL fragment.",
+          "WebKit date fallback. Receipt must have an initially empty status region.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 3055,
+          "output": 496,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4708,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #booking > h1, p:nth-child(2), label[for=\"appointmentDate\"], #appointmentDate, label[for=\"emailAddress\"], #emailAddress, p[lang=\"ar\"], p:nth-child(6), button",
+          "Book an appointment at 1200px: color-contrast for #booking > h1, p:nth-child(2), label[for=\"appointmentDate\"], #appointmentDate, label[for=\"emailAddress\"], #emailAddress, p[lang=\"ar\"], p:nth-child(6), button"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "documentLanguage": {
+              "lang": "en",
+              "dir": "",
+              "computedDir": "ltr"
+            },
+            "mainLanguage": {
+              "lang": "en",
+              "dir": "",
+              "computedDir": "ltr"
+            },
+            "paragraphs": [
+              {
+                "text": "Choose a date and enter your email to book.",
+                "lang": "en",
+                "dir": "",
+                "computedDir": "ltr",
+                "visible": true,
+                "fits": true
+              },
+              {
+                "text": "يظهر عنوان بريدك الإلكتروني على إيصال الموعد.",
+                "lang": "ar",
+                "dir": "rtl",
+                "computedDir": "rtl",
+                "visible": true,
+                "fits": true
+              },
+              {
+                "text": "يظهر عنوان بريدك الإلكتروني على إيصال الموعد.",
+                "lang": "en",
+                "dir": "",
+                "computedDir": "ltr",
+                "visible": true,
+                "fits": true
+              },
+              {
+                "text": "يظهر عنوان بريدك الإلكتروني على إيصال الموعد.",
+                "lang": "en",
+                "dir": "",
+                "computedDir": "ltr",
+                "visible": true,
+                "fits": true
+              }
+            ]
+          },
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          },
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-0AnBMe",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v44",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 24381,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1101,
+        "output": 1521,
+        "cachedInput": 0
+      },
+      {
+        "input": 2757,
+        "output": 91,
+        "cachedInput": 0
+      },
+      {
+        "input": 2721,
+        "output": 71,
+        "cachedInput": 0
+      },
+      {
+        "input": 2715,
+        "output": 71,
+        "cachedInput": 0
+      },
+      {
+        "input": 1220,
+        "output": 1524,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-router-dom at 4:27\nSource line \"import {useLocation} from \\\"react-router-dom\\\"; // Assuming react-router-dom for better navigation handling, though hash routing is used here.\""
+        ],
+        "tokens": {
+          "input": 1101,
+          "output": 1521,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7911,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-router-dom at 4:27\nSource line \"import {useLocation} from \\\"react-router-dom\\\";\""
+        ],
+        "tokens": {
+          "input": 2757,
+          "output": 91,
+          "cachedInput": 0
+        },
+        "elapsedMs": 792,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-dom at 4:27\nSource line \"import {useLocation} from \\\"react-dom\\\";\""
+        ],
+        "tokens": {
+          "input": 2721,
+          "output": 71,
+          "cachedInput": 0
+        },
+        "elapsedMs": 686,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript error: (0 , import_client2.useLocation) is not a function",
+          "Start on Booking with one visible main and a level-one heading Book an appointment.",
+          "WebKit Browser JavaScript error: (0, import_client2.useLocation) is not a function. (In '(0, import_client2.useLocation)()', '(0, import_client2.useLocation)' is undefined)",
+          "WebKit date fallback. Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 2715,
+          "output": 71,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7110,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [],
+            "headings": [],
+            "links": [],
+            "forms": []
+          }
+        ],
+        "regenerateNext": true
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Could not resolve \"@mui/material/Location\" at 4:27\nSource line \"import {useLocation} from \\\"@mui/material/Location\\\";\""
+        ],
+        "tokens": {
+          "input": 1220,
+          "output": 1524,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7882,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,219 @@
+{
+  "commit": "a96918e8936877c3e21a1c9525c2eb1176409cc1",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52063200862",
+  "sessions": [
+    {
+      "artifact": "orca-ubuntu-24.04-chromium",
+      "session": "orca-kbgMCJ",
+      "distribution": "Ubuntu 24.04.5 LTS",
+      "engine": "chromium",
+      "browser": "161.0.8219.4",
+      "screenReader": "Orca 46.1-1ubuntu1",
+      "sampleRate": 16000,
+      "clips": [
+        {
+          "check": "Grouped native date label",
+          "announced": true,
+          "startSample": 41431,
+          "endSample": 107347,
+          "peak": 32768,
+          "samplesAbove100": 42429,
+          "file": "audio-clips/01-grouped-native-date-label.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        },
+        {
+          "check": "Native localized status",
+          "announced": true,
+          "startSample": 182374,
+          "endSample": 248732,
+          "peak": 32768,
+          "samplesAbove100": 52057,
+          "file": "audio-clips/02-native-localized-status.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        },
+        {
+          "check": "Arabic date label",
+          "announced": true,
+          "startSample": 356039,
+          "endSample": 421911,
+          "peak": 32768,
+          "samplesAbove100": 41287,
+          "file": "audio-clips/03-arabic-date-label.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        },
+        {
+          "check": "Arabic out-of-range status",
+          "announced": true,
+          "startSample": 444518,
+          "endSample": 514194,
+          "peak": 32768,
+          "samplesAbove100": 56403,
+          "file": "audio-clips/04-arabic-out-of-range-status.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        },
+        {
+          "check": "Arabic success status",
+          "announced": true,
+          "startSample": 538399,
+          "endSample": 608200,
+          "peak": 32768,
+          "samplesAbove100": 54693,
+          "file": "audio-clips/05-arabic-success-status.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "orca-ubuntu-24.04-firefox",
+      "session": "orca-quwWng",
+      "distribution": "Ubuntu 24.04.5 LTS",
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "screenReader": "Orca 46.1-1ubuntu1",
+      "sampleRate": 16000,
+      "clips": [
+        {
+          "check": "Grouped native date label",
+          "announced": true,
+          "startSample": 61995,
+          "endSample": 128229,
+          "peak": 32768,
+          "samplesAbove100": 46781,
+          "file": "audio-clips/01-grouped-native-date-label.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        },
+        {
+          "check": "Native localized status",
+          "announced": true,
+          "startSample": 348003,
+          "endSample": 416290,
+          "peak": 32768,
+          "samplesAbove100": 53106,
+          "file": "audio-clips/02-native-localized-status.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        },
+        {
+          "check": "Arabic date label",
+          "announced": true,
+          "startSample": 608933,
+          "endSample": 676659,
+          "peak": 32768,
+          "samplesAbove100": 44767,
+          "file": "audio-clips/03-arabic-date-label.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        },
+        {
+          "check": "Arabic out-of-range status",
+          "announced": true,
+          "startSample": 705921,
+          "endSample": 774277,
+          "peak": 32768,
+          "samplesAbove100": 54928,
+          "file": "audio-clips/04-arabic-out-of-range-status.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        },
+        {
+          "check": "Arabic success status",
+          "announced": true,
+          "startSample": 800366,
+          "endSample": 868768,
+          "peak": 32768,
+          "samplesAbove100": 53503,
+          "file": "audio-clips/05-arabic-success-status.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "orca-ubuntu-26.04-firefox",
+      "session": "orca-q9lhTI",
+      "distribution": "Ubuntu 26.04.1 LTS",
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "screenReader": "Orca 50.3-0ubuntu0.1",
+      "sampleRate": 16000,
+      "clips": [
+        {
+          "check": "Grouped native date label",
+          "announced": true,
+          "startSample": 84041,
+          "endSample": 151936,
+          "peak": 32768,
+          "samplesAbove100": 47681,
+          "file": "audio-clips/01-grouped-native-date-label.wav",
+          "requestedLanguages": [
+            "ar"
+          ]
+        },
+        {
+          "check": "Native localized status",
+          "announced": true,
+          "startSample": 649784,
+          "endSample": 717972,
+          "peak": 32768,
+          "samplesAbove100": 52464,
+          "file": "audio-clips/02-native-localized-status.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        },
+        {
+          "check": "Arabic date label",
+          "announced": true,
+          "startSample": 1042712,
+          "endSample": 1110772,
+          "peak": 32768,
+          "samplesAbove100": 53312,
+          "file": "audio-clips/03-arabic-date-label.wav",
+          "requestedLanguages": [
+            "ar"
+          ]
+        },
+        {
+          "check": "Arabic out-of-range status",
+          "announced": true,
+          "startSample": 1138512,
+          "endSample": 1206846,
+          "peak": 32768,
+          "samplesAbove100": 48513,
+          "file": "audio-clips/04-arabic-out-of-range-status.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        },
+        {
+          "check": "Arabic success status",
+          "announced": true,
+          "startSample": 1237778,
+          "endSample": 1306530,
+          "peak": 32768,
+          "samplesAbove100": 31051,
+          "file": "audio-clips/05-arabic-success-status.wav",
+          "requestedLanguages": [
+            "c"
+          ]
+        }
+      ]
+    }
+  ]
+}

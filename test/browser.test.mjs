@@ -927,6 +927,52 @@ test("mixed German and Arabic regions translate, inherit direction and reflow ac
   }
 });
 
+test("long localized navigation labels retain keyboard order and reflow at 200% text size", async t => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "localized-navigation-"));
+  for (const { locale, direction, labels } of [
+    { locale: "de-AT", direction: "ltr", labels: [
+      "Informationen und Unterlagen zum Antrag",
+      "Kraftfahrzeughaftpflichtversicherungsbescheinigung",
+      "Bearbeitungsstand nach der Einreichung",
+    ] },
+    { locale: "ar-EG", direction: "rtl", labels: [
+      "معلومات عن طلب تصريح البناء والمستندات المطلوبة",
+      "متابعة طلبات المراجعة الإلكترونية للملفات المطلوبة",
+      "الاستعلام عن حالة الطلب بعد التقديم",
+    ] },
+  ]) {
+    const source = join(work, locale + ".solui");
+    const output = join(work, locale);
+    const links = labels.map((label, index) => 'link entry' + index + ' ' + JSON.stringify(label) +
+      ' to=screen' + index + ' icon=assignment;').join(" ");
+    const pages = labels.map((label, index) => 'page screen' + index + ' ' + JSON.stringify(label) +
+      ' { heading title' + index + ' ' + JSON.stringify(label) + '; }').join(" ");
+    await writeFile(source, 'app permits ' + JSON.stringify(labels[0]) + ' version=1 lang=' + locale +
+      ' dir=' + direction + ' { nav menu "Permit pages" { ' + links + ' } ' + pages + ' }');
+    await exec(process.execPath, ["dist/cli.js", "build", source, output]);
+    const cases = parseScenarios([{ name: "Read and activate localized links", steps: [
+      ...labels.map((name, index) => ({ op: "accessible", id: "entry" + index, role: "link", name, lang: locale })),
+      { op: "css", id: "entry0", property: "direction", value: direction },
+      { op: "tab", id: "entry0" },
+      { op: "tab", id: "entry1" },
+      { op: "tab", id: "entry2" },
+      { op: "tab", id: "entry1", value: "previous" },
+      { op: "press", id: "entry1", value: "Enter" },
+      { op: "focused", id: "screen1", value: true },
+      { op: "accessible", id: "screen1", role: "main", name: labels[1], lang: locale },
+      { op: "text", id: "title1", value: labels[1] },
+    ] }]);
+    const viewports = [{ width: 320, height: 800 }, { width: 844, height: 390 }];
+    const report = await verify(output, ["chromium", "firefox", "webkit"].flatMap(engine =>
+      viewports.map(view => ({ ...view, locale, textScale: 2, engine }))), cases);
+    assert.equal(report.passed, true, JSON.stringify(report));
+    const passed = report.results.flatMap(result => result.scenarios).filter(scenario => scenario.passed);
+    assert.equal(passed.length, 6);
+    t.diagnostic(JSON.stringify({ locale, direction, textScale: 2, cases: passed.length }));
+  }
+});
+
 test("checks and saves cross-module repairs without editing the original project", async () => {
   await mkdir(".solui", { recursive: true });
   const work = await mkdtemp(join(".solui", "project-repair-"));
