@@ -1,0 +1,491 @@
+[
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v24",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 7035,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 737,
+        "output": 397,
+        "cachedInput": 0
+      },
+      {
+        "input": 1232,
+        "output": 71,
+        "cachedInput": 0
+      },
+      {
+        "input": 1245,
+        "output": 56,
+        "cachedInput": 0
+      },
+      {
+        "input": 1245,
+        "output": 135,
+        "cachedInput": 0
+      },
+      {
+        "input": 1245,
+        "output": 54,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unexpected character at 1:1"
+        ],
+        "tokens": {
+          "input": 737,
+          "output": 397,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unexpected character at 1:1"
+        ],
+        "tokens": {
+          "input": 1232,
+          "output": 71,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1245,
+          "output": 56,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1245,
+          "output": 135,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field source."
+        ],
+        "tokens": {
+          "input": 1245,
+          "output": 54,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v24",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 37470,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 505,
+        "output": 1784,
+        "cachedInput": 0
+      },
+      {
+        "input": 2674,
+        "output": 874,
+        "cachedInput": 0
+      },
+      {
+        "input": 3519,
+        "output": 334,
+        "cachedInput": 0
+      },
+      {
+        "input": 3231,
+        "output": 855,
+        "cachedInput": 0
+      },
+      {
+        "input": 4345,
+        "output": 334,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Use one required native search input in a validating form.",
+          "initial view at 360px: LABEL clips its contents.",
+          "initial view at 360px accessibility: color-contrast.",
+          "loading at 360px: LABEL clips its contents.",
+          "Clear the previous status after a successful match.",
+          "results at 360px: LABEL clips its contents.",
+          "results at 360px accessibility: color-contrast.",
+          "A failed search clears old matches and enables retry.",
+          "error at 360px: LABEL clips its contents.",
+          "An empty result clears old matches and enables retry.",
+          "empty at 360px: LABEL clips its contents.",
+          "initial view at 1200px: LABEL clips its contents.",
+          "initial view at 1200px accessibility: color-contrast.",
+          "loading at 1200px: LABEL clips its contents.",
+          "results at 1200px: LABEL clips its contents.",
+          "results at 1200px accessibility: color-contrast.",
+          "error at 1200px: LABEL clips its contents.",
+          "empty at 1200px: LABEL clips its contents."
+        ],
+        "tokens": {
+          "input": 505,
+          "output": 1784,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "text",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              "جارٍ البحث…"
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Use one required native search input in a validating form.",
+          "initial view at 360px: LABEL clips its contents.",
+          "initial view at 360px accessibility: color-contrast.",
+          "loading at 360px: LABEL clips its contents.",
+          "Clear the previous status after a successful match.",
+          "results at 360px: LABEL clips its contents.",
+          "results at 360px accessibility: color-contrast.",
+          "A failed search clears old matches and enables retry.",
+          "error at 360px: LABEL clips its contents.",
+          "An empty result clears old matches and enables retry.",
+          "empty at 360px: LABEL clips its contents.",
+          "initial view at 1200px: LABEL clips its contents.",
+          "initial view at 1200px accessibility: color-contrast.",
+          "loading at 1200px: LABEL clips its contents.",
+          "results at 1200px: LABEL clips its contents.",
+          "results at 1200px accessibility: color-contrast.",
+          "error at 1200px: LABEL clips its contents.",
+          "empty at 1200px: LABEL clips its contents."
+        ],
+        "tokens": {
+          "input": 2674,
+          "output": 874,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "text",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              "جارٍ البحث…"
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field css."
+        ],
+        "tokens": {
+          "input": 3519,
+          "output": 334,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Use one required native search input in a validating form.",
+          "initial view at 360px: LABEL clips its contents.",
+          "initial view at 360px accessibility: color-contrast.",
+          "loading at 360px: LABEL clips its contents.",
+          "Clear the previous status after a successful match.",
+          "results at 360px: LABEL clips its contents.",
+          "results at 360px accessibility: color-contrast.",
+          "A failed search clears old matches and enables retry.",
+          "error at 360px: LABEL clips its contents.",
+          "An empty result clears old matches and enables retry.",
+          "empty at 360px: LABEL clips its contents.",
+          "initial view at 1200px: LABEL clips its contents.",
+          "initial view at 1200px accessibility: color-contrast.",
+          "loading at 1200px: LABEL clips its contents.",
+          "results at 1200px: LABEL clips its contents.",
+          "results at 1200px accessibility: color-contrast.",
+          "error at 1200px: LABEL clips its contents.",
+          "empty at 1200px: LABEL clips its contents."
+        ],
+        "tokens": {
+          "input": 3231,
+          "output": 855,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "text",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              "جارٍ البحث…"
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field css."
+        ],
+        "tokens": {
+          "input": 4345,
+          "output": 334,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-4B-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/react-mui",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+    "protocol": "paired-v24",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 20235,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 527,
+        "output": 1771,
+        "cachedInput": 0
+      },
+      {
+        "input": 2462,
+        "output": 71,
+        "cachedInput": 0
+      },
+      {
+        "input": 2398,
+        "output": 46,
+        "cachedInput": 0
+      },
+      {
+        "input": 2398,
+        "output": 40,
+        "cachedInput": 0
+      },
+      {
+        "input": 2398,
+        "output": 40,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "initial view at 360px: locator.waitFor: Timeout 1500ms exceeded.",
+          "initial view at 1200px: locator.waitFor: Timeout 1500ms exceeded."
+        ],
+        "tokens": {
+          "input": 527,
+          "output": 1771,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [],
+            "fields": [],
+            "buttons": [],
+            "status": [
+              "لا توجد نتائج."
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2462,
+          "output": 71,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2398,
+          "output": 46,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2398,
+          "output": 40,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2398,
+          "output": 40,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  }
+]

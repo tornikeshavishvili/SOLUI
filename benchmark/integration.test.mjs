@@ -7,6 +7,8 @@ import { build as bundle } from "esbuild";
 import { chromium } from "playwright";
 import { prepareBuild, publish } from "../dist/build.js";
 import { serve } from "../dist/serve.js";
+import { assessDirectory, directoryCopy, openDirectoryFixture } from "./directory-case.mjs";
+import { directoryReferences } from "./directory-references.mjs";
 
 test("a bundled React component integrates with SOLUI state and unmounts with its collection row", async t => {
   await mkdir(".solui", { recursive: true });
@@ -50,6 +52,42 @@ test("a bundled React component integrates with SOLUI state and unmounts with it
     assert.equal(await page.getByRole("button", { name: "Increment" }).count(), 0);
     assert.equal(await page.locator('[data-solui="total"]').textContent(), "1");
     assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test("directory benchmark verifies SQLite recovery and rejects visually hidden result text", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "paired-directory-check-"));
+  const artifact = directoryReferences(directoryCopy.description).solui;
+  const host = join(work, "host.js");
+  const css = join(work, "hidden.css");
+  await writeFile(host, artifact.host);
+  await writeFile(css, "main h2 { opacity: 0 }");
+  const browser = await chromium.launch();
+  const view = { width: 360, height: 780 };
+  try {
+    for (const hidden of [false, true]) {
+      const output = join(work, hidden ? "hidden" : "valid");
+      await publish(output, await prepareBuild(artifact.source, { host, ...(hidden && { css }) }));
+      const fixture = await openDirectoryFixture();
+      const boundary = await serve(output, 0, fixture.search);
+      const context = await browser.newContext({ viewport: view });
+      try {
+        const page = await context.newPage();
+        page.setDefaultTimeout(1500);
+        await page.goto(boundary.url);
+        const defects = await assessDirectory(page, view, directoryCopy.description, new Set(), undefined, {
+          checkRenderedText: true, holdEditorial: fixture.holdEditorial,
+        });
+        assert.deepEqual(defects, hidden ? ["Show each matching name and team visibly."] : []);
+      } finally {
+        await context.close();
+        await new Promise(resolve => boundary.server.close(resolve));
+        fixture.close();
+      }
+    }
   } finally {
     await browser.close();
   }

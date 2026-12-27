@@ -79,6 +79,16 @@ Set SOLUI_BENCH_TASK to booking-brand and SOLUI_BENCH_GUIDE to typed for v20. Th
 
 All nine Qwen v20 runs passed. SOLUI used 1,110 tokens and 9.332 seconds. Native HTML/CSS/JS used 1,179 tokens and 8.904 seconds. React + MUI used 1,143 tokens and 10.522 seconds. None of Gemma's three SOLUI runs passed, while all six baseline runs passed. The results describe one scoped branding edit. [Qwen v18 runs](results/qwen35-4b-booking-brand-v18.runs.json) · [Qwen v18 configuration](results/qwen35-4b-booking-brand-v18.metadata.json) · [Gemma v18 runs](results/gemma4-e2b-booking-brand-v18.runs.json) · [Gemma v18 configuration](results/gemma4-e2b-booking-brand-v18.metadata.json) · [Qwen v20 runs](results/qwen35-4b-booking-brand-v20.runs.json) · [Qwen v20 configuration](results/qwen35-4b-booking-brand-v20.metadata.json) · [Gemma v20 runs](results/gemma4-e2b-booking-brand-v20.runs.json) · [Gemma v20 configuration](results/gemma4-e2b-booking-brand-v20.metadata.json)
 
+## Arabic directory
+
+Set SOLUI_BENCH_TASK to directory. The task uses the release directory's HTTP handler and SQLite seed in a new in-memory database for each verification. Every stack sends requests to the same endpoint and renders the response. SOLUI generates its browser host integration as part of the measured artifact.
+
+The browser checks the initial view, native required validation, loading state with a held HTTP response, matching names and teams, recovery after a real HTTP 422 error, and recovery after an Arabic search with no matches. It repeats the scenario at both widths and after an exact edit replacing the description with longer Arabic copy. Browser assertions verify document language and direction, status visibility, clipping and accessibility. The model receives the written brief, build diagnostics and compact browser observations.
+
+The v24 pilot stopped after the first seed for each stack when the browser request interception raised a route error. All three completed attempts had failed, and their results are retained. V25 moved the hold into the local service, added visual checks for labels, statuses and results, and supplied each stack with an analogous catalogue example. The SOLUI adapter used a directory syntax grammar. Native HTML/CSS/JS passed three runs, SOLUI passed two, and React + MUI passed one. Including failed attempts, costs per verified task were 1,929, 5,862 and 21,835 tokens, respectively. The example in this version had partially translated status text. [Qwen v24 runs](results/qwen35-4b-directory-v24.runs.json) · [Qwen v24 configuration](results/qwen35-4b-directory-v24.metadata.json) · [Qwen v25 runs](results/qwen35-4b-directory-v25.runs.json) · [Qwen v25 configuration](results/qwen35-4b-directory-v25.metadata.json)
+
+Set SOLUI_BENCH_GUIDE to catalogue-example for v26. The example uses fully translated German statuses. The prompt specifies the server error check for one-character queries, and the grammar limits SOLUI property names to the declarations needed for this task.
+
 ## Runtime scale
 
 The runtime benchmark measures build preparation, browser load, collection mutation and bundle size on generated tables. It checks row identity and the displayed result after every update.

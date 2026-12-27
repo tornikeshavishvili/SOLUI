@@ -19,6 +19,8 @@ import { applyArtifactEdits, artifactEditSchema, editsSchema } from "./repair-ar
 import { browserExamples, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
 import { assessBrand, brandGuidance, brandSeed } from "./booking-brand.mjs";
 import { fieldRepair } from "./repair-field.mjs";
+import { assessDirectory, directoryCopy, directoryPrompt, directorySoluiGuide, openDirectoryFixture } from "./directory-case.mjs";
+import { catalogueExamples, directoryReferences } from "./directory-references.mjs";
 
 const [binary, modelPath, model, repeatInput = "3"] = process.argv.slice(2);
 const repeats = Number(repeatInput);
@@ -29,19 +31,22 @@ if (!binary || !modelPath || !model || !Number.isInteger(repeats) || repeats < 1
 const views = [{ width: 360, height: 780 }, { width: 1200, height: 800 }];
 const device = process.env.SOLUI_BENCH_DEVICE ?? "Vulkan1";
 const requestedTask = process.env.SOLUI_BENCH_TASK;
-if (requestedTask !== undefined && !["repair", "functional", "booking", "booking-brand"].includes(requestedTask)) {
-  throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking or booking-brand when set");
+if (requestedTask !== undefined && !["repair", "functional", "booking", "booking-brand", "directory"].includes(requestedTask)) {
+  throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking, booking-brand or directory when set");
 }
+const directoryTask = requestedTask === "directory";
+const directoryGuide = directoryTask && process.env.SOLUI_BENCH_GUIDE === "catalogue-example";
 const brandTask = requestedTask === "booking-brand";
 const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
+const exactRevision = bookingTask || directoryTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
 const routeFocus = guide === "route-focus";
 const separateLabels = routeFocus || guide === "external-labels";
 const visualChecks = separateLabels || guide === "visual";
 const scopedFields = visualChecks || guide === "field-scope";
 const comparableExamples = scopedFields || guide === "examples" || guide === "field-hints";
-const targetedRepair = comparableExamples || guide === "targeted";
+const targetedRepair = directoryTask || comparableExamples || guide === "targeted";
 const repairFeedback = targetedRepair || guide === "rendered";
 const constrained = repairFeedback || guide === "constrained";
 const preciseFeedback = constrained || guide === "diagnostic";
@@ -49,6 +54,7 @@ const focusedGuide = preciseFeedback || guide === "focused";
 const repairTask = requestedTask === "repair" || requestedTask === "functional" || brandTask;
 const task = requestedTask === "repair" ? "seeded-mobile-clipping-repair" :
   requestedTask === "functional" ? "seeded-form-state-repair" :
+    directoryTask ? "arabic-directory-generation-and-targeted-revision" :
     brandTask ? "booking-brand-revision" :
     bookingTask ? "booking-generation-and-targeted-revision" : "preferences-generation-and-revision";
 const bookingProtocols = {
@@ -56,15 +62,18 @@ const bookingProtocols = {
   rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
   "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22", "route-focus": "paired-v23",
 };
-const protocol = brandTask ? typedBrand ? "paired-v20" : "paired-v18" : bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
+const protocol = directoryTask ? (directoryGuide ? "paired-v26" : "paired-v24") : brandTask ? typedBrand ? "paired-v20" : "paired-v18" : bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   requestedTask === "functional" ? "paired-v9" : "paired-v7";
-const original = bookingTask ? "Choose a date and enter your email to book." :
+const original = directoryTask ? directoryCopy.description : bookingTask ? "Choose a date and enter your email to book." :
   "Save your preferred name. You can change it again any time.";
-const revision = bookingTask ? "Choose a date first, then enter the email address to show on your receipt." :
+const revision = directoryTask ? directoryCopy.revision : bookingTask ? "Choose a date first, then enter the email address to show on your receipt." :
   "Set the name you want us to use. Saving a new name replaces the previous preference.";
 const maxOutputTokens = constrained ? 5000 : bookingTask ? 3000 : 2000;
-const bookingGrammar = constrained ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
-const prompt = bookingTask ? [
+const bookingGrammar = constrained && bookingTask ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
+const directoryGrammar = directoryGuide ? await readFile(new URL("./directory.gbnf", import.meta.url), "utf8") : undefined;
+const prompt = directoryTask ? directoryPrompt + (directoryGuide ?
+  "\nUse type=search. Send any nonempty query, including one character. The service returns HTTP 422 for a one-character query, and the browser will check recovery from that response. " +
+    "Keep the label, status messages and results visibly readable. Display status text in a role=status or role=alert element." : "") : bookingTask ? [
   "Build a working accessible two-screen Appointment desk with a Booking and Receipt navigation landmark and two links, Booking and Receipt. Start on Booking.",
   "Booking has a single visible main landmark with a level-one heading Book an appointment, description " + JSON.stringify(original) +
     " as a literal string exactly once in the source, two labeled native required inputs Appointment date (type=date) and Email address (type=email), and a Confirm appointment submit button.",
@@ -78,7 +87,7 @@ const prompt = bookingTask ? [
   "Put the heading, description, form, and status inside one main landmark.",
   "Support 360px portrait and 1200px desktop without horizontal overflow or clipping. Prefer native HTML components.",
 ].join("\n");
-const bookingConstraints = (preciseFeedback ? "\nKeep the application compact. Use only the two required pages and controls. " +
+const bookingConstraints = (bookingTask && preciseFeedback ? "\nKeep the application compact. Use only the two required pages and controls. " +
   "Preserve native validation and use real links for the navigation." : "") +
   (visualChecks ? " Place the date label where it never intersects the native date text, including when the control is empty." : "") +
   (routeFocus ? " Move keyboard focus into the newly visible main whenever a navigation link or successful form submission changes the screen." : "");
@@ -128,10 +137,20 @@ const reactSyntax = [
   'Use semantic HTML and keep all processing local to the browser. The JSX can import only the named packages.',
 ].join("\n");
 const stacks = {
-  solui: soluiSyntax,
+  solui: directoryTask ? directorySoluiGuide : soluiSyntax,
   "html-css-js": webSyntax,
   "react-mui": reactSyntax,
 };
+if (directoryTask) {
+  const advice = "\nUse an async native submit handler to clear the old results, fetch the endpoint with URLSearchParams, and check response.ok before decoding rows. Keep status, matches and busy state separate.";
+  stacks["html-css-js"] += advice + " Put the links to app.css in head and app.js at the end of body. Use DOM textContent for the response fields.";
+  stacks["react-mui"] += advice + " Set document.documentElement.lang and .dir and use a separate visible label paired with OutlinedInput.";
+}
+if (directoryGuide) {
+  for (const [stack, sample] of Object.entries(catalogueExamples())) {
+    stacks[stack] += "\nThe example below is a German museum catalogue. Use the Arabic directory brief and its endpoint for the actual task.\n" + JSON.stringify(sample);
+  }
+}
 if (comparableExamples) {
   for (const [stack, example] of Object.entries(browserExamples)) {
     let sample = example;
@@ -182,14 +201,17 @@ function seededArtifact(stack, reference) {
 }
 
 async function previewArtifact(dir) {
+  const directory = directoryTask ? await openDirectoryFixture() : undefined;
   const routes = new Map([
     ["/", ["index.html", "text/html"]],
     ["/app.css", ["app.css", "text/css"]],
     ["/app.js", ["app.js", "text/javascript"]],
     ["/roboto.woff2", ["roboto.woff2", "font/woff2"]],
   ]);
+  if (directory) routes.set("/host.js", ["host.js", "text/javascript"]);
   const server = createHttpServer(async (request, response) => {
     try {
+      if (directory && await directory.search(request, response)) return;
       const asset = routes.get(request.url);
       if (!asset || request.method !== "GET") {
         response.writeHead(404).end();
@@ -200,7 +222,8 @@ async function previewArtifact(dir) {
       response.writeHead(200, {
         "Content-Type": type,
         "X-Content-Type-Options": "nosniff",
-        "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'",
+        "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src " +
+          (directory ? "'self'" : "'none'") + "; object-src 'none'; form-action 'none'; base-uri 'none'",
       }).end(bytes);
     } catch {
       response.writeHead(404).end();
@@ -210,7 +233,7 @@ async function previewArtifact(dir) {
     server.once("error", reject);
     server.listen(0, "127.0.0.1", resolve);
   });
-  return { server, url: "http://127.0.0.1:" + server.address().port + "/" };
+  return { server, directory, url: "http://127.0.0.1:" + server.address().port + "/" };
 }
 
 const runner = createServer();
@@ -219,7 +242,7 @@ const port = runner.address().port;
 await new Promise((resolve, reject) => runner.close(error => error ? reject(error) : resolve()));
 const origin = "http://127.0.0.1:" + port;
 const server = spawn(binary, ["-m", modelPath, "--host", "127.0.0.1", "--port", String(port), "--no-webui",
-  "--device", device, "-ngl", "99", "-c", bookingTask ? "12288" : "8192", "-np", "1", "--reasoning", "off"], { windowsHide: true });
+  "--device", device, "-ngl", "99", "-c", exactRevision ? "12288" : "8192", "-np", "1", "--reasoning", "off"], { windowsHide: true });
 let tail = "";
 let startupError;
 server.on("error", error => { startupError = error; });
@@ -240,8 +263,9 @@ async function ready() {
 function responseConstraint(stack, revising, repairTarget) {
   if (!constrained && !brandTask) return { response_format: { type: "json_object" } };
   if (repairTarget) return { json_schema: targetedRepair ? artifactEditSchema(Object.keys(repairTarget)) : editsSchema };
-  if (!revising && stack === "solui" && bookingGrammar) return { grammar: bookingGrammar };
-  const fields = revising || brandTask ? ["find", "replace"] : stack === "react-mui" ? ["jsx"] : ["html", "css", "js"];
+  if (!revising && stack === "solui" && (bookingGrammar || directoryGrammar)) return { grammar: bookingGrammar ?? directoryGrammar };
+  const fields = revising || brandTask ? ["find", "replace"] : stack === "react-mui" ? ["jsx"] :
+    stack === "solui" ? ["source", "host"] : ["html", "css", "js"];
   return {
     json_schema: {
       type: "object",
@@ -277,7 +301,13 @@ async function ask(messages, calls, seed, constraint) {
 async function build(dir, stack, artifact) {
   if (stack === "solui") {
     if (typeof artifact.source !== "string") throw new Error("Expected a SOLUI source string.");
-    await publish(dir, await prepareBuild(artifact.source, {}));
+    const options = {};
+    if (directoryTask) {
+      if (typeof artifact.host !== "string" || !artifact.host.trim()) throw new Error("Expected a browser host module.");
+      options.host = join(dir, "source.host.js");
+      await writeFile(options.host, artifact.host);
+    }
+    await publish(dir, await prepareBuild(artifact.source, options));
     return;
   }
   if (stack === "react-mui") {
@@ -299,7 +329,7 @@ async function build(dir, stack, artifact) {
       }],
     });
     await writeFile(join(dir, "app.js"), result.outputFiles[0].contents);
-    const title = bookingTask ? "Appointment desk" : "Preferences";
+    const title = directoryTask ? directoryCopy.title : bookingTask ? "Appointment desk" : "Preferences";
     await writeFile(join(dir, "index.html"), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title + '</title><body><div id="root"></div><script src="./app.js" defer></script></body></html>');
     return;
   }
@@ -324,6 +354,11 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
         page.setDefaultTimeout(1500);
         page.on("pageerror", () => failures.add("Browser JavaScript produced an uncaught error."));
         await page.goto(preview.url, { timeout: 2500 });
+        if (directoryTask) {
+          const checks = { checkRenderedText: directoryGuide, holdEditorial: preview.directory.holdEditorial };
+          for (const defect of await assessDirectory(page, viewport, expected, manualChecks, observations, checks)) failures.add(defect);
+          continue;
+        }
         if (bookingTask) {
           const defects = await assessBooking(page, viewport, expected, manualChecks, observations, { targetedRepair, visualChecks, routeFocus });
           if (checkBrand && defects.length === 0) defects.push(...await assessBrand(page, viewport));
@@ -389,6 +424,7 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
     return [...failures];
   } finally {
     await new Promise(resolve => preview.server.close(resolve));
+    preview.directory?.close();
   }
 }
 
@@ -443,6 +479,7 @@ try {
       runner.update(await readFile(new URL(file, import.meta.url)));
     }
     if (bookingGrammar) runner.update(bookingGrammar);
+    if (directoryGrammar) runner.update(directoryGrammar);
     if (repairFeedback) {
       for (const file of ["booking-observation.mjs", "repair-artifact.mjs"]) {
         runner.update(await readFile(new URL(file, import.meta.url)));
@@ -451,6 +488,11 @@ try {
     if (comparableExamples) runner.update(await readFile(new URL("booking-examples.mjs", import.meta.url)));
     if (brandTask) runner.update(await readFile(new URL("booking-brand.mjs", import.meta.url)));
     if (scopedFields) runner.update(await readFile(new URL("repair-field.mjs", import.meta.url)));
+    if (directoryTask) {
+      for (const file of ["directory-case.mjs", "directory-references.mjs", "../examples/directory-store.mjs", "../examples/directory.data.json"]) {
+        runner.update(await readFile(new URL(file, import.meta.url)));
+      }
+    }
     const version = spawnSync(binary, ["--version"], { encoding: "utf8", windowsHide: true });
     if (version.status !== 0) throw version.error ?? new Error("Could not identify the inference server version.");
     const metadata = {
@@ -460,7 +502,10 @@ try {
       inference: [version.stdout.trim(), version.stderr.trim()].filter(Boolean).join("\n"),
       repeats, task, stackVersions: JSON.parse(await readFile(new URL("./package.json", import.meta.url), "utf8")).dependencies,
       views, maxCalls: 5, temperature: 0.15, maxOutputTokens,
-      ...(constrained && { constraints: { solui: "booking.gbnf", browserStacks: "required JSON string fields", revision: "required JSON string fields" } }),
+      ...(constrained && { constraints: {
+        solui: directoryGuide ? "directory.gbnf" : bookingGrammar ? "booking.gbnf" : "required JSON string fields",
+        browserStacks: "required JSON string fields", revision: "required JSON string fields",
+      } }),
       ...(repairFeedback && { retries: "Exact artifact edits with compact observations from the rendered page." }),
       ...(comparableExamples && { comparableExamples: "Each stack receives a one-field museum pass with two routes." }),
       ...(scopedFields && { fieldRepair: "SOLUI can repair a form reference through the compiler's scoped field choices." }),
@@ -470,8 +515,16 @@ try {
       ...(routeFocus && {
         routeFocus: "Four keyboard transitions must put focus within the visible main. The native example provides explicit head and body tags.",
       }),
+      ...(directoryTask && {
+        service: "Read-only access to the project directory service on a fresh SQLite database with the checked-in directory seed on each verification.",
+        sequence: ["invalid empty form", "held Editorial request", "one-character Arabic query", "Design recovery", "unmatched Arabic query", "Editorial recovery"],
+      }),
+      ...(directoryGuide && {
+        comparableExamples: "Each stack receives a German museum catalogue with the same service response shape.",
+        visualChecks: ["visible-search-label", "visible-status-text", "visible-result-text"],
+      }),
     };
-    const originals = bookingTask ? bookingReferences(original) : references(original);
+    const originals = directoryTask ? directoryReferences(original) : bookingTask ? bookingReferences(original) : references(original);
     const referenceManualChecks = {};
     for (const [stack, reference] of Object.entries(originals)) {
       const directory = await mkdtemp(join(work, "reference-" + stack + "-"));
@@ -486,7 +539,7 @@ try {
         const brandedDefects = await assess(browser, directory, original, manualChecks, undefined, true);
         if (brandedDefects.length) throw new Error("Branded reference failed for " + stack + ": " + JSON.stringify(brandedDefects));
         referenceManualChecks[stack] = [...manualChecks];
-      } else if (bookingTask) {
+      } else if (exactRevision) {
         await build(directory, stack, replaceDescription(reference, { find: original, replace: revision }));
         const revisedDefects = await assess(browser, directory, revision, manualChecks);
         if (revisedDefects.length) throw new Error("Revised reference failed for " + stack + ": " + JSON.stringify(revisedDefects));
@@ -494,7 +547,7 @@ try {
       }
     }
     await writeFile(join(work, "metadata.json"), JSON.stringify({
-      ...metadata, ...(bookingTask ? { referenceManualChecks } : {}),
+      ...metadata, ...(exactRevision ? { referenceManualChecks } : {}),
     }, null, 2) + "\n");
     const runs = [];
     for (let run = 1; run <= repeats; run++) {
@@ -594,10 +647,10 @@ try {
               working = { ...working, [seeded.field]: working[seeded.field].replace(candidate.find, () => candidate.replace) };
               candidate = working;
             }
-            if (bookingTask && expected === revision) candidate = replaceDescription(working, candidate);
+            if (exactRevision && expected === revision) candidate = replaceDescription(working, candidate);
             await build(dir, stack, candidate);
             defects = await assess(browser, dir, expected, manualChecks, observations, brandTask);
-            if (bookingTask && !brandTask && expected === original && !defects.length) {
+            if (exactRevision && !brandTask && expected === original && !defects.length) {
               replaceDescription(candidate, { find: original, replace: revision });
               working = candidate;
             }
@@ -608,7 +661,7 @@ try {
           await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
           rounds.push({
             revision: expected === revision, defects, tokens: calls.at(-1),
-            ...(bookingTask ? { manualChecks: [...manualChecks] } : {}),
+            ...(exactRevision ? { manualChecks: [...manualChecks] } : {}),
             ...(observations && { repairing, observations: [...observations].map(value => JSON.parse(value)) }),
             ...(fieldScope && { fieldScoped: true }),
           });
@@ -624,12 +677,12 @@ try {
           if (!defects.length && expected === revision) break;
           if (!defects.length) {
             expected = revision;
-            const content = bookingTask ? "The browser checks passed. Change only the description to " +
+            const content = exactRevision ? "The browser checks passed. Change only the description to " +
               JSON.stringify(expected) + '. Return only a JSON patch {"find":"current description","replace":"new description"}. ' +
               "The current description is " + JSON.stringify(original) + ". The patch applies to the previously verified artifact." :
               "The browser checks passed. Change only the description to " + JSON.stringify(expected) +
                 ". Preserve every other requirement. Return the updated JSON artifact.";
-            if (bookingTask) messages.splice(0, messages.length,
+            if (exactRevision) messages.splice(0, messages.length,
               { role: "system", content: "Apply localized text edits through an exact-substring JSON patch." });
             messages.push({ role: "user", content });
           } else {
@@ -647,7 +700,7 @@ try {
             const prompt = targetedRepair && !revising
               ? feedback + "\nFix the reported defect first. Keep other requirements, including the current description." + instructions
               : feedback + ". Current required description: " + JSON.stringify(expected) +
-                (bookingTask && revising ? ". Return an exact JSON patch for " + JSON.stringify(original) + "." : "." + instructions);
+                (exactRevision && revising ? ". Return an exact JSON patch for " + JSON.stringify(original) + "." : "." + instructions);
             messages.push({ role: "user", content: prompt });
           }
         }
