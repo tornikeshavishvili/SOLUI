@@ -101,6 +101,8 @@ A requirement property associates a rendered element with an externally defined 
 
 For a failed assertion on bound text, the verifier lists the action steps that write the value. Use their addresses in the source and repair commands. For example, action/book/0 refers to the first step in the book action. Guard the present property value before editing a step.
 
+A scenario step like `{"op":"rendered","id":"summary","value":true}` requires a rendered box with visible CSS, nonzero opacity through its ancestors and a nonempty area after overflow clipping. An expected value of false also accepts an absent element. The verifier waits for the requested state and reports the element and requirement if it fails.
+
 Guarded repair also accepts a declaration operation. Give it a rendered ID or action step address, the exact expected declaration text and the replacement declaration with the same ID. Supply null to remove the declaration. The compiler validates references and the browser suite checks the resulting app before the command saves the source.
 
 In guarded repair, a scenario step like `{"op":"preserve","id":"email","properties":["value","width","style:padding"]}` measures the original element and compares the candidate at the same scenario step in every configured browser view. Supported properties are visible, width, height, text, value, and style followed by a colon and a CSS property. Width and height are rounded to CSS pixels. A difference blocks saving and reports the affected element and property names. Measurements stay in the repair process. Original-app scenarios run through their last preservation step, so use an isolated service for scenarios that write data.

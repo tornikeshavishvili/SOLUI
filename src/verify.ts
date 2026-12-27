@@ -20,7 +20,7 @@ export type Step =
   | { op: "check" | "checked" | "disabled"; id: string; value: boolean }
   | { op: "noOverlap"; id: string; value: string }
   | { op: "echo"; id: string; value: string }
-  | { op: "visible" | "valid" | "focused"; id: string; value: boolean }
+  | { op: "visible" | "rendered" | "valid" | "focused"; id: string; value: boolean }
   | { op: "text" | "value"; id: string; value: string };
 export type Scenario = { name: string; steps: Step[]; requirement?: string };
 export type Exception = { id: string; code: string; reason: string; page?: string; maxWidth?: number };
@@ -100,7 +100,7 @@ export function parseScenarios(input: unknown): Scenario[] {
       if ((op === "fill" || op === "press" || op === "text" || op === "value" || op === "select" || op === "checkpoint") && typeof value === "string") return { id, op, value };
       if ((op === "check" || op === "checked" || op === "disabled") && typeof value === "boolean") return { id, op, value };
       if ((op === "noOverlap" || op === "echo") && typeof value === "string" && idPattern.test(value) && id !== value) return { id, op, value };
-      if ((op === "visible" || op === "valid" || op === "focused") && typeof value === "boolean") return { id, op, value };
+      if ((op === "visible" || op === "rendered" || op === "valid" || op === "focused") && typeof value === "boolean") return { id, op, value };
       throw new Error("Unknown operation or invalid value in scenario " + scenario.name);
     });
     const requirement = "requirement" in scenario ? scenario.requirement : undefined;
@@ -286,6 +286,43 @@ async function stepThrough(page: Page, step: Exclude<Step, { op: "preserve" }>) 
     const horizontal = Math.min(first.x + first.width, second.x + second.width) - Math.max(first.x, second.x);
     const vertical = Math.min(first.y + first.height, second.y + second.height) - Math.max(first.y, second.y);
     if (horizontal > 1 && vertical > 1) throw new Error("Rendered box overlaps " + step.value);
+    return;
+  }
+  if (step.op === "rendered") {
+    try {
+      await page.waitForFunction(({ id, expected }) => {
+        const node = document.querySelector('[data-solui="' + CSS.escape(id) + '"]');
+        let rendered = Boolean(node && getComputedStyle(node).visibility === "visible");
+        if (node && rendered) {
+          const bounds = node.getBoundingClientRect();
+          let { left, right, top, bottom } = bounds;
+          for (let ancestor: Element | null = node; ancestor; ancestor = ancestor.parentElement) {
+            const style = getComputedStyle(ancestor);
+            const clipped = (style.position === "absolute" || style.position === "fixed") &&
+              style.clip === "rect(0px, 0px, 0px, 0px)";
+            if (Number(style.opacity) === 0 || style.contentVisibility === "hidden" || clipped) {
+              rendered = false;
+              break;
+            }
+            if (ancestor === node || ancestor === document.body || ancestor === document.documentElement) continue;
+            const box = ancestor.getBoundingClientRect();
+            if (["hidden", "clip"].includes(style.overflowX)) {
+              left = Math.max(left, box.left);
+              right = Math.min(right, box.right);
+            }
+            if (["hidden", "clip"].includes(style.overflowY)) {
+              top = Math.max(top, box.top);
+              bottom = Math.min(bottom, box.bottom);
+            }
+          }
+          rendered = rendered && right > left && bottom > top;
+        }
+        return rendered === expected;
+      }, { id: step.id, expected: step.value });
+    } catch (error) {
+      if (error instanceof Error && error.name === "TimeoutError") throw new Error("Expected rendered=" + step.value);
+      throw error;
+    }
     return;
   }
   // Navigation and focus may settle after the interaction's event handler returns.

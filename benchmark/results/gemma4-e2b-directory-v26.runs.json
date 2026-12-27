@@ -1,0 +1,984 @@
+[
+  {
+    "id": "Gemma4-E2B-local/arabic-directory-generation-and-targeted-revision/1/solui",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v26",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 5535,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1197,
+        "output": 325,
+        "cachedInput": 0
+      },
+      {
+        "input": 1627,
+        "output": 52,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The --item-- separator is reserved at 1:936"
+        ],
+        "tokens": {
+          "input": 1197,
+          "output": 325,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1627,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v26",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 10152,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1266,
+        "output": 1305,
+        "cachedInput": 0
+      },
+      {
+        "input": 2722,
+        "output": 131,
+        "cachedInput": 0
+      },
+      {
+        "input": 2659,
+        "output": 73,
+        "cachedInput": 0
+      },
+      {
+        "input": 2661,
+        "output": 51,
+        "cachedInput": 0
+      },
+      {
+        "input": 2659,
+        "output": 73,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Clear the previous status after a successful match."
+        ],
+        "tokens": {
+          "input": 1266,
+          "output": 1305,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              "جارٍ البحث…"
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2722,
+          "output": 131,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field js."
+        ],
+        "tokens": {
+          "input": 2659,
+          "output": 73,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2661,
+          "output": 51,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field js."
+        ],
+        "tokens": {
+          "input": 2659,
+          "output": 73,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/arabic-directory-generation-and-targeted-revision/1/react-mui",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v26",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 14184,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1183,
+        "output": 996,
+        "cachedInput": 0
+      },
+      {
+        "input": 2328,
+        "output": 100,
+        "cachedInput": 0
+      },
+      {
+        "input": 2337,
+        "output": 59,
+        "cachedInput": 0
+      },
+      {
+        "input": 2356,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2264,
+        "output": 65,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"useToast\" at 3:74\nSource line \"import {Box, Button, Container, OutlinedInput, Paper, Stack, Typography, useToast} from \\\"@mui/material\\\";\""
+        ],
+        "tokens": {
+          "input": 1183,
+          "output": 996,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "initial view at 360px: locator.waitFor: Timeout 1500ms exceeded.",
+          "initial view at 1200px: locator.waitFor: Timeout 1500ms exceeded."
+        ],
+        "tokens": {
+          "input": 2328,
+          "output": 100,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [],
+            "fields": [],
+            "buttons": [],
+            "status": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "loading then results at 360px: locator.waitFor: Timeout 1200ms exceeded.",
+          "loading then results at 1200px: locator.waitFor: Timeout 1200ms exceeded."
+        ],
+        "tokens": {
+          "input": 2337,
+          "output": 59,
+          "cachedInput": 0
+        },
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #query",
+          "initial view at 1200px: color-contrast for #query"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2356,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2264,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v26",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 13527,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1266,
+        "output": 1256,
+        "cachedInput": 0
+      },
+      {
+        "input": 2673,
+        "output": 74,
+        "cachedInput": 0
+      },
+      {
+        "input": 2680,
+        "output": 134,
+        "cachedInput": 0
+      },
+      {
+        "input": 2698,
+        "output": 134,
+        "cachedInput": 0
+      },
+      {
+        "input": 2716,
+        "output": 132,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Clear the previous status after a successful match."
+        ],
+        "tokens": {
+          "input": 1266,
+          "output": 1256,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              "جارٍ البحث…"
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Clear the previous status after a successful match."
+        ],
+        "tokens": {
+          "input": 2673,
+          "output": 74,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              "جارٍ البحث…"
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Clear the previous status after a successful match."
+        ],
+        "tokens": {
+          "input": 2680,
+          "output": 134,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              "جارٍ البحث…"
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Clear the previous status after a successful match."
+        ],
+        "tokens": {
+          "input": 2698,
+          "output": 134,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "direction": "rtl",
+            "language": "ar",
+            "headings": [
+              "دليل الفريق",
+              "Alex Reed",
+              "Nina West"
+            ],
+            "fields": [
+              {
+                "type": "search",
+                "required": true,
+                "labels": [
+                  "الاسم أو الفريق"
+                ]
+              }
+            ],
+            "buttons": [
+              {
+                "text": "بحث",
+                "disabled": false
+              }
+            ],
+            "status": [
+              "جارٍ البحث…"
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2716,
+          "output": 132,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/arabic-directory-generation-and-targeted-revision/2/react-mui",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v26",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 8593,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1183,
+        "output": 939,
+        "cachedInput": 0
+      },
+      {
+        "input": 2271,
+        "output": 221,
+        "cachedInput": 0
+      },
+      {
+        "input": 2212,
+        "output": 59,
+        "cachedInput": 0
+      },
+      {
+        "input": 2210,
+        "output": 53,
+        "cachedInput": 0
+      },
+      {
+        "input": 2272,
+        "output": 221,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"useToast\" at 3:74\nSource line \"import {Box, Button, Container, OutlinedInput, Paper, Stack, Typography, useToast} from \\\"@mui/material\\\";\""
+        ],
+        "tokens": {
+          "input": 1183,
+          "output": 939,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2271,
+          "output": 221,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2212,
+          "output": 59,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"useToast\" at 3:74\nSource line \"import {Box, Button, Container, OutlinedInput, Paper, Stack, Typography, useToast} from \\\"@mui/material\\\";\""
+        ],
+        "tokens": {
+          "input": 2210,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2272,
+          "output": 221,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/arabic-directory-generation-and-targeted-revision/2/solui",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v26",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 4420,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1197,
+        "output": 326,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1197,
+          "output": 326,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/arabic-directory-generation-and-targeted-revision/3/react-mui",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v26",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 8950,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1183,
+        "output": 937,
+        "cachedInput": 0
+      },
+      {
+        "input": 2269,
+        "output": 235,
+        "cachedInput": 0
+      },
+      {
+        "input": 2208,
+        "output": 53,
+        "cachedInput": 0
+      },
+      {
+        "input": 2270,
+        "output": 235,
+        "cachedInput": 0
+      },
+      {
+        "input": 2209,
+        "output": 75,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"useToast\" at 3:74\nSource line \"import {Box, Button, Container, OutlinedInput, Paper, Stack, Typography, useToast} from \\\"@mui/material\\\";\""
+        ],
+        "tokens": {
+          "input": 1183,
+          "output": 937,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2269,
+          "output": 235,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"useToast\" at 3:74\nSource line \"import {Box, Button, Container, OutlinedInput, Paper, Stack, Typography, useToast} from \\\"@mui/material\\\";\""
+        ],
+        "tokens": {
+          "input": 2208,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2270,
+          "output": 235,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"useToast\" at 3:74\nSource line \"import {Box, Button, Container, OutlinedInput, Paper, Stack, Typography, useToast} from \\\"@mui/material\\\";\""
+        ],
+        "tokens": {
+          "input": 2209,
+          "output": 75,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/arabic-directory-generation-and-targeted-revision/3/solui",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v26",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 4430,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1197,
+        "output": 326,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1197,
+          "output": 326,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-local/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-local",
+    "tokenizer": "Gemma4-E2B-local GGUF",
+    "protocol": "paired-v26",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 9043,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1266,
+        "output": 1326,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 1266,
+          "output": 1326,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  }
+]

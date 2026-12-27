@@ -738,6 +738,40 @@ test("reports measured sibling intersections and confirms unintended overlap wit
   assert.ok(confirmed.results[0].diagnostics.some(entry => entry.code === "scenario" && entry.severity === "error"));
 });
 
+test("rendered scenarios distinguish transparent content from a visible layout box", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "rendered-check-"));
+  const input = join(work, "app.solui");
+  const css = join(work, "visibility.css");
+  await writeFile(input, 'app demo "Rendered example" version=1 { page home "Home" {' +
+    'heading title "Rendered example"; card panel { text summary "This is the summary."; } } }');
+  await writeFile(css, '[data-solui="panel"]{opacity:0}');
+  const output = join(work, "site");
+  await exec(process.execPath, ["dist/cli.js", "build", input, output, "--css", css]);
+  const expectations = {
+    scenarios: [{ name: "Visible summary", requirement: "DES-03", steps: [
+      { op: "rendered", id: "title", value: true },
+      { op: "visible", id: "summary", value: true },
+      { op: "rendered", id: "summary", value: false },
+    ] }],
+    views: ["chromium", "firefox", "webkit"].map(engine => ({ engine, width: 390, height: 844 })),
+  };
+  const suite = join(work, "scenarios.json");
+  const report = join(work, "report.json");
+  await writeFile(suite, JSON.stringify(expectations));
+  await exec(process.execPath, ["dist/cli.js", "verify", output, suite, "--report", report]);
+  expectations.scenarios[0].steps[2].value = true;
+  await writeFile(suite, JSON.stringify(expectations));
+  const rejected = join(work, "rejected.json");
+  await assert.rejects(exec(process.execPath, ["dist/cli.js", "verify", output, suite, "--report", rejected]), { code: 1 });
+  const result = JSON.parse(await readFile(rejected, "utf8"));
+  assert.equal(result.results.length, 3);
+  for (const view of result.results) {
+    assert.ok(view.diagnostics.some(finding => finding.id === "summary" &&
+      finding.requirement === "DES-03" && finding.message === "Visible summary / rendered: Expected rendered=true"), JSON.stringify(view));
+  }
+});
+
 test("detects a field label painted over a native date editor", async () => {
   await mkdir(".solui", { recursive: true });
   const work = await mkdtemp(join(".solui", "overlapping-date-label-"));

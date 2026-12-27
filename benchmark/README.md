@@ -89,6 +89,10 @@ The v24 pilot stopped after the first seed for each stack when the browser reque
 
 Set SOLUI_BENCH_GUIDE to catalogue-example for v26. The example uses fully translated German statuses. The prompt specifies the server error check for one-character queries, and the grammar limits SOLUI property names to the declarations needed for this task.
 
+Qwen v26 passed all three runs on each stack. SOLUI used 4,839 tokens and 16.307 seconds, native HTML/CSS/JS used 5,866 tokens and 22.211 seconds, and React + MUI used 6,037 tokens and 25.714 seconds. Peak context was 1,165, 1,192 and 1,144 tokens, respectively. The React + MUI runs still had unresolved automated contrast checks for the search input. [Qwen v26 runs](results/qwen35-4b-directory-v26.runs.json) · [Qwen v26 configuration](results/qwen35-4b-directory-v26.metadata.json)
+
+Gemma v26 passed all three SOLUI runs, one native HTML/CSS/JS run and zero React + MUI runs. One SOLUI run used the compiler's diagnostic to rename a reserved ID before it passed. Across all three seeds, SOLUI used 6,700 tokens and 14.385 seconds. The native and React + MUI cohorts used 30,106 and 35,068 tokens, including failed runs. The browser recorded stale status messages in a native run and unavailable MUI imports in React runs. [Gemma v26 runs](results/gemma4-e2b-directory-v26.runs.json) · [Gemma v26 configuration](results/gemma4-e2b-directory-v26.metadata.json)
+
 ## Runtime scale
 
 The runtime benchmark measures build preparation, browser load, collection mutation and bundle size on generated tables. It checks row identity and the displayed result after every update.
