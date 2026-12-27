@@ -20,6 +20,7 @@ if (engine !== "chromium" && engine !== "firefox") throw new Error("Select chrom
 const log = join(workspace, "speech.log");
 const findings = [];
 const controls = [];
+const references = [];
 const failures = [];
 const pageLoads = [];
 const probes = [];
@@ -149,17 +150,17 @@ async function nativeControls() {
     '<button type="button" data-target="explicit">Update explicit status</button>',
     '<p id="explicit" role="status" aria-live="polite" aria-atomic="true"></p>',
     '<div lang="ar" dir="rtl"><label for="date">تاريخ الزيارة</label><input type="date" id="date" required></div>',
+    '<fieldset lang="ar" dir="rtl"><legend id="date-legend">تاريخ الموعد</legend>',
+    '<input type="date" id="grouped-date" aria-labelledby="date-legend" required></fieldset>',
+    '<button type="button" data-target="inline">Update inline polite child inside status</button>',
+    '<p role="status" aria-live="off"><span id="inline" aria-live="polite" aria-atomic="true"></span></p>',
     ...(firefoxProbes ? [
-      '<fieldset lang="ar" dir="rtl"><legend id="date-legend">تاريخ الموعد</legend>',
-      '<input type="date" id="grouped-date" aria-labelledby="date-legend" required></fieldset>',
       '<button type="button" data-target="polite">Update polite paragraph</button>',
       '<p id="polite" aria-live="polite" aria-atomic="true"></p>',
       '<button type="button" data-target="child">Update status text child</button>',
       '<p role="status" aria-live="polite" aria-atomic="true"><span id="child"></span></p>',
       '<button type="button" data-target="isolated">Update polite child inside status</button>',
       '<div role="status" aria-live="off"><p id="isolated" aria-live="polite" aria-atomic="true"></p></div>',
-      '<button type="button" data-target="inline">Update inline polite child inside status</button>',
-      '<p role="status" aria-live="off"><span id="inline" aria-live="polite" aria-atomic="true"></span></p>',
     ] : []),
     '</main><script type="module" src="/app.js"></script></body></html>',
   ].join("\n"));
@@ -172,43 +173,31 @@ async function nativeControls() {
     '}',
   ].join("\n"));
   await openPage(output, undefined, async () => {
-    for (const mode of ["implicit", "explicit"]) {
-      const button = page.getByRole("button", { name: "Update " + mode + " status" });
-      const status = page.locator("#" + mode);
-      const text = mode + " control updated.";
+    const checkStatus = async (target, report) => {
+      const button = page.locator('button[data-target="' + target + '"]');
+      const status = page.locator("#" + target);
+      const text = target + " control updated.";
       await button.focus();
-      await listen("Native " + mode + " status", new RegExp(mode + " control updated", "i"), async () => {
+      await listen("Native " + target + " status", new RegExp(target + " control updated", "i"), async () => {
         key("Return");
         await status.getByText(text, { exact: true }).waitFor();
         assert.ok(await button.evaluate(node => document.activeElement === node));
         return status.ariaSnapshot();
-      }, controls);
-    }
-    const date = page.locator("#date");
-    await listen("Native Arabic date label", /تاريخ الزيارة/u, async () => {
-      await date.focus();
-      await page.waitForFunction(() => document.activeElement.id === "date");
-      return date.ariaSnapshot();
-    }, controls);
-    if (firefoxProbes) {
-      const grouped = page.locator("#grouped-date");
-      await listen("Grouped native date label", /تاريخ الموعد/u, async () => {
-        await grouped.focus();
-        await page.waitForFunction(() => document.activeElement.id === "grouped-date");
-        return grouped.ariaSnapshot();
-      }, probes);
-      for (const target of ["polite", "child", "isolated", "inline"]) {
-        const button = page.locator('button[data-target="' + target + '"]');
-        const status = page.locator("#" + target);
-        await button.focus();
-        await listen("Native live region " + target, new RegExp(target + " control updated", "i"), async () => {
-          key("Return");
-          await status.getByText(target + " control updated.", { exact: true }).waitFor();
-          assert.ok(await button.evaluate(node => document.activeElement === node));
-          return status.ariaSnapshot();
-        }, probes);
-      }
-    }
+      }, report);
+    };
+    const checkDate = async (id, check, expected, report) => {
+      const date = page.locator("#" + id);
+      await listen(check, expected, async () => {
+        await date.focus();
+        await page.waitForFunction(id => document.activeElement.id === id, id);
+        return date.ariaSnapshot();
+      }, report);
+    };
+    await checkDate("grouped-date", "Grouped native date label", /تاريخ الموعد/u, controls);
+    await checkStatus("inline", controls);
+    for (const target of ["implicit", "explicit"]) await checkStatus(target, references);
+    await checkDate("date", "Native Arabic date label", /تاريخ الزيارة/u, references);
+    if (firefoxProbes) for (const target of ["polite", "child", "isolated"]) await checkStatus(target, probes);
   });
 }
 
@@ -290,7 +279,7 @@ try {
     ? (await readFile("/etc/os-release", "utf8")).match(/^PRETTY_NAME="?([^"\n]+)"?$/m)?.[1]
     : undefined;
   const result = { platform: process.platform, distribution, engine, browser: browser.version(), screenReader,
-    ...(orca && { pageLoads }), ...(probes.length && { probes }), controls, findings, failures };
+    ...(orca && { pageLoads }), ...(probes.length && { probes }), controls, references, findings, failures };
   await writeFile(join(workspace, "findings.json"), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result, null, 2));
   await browser.close();
