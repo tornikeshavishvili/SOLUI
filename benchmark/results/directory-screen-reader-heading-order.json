@@ -1,0 +1,242 @@
+{
+  "commit": "eda237b28d2050a3de7005ffa407efbab1a983fd",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52060033560",
+  "attempt": 2,
+  "sequences": [
+    {
+      "job": "orca (chromium, ubuntu-24.04)",
+      "url": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52060033560/job/160972657613",
+      "platform": "linux",
+      "distribution": "Ubuntu 24.04.5 LTS",
+      "engine": "chromium",
+      "browser": "161.0.8219.4",
+      "screenReader": "Orca 46.1-1ubuntu1",
+      "ordered": [
+        {
+          "check": "Directory first heading",
+          "expected": "\\x46ind\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:08:14.748Z",
+          "announced": true,
+          "latencyMs": 122,
+          "heard": [
+            "1",
+            "Find a teammate heading level 1."
+          ],
+          "browserEvidence": "- heading \"Find a teammate\" [level=1]"
+        },
+        {
+          "check": "Directory next heading",
+          "expected": "\\x41dd\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:08:15.973Z",
+          "announced": true,
+          "latencyMs": 120,
+          "heard": [
+            "h",
+            "Add a teammate heading level 2."
+          ],
+          "browserEvidence": "- heading \"Add a teammate\" [level=2]"
+        },
+        {
+          "check": "Directory previous heading",
+          "expected": "\\x46ind\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:08:16.894Z",
+          "announced": true,
+          "latencyMs": 132,
+          "heard": [
+            "left shift",
+            "H",
+            "Find a teammate heading level 1."
+          ],
+          "browserEvidence": "- heading \"Find a teammate\" [level=1]"
+        }
+      ]
+    },
+    {
+      "job": "orca (firefox, ubuntu-26.04)",
+      "url": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52060033560/job/160972658524",
+      "platform": "linux",
+      "distribution": "Ubuntu 26.04.1 LTS",
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "screenReader": "Orca 50.3-0ubuntu0.1",
+      "ordered": [
+        {
+          "check": "Directory first heading",
+          "expected": "\\x46ind\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:02:52.263Z",
+          "announced": true,
+          "latencyMs": 135,
+          "heard": [
+            "1",
+            "main content",
+            "Team directory",
+            "Find a teammate",
+            "heading 1"
+          ],
+          "browserEvidence": "- heading \"Find a teammate\" [level=1]"
+        },
+        {
+          "check": "Directory next heading",
+          "expected": "\\x41dd\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:02:52.800Z",
+          "announced": true,
+          "latencyMs": 139,
+          "heard": [
+            "h",
+            "Add a teammate",
+            "heading 2"
+          ],
+          "browserEvidence": "- heading \"Add a teammate\" [level=2]"
+        },
+        {
+          "check": "Directory previous heading",
+          "expected": "\\x46ind\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:02:53.340Z",
+          "announced": true,
+          "latencyMs": 143,
+          "heard": [
+            "left shift",
+            "H",
+            "Find a teammate",
+            "heading 1"
+          ],
+          "browserEvidence": "- heading \"Find a teammate\" [level=1]"
+        }
+      ]
+    },
+    {
+      "job": "nvda (chromium)",
+      "url": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52060033560/job/160972658922",
+      "platform": "win32",
+      "engine": "chromium",
+      "browser": "161.0.8219.4",
+      "screenReader": "NVDA 2026.3.3",
+      "ordered": [
+        {
+          "check": "Directory first heading",
+          "expected": "\\x46ind\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:03:06.450Z",
+          "announced": true,
+          "latencyMs": 419,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Team directory', 'main landmark', 'Find a teammate', 'heading', 'level 1']"
+          ],
+          "browserEvidence": "- heading \"Find a teammate\" [level=1]"
+        },
+        {
+          "check": "Directory next heading",
+          "expected": "\\x41dd\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:03:07.274Z",
+          "announced": true,
+          "latencyMs": 415,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Add a teammate', 'heading', 'level 2']"
+          ],
+          "browserEvidence": "- heading \"Add a teammate\" [level=2]"
+        },
+        {
+          "check": "Directory previous heading",
+          "expected": "\\x46ind\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:03:08.105Z",
+          "announced": true,
+          "latencyMs": 511,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Find a teammate', 'heading', 'level 1']"
+          ],
+          "browserEvidence": "- heading \"Find a teammate\" [level=1]"
+        }
+      ]
+    },
+    {
+      "job": "nvda (firefox)",
+      "url": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52060033560/job/160972658955",
+      "platform": "win32",
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "screenReader": "NVDA 2026.3.3",
+      "ordered": [
+        {
+          "check": "Directory first heading",
+          "expected": "\\x46ind\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:02:53.708Z",
+          "announced": true,
+          "latencyMs": 381,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Team directory', 'main landmark', 'Find a teammate', 'heading', 'level 1']"
+          ],
+          "browserEvidence": "- heading \"Find a teammate\" [level=1]"
+        },
+        {
+          "check": "Directory next heading",
+          "expected": "\\x41dd\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:02:54.512Z",
+          "announced": true,
+          "latencyMs": 367,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Add a teammate', 'heading', 'level 2']"
+          ],
+          "browserEvidence": "- heading \"Add a teammate\" [level=2]"
+        },
+        {
+          "check": "Directory previous heading",
+          "expected": "\\x46ind\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:02:55.300Z",
+          "announced": true,
+          "latencyMs": 518,
+          "heard": [
+            "[LangChangeCommand ('en_US'), 'Find a teammate', 'heading', 'level 1']"
+          ],
+          "browserEvidence": "- heading \"Find a teammate\" [level=1]"
+        }
+      ]
+    },
+    {
+      "job": "orca (firefox, ubuntu-24.04)",
+      "url": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52060033560/job/160972708234",
+      "platform": "linux",
+      "distribution": "Ubuntu 24.04.5 LTS",
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "screenReader": "Orca 46.1-1ubuntu1",
+      "ordered": [
+        {
+          "check": "Directory first heading",
+          "expected": "\\x46ind\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:02:40.013Z",
+          "announced": true,
+          "latencyMs": 132,
+          "heard": [
+            "1",
+            "Find a teammate heading level 1."
+          ],
+          "browserEvidence": "- heading \"Find a teammate\" [level=1]"
+        },
+        {
+          "check": "Directory next heading",
+          "expected": "\\x41dd\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:02:40.847Z",
+          "announced": true,
+          "latencyMs": 129,
+          "heard": [
+            "h",
+            "Add a teammate heading level 2."
+          ],
+          "browserEvidence": "- heading \"Add a teammate\" [level=2]"
+        },
+        {
+          "check": "Directory previous heading",
+          "expected": "\\x46ind\\x20a\\x20teammate",
+          "attemptedAt": "2026-12-27T05:02:41.980Z",
+          "announced": true,
+          "latencyMs": 144,
+          "heard": [
+            "left shift",
+            "H",
+            "Find a teammate heading level 1."
+          ],
+          "browserEvidence": "- heading \"Find a teammate\" [level=1]"
+        }
+      ]
+    }
+  ]
+}
