@@ -28,7 +28,7 @@ orca --user-prefs="$workspace/prefs" --debug-file="$workspace/speech.log" >"$wor
 reader=$!
 trap 'kill "$reader" "$manager" 2>/dev/null || true; pulseaudio --kill || true' EXIT
 
-if ! node benchmark/orca.mjs "$workspace"; then
+if ! node benchmark/screen-reader.mjs "$workspace"; then
   tail -n 15 "$workspace/orca.log"
   exit 1
 fi

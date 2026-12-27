@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium, firefox } from "playwright";
 import { buildFile, serve } from "../dist/index.js";
@@ -9,20 +10,23 @@ import availability from "../examples/availability.api.mjs";
 import { openDirectory } from "../examples/directory-store.mjs";
 
 const [workspace] = process.argv.slice(2);
-if (!workspace || process.platform !== "linux" || !process.env.DISPLAY || !process.env.DBUS_SESSION_BUS_ADDRESS) {
-  throw new Error("Run the Orca audit in an isolated Linux desktop session.");
+const nvda = process.platform === "win32" && process.env.SOLUI_NVDA_VERSION;
+const orca = process.platform === "linux" && process.env.DISPLAY && process.env.DBUS_SESSION_BUS_ADDRESS;
+if (!workspace || (!nvda && !orca)) {
+  throw new Error("Run the audit in an isolated Linux desktop with Orca or a Windows desktop with NVDA.");
 }
-const engine = process.env.SOLUI_ORCA_BROWSER ?? "chromium";
-if (engine !== "chromium" && engine !== "firefox") throw new Error("Select chromium or firefox for the Orca audit.");
+const engine = process.env.SOLUI_SCREEN_BROWSER ?? process.env.SOLUI_ORCA_BROWSER ?? "chromium";
+if (engine !== "chromium" && engine !== "firefox") throw new Error("Select chromium or firefox for the screen-reader audit.");
 const log = join(workspace, "speech.log");
 const findings = [];
 const controls = [];
-const synth = execFileSync("orca", ["--version"], { encoding: "utf8" }).trim();
+const screenReader = nvda ? "NVDA " + nvda : execFileSync("orca", ["--version"], { encoding: "utf8" }).trim();
 const readLog = () => readFile(log, "utf8").catch(error => {
   if (error.code === "ENOENT") return "";
   throw error;
 });
-const speech = text => [...text.matchAll(/SPEECH OUTPUT: '(.+?)'\s*(?:\{|$)/gm)].map(match => match[1]);
+const speech = text => [...text.matchAll(nvda ? /^\s*Speaking (\[[^\r\n]+\])/gm : /SPEECH OUTPUT: '(.+?)'\s*(?:\{|$)/gm)]
+  .map(match => match[1]);
 
 async function settleSpeech() {
   let previous = (await readLog()).length;
@@ -41,7 +45,7 @@ async function listen(check, expected, act, report = findings) {
   const browserEvidence = await act();
   let heard = [];
   let trace = "";
-  for (let retry = 0; retry < 35; retry++) {
+  for (let retry = 0; retry < (nvda ? 70 : 35); retry++) {
     trace = (await readLog()).slice(before);
     heard = speech(trace);
     if (heard.some(line => expected.test(line))) break;
@@ -63,7 +67,12 @@ const context = await browser.newContext({ viewport: { width: 1200, height: 800 
 const page = await context.newPage();
 page.setDefaultTimeout(4000);
 const element = id => page.locator('[data-solui="' + id + '"]');
-const key = value => execFileSync("xdotool", ["key", "--clearmodifiers", value], { timeout: 5000 });
+const windowsInputPath = fileURLToPath(new URL("./nvda-input.ps1", import.meta.url));
+function windowsInput(args) {
+  execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", windowsInputPath, ...args], { timeout: 8000, windowsHide: true });
+}
+const key = nvda ? value => windowsInput(["-Key", value]) :
+  value => execFileSync("xdotool", ["key", "--clearmodifiers", value], { timeout: 5000 });
 let origin;
 await context.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
 
@@ -73,8 +82,10 @@ async function openPage(output, api, checks) {
     origin = new URL(url).origin;
     await page.goto(url);
     await page.bringToFront();
-    execFileSync("xdotool", ["search", "--onlyvisible", "--class", engine === "firefox" ? "firefox" : "chrom",
+    if (nvda) windowsInput(["-Title", await page.title()]);
+    else execFileSync("xdotool", ["search", "--onlyvisible", "--class", engine === "firefox" ? "firefox" : "chrom",
       "windowactivate", "--sync", "%1"], { timeout: 5000 });
+    await page.waitForFunction(() => document.hasFocus());
     await page.locator("main:visible h1").waitFor();
     await checks();
   } finally {
@@ -130,7 +141,7 @@ try {
   await open("appointment", {}, undefined, async () => {
     await listen("Booking email label", /email address/i, () => element("email").focus());
     await element("receiptLink").focus();
-    await listen("Booking route focus", /main content confirmation/i, async () => {
+    await listen("Booking route focus", nvda ? /confirmation/i : /main content confirmation/i, async () => {
       key("Return");
       await element("receipt").waitFor();
       assert.ok(await element("receipt").evaluate(node => node === document.activeElement));
@@ -198,11 +209,11 @@ try {
     });
   });
 } finally {
-  const result = { platform: process.platform, engine, browser: browser.version(), screenReader: synth, controls, findings };
+  const result = { platform: process.platform, engine, browser: browser.version(), screenReader, controls, findings };
   await writeFile(join(workspace, "findings.json"), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result, null, 2));
   await browser.close();
   directory.close();
 }
 assert.deepEqual([...controls, ...findings].filter(item => !item.announced).map(item => item.check), [],
-  "Orca must announce the native controls and every audited release label, focus transition and status.");
+  "The screen reader must announce the native controls and every audited release label, focus transition and status.");
