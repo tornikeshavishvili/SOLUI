@@ -36,7 +36,8 @@ if (requestedTask !== undefined && !["repair", "functional", "booking", "booking
   throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking, booking-brand or directory when set");
 }
 const directoryTask = requestedTask === "directory";
-const directoryResolvedIds = directoryTask && process.env.SOLUI_BENCH_GUIDE === "resolved-ids";
+const directoryDescribeState = directoryTask && process.env.SOLUI_BENCH_GUIDE === "directory-observations";
+const directoryResolvedIds = directoryDescribeState || directoryTask && process.env.SOLUI_BENCH_GUIDE === "resolved-ids";
 const directoryPlaceholderScoped = directoryResolvedIds || directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-placeholder";
 const directoryInitialDiagnostics = directoryPlaceholderScoped || directoryTask && process.env.SOLUI_BENCH_GUIDE === "initial-diagnostics";
 const directoryDescriptionScoped = directoryInitialDiagnostics || directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-description";
@@ -91,7 +92,8 @@ const bookingProtocols = {
   "route-diagnostics": "paired-v44",
   "calendar-guidance": "paired-v45",
 };
-const directoryProtocol = directoryResolvedIds ? "paired-v36" : directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
+const directoryProtocol = directoryDescribeState ? "paired-v46" : directoryResolvedIds ? "paired-v36" :
+  directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
   directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
   directoryReferenceScoped ? "paired-v31" :
   directoryActionDiagnostics ? "paired-v30" :
@@ -189,7 +191,7 @@ const reactSyntax = [
   'Use semantic HTML and keep all processing local to the browser. The JSX can import only the named packages.',
 ].join("\n");
 const stacks = {
-  solui: directoryTask ? directorySoluiGuide(directoryFeedback) : soluiSyntax,
+  solui: directoryTask ? directorySoluiGuide(directoryFeedback, directoryDescribeState) : soluiSyntax,
   "html-css-js": webSyntax,
   "react-mui": reactSyntax,
 };
@@ -396,7 +398,7 @@ async function assess(targets, dir, expected, manualChecks = new Set(), observat
           const checks = { checkRenderedText: directoryGuide, inputChecks: directoryContrast ? inputChecks ?? [] : undefined,
             holdEditorial: preview.directory.holdEditorial, persistentStatus: directoryFeedback,
             copyDiagnostics: directoryCopyDiagnostics, initialDiagnostics: directoryInitialDiagnostics,
-            placeholderDiagnostics: directoryPlaceholderScoped };
+            placeholderDiagnostics: directoryPlaceholderScoped, describeState: directoryDescribeState };
           for (const defect of await assessDirectory(page, viewport, expected, manualChecks, observations, checks)) failures.add(defect);
           continue;
         }
@@ -634,6 +636,9 @@ try {
       }),
       ...(directoryPlaceholderScoped && {
         placeholderRepair: "When only an optional search placeholder fails contrast, every stack can remove its unique literal attribute after model approval.",
+      }),
+      ...(directoryDescribeState && {
+        directoryObservations: "Report the expected and observed live message while the response is pending. Report actual response fields and observed headings for a missing result. Explain the distinction between service phase, feedback and row fields in the SOLUI guide.",
       }),
     };
     const originals = directoryTask ? directoryReferences(original, directoryContrast, directoryFeedback, directoryBounded) :

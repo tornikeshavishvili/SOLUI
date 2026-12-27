@@ -188,11 +188,17 @@ The resolved-ids guide for v36 reruns the same prompt and rubric after the compi
 
 All 14 accepted v36 revisions passed the automated rubric in Firefox and WebKit at both widths, for 56 successful replays. Each engine left search-field contrast checks unresolved on the six React + MUI replays. The replay now uses the paired benchmark's preview server and checks for blocked assets and styles. Earlier replay runs suppressed injected Material UI styles under a stricter policy. The corrected reports record the results with those styles applied. [Cross-browser replay evidence](results/directory-v36-cross-browser.json)
 
+Qwen3.5-9B on v36 completed one SOLUI run and all six baseline runs. In the shared successful seed, SOLUI used 3,649 tokens, native HTML/CSS/JS used 2,068, and React + MUI used 2,008. The all-attempt SOLUI total was 22,416 tokens versus 6,192 for native and 6,003 for React + MUI. The SOLUI drafts used a row key or the fields object instead of the name and team values. One also bound the live region to the service phase instead of its feedback. All seven accepted revisions passed Firefox and WebKit at both widths. React + MUI retained contrast checks for manual review. [9B runs](results/qwen35-9b-directory-v36.runs.json) · [Configuration](results/qwen35-9b-directory-v36.metadata.json) · [Cross-browser replay](results/qwen35-9b-directory-v36-cross-browser.json)
+
+Set SOLUI_BENCH_GUIDE to directory-observations for v46. All stacks receive the expected and observed live text when a status is missing, and actual response fields and observed headings when a result is missing. The SOLUI guide explains which state controls result visibility, which state holds the translated message and how a repeat reads row fields. The v36 release rubric, service fixture and call budget still apply. Browser regression cases reproduce the missing status and wrong name using the SQLite service. [Browser regression](integration.test.mjs)
+
 Run the replay against one or more completed directory benchmark workspaces. It reads the artifact directory from each run. For earlier cohorts it uses creation order and validates the sequence against the recorded stacks.
 
 ~~~sh
 node benchmark/replay-directory.mjs .solui/directory-replay.json .solui/paired-bCZHGf .solui/paired-YQhIra
 ~~~
+
+Run `node benchmark/review-directory.mjs <paired-workspace> <seed>` for a blinded review of two or more accepted stacks for the same seed. It captures initial, loading, results, error and empty states at both widths during the SQLite scenario. The output contains a review index, screenshot hashes and the separate variant key. The 9B v36 seed 2 generated 30 verified captures.
 
 ## Runtime scale
 

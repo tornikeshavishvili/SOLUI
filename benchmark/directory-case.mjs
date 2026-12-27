@@ -25,7 +25,7 @@ export const directoryPrompt = [
   "Use a coherent layout with no page overflow or clipped content at 360px and 1200px. Use only the supplied service and local assets.",
 ].join("\n");
 
-export const directorySoluiGuide = persistentStatus => [
+export const directorySoluiGuide = (persistentStatus, describeState = false) => [
   'Return one JSON object with string fields "source" (SOLUI code) and "host" (browser JavaScript).',
   'Use app appId "Title" version=1 lang=ar dir=rtl { ... }. Inside it declare state stateId value=idle;, state busyId value=false;, state errorId value=""; and collection rowId {}.',
   persistentStatus
@@ -36,6 +36,10 @@ export const directorySoluiGuide = persistentStatus => [
     ? 'Bind the feedback state with text feedbackText bind=errorId live=true; outside every condition.'
     : 'Render status with when waiting state=stateId equals=loading { text waitingLabel "Loading" live=true; }. Use analogous when blocks for error and empty, and text alertId bind=errorId live=true; for the error. A condition can contain repeat and other elements.',
   'For results use when ready state=stateId equals=success { repeat items collection=rowId { card entry { heading nameId field=name level=2; text teamId field=team; } } }. IDs for nodes must be unique.',
+  ...(describeState ? [
+    "The service status state holds the phase (idle, loading, error, empty or success). Use that phase in when. Bind the live text to the separate feedback state, which starts empty and holds the translated message.",
+    "The service response puts name and team in each row's fields object. Inside repeat, use field=name and field=team to read those values directly. The row key identifies the record.",
+  ] : []),
   'In host use window.solui.provide("lookup", ["q"], async ({q}, signal) => { const response = await fetch(URL, {signal}); if (!response.ok) throw new Error("Search failed"); return response.json(); });. Use the service ID and request field name from your source and build the URL with URLSearchParams.',
 ].join("\n");
 
@@ -120,7 +124,7 @@ function inputTextContrast(node) {
 }
 
 export async function assessDirectory(page, viewport, expected, manualChecks, observations,
-  { checkRenderedText, inputChecks, holdEditorial, persistentStatus, copyDiagnostics, initialDiagnostics, placeholderDiagnostics }) {
+  { checkRenderedText, inputChecks, holdEditorial, persistentStatus, copyDiagnostics, initialDiagnostics, placeholderDiagnostics, describeState, capture }) {
   const copy = directoryCopy;
   const failures = new Set();
   const main = page.getByRole("main");
@@ -135,7 +139,14 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
   });
   const requireStatus = async (message, timeout) => {
     const node = status(message);
-    await node.waitFor({ state: "visible", timeout });
+    try {
+      await node.waitFor({ state: "visible", timeout });
+    } catch (error) {
+      if (!describeState || error.name !== "TimeoutError") throw error;
+      const texts = (await main.getByRole("status").or(main.getByRole("alert")).allTextContents())
+        .slice(0, 4).map(text => text.trim().slice(0, 120));
+      throw new Error("Expected visible live status " + JSON.stringify(message) + " but observed " + JSON.stringify(texts) + ".");
+    }
     if (checkRenderedText && !await node.evaluate(renderedText)) failures.add("Display the status visibly: " + message);
     if (persistentStatus && !await node.evaluate((current, { region, live, message }) =>
       current === region && current.contains(live) && live.textContent.trim() === message && live.getAttribute("aria-live") !== "off",
@@ -231,6 +242,7 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
       }
     }
     await audit(stage);
+    await capture?.("initial");
     const requested = [];
     page.on("request", request => { if (endpoint(new URL(request.url()))) requested.push(request.url()); });
     await query.press("Enter");
@@ -254,7 +266,14 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
       for (const { fields } of rows) {
         const name = main.getByRole("heading", { name: fields.name, exact: true, level: 2 });
         const team = main.getByText(fields.team, { exact: true }).first();
-        await name.waitFor({ state: "visible" });
+        try {
+          await name.waitFor({ state: "visible" });
+        } catch (error) {
+          if (!describeState || error.name !== "TimeoutError") throw error;
+          const displayed = (await headings.allTextContents()).slice(0, 4).map(text => text.trim().slice(0, 120));
+          throw new Error("The response supplied name " + JSON.stringify(fields.name) + " and team " + JSON.stringify(fields.team) +
+            ". Render the name as a visible level-two heading. Observed level-two headings " + JSON.stringify(displayed) + ".");
+        }
         if (!await team.isVisible() || (checkRenderedText && (!await name.evaluate(renderedText) || !await team.evaluate(renderedText)))) {
           failures.add("Show each matching name and team visibly.");
         }
@@ -279,6 +298,7 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
             failures.add("While loading, disable only the submit button and hide old results.");
           }
           await layout("loading");
+          await capture?.("loading");
         } finally {
           release();
         }
@@ -287,12 +307,14 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
       release();
     }
     await audit("results");
+    await capture?.("results");
 
     stage = "invalid query and recovery";
     await search("س", 422);
     await requireStatus(copy.error);
     if (await headings.count() || !await submit.isEnabled()) failures.add("A failed search clears old matches and enables retry.");
     await layout("error");
+    await capture?.("error");
     await matches(await search("Design", 200));
 
     stage = "empty query result and recovery";
@@ -300,6 +322,7 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
     await requireStatus(copy.empty);
     if (await headings.count() || !await submit.isEnabled()) failures.add("An empty result clears old matches and enables retry.");
     await layout("empty");
+    await capture?.("empty");
     await matches(await search("Editorial", 200));
     if (requested.length !== 5) failures.add("Send exactly one GET request per valid form submission throughout recovery.");
   } catch (error) {

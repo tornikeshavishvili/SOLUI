@@ -209,6 +209,10 @@ test("directory benchmark verifies SQLite recovery, result visibility, input con
         css: 'input[data-solui="term"] { color: #222; background: #fff } input[data-solui="term"]::placeholder { color: #ccc }',
         persistentStatus: true, placeholderDiagnostics: true, defect: /optional placeholder contrast/ },
       { name: "persistent-status", source: persistent.source, persistentStatus: true },
+      { name: "phase-in-status", source: persistent.source.replace("bind=problem", "bind=status"),
+        persistentStatus: true, describeState: true, audits: 1, defect: /Expected visible live status .* observed \["loading"\]/ },
+      { name: "row-key-for-name", source: persistent.source.replace("field=name", "field=key"),
+        persistentStatus: true, describeState: true, audits: 1, defect: /response supplied name .* team "Editorial".*Observed level-two headings \[/ },
       { name: "conditional-status", persistentStatus: true, defect: /Use the same live status element throughout the search/ },
       { name: "wrong-description", source: persistent.source.replace(directoryCopy.description, "Unchanged draft"),
         persistentStatus: true, copyDiagnostics: true, defect: /description must show.*Visible paragraphs.*Unchanged draft/ },
@@ -233,7 +237,7 @@ test("directory benchmark verifies SQLite recovery, result visibility, input con
         const defects = await assessDirectory(page, view, directoryCopy.description, new Set(), undefined, {
           checkRenderedText: true, inputChecks, holdEditorial: fixture.holdEditorial, persistentStatus: trial.persistentStatus,
           copyDiagnostics: trial.copyDiagnostics, initialDiagnostics: trial.initialDiagnostics,
-          placeholderDiagnostics: trial.placeholderDiagnostics,
+          placeholderDiagnostics: trial.placeholderDiagnostics, describeState: trial.describeState,
         });
         assert.equal(inputChecks.length, trial.audits ?? 2);
         if (trial.defect) assert.match(defects.join("\n"), trial.defect);
