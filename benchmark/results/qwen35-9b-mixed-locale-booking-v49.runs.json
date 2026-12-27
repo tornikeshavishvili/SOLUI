@@ -1,0 +1,2463 @@
+[
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-YrXuDL",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v49",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 10861,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 885,
+        "output": 223,
+        "cachedInput": 0
+      },
+      {
+        "input": 75,
+        "output": 7,
+        "cachedInput": 0
+      },
+      {
+        "input": 101,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Action submitBooking requires form input bookingData at 1:148 Read a field from the attached form. Available names [\"appointmentDate\",\"guestEmail\"]."
+        ],
+        "tokens": {
+          "input": 885,
+          "output": 223,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3721,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 75,
+          "output": 7,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3217,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ],
+        "fieldScoped": true
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 101,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3923,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-JPhG65",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v49",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 31918,
+    "defects": 3,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1140,
+        "output": 841,
+        "cachedInput": 0
+      },
+      {
+        "input": 2586,
+        "output": 80,
+        "cachedInput": 0
+      },
+      {
+        "input": 2290,
+        "output": 40,
+        "cachedInput": 0
+      },
+      {
+        "input": 2290,
+        "output": 30,
+        "cachedInput": 0
+      },
+      {
+        "input": 2292,
+        "output": 32,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text. On #booking:focus-visible, computed outline style is auto, width is 1px, and offset is 0px. Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text. On #booking:focus-visible, computed outline style is auto, width is 1px, and offset is 0px. Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text. On #booking:focus-visible, computed outline style is auto, width is 1px, and offset is 0px. Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text. On #booking:focus-visible, computed outline style is auto, width is 1px, and offset is 0px. Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 1140,
+          "output": 841,
+          "cachedInput": 0
+        },
+        "elapsedMs": 15194,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 2586,
+          "output": 80,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5564,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 2290,
+          "output": 40,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5147,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 2290,
+          "output": 30,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4875,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Rejected edit. An edit must change the source text. Replace text in js with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 2292,
+          "output": 32,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1138,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-ZAlPXq",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v49",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 32530,
+    "defects": 8,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1317,
+        "output": 965,
+        "cachedInput": 0
+      },
+      {
+        "input": 2615,
+        "output": 229,
+        "cachedInput": 0
+      },
+      {
+        "input": 2510,
+        "output": 46,
+        "cachedInput": 0
+      },
+      {
+        "input": 2511,
+        "output": 230,
+        "cachedInput": 0
+      },
+      {
+        "input": 2510,
+        "output": 63,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating Back to booking."
+        ],
+        "tokens": {
+          "input": 1317,
+          "output": 965,
+          "cachedInput": 0
+        },
+        "elapsedMs": 17543,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating Back to booking.",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 2615,
+          "output": 229,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3946,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating Back to booking.",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 2510,
+          "output": 46,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1420,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating Back to booking.",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 2511,
+          "output": 230,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3736,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating Back to booking."
+        ],
+        "tokens": {
+          "input": 2510,
+          "output": 63,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5886,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/html-css-js",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-VvYMyh",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v49",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 42052,
+    "defects": 4,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1140,
+        "output": 837,
+        "cachedInput": 0
+      },
+      {
+        "input": 2582,
+        "output": 80,
+        "cachedInput": 0
+      },
+      {
+        "input": 2286,
+        "output": 54,
+        "cachedInput": 0
+      },
+      {
+        "input": 2300,
+        "output": 136,
+        "cachedInput": 0
+      },
+      {
+        "input": 2368,
+        "output": 54,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text. On #booking:focus-visible, computed outline style is auto, width is 1px, and offset is 0px. Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text. On #booking:focus-visible, computed outline style is auto, width is 1px, and offset is 0px. Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text. On #booking:focus-visible, computed outline style is auto, width is 1px, and offset is 0px. Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text. On #booking:focus-visible, computed outline style is auto, width is 1px, and offset is 0px. Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 1140,
+          "output": 837,
+          "cachedInput": 0
+        },
+        "elapsedMs": 15373,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 2582,
+          "output": 80,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5755,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 2286,
+          "output": 54,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5485,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 2300,
+          "output": 136,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6574,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript error: Identifier 'bookingStatus' has already been declared",
+          "The \"Appointment receipt\" page is hidden because receipt uses the hidden attribute. Show the active main and hide the inactive main.",
+          "WebKit Browser JavaScript error: Cannot declare a const variable twice: 'bookingStatus'.",
+          "WebKit date fallback. The \"Appointment receipt\" page is hidden because receipt uses the hidden attribute. Show the active main and hide the inactive main."
+        ],
+        "tokens": {
+          "input": 2368,
+          "output": 54,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8865,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/react-mui",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-Uy5Ngf",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v49",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 49027,
+    "defects": 7,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1317,
+        "output": 951,
+        "cachedInput": 0
+      },
+      {
+        "input": 2618,
+        "output": 232,
+        "cachedInput": 0
+      },
+      {
+        "input": 2513,
+        "output": 90,
+        "cachedInput": 0
+      },
+      {
+        "input": 2684,
+        "output": 54,
+        "cachedInput": 0
+      },
+      {
+        "input": 2618,
+        "output": 84,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"text\",\"causes\":[\"customError\"],\"message\":\"Enter a valid date (YYYY-MM-DD).\"}]."
+        ],
+        "tokens": {
+          "input": 1317,
+          "output": 951,
+          "cachedInput": 0
+        },
+        "elapsedMs": 19772,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"text\",\"causes\":[\"customError\"],\"message\":\"Enter a valid date (YYYY-MM-DD).\"}].",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 2618,
+          "output": 232,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4189,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"text\",\"causes\":[\"customError\"],\"message\":\"Enter a valid date (YYYY-MM-DD).\"}]."
+        ],
+        "tokens": {
+          "input": 2513,
+          "output": 90,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8357,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"text\",\"causes\":[\"customError\"],\"message\":\"Enter a valid date (YYYY-MM-DD).\"}]."
+        ],
+        "tokens": {
+          "input": 2684,
+          "output": 54,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8284,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"text\",\"causes\":[\"customError\"],\"message\":\"Enter a valid date (YYYY-MM-DD).\"}]."
+        ],
+        "tokens": {
+          "input": 2618,
+          "output": 84,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8424,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-LcXGZs",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v49",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 10474,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 885,
+        "output": 216,
+        "cachedInput": 0
+      },
+      {
+        "input": 75,
+        "output": 7,
+        "cachedInput": 0
+      },
+      {
+        "input": 101,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Action bookAppointment requires form input bookingData at 1:154 Read a field from the attached form. Available names [\"appointmentDate\",\"emailAddr\"]."
+        ],
+        "tokens": {
+          "input": 885,
+          "output": 216,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3619,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 75,
+          "output": 7,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3248,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ],
+        "fieldScoped": true
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 101,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3607,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-ymV5Cr",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v49",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 52709,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1317,
+        "output": 911,
+        "cachedInput": 0
+      },
+      {
+        "input": 2422,
+        "output": 60,
+        "cachedInput": 0
+      },
+      {
+        "input": 2430,
+        "output": 60,
+        "cachedInput": 0
+      },
+      {
+        "input": 2422,
+        "output": 60,
+        "cachedInput": 0
+      },
+      {
+        "input": 2430,
+        "output": 60,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The \"Book an appointment\" page is hidden because booking uses the hidden attribute. Show the active main and hide the inactive main.",
+          "WebKit date fallback. The \"Book an appointment\" page is hidden because booking uses the hidden attribute. Show the active main and hide the inactive main."
+        ],
+        "tokens": {
+          "input": 1317,
+          "output": 911,
+          "cachedInput": 0
+        },
+        "elapsedMs": 19426,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The \"Book an appointment\" page is hidden because booking uses the hidden attribute. Show the active main and hide the inactive main.",
+          "WebKit date fallback. The \"Book an appointment\" page is hidden because booking uses the hidden attribute. Show the active main and hide the inactive main."
+        ],
+        "tokens": {
+          "input": 2422,
+          "output": 60,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8238,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The \"Book an appointment\" page is hidden because booking uses the hidden attribute. Show the active main and hide the inactive main.",
+          "WebKit date fallback. The \"Book an appointment\" page is hidden because booking uses the hidden attribute. Show the active main and hide the inactive main."
+        ],
+        "tokens": {
+          "input": 2430,
+          "output": 60,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8326,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The \"Book an appointment\" page is hidden because booking uses the hidden attribute. Show the active main and hide the inactive main.",
+          "WebKit date fallback. The \"Book an appointment\" page is hidden because booking uses the hidden attribute. Show the active main and hide the inactive main."
+        ],
+        "tokens": {
+          "input": 2422,
+          "output": 60,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8356,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The \"Book an appointment\" page is hidden because booking uses the hidden attribute. Show the active main and hide the inactive main.",
+          "WebKit date fallback. The \"Book an appointment\" page is hidden because booking uses the hidden attribute. Show the active main and hide the inactive main."
+        ],
+        "tokens": {
+          "input": 2430,
+          "output": 60,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8363,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-ibg1GR",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v49",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 10430,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 885,
+        "output": 216,
+        "cachedInput": 0
+      },
+      {
+        "input": 75,
+        "output": 7,
+        "cachedInput": 0
+      },
+      {
+        "input": 101,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Action bookAppointment requires form input bookingData at 1:154 Read a field from the attached form. Available names [\"appointmentDate\",\"emailInput\"]."
+        ],
+        "tokens": {
+          "input": 885,
+          "output": 216,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3476,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 75,
+          "output": 7,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3242,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ],
+        "fieldScoped": true
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 101,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3711,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-8UQJxe",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v49",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 29007,
+    "defects": 3,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1140,
+        "output": 841,
+        "cachedInput": 0
+      },
+      {
+        "input": 2586,
+        "output": 83,
+        "cachedInput": 0
+      },
+      {
+        "input": 2291,
+        "output": 42,
+        "cachedInput": 0
+      },
+      {
+        "input": 2293,
+        "output": 44,
+        "cachedInput": 0
+      },
+      {
+        "input": 2138,
+        "output": 44,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text. On #booking:focus-visible, computed outline style is auto, width is 1px, and offset is 0px. Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text. On #booking:focus-visible, computed outline style is auto, width is 1px, and offset is 0px. Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text. On #booking:focus-visible, computed outline style is auto, width is 1px, and offset is 0px. Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text. On #booking:focus-visible, computed outline style is auto, width is 1px, and offset is 0px. Set an explicit visible outline on that main landmark with positive outline-offset and room at its edges.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 1140,
+          "output": 841,
+          "cachedInput": 0
+        },
+        "elapsedMs": 15154,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 2586,
+          "output": 83,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5794,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 2291,
+          "output": 42,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5438,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Rejected edit. An edit must change the source text. Replace text in js with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 2293,
+          "output": 44,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1345,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Rejected edit. An edit must change the source text. Replace text in js with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 2138,
+          "output": 44,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1275,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  }
+]
