@@ -12,12 +12,14 @@ import { buildFile, exportSite, serve } from "../dist/index.js";
 import { openDirectory } from "../examples/directory-store.mjs";
 import { launchDirectoryDeployment } from "./directory-deployment.mjs";
 
-const [cycleCount = "30", fixtures = "512", builtSite] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const requireHttps = args[0] === "--https";
+const [cycleCount = "30", fixtures = "512", builtSite, ...extra] = requireHttps ? args.slice(1) : args;
 const cycles = Number(cycleCount);
 const fixtureCount = Number(fixtures);
-if (!Number.isSafeInteger(cycles) || cycles < 1 || cycles > 1000 ||
+if (extra.length || !Number.isSafeInteger(cycles) || cycles < 1 || cycles > 1000 ||
   !Number.isSafeInteger(fixtureCount) || fixtureCount < 16 || fixtureCount > 1000) {
-  throw new Error("Usage: node benchmark/directory-soak.mjs [1–1000 cycles] [16–1000 fixture contacts] [built site]");
+  throw new Error("Usage: node benchmark/directory-soak.mjs [--https] [1–1000 cycles] [16–1000 fixture contacts] [built site]");
 }
 
 const clients = 4;
@@ -26,7 +28,7 @@ const bins = { create: [], "search-exact": [], "search-empty": [], "search-inval
 const browserErrors = [];
 const checkpoints = [];
 const navigation = [];
-const caddy = process.env.SOLUI_DIRECTORY_CADDY;
+const caddy = process.env.SOLUI_DIRECTORY_CADDY || (requireHttps ? "caddy" : undefined);
 const run = promisify(execFile);
 const backupScript = fileURLToPath(new URL("../examples/directory-backup.mjs", import.meta.url));
 const checkScript = fileURLToPath(new URL("../examples/directory-check.mjs", import.meta.url));

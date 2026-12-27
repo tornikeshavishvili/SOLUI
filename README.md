@@ -37,6 +37,8 @@ npm run test:regression
 
 [Prototype guide](docs/07_MANIFESTATION.md) covers the language, source lookup, targeted repair, the localized example, benchmark accounting, and current limits.
 
+Run `npm run test:verify` for the local release suite and `npm run test:accessibility` for the platform's screen-reader audit. [Local prerequisites and reports](docs/12_RELEASE_REVIEW.md#local-verification)
+
 ## Read in this order
 
 | File | Purpose |

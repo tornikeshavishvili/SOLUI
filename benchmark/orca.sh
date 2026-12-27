@@ -3,9 +3,11 @@ set -euo pipefail
 
 mkdir -p .solui
 workspace="$(mktemp -d "$PWD/.solui/orca-XXXXXX")"
+printf 'Screen-reader evidence: %s\n' "$workspace"
 export XDG_RUNTIME_DIR="$workspace/runtime"
 export XDG_CONFIG_HOME="$workspace/config"
 export XDG_DATA_HOME="$workspace/data"
+unset PULSE_SERVER PULSE_RUNTIME_PATH PULSE_STATE_PATH PULSE_CLIENTCONFIG PULSE_COOKIE
 export ACCESSIBILITY_ENABLED=1
 export GTK_MODULES=gail:atk-bridge
 export LC_ALL=C.UTF-8

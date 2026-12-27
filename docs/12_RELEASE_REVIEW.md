@@ -8,6 +8,34 @@ Record the commit, reviewer, date and any failed or unverified check. Include th
 2. Try the keyboard and screen-reader flows below. Record any missing, confusing or unintelligible announcements and review the Arabic audio clips.
 3. Provide the target host and HTTPS origin, expected peak usage, contact access rules and acceptable latency and recovery limits. Identify a staging database for write and recovery tests. Credentials can stay in the deployment environment when you run the read-only check. [Deployment check](11_DIRECTORY_DEPLOYMENT.md#verify-the-deployment)
 
+## Local verification
+
+Run these commands from the repository root on Windows or Linux. Use Node 24 and Caddy 2.11.9 for the reference HTTPS run. Put Caddy on PATH or set `SOLUI_DIRECTORY_CADDY` to its absolute path. On Linux, use `npx playwright install --with-deps chromium firefox webkit` to include browser system dependencies.
+
+~~~sh
+npm ci
+npm ci --prefix benchmark
+npx playwright install chromium firefox webkit
+npm run test:verify
+~~~
+
+The suite runs compiler and build tests, verifies the installed npm package, runs browser, release, repair and benchmark tests, and rehearses the authenticated HTTPS deployment and SQLite recovery on loopback. Run `npm run test:directory` to repeat only the HTTPS smoke test after compilation. The test requires Caddy.
+
+For Windows, run the screen-reader audit on a desktop you can leave idle. The keyboard helper verifies that the test window has focus before sending a key. Close any running NVDA session first. The audit downloads and verifies NVDA 2026.3.3, starts it with a temporary profile, and runs Chromium and Firefox in sequence. To reuse the downloaded installer, set `SOLUI_NVDA_INSTALLER` to its absolute path. The audit checks its SHA-256 digest.
+
+~~~sh
+npm run test:accessibility
+~~~
+
+On Linux, install Orca and its local audio and display dependencies. The same npm command uses Xvfb and an isolated D-Bus session. The existing reference matrix covered Chromium and Firefox on Ubuntu 24.04 and Firefox on Ubuntu 26.04.
+
+~~~sh
+sudo apt-get install orca speech-dispatcher-espeak-ng pulseaudio pulseaudio-utils xvfb xauth dbus-x11 openbox xdotool
+npm run test:accessibility
+~~~
+
+To select one engine, run `npm run test:accessibility -- firefox` or use `chromium`. The audit prints each evidence directory under `.solui`. It saves findings and speech logs on both platforms and audio and voice routing on Linux. GitHub Actions is disabled for the private repository. Source commits and test results can be saved locally.
+
 ## Default design and comparison
 
 1. Run `npm run compile` and `node benchmark/review-defaults.mjs`. Open the printed review index. It has 36 captures from Appointment, Workboard, Arabic Availability and Directory at phone and desktop widths.

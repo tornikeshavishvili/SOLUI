@@ -34,6 +34,7 @@ The owner had previously considered an AI-oriented UI development language in th
 | D-016 | Implement and evaluate a first vertical slice under delegated authority. Use TypeScript on Node.js for tooling, native browser APIs for generated apps, and browser automation for verification. | Authorized 2026-12-27 |
 | D-017 | Implement all 25 project requirements end to end, integrate them, resolve regressions and maintain a verification matrix with evidence. Use real implementations and report open requirements and blockers. | Authorized 2026-12-27 |
 | D-018 | Record architecture and related implementation decisions during manifestation. Review those decisions with the owner after manifestation. | Requested |
+| D-019 | Develop and verify locally on Windows. Keep browser output portable and repeat Linux checks when the owner supplies a local Linux environment. Keep the private GitHub repository and use local commands for verification. | Agreed 2026-12-27 |
 
 The architecture review log captures the individual choices, evidence and open questions. [Architecture review log](10_ARCHITECTURE_REVIEW.md)
 

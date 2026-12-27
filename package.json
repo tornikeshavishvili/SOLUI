@@ -28,7 +28,10 @@
     "test:browser": "npm run compile && node --test test/browser.test.mjs",
     "test:package": "node --test test/package.test.mjs",
     "test:release": "npm run compile && node --test test/release.test.mjs",
-    "test:regression": "npm run compile && node --test test/repair-release.test.mjs"
+    "test:regression": "npm run compile && node --test test/repair-release.test.mjs",
+    "test:directory": "node benchmark/directory-soak.mjs --https 3 16",
+    "test:verify": "npm test && npm run test:package && node --test --test-concurrency=1 test/browser.test.mjs test/release.test.mjs test/repair-release.test.mjs benchmark/integration.test.mjs benchmark/repair-artifact.test.mjs && npm run test:directory",
+    "test:accessibility": "npm run compile && node benchmark/screen-reader-local.mjs"
   },
   "devDependencies": {
     "@types/node": "26.6.12",

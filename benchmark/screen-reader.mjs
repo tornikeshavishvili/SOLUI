@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { mkdir, open as openLog, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -122,9 +123,9 @@ const element = id => page.locator('[data-solui="' + id + '"]');
 const windowsInputPath = fileURLToPath(new URL("./nvda-input.ps1", import.meta.url));
 function windowsInput(args) {
   try {
-    execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", windowsInputPath, ...args], {
-      timeout: 20000, windowsHide: true,
-    });
+    return execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", windowsInputPath, ...args], {
+      timeout: 20000, windowsHide: true, encoding: "utf8",
+    }).trim();
   } catch (error) {
     const operation = args[0] === "-Key" ? "key " + args[1] : "browser activation";
     throw new Error("Windows desktop " + operation + " failed: " + error.message, { cause: error });
@@ -134,7 +135,8 @@ const orcaKeys = {
   ControlHome: "Control+Home", HeadingLevelOne: "1", HeadingLevelTwo: "2",
   HeadingNext: "h", HeadingPrevious: "Shift+h", ShiftTab: "Shift+Tab",
 };
-const key = nvda ? value => windowsInput(["-Key", value]) :
+let auditWindow = "";
+const key = nvda ? value => windowsInput(["-Key", value, "-WindowHandle", auditWindow]) :
   value => execFileSync("xdotool", ["key", "--clearmodifiers", orcaKeys[value] ?? value], { timeout: 5000 });
 let origin;
 await context.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
@@ -146,7 +148,16 @@ async function openPage(output, api, checks) {
     const before = orca ? await logSize() : 0;
     await page.goto(url, { waitUntil: "domcontentloaded" });
     await page.bringToFront();
-    if (nvda) windowsInput(["-Title", await page.title()]);
+    if (nvda) {
+      const title = await page.title();
+      const marker = "SOLUI screen-reader audit " + randomUUID();
+      await page.evaluate(name => { document.title = name; }, marker);
+      try {
+        auditWindow = windowsInput(["-Title", marker]);
+      } finally {
+        await page.evaluate(name => { document.title = name; }, title);
+      }
+    }
     else execFileSync("xdotool", ["search", "--onlyvisible", "--class", engine === "firefox" ? "firefox" : "chrom",
       "windowactivate", "--sync", "%1"], { timeout: 5000 });
     await page.waitForFunction(() => document.hasFocus());
@@ -159,6 +170,7 @@ async function openPage(output, api, checks) {
     }
     await checks();
   } finally {
+    auditWindow = "";
     await page.goto("about:blank", { waitUntil: "commit" }).catch(() => {});
     await new Promise(resolve => server.close(resolve));
   }
@@ -392,7 +404,12 @@ try {
   const result = { platform: process.platform, distribution, engine, browser: browser.version(), screenReader,
     ...(orca && { pageLoads }), ...(probes.length && { probes }), controls, references, findings, failures };
   await writeFile(join(workspace, "findings.json"), JSON.stringify(result, null, 2) + "\n");
-  console.log(JSON.stringify(result, null, 2));
+  console.log(JSON.stringify({
+    engine, screenReader, evidence: join(workspace, "findings.json"),
+    announced: [...controls, ...findings].filter(item => item.announced).length,
+    attempted: controls.length + findings.length,
+    failures
+  }));
   await browser.close();
   directory.close();
 }

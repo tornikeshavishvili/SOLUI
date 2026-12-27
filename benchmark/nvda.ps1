@@ -1,8 +1,8 @@
 param(
-    [Parameter(Mandatory)]
-    [string]$Version,
-    [Parameter(Mandatory)]
-    [string]$Checksum
+    [ValidatePattern('^\d+\.\d+\.\d+$')]
+    [string]$Version = '2026.3.3',
+    [ValidatePattern('^[a-fA-F0-9]{64}$')]
+    [string]$Checksum = '30825468ff67afa161c7be0ba28560faa5a93a16a99f7e374a0f966612aeeb8e'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -10,13 +10,18 @@ if (Get-Process -Name nvda -ErrorAction SilentlyContinue) { throw 'Use a desktop
 $scratch = Join-Path ([IO.Path]::GetTempPath()) ("solui-nvda-" + [Guid]::NewGuid().ToString('N'))
 $portable = Join-Path $scratch 'portable'
 $profile = Join-Path $scratch 'profile'
-$installer = Join-Path $scratch 'nvda-setup.exe'
-$log = Join-Path $scratch 'speech.log'
-New-Item -ItemType Directory -Path $scratch, $profile | Out-Null
+$installer = $env:SOLUI_NVDA_INSTALLER
+$evidence = Join-Path (Get-Location) (Join-Path '.solui' (Split-Path $scratch -Leaf))
+$log = Join-Path $evidence 'speech.log'
+New-Item -ItemType Directory -Path $scratch, $profile, $evidence | Out-Null
+Write-Host "Screen-reader evidence: $evidence"
 if ($env:GITHUB_OUTPUT) {
-    "evidence=$scratch" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+    "evidence=$evidence" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
 }
-Invoke-WebRequest -Uri "https://download.nvaccess.org/releases/$Version/nvda_$Version.exe" -OutFile $installer
+if (-not $installer) {
+    $installer = Join-Path $scratch 'nvda-setup.exe'
+    Invoke-WebRequest -UseBasicParsing -Uri "https://download.nvaccess.org/releases/$Version/nvda_$Version.exe" -OutFile $installer
+}
 if ((Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash -ine $Checksum) { throw 'NVDA download checksum mismatch.' }
 $setup = Start-Process -FilePath $installer -ArgumentList '--create-portable-silent', "--portable-path=""$portable""", '--minimal' -WindowStyle Hidden -PassThru -Wait
 $executable = Join-Path $portable 'nvda.exe'
@@ -40,12 +45,9 @@ try {
         }
         if (-not $ready) { Start-Sleep -Milliseconds 250 }
     }
-    if (-not $ready) { throw 'NVDA did not initialize on the runner desktop.' }
-    node benchmark/screen-reader.mjs $scratch
+    if (-not $ready) { throw 'NVDA did not initialize on the Windows desktop.' }
+    node benchmark/screen-reader.mjs $evidence
     if ($LASTEXITCODE -ne 0) { throw 'The NVDA speech audit failed.' }
-} catch {
-    if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Tail 20 }
-    throw
 } finally {
     if (-not $reader.HasExited) {
         Start-Process -FilePath $executable -ArgumentList '--quit' -WindowStyle Hidden -Wait
