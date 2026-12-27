@@ -108,7 +108,7 @@ function windowsInput(args) {
   }
 }
 const key = nvda ? value => windowsInput(["-Key", value]) :
-  value => execFileSync("xdotool", ["key", "--clearmodifiers", value], { timeout: 5000 });
+  value => execFileSync("xdotool", ["key", "--clearmodifiers", value === "ShiftTab" ? "Shift+Tab" : value], { timeout: 5000 });
 let origin;
 await context.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
 
@@ -291,7 +291,22 @@ try {
     });
   });
   await open("directory", { host: "examples/directory.host.js" }, directory.handler, async () => {
-    await listen("Directory search label", /name or team/i, () => element("query").focus());
+    const controlsInOrder = [
+      { id: "query", name: /name or team/i },
+      { id: "submit", name: /\bsearch\b/i },
+      { id: "contactName", name: /full name/i },
+      { id: "contactTeam", name: /\bteam\b/i },
+      { id: "add", name: /add teammate/i },
+    ];
+    const backwards = controlsInOrder.slice(0, -1).reverse().map(control => ({ ...control, reverse: true }));
+    for (const { id, name, reverse } of [...controlsInOrder, ...backwards]) {
+      const direction = reverse ? "Shift+Tab" : "Tab";
+      await listen("Directory " + direction + " to " + id, name, async () => {
+        key(reverse ? "ShiftTab" : "Tab");
+        await page.waitForFunction(id => document.activeElement?.getAttribute("data-solui") === id, id);
+        return element(id).ariaSnapshot();
+      });
+    }
     await element("query").fill("a");
     await element("submit").focus();
     await listen("Directory invalid search status", /enter at least two letters/i, async () => {

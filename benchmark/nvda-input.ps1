@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory, ParameterSetName = 'Key')]
-    [ValidateSet('Return', 'Escape', 'ControlHome', 'HeadingLevelTwo')]
+    [ValidateSet('Return', 'Escape', 'ControlHome', 'HeadingLevelTwo', 'Tab', 'ShiftTab')]
     [string]$Key,
     [Parameter(Mandatory, ParameterSetName = 'Focus')]
     [string]$Title
@@ -61,20 +61,21 @@ public static class SoluiDesktopKeyboard
         };
     }
 
-    public static void Press(ushort virtualKey, bool control)
+    public static void Press(ushort virtualKey, ushort modifier)
     {
         const uint keyUp = 2;
         uint extended = virtualKey == 0x24 ? 1u : 0u;
-        var events = control
-            ? new[] { Key(0x11, 0), Key(virtualKey, extended), Key(virtualKey, extended | keyUp), Key(0x11, keyUp) }
+        var events = modifier != 0
+            ? new[] { Key(modifier, 0), Key(virtualKey, extended), Key(virtualKey, extended | keyUp), Key(modifier, keyUp) }
             : new[] { Key(virtualKey, extended), Key(virtualKey, extended | keyUp) };
         if (SendInput((uint)events.Length, events, Marshal.SizeOf(typeof(Input))) != events.Length)
             throw new Win32Exception(Marshal.GetLastWin32Error());
     }
 }
 '@
-    $keys = @{ Return = 0x0D; Escape = 0x1B; ControlHome = 0x24; HeadingLevelTwo = 0x32 }
-    [SoluiDesktopKeyboard]::Press($keys[$Key], $Key -eq 'ControlHome')
+    $keys = @{ Return = 0x0D; Escape = 0x1B; ControlHome = 0x24; HeadingLevelTwo = 0x32; Tab = 0x09; ShiftTab = 0x09 }
+    $modifiers = @{ ControlHome = 0x11; ShiftTab = 0x10 }
+    [SoluiDesktopKeyboard]::Press($keys[$Key], [System.UInt16]$modifiers[$Key])
 } else {
     $shell = New-Object -ComObject WScript.Shell
     if (-not $shell.AppActivate($Title)) { throw "The browser window could not be activated: $Title" }
