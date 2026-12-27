@@ -102,6 +102,8 @@ node dist/cli.js verify .solui/appointment examples/appointment.scenarios.json -
 node dist/cli.js export .solui/appointment .solui/appointment-public --proof .solui/appointment-report.json
 ~~~
 
+Use `--summary` when passing verification results into a model's context. The JSON groups matching scenario outcomes, diagnostics and accessibility findings across views. Each group's `views` array indexes the result's view list from zero. The summary retains source locations, repair suggestions and unverified checks. Add `--report` to save the full evidence and interaction traces for investigation or export.
+
 ## Measurements
 
 `npm run test:browser` reproduces the measured repair and interaction checks. The seeded clipping defect was detected and mapped to `intro`. Changing one property cleared the defect. Two appointment scenarios passed at 390×844, 1280×800, and 844×390 in dark mode, for six successful scenario runs after repair. A separate seeded regression confirmed that the verifier catches a confirmation using the wrong field. The RTL host integration passed a third scenario covering an asynchronous error and retry at the same three configurations. These are fixture results in Chromium.

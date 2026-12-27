@@ -42,9 +42,15 @@ test("a fresh tarball installation builds, verifies and exports the appointment 
   const options = { cwd: consumer, maxBuffer: 8 * 1024 * 1024 };
   await writeFile(join(consumer, "scenarios.json"), JSON.stringify({ views, scenarios }));
   await run(process.execPath, [cli, "build", app, "site"], options);
-  await run(process.execPath, [cli, "verify", "site", "scenarios.json", "--report", "verification.json"], options);
+  const verification = await run(process.execPath, [cli, "verify", "site", "scenarios.json", "--report", "verification.json", "--summary"], options);
+  const summary = JSON.parse(verification.stdout);
   const report = JSON.parse(await readFile(join(consumer, "verification.json"), "utf8"));
   assert.equal(report.passed, true);
+  assert.equal(summary.passed, true);
+  assert.equal(summary.build, report.build);
+  assert.deepEqual(summary.views, views);
+  assert.deepEqual(summary.unverified, report.unverified);
+  assert.deepEqual(summary.scenarios.map(scenario => scenario.views), scenarios.map(() => views.map((_, index) => index)));
   assert.deepEqual(report.results.map(result => result.view), views);
   for (const result of report.results) {
     assert.deepEqual(result.scenarios.map(scenario => scenario.name), scenarios.map(scenario => scenario.name));

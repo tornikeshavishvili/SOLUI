@@ -1,0 +1,112 @@
+{
+  "method": "Compare minified full and summary JSON from the same browser verification run. Tokenize with no BOS and no inference.",
+  "tokenizerBuild": "version: 1.2.0-dev (build 13723, commit a08d6ab72)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "views": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "engine": "chromium",
+      "width": 844,
+      "height": 390,
+      "scheme": "dark"
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "engine": "firefox",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "engine": "firefox",
+      "width": 844,
+      "height": 390,
+      "scheme": "dark"
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "engine": "webkit",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "engine": "webkit",
+      "width": 844,
+      "height": 390,
+      "scheme": "dark"
+    }
+  ],
+  "results": [
+    {
+      "name": "appointment",
+      "build": "c110d918b5db4b1af6f1833ca9eddf18d733450b1a84416ee7382bdf5d09ae52",
+      "views": 9,
+      "scenarioRuns": 18,
+      "diagnostics": 0,
+      "groupedDiagnostics": 0,
+      "passed": true,
+      "fullSha256": "878ac48e6b6d6b03ff13cc37c0f2c5ab082545d8b3cfd4a7bbd3230fec16f7d0",
+      "summarySha256": "0199525264e6ba696be2b1f6a1e5273a9f0c43145d1c7a31c937b61c9a304885",
+      "measurements": [
+        {
+          "tokenizer": "Gemma4-E2B-Unsloth-Q4_K_M",
+          "full": 669,
+          "summary": 341
+        },
+        {
+          "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M",
+          "full": 678,
+          "summary": 345
+        }
+      ]
+    },
+    {
+      "name": "wrong-receipt-binding",
+      "build": "0be1f86ce72ca04d5351484262a1ec6e4d858c7bd491be77db23733191f60837",
+      "views": 9,
+      "scenarioRuns": 18,
+      "diagnostics": 9,
+      "groupedDiagnostics": 1,
+      "passed": false,
+      "fullSha256": "b333431c9366c146a8f71b144d0db638bd08b33420f452bd88b8995b282452ac",
+      "summarySha256": "8934e0678a2bd66636b314ff187bcaf83d1743cfb5a6bc6138473aa5d19daaeb",
+      "measurements": [
+        {
+          "tokenizer": "Gemma4-E2B-Unsloth-Q4_K_M",
+          "full": 2632,
+          "summary": 506
+        },
+        {
+          "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M",
+          "full": 2587,
+          "summary": 503
+        }
+      ]
+    }
+  ],
+  "tokenizers": [
+    {
+      "name": "Gemma4-E2B-Unsloth-Q4_K_M",
+      "weightsSha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8"
+    },
+    {
+      "name": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "weightsSha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43"
+    }
+  ]
+}

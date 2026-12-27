@@ -11,7 +11,7 @@ export { locate, replaceDeclaration, replaceProperty, sourceEntry } from "./repa
 export { guardedRepair, guardedProjectRepair } from "./guarded-repair.js";
 export { serve } from "./serve.js";
 export type { ApiHandler } from "./serve.js";
-export { verify, parseScenarios, parseSuite } from "./verify.js";
+export { verify, parseScenarios, parseSuite, summarizeVerification } from "./verify.js";
 export type { Exception, InspectOptions, Scenario, Step, View } from "./verify.js";
 export type { Component, ComponentContext, Provider } from "./extensions.js";
 export type { Row } from "./collections.js";

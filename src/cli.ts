@@ -12,7 +12,7 @@ import { watchApp } from "./live.js";
 import { compareRuns, summarizeRuns } from "./metrics.js";
 import { replaceProperty, sourceEntry } from "./repair.js";
 import { serve, type ApiHandler } from "./serve.js";
-import { defaultViews, parseScenarios, parseSuite, verify } from "./verify.js";
+import { defaultViews, parseScenarios, parseSuite, summarizeVerification, verify } from "./verify.js";
 
 async function main() {
   const [command, input, ...args] = process.argv.slice(2);
@@ -24,10 +24,22 @@ async function main() {
     api = handler as ApiHandler;
     args.splice(-2);
   }
-  let reportPath: string | undefined;
-  if (command === "verify" && args.at(-2) === "--report") {
-    reportPath = args.at(-1);
-    args.splice(-2);
+  if (command === "verify" && input) {
+    const suitePath = args[0]?.startsWith("--") ? undefined : args.shift();
+    let reportPath: string | undefined;
+    let summary = false;
+    for (let index = 0; index < args.length; index++) {
+      const option = args[index];
+      if (option === "--summary" && !summary) summary = true;
+      else if (option === "--report" && !reportPath && args[index + 1]) reportPath = args[++index];
+      else throw new Error("Invalid verification option " + option);
+    }
+    const { views, scenarios, exceptions } = parseSuite(suitePath ? JSON.parse(await readFile(suitePath, "utf8")) : []);
+    const report = await verify(input, views, scenarios, undefined, api, exceptions);
+    if (reportPath) await writeFile(reportPath, JSON.stringify(report, null, 2) + "\n", { flag: "wx" });
+    console.log(summary ? JSON.stringify(summarizeVerification(report)) : JSON.stringify(report, null, 2));
+    process.exitCode = report.passed ? 0 : 1;
+    return;
   }
   const [output, ...flags] = args;
   if (command === "guide" && !output) {
@@ -75,14 +87,6 @@ async function main() {
     }), null, 2));
     return;
   }
-  if (command === "verify" && input && flags.length === 0) {
-    const { views, scenarios, exceptions } = parseSuite(output ? JSON.parse(await readFile(output, "utf8")) : []);
-    const report = await verify(input, views, scenarios, undefined, api, exceptions);
-    if (reportPath) await writeFile(reportPath, JSON.stringify(report, null, 2) + "\n", { flag: "wx" });
-    console.log(JSON.stringify(report, null, 2));
-    process.exitCode = report.passed ? 0 : 1;
-    return;
-  }
   if (command === "source" && input && output && flags.length === 0) {
     const project = await loadProject(input);
     const entry = project.materialize(sourceEntry(project.source, output, project.map));
@@ -120,7 +124,7 @@ async function main() {
       "  solui serve <output-directory> [port] [--api <trusted.mjs>]",
       "  solui dev <source.solui> <output-directory> [port] [build options] [--api <trusted.mjs>]",
       "  solui inspect <output-directory> [element-id] [page-id] [--offset n] [--limit n] [--after scenarios.json] [--aria]",
-      "  solui verify <output-directory> [scenarios.json] [--report report.json] [--api <trusted.mjs>]",
+      "  solui verify <output-directory> [scenarios.json] [--summary] [--report report.json] [--api <trusted.mjs>]",
       "  solui source <source.solui> <element-id>",
       "  solui patch <source.solui> <change.json> <new-source.solui>",
       "  solui repair <source.solui> <repair.json> <new-source.solui> [build options] [--api <trusted.mjs>]",

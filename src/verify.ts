@@ -58,6 +58,36 @@ const preserveProperty = /^(width|height|visible|text|value|lang|style:-?[a-z][a
 
 export const defaultViews: View[] = [{ width: 390, height: 844 }, { width: 1280, height: 800 }, { width: 844, height: 390, scheme: "dark" }];
 
+type Verification = Awaited<ReturnType<typeof verify>>;
+
+export function summarizeVerification(report: Verification) {
+  function group<T extends object>(entries: (result: Verification["results"][number]) => T[]) {
+    const groups = new Map<string, T & { views: number[] }>();
+    for (const [index, result] of report.results.entries()) {
+      for (const entry of entries(result)) {
+        const key = JSON.stringify(entry);
+        const finding = groups.get(key);
+        if (!finding) groups.set(key, { ...entry, views: [index] });
+        else if (finding.views.at(-1) !== index) finding.views.push(index);
+      }
+    }
+    return [...groups.values()];
+  }
+  return {
+    passed: report.passed,
+    build: report.build,
+    views: report.results.map(result => result.view),
+    scenarios: group(result => result.scenarios.map((scenario, index) => ({ index, ...scenario }))),
+    diagnostics: group(result => result.diagnostics.map(({ interactions: _interactions, ...diagnostic }) => diagnostic)),
+    accessibilityReview: group(result => [
+      ...(result.accessibilityReview ?? []),
+      ...(result.manualAccessibility ?? []).filter(rule => !result.accessibilityReview?.some(finding => finding.rule === rule))
+        .map(rule => ({ rule })),
+    ]),
+    unverified: report.unverified,
+  };
+}
+
 export function parseSuite(input: unknown) {
   if (Array.isArray(input)) return { scenarios: parseScenarios(input), views: defaultViews, exceptions: [] as Exception[] };
   if (!input || typeof input !== "object") throw new Error("Expected a verification suite");

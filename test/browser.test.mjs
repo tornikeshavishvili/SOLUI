@@ -86,10 +86,28 @@ test("reports a functional regression when confirmation binds the wrong form fie
   await exec(process.execPath, ["dist/cli.js", "build", input, output]);
   const pointerScenarios = scenarios.map(scenario => ({ ...scenario, steps: scenario.steps.map(step =>
     step.op === "press" && step.id === "email" ? { op: "click", id: "confirm" } : step) }));
-  const report = await verify(output, [views[0]], pointerScenarios);
+  const suitePath = join(work, "suite.json");
+  const reportPath = join(work, "report.json");
+  const selectedViews = views.slice(0, 2);
+  await writeFile(suitePath, JSON.stringify({ views: selectedViews, scenarios: pointerScenarios }));
+  let summary;
+  await assert.rejects(exec(process.execPath, [
+    "dist/cli.js", "verify", output, suitePath, "--summary", "--report", reportPath,
+  ]), error => {
+    assert.equal(error.code, 1);
+    summary = JSON.parse(error.stdout);
+    return true;
+  });
+  const report = JSON.parse(await readFile(reportPath, "utf8"));
   assert.equal(report.passed, false);
+  assert.equal(summary.passed, false);
+  assert.deepEqual(summary.views, selectedViews);
+  assert.deepEqual(summary.unverified, report.unverified);
+  assert.equal(summary.diagnostics.length, 1);
   const failures = report.results[0].diagnostics;
   assert.equal(failures.length, 1, JSON.stringify(failures));
+  const { interactions: _trace, ...diagnostic } = failures[0];
+  assert.deepEqual(summary.diagnostics[0], { ...diagnostic, views: [0, 1] });
   assert.equal(failures[0].code, "scenario");
   assert.equal(failures[0].id, "confirmationResult");
   assert.match(failures[0].message, /case@example\.test.*2027-01-15/);
