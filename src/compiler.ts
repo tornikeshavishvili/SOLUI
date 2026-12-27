@@ -98,7 +98,7 @@ export function compile(source: string) {
     services: Object.create(null), pages: [],
   };
   const components = new Map<string, Element>();
-  const messages = new Map<string, Element>();
+  const messages = new Map<string, Map<string, { tag: string; value: string }>>();
   const sourceMap: Record<string, SourceEntry> = Object.create(null);
   const cssOverrides: string[] = [];
   const hotLabels: Record<string, string> = Object.create(null);
@@ -142,10 +142,22 @@ export function compile(source: string) {
       });
     } else if (node.kind === "message") {
       if (node.children.length || !Object.keys(node.props).length) fail(node, "Message requires translations");
+      const translations = new Map<string, { tag: string; value: string }>();
       for (const [tag, value] of Object.entries(node.props)) {
         if (!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(tag) || typeof value !== "string") fail(node, "Invalid translation for " + tag);
+        const key = tag.toLowerCase();
+        const previous = translations.get(key);
+        if (previous) {
+          const location = node.assignments[tag]!;
+          const original = node.assignments[previous.tag]!;
+          throw new SourceError("Duplicate translation for " + tag, { ...location, end: location.start + tag.length }, undefined, {
+            hint: "Language tags are case-insensitive. Keep one translation for " + previous.tag + ".",
+            related: [{ location: { ...original, end: original.start + previous.tag.length } }],
+          });
+        }
+        translations.set(key, { tag, value });
       }
-      messages.set(node.id, node);
+      messages.set(node.id, translations);
     } else if (node.kind === "component") {
       properties(node, "");
       const content = node.children.filter((child) => child.kind !== "param");
@@ -241,13 +253,18 @@ export function compile(source: string) {
     };
   }
   const translate = (node: Element, key: string, locale: string) => {
-    const message = messages.get(key);
-    if (!message) fail(node, "Unknown message " + key);
-    const wanted = locale.toLowerCase();
-    const translations = new Map(Object.entries(message.props).map(([tag, value]) => [tag.toLowerCase(), value]));
-    const value = translations.get(wanted) ?? translations.get(wanted.split("-")[0]!);
-    if (typeof value !== "string") fail(node, "Missing translation " + locale + " for " + key);
-    return value;
+    const translations = messages.get(key);
+    if (!translations) fail(node, "Unknown message " + key);
+    let wanted = locale.toLowerCase();
+    while (wanted) {
+      const match = translations.get(wanted);
+      if (match) return match.value;
+      const end = wanted.lastIndexOf("-");
+      if (end === -1) break;
+      // Dropping the last extension subtag can leave a bare singleton.
+      wanted = wanted.slice(0, end).replace(/-[a-z0-9]$/, "");
+    }
+    fail(node, "Missing translation " + locale + " for " + key);
   };
   for (const action of root.children.filter((node) => node.kind === "action")) {
     for (const [index, step] of action.children.entries()) {

@@ -931,6 +931,34 @@ test("mixed German and Arabic regions translate, inherit direction and reflow ac
   }
 });
 
+test("localized controls preserve script-specific translations during locale fallback", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "script-fallback-"));
+  const source = join(work, "language.solui");
+  const output = join(work, "site");
+  await writeFile(source, 'app language "Applications" version=1 lang=en {' +
+    ' message submission zh="提交资料" zh-Hant="送出資料" zh-Hant-HK="遞交資料";' +
+    ' nav menu "Applications" {' +
+    ' link taiwan message=submission lang=zh-Hant-TW-u-nu-hanidec to=application;' +
+    ' link hongKong message=submission lang=zh-Hant-HK-u-nu-hanidec to=application;' +
+    ' link mainland message=submission lang=zh-CN to=application; }' +
+    ' page home "Applications" { heading title "Applications"; }' +
+    ' page application "申請資料" lang=zh-Hant-TW { heading formTitle message=submission; } }');
+  await exec(process.execPath, ["dist/cli.js", "build", source, output]);
+  const report = await verify(output, ["chromium", "firefox", "webkit"].map(engine => ({
+    width: 320, height: 800, textScale: 2, engine,
+  })), parseScenarios([{ name: "Read and activate the localized submission controls", steps: [
+    { op: "accessible", id: "taiwan", role: "link", name: "送出資料", lang: "zh-Hant-TW-u-nu-hanidec" },
+    { op: "accessible", id: "hongKong", role: "link", name: "遞交資料", lang: "zh-Hant-HK-u-nu-hanidec" },
+    { op: "accessible", id: "mainland", role: "link", name: "提交资料", lang: "zh-CN" },
+    { op: "tab", id: "taiwan" },
+    { op: "press", id: "taiwan", value: "Enter" },
+    { op: "focused", id: "application", value: true },
+    { op: "accessible", id: "formTitle", role: "heading", name: "送出資料", lang: "zh-Hant-TW" },
+  ] }]));
+  assert.equal(report.passed, true, JSON.stringify(report));
+});
+
 test("long localized navigation labels retain keyboard order and reflow at 200% text size", async t => {
   await mkdir(".solui", { recursive: true });
   const work = await mkdtemp(join(".solui", "localized-navigation-"));

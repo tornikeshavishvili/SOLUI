@@ -42,7 +42,7 @@ app feedback "Feedback" version=1 theme=auto {
 | nav | Labeled header navigation containing links to pages. |
 | state | One scalar value. It can be edited and bound to the view. |
 | collection | Keyed item declarations with named scalar fields. |
-| message | Strings keyed by language. A regional tag can fall back to its primary language. |
+| message | Strings keyed by language. Lookup tries the most specific tag first, then progressively less specific tags. |
 | component | A reusable subtree with one visual root and optional typed parameters. |
 | action | Ordered steps that update data or perform effects. |
 | service | A request contract with status, result and optional error, busy, failure, timeout, timeoutMessage and feedback properties. |
@@ -105,7 +105,7 @@ Material colors follow the accent seed. Theme can be light, dark or auto. Style 
 
 Default navigation underlines the current page. The default theme uses system colors and visible borders for filled buttons, elevated cards and dialogs in forced-colors mode. Set `forcedColors` to `"active"` in a verification view to check these states while preserving the chosen viewport and browser. [Forced-colors behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors)
 
-Set lang and dir on a page, component instance, container, or individual rendered element to mark mixed-language content. Descendants inherit the enclosing language and direction. A message uses its local language, with fallback from a regional tag to the primary language. Direction accepts ltr, rtl or auto. A component parameter named lang or dir retains its meaning on the instance. Its value can be used on a declaration inside the component. [Language of parts](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html) · [HTML direction](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir)
+Set lang and dir on a page, component instance, container, or individual rendered element to mark mixed-language content. Descendants inherit the enclosing language and direction. A message uses its local language. For `zh-Hant-TW`, lookup tries `zh-Hant-TW`, `zh-Hant`, then `zh`. Translation keys are case-insensitive. Supply a single translation per key. Direction accepts ltr, rtl or auto. A component parameter named lang or dir retains its meaning on the instance. Its value can be used on a declaration inside the component. [Language lookup](https://www.rfc-editor.org/rfc/rfc4647#section-3.4) · [Language of parts](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html) · [HTML direction](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir)
 
 Scoped browser inspection reports the selected element's declared language after inheritance, its computed direction, and its visible status text.
 

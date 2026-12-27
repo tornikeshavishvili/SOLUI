@@ -244,6 +244,17 @@ test("applies local language metadata to form controls, live text and component 
   assert.throws(() => compile(source.replace("dir=rtl", "dir=vertical")), /Invalid text direction/);
 });
 
+test("rejects case-equivalent translation keys at both source locations", () => {
+  const source = 'app languages version=1 { message label en="First" EN="Second"; page home "Home" { heading title message=label; } }';
+  assert.throws(() => compile(source), error => {
+    assert.match(error.message, /Duplicate translation for EN/);
+    assert.equal(source.slice(error.location.start, error.location.end), "EN");
+    const first = error.detail.related[0].location;
+    assert.equal(source.slice(first.start, first.end), "en");
+    return true;
+  });
+});
+
 test("validates service feedback outputs and renders an atomic status region", async () => {
   const directory = await readFile("examples/directory.solui", "utf8");
   assert.match(compile(directory).html, /data-solui="searchStatus"[^>]+role="status" aria-atomic="true" aria-live="off"><span data-solui-status-text aria-live="polite" aria-atomic="true"><\/span><\/p>/);
