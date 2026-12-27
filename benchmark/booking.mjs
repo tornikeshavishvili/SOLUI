@@ -5,7 +5,7 @@ import { checkBookingLanguages } from "./booking-locale.mjs";
 import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
 
 export async function assessBooking(page, viewport, expected, manualChecks, observations, {
-  targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint,
+  targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback,
 }) {
   const failures = new Set();
   const main = page.getByRole("main");
@@ -121,22 +121,48 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
     failures.add("Use working keyboard navigation between Booking and Receipt with the requested headings.");
     return [...failures];
   }
-  const nativeField = async (field, type) => await field.count() === 1 &&
+  const requiredInput = async (field, type) => await field.count() === 1 &&
     await field.evaluate((element, type) => element instanceof HTMLInputElement && element.type === type && element.required, type);
-  if (!await nativeField(date, "date") || !await nativeField(email, "email") || !await button.isVisible()) {
-    failures.add("Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button.");
+  const fallbackDate = Boolean(allowDateFallback) && await requiredInput(date, "text") && await date.isVisible();
+  if ((!fallbackDate && !await requiredInput(date, "date")) || !await requiredInput(email, "email") || !await button.isVisible()) {
+    failures.add(allowDateFallback
+      ? "Booking needs a visible required Appointment date input, a native required Email address input and a Confirm appointment button."
+      : "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button.");
     return [...failures];
   }
-  if (observations && !await button.evaluate(node => {
+  if (observations && !await button.evaluate((node, dateType) => {
     if (!(node instanceof HTMLButtonElement) || !node.form || node.type !== "submit" ||
       node.formNoValidate || node.form.noValidate) return false;
-    return ["date", "email"].every(type =>
+    return [dateType, "email"].every(type =>
       Array.from(node.form.elements).some(field => field instanceof HTMLInputElement && field.type === type && field.required));
-  })) failures.add("Confirm appointment must submit the form containing both native required inputs without a validation override.");
+  }, fallbackDate ? "text" : "date")) {
+    failures.add(fallbackDate
+      ? "Confirm appointment must submit the form containing the required date and email inputs without a validation override."
+      : "Confirm appointment must submit the form containing both native required inputs without a validation override.");
+  }
   try {
     await button.press("Enter");
     if (!await heading(booking).isVisible() || await date.evaluate(field => field.validity.valid)) {
       failures.add("Empty submission must stay on Booking and fail native required validation.");
+    }
+    const submittedEmail = "avery+desk@example.test";
+    if (fallbackDate) {
+      const bookingUrl = page.url();
+      await email.fill(submittedEmail);
+      for (const value of ["2027-02-29", "02/15/2027"]) {
+        await date.fill(value);
+        await button.press("Enter");
+        const stayedOnBooking = page.url() === bookingUrl && await heading(booking).isVisible();
+        const validation = stayedOnBooking
+          ? await date.evaluate(field => ({ invalid: !field.validity.valid, hasMessage: Boolean(field.validationMessage.trim()) }))
+          : null;
+        observations?.add(JSON.stringify({ dateFallback: { value, stayedOnBooking, validation } }));
+        if (!validation?.invalid || !validation.hasMessage) {
+          failures.add("The Appointment date fallback must reject " + value +
+            " with a validation message and keep the user on Booking.");
+          return [...failures];
+        }
+      }
     }
     await date.fill("2027-02-15");
     await email.fill("invalid-email");
@@ -144,7 +170,6 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
     if (!await heading(booking).isVisible() || await email.evaluate(field => field.validity.valid)) {
       failures.add("Invalid email submission must stay on Booking and fail native email validation.");
     }
-    const submittedEmail = "avery+desk@example.test";
     await email.fill(submittedEmail);
     await email.press("Enter");
     await screen(receipt, "submitting the form successfully");

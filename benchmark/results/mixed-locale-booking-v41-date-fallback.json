@@ -1,0 +1,992 @@
+{
+  "allowDateFallback": true,
+  "experiments": [
+    {
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "protocol": "paired-v41",
+      "compilerSha256": "796e7d342862c17216ececf7ffc94a4fdd50cf5fb8d5344b1ac91df940f10a78",
+      "runnerSha256": "e5456c9f367ff6f1b47076f715c24519c896c38f70259f9fa6bd7ef3b1d635bd",
+      "accepted": 7
+    },
+    {
+      "model": "Gemma4-E2B-Q4_K_M",
+      "protocol": "paired-v41",
+      "compilerSha256": "796e7d342862c17216ececf7ffc94a4fdd50cf5fb8d5344b1ac91df940f10a78",
+      "runnerSha256": "e5456c9f367ff6f1b47076f715c24519c896c38f70259f9fa6bd7ef3b1d635bd",
+      "accepted": 5
+    }
+  ],
+  "cases": [
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+      "protocol": "paired-v41",
+      "stack": "solui",
+      "pair": "1",
+      "files": {
+        "index.html": "7fa8f2ca79d0303966c6ae166132691132e25ef63c3084bb3a0d908124fa9e13",
+        "app.js": "b399f30488973c439b9b2fded481103cf94b4319bff6344d532a555ac1442089",
+        "app.css": "6404c980a5289826acc59706714be3c82c6361841d2b385c259ed09f592a336b",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+      "protocol": "paired-v41",
+      "stack": "html-css-js",
+      "pair": "1",
+      "files": {
+        "index.html": "87cb1e66cb2cf527095f5733dea15edbcaf7056c9d0507f762c0e31dea6ee3d3",
+        "app.js": "124f9876a2b810d8fe42dbf2928174cf42baf3e35dc3c441b8ce4d8fbfc0c4db",
+        "app.css": "55683289d1a67845f16c092c1fbdcd70c9a088c15b7b648af41ae1cfab6238b1"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/html-css-js",
+      "protocol": "paired-v41",
+      "stack": "html-css-js",
+      "pair": "2",
+      "files": {
+        "index.html": "943abc7d33e6770bdd57ae752d4d822681b79d9eba46209955a20acf60f2f43d",
+        "app.js": "124f9876a2b810d8fe42dbf2928174cf42baf3e35dc3c441b8ce4d8fbfc0c4db",
+        "app.css": "fe5efc047fc0d6b140bf363c791727154f3093e2660582f5a0c79abc36755f64"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+      "protocol": "paired-v41",
+      "stack": "solui",
+      "pair": "2",
+      "files": {
+        "index.html": "2baf4b431d8d799e4a50064f8d1593785494af77fd8b174ff95ba3e49e494e4e",
+        "app.js": "b399f30488973c439b9b2fded481103cf94b4319bff6344d532a555ac1442089",
+        "app.css": "6404c980a5289826acc59706714be3c82c6361841d2b385c259ed09f592a336b",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+      "protocol": "paired-v41",
+      "stack": "react-mui",
+      "pair": "3",
+      "files": {
+        "index.html": "57f759c705b17ed191404a377ec1ace954bccb7d5f6d48e02f8a5000c537d880",
+        "app.js": "3db5e5fc84cb5f3773c4ae928e0a847e494b55881dd306ac86de8fc9b4719f08"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+      "protocol": "paired-v41",
+      "stack": "solui",
+      "pair": "3",
+      "files": {
+        "index.html": "7fa8f2ca79d0303966c6ae166132691132e25ef63c3084bb3a0d908124fa9e13",
+        "app.js": "b399f30488973c439b9b2fded481103cf94b4319bff6344d532a555ac1442089",
+        "app.css": "6404c980a5289826acc59706714be3c82c6361841d2b385c259ed09f592a336b",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+      "protocol": "paired-v41",
+      "stack": "html-css-js",
+      "pair": "3",
+      "files": {
+        "index.html": "943abc7d33e6770bdd57ae752d4d822681b79d9eba46209955a20acf60f2f43d",
+        "app.js": "124f9876a2b810d8fe42dbf2928174cf42baf3e35dc3c441b8ce4d8fbfc0c4db",
+        "app.css": "55683289d1a67845f16c092c1fbdcd70c9a088c15b7b648af41ae1cfab6238b1"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+      "protocol": "paired-v41",
+      "stack": "solui",
+      "pair": "1",
+      "files": {
+        "index.html": "676456b7961ab0a774bcd4cfe9481ae6174c4a75fdf6b415395d72e1b31eece6",
+        "app.js": "12f3771c250d6ddf87f239e8dc41c91db2111d0ecb9a61fec0160bf90fdfd958",
+        "app.css": "6404c980a5289826acc59706714be3c82c6361841d2b385c259ed09f592a336b",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+      "protocol": "paired-v41",
+      "stack": "html-css-js",
+      "pair": "1",
+      "files": {
+        "index.html": "fe6ebaf5e4038d74b16225ac3169da311c5e8b615c4ffc16bcc4f6b067d1cd56",
+        "app.js": "4854800f2245e41b8d39a446f5f8b5b1ab412492d422ac9cd541a2c34ebe5d5c",
+        "app.css": "869d53783168ad94cfe653d29cd2a4a87bae3937b91b280e491b366cc13693ad"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+      "protocol": "paired-v41",
+      "stack": "solui",
+      "pair": "2",
+      "files": {
+        "index.html": "676456b7961ab0a774bcd4cfe9481ae6174c4a75fdf6b415395d72e1b31eece6",
+        "app.js": "12f3771c250d6ddf87f239e8dc41c91db2111d0ecb9a61fec0160bf90fdfd958",
+        "app.css": "6404c980a5289826acc59706714be3c82c6361841d2b385c259ed09f592a336b",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+      "protocol": "paired-v41",
+      "stack": "solui",
+      "pair": "3",
+      "files": {
+        "index.html": "741a0786d9833d684bf81807bf5c6be719e6a6bdc61e22a64e19d1e0b8e39399",
+        "app.js": "12f3771c250d6ddf87f239e8dc41c91db2111d0ecb9a61fec0160bf90fdfd958",
+        "app.css": "6404c980a5289826acc59706714be3c82c6361841d2b385c259ed09f592a336b",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+      "protocol": "paired-v41",
+      "stack": "html-css-js",
+      "pair": "3",
+      "files": {
+        "index.html": "bf1659367f9d64d71d2596d7cc20f1f4e2e2e7cf9b37671c46aff2441d666322",
+        "app.js": "4a5bffb7b635fd40dec3c9a417e641b2112cc752859b1f56d294442b0bc6084a",
+        "app.css": "ed6d29a30eacdfb34640d084cb33e9ed382df458ca6e847a1d89c2ebff8d084b"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "dateInputType": "date",
+      "results": [
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for p[lang=\"ar\"]"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/html-css-js",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for p[lang=\"ar\"]"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/html-css-js",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 1200px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for p[lang=\"ar\"]"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "dateInputType": "text",
+      "results": [
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": false,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": false,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/html-css-js",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": false,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/html-css-js",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": false,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking."
+          ],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": false,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking."
+          ],
+          "manualChecks": [
+            "Book an appointment at 1200px: color-contrast for #date, #email"
+          ],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": false,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": false,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-4B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": false,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": false,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": false,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+          "protocol": "paired-v41",
+          "width": 360,
+          "height": 780,
+          "defects": [
+            "The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": false,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+          "protocol": "paired-v41",
+          "width": 1200,
+          "height": 800,
+          "defects": [
+            "The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking."
+          ],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": false,
+              "validation": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

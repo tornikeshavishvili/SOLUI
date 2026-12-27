@@ -6,9 +6,11 @@ import { previewArtifact } from "./artifact-preview.mjs";
 import { assessBooking } from "./booking.mjs";
 import { revisedBookingNotice } from "./booking-locale.mjs";
 
-const [reportPath, ...cohorts] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const allowDateFallback = args[0] === "--date-fallback";
+const [reportPath, ...cohorts] = args.slice(allowDateFallback ? 1 : 0);
 if (!reportPath || !cohorts.length) {
-  throw new Error("Usage: node benchmark/replay-booking.mjs <report.json> <paired-workspace> [...]");
+  throw new Error("Usage: node benchmark/replay-booking.mjs [--date-fallback] <report.json> <paired-workspace> [...]");
 }
 
 const cases = [];
@@ -47,6 +49,7 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
       return input.type;
     });
     await probe.close();
+    const replayDateFallback = allowDateFallback && dateInputType === "text";
     for (const item of cases) {
       const boundary = await previewArtifact(item.output);
       try {
@@ -67,15 +70,20 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
             });
             await page.goto(boundary.url);
             const manualChecks = new Set();
+            const observations = new Set();
             const focusPaint = item.protocol === "paired-v41";
-            const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, new Set(), {
+            const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, observations, {
               mixedLocale: true, routeFocus: true, targetedRepair: true, visualChecks: true,
               formDiagnostics: focusPaint || item.protocol === "paired-v40", focusPaint,
+              allowDateFallback: replayDateFallback,
             })
               .catch(error => [error.message.split("\n")[0]]);
             const policyViolations = await page.evaluate(() => [...new Set(window.replayPolicyViolations)]);
             results.push({ id: item.id, protocol: item.protocol, width: viewport.width, height: viewport.height,
-              defects, manualChecks: [...manualChecks], errors, policyViolations });
+              defects, manualChecks: [...manualChecks], errors, policyViolations,
+              ...(replayDateFallback && { dateFallback: [...observations].map(entry => JSON.parse(entry))
+                .filter(entry => entry.dateFallback).map(entry => entry.dateFallback) }),
+            });
           } finally {
             await context.close();
           }
@@ -92,6 +100,7 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
 
 const failed = engines.flatMap(engine => engine.results).filter(result =>
   result.defects.length || result.errors.length || result.policyViolations.length);
-await writeFile(reportPath, JSON.stringify({ experiments, cases: cases.map(({ output, ...item }) => item), engines }, null, 2) + "\n");
+await writeFile(reportPath, JSON.stringify({ ...(allowDateFallback && { allowDateFallback }), experiments,
+  cases: cases.map(({ output, ...item }) => item), engines }, null, 2) + "\n");
 console.log(JSON.stringify({ artifacts: cases.length, views: engines.flatMap(engine => engine.results).length, failed: failed.length }));
 if (failed.length) process.exitCode = 1;

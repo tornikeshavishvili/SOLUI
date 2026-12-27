@@ -112,6 +112,8 @@ Qwen completed all three SOLUI and all three native runs using 4,622 vs. 12,249 
 
 All 24 v41 Firefox replays passed. All 24 Windows WebKit replays failed the benchmark's native date-control assertion. On that build, an input declared with type=date reported type=text in a blank page. The pixel comparison runs on both engines using a detached canvas. [Cross-browser replay](results/mixed-locale-booking-v41-cross-browser.json)
 
+Use `node benchmark/replay-booking.mjs --date-fallback <report.json> <paired-workspace> [...]` to measure the full flow on a browser without native date entry. The replay requires a real calendar check for `2027-02-29` and rejection of `02/15/2027`. Each invalid entry must leave the user on Booking with a validation message. The same replay then submits a valid date and verifies both values after returning from Receipt. The native-control results remain separate. All 12 SOLUI views passed on Windows WebKit. Ten native views and two React + MUI views failed the impossible-date check. Firefox returned the same 24 passing results as the native-control replay. [Date fallback replay](results/mixed-locale-booking-v41-date-fallback.json)
+
 ### Targeted responsive branding
 
 Set SOLUI_BENCH_TASK to booking-brand and SOLUI_BENCH_GUIDE to typed for v20. The model receives the source excerpt for the confirmation button's style and makes one exact replacement. The browser verifies the target fill and both corner radii at 360px and 1,200px and repeats the booking workflow. The exploratory v18 cohorts used uneven patch response constraints. V20 applies the same JSON patch contract to each stack and supplies style syntax guidance.
