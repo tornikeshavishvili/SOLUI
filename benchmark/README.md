@@ -40,6 +40,8 @@ V51 reduced the first SOLUI prompt to 187 tokens for Qwen3.5-9B and 191 for Gemm
 
 Set SOLUI_BENCH_GUIDE to preferences-example for v52. Keep the v51 brief and checks, and give SOLUI one complete example from a different domain. This tests the cost and reliability of a short example against the longer v50 guide and the example-free v51 guide.
 
+Qwen3.5-9B v52 passed all three SOLUI runs for 1,918 tokens versus 2,265 with the v50 guide. The SOLUI peak prompt fell from 518 to 455 tokens. The single matched native trial used 966 SOLUI tokens and 1,407 native tokens, with peak input of 455 and 195. All four accepted artifacts passed their 16 Firefox and WebKit replay views. In the Gemma cohort, duplicate rendered IDs defeated all three SOLUI runs. All six Gemma baseline runs also failed. V50 remains the successful SOLUI protocol for both models. [Qwen runs](results/qwen35-9b-preferences-v52.runs.json) · [Qwen configuration](results/qwen35-9b-preferences-v52.metadata.json) · [Gemma runs](results/gemma4-e2b-unsloth-preferences-v52.runs.json) · [Gemma configuration](results/gemma4-e2b-unsloth-preferences-v52.metadata.json) · [Cross-browser replay](results/preferences-v52-cross-browser.json)
+
 The integration test also bundles a real React component as a SOLUI host module. It verifies that the component updates declared SOLUI state and unmounts when its owning row is removed.
 
 ## Default design review
