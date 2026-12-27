@@ -86,7 +86,7 @@ async function listen(check, expected, act, report = findings) {
 
 const browser = engine === "firefox"
   ? await firefox.launch({ headless: false })
-  : await chromium.launch({ headless: false, args: ["--force-renderer-accessibility", "--disable-translate-trigger"] });
+  : await chromium.launch({ headless: false, args: ["--force-renderer-accessibility", "--disable-features=Translate"] });
 const directory = openDirectory(join(workspace, "directory.sqlite"));
 const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, serviceWorkers: "block" });
 const page = await context.newPage();

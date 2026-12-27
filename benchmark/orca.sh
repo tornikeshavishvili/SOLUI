@@ -36,11 +36,17 @@ fi
 pulseaudio --start --exit-idle-time=-1
 openbox >"$workspace/openbox.log" 2>&1 &
 manager=$!
-orca "${preferences[@]}" --debug-file="$workspace/speech.log" >"$workspace/orca.log" 2>&1 &
+# Orca uses a buffered Python file for --debug-file. A terminal line-buffers
+# those writes so a quiet period cannot hide an announcement from the audit.
+printf -v reader_command '%q ' exec orca "${preferences[@]}" --debug-file=/dev/stderr
+SHELL=/bin/bash script --quiet --flush --return --command "$reader_command" \
+  --log-out "$workspace/speech.log" >/dev/null 2>"$workspace/orca.log" &
 reader=$!
 trap 'kill "$reader" "$manager" 2>/dev/null || true; pulseaudio --kill || true' EXIT
 
 if ! timeout --kill-after=10s 240s node benchmark/screen-reader.mjs "$workspace"; then
-  tail -n 15 "$workspace/orca.log"
+  if ! kill -0 "$reader" 2>/dev/null; then
+    tail -n 15 "$workspace/speech.log" "$workspace/orca.log"
+  fi
   exit 1
 fi
