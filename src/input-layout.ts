@@ -1,3 +1,45 @@
+type UnboundLabel = {
+  id?: string;
+  target?: string;
+  targetExists: boolean;
+  nested?: { tag: string; id?: string; name?: string };
+};
+
+export function findUnboundLabels(scope?: string): UnboundLabel[] {
+  const boundary = scope ? document.querySelector('[data-solui="' + scope + '"]') : null;
+  const findings: UnboundLabel[] = [];
+  const bounded = (value: string | null) => value === null ? undefined : value.slice(0, 128);
+  for (const label of document.querySelectorAll<HTMLLabelElement>("label[for]")) {
+    if (scope && (!boundary || (!boundary.contains(label) && !label.contains(boundary)))) continue;
+    if (label.control || !label.getClientRects().length || getComputedStyle(label).visibility !== "visible") continue;
+    const wrapped = label.querySelectorAll<HTMLElement>("input:not([type=hidden]), select, textarea, button");
+    const control = wrapped.length === 1 ? wrapped[0] : undefined;
+    const source = (control ?? label).closest<HTMLElement>("[data-solui]") ?? label.closest<HTMLElement>("[data-solui]");
+    const target = document.getElementById(label.htmlFor);
+    const obscured = label.closest("[data-private]") || control?.closest("[data-private]") || target?.closest("[data-private]");
+    findings.push({
+      id: source?.dataset.solui,
+      target: obscured ? undefined : bounded(label.htmlFor),
+      targetExists: Boolean(target),
+      ...(!obscured && control && {
+        nested: { tag: control.localName, id: bounded(control.id || null), name: bounded(control.getAttribute("name")) },
+      }),
+    });
+  }
+  return findings;
+}
+
+export function describeUnboundLabel(finding: UnboundLabel): string {
+  const label = finding.target === undefined ? "An explicit label" : "Label for=" + JSON.stringify(finding.target);
+  const cause = finding.targetExists ? " points to an element that cannot be labeled." : " has no matching control ID.";
+  const nested = finding.nested;
+  const hint = nested
+    ? " Its nested " + nested.tag + (nested.name ? " has name=" + JSON.stringify(nested.name) : "") +
+      (nested.id ? " and ID " + JSON.stringify(nested.id) + "." : " and needs a matching ID if the label keeps for.")
+    : "";
+  return label + cause + hint;
+}
+
 export function findDateLabelOverlaps(scope?: string) {
   const findings: { id?: string }[] = [];
   const boundary = scope ? document.querySelector('[data-solui="' + scope + '"]') : null;

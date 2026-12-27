@@ -119,6 +119,8 @@ A scenario step like `{"op":"rendered","id":"summary","value":true}` requires a 
 
 A failed scenario can include up to six recent click, submit and invalid events from the current document. Each entry reports the rendered ID, the submitter ID when available, and whether the browser event was canceled. Events inside private regions stay out of the report.
 
+Browser verification checks visible HTML labels that explicitly reference a form control. A broken association reports the label target and identifies a nested native control when present. For a trusted component, the finding links to the owning slot.
+
 A scenario step like `{"op":"accessible","id":"email","role":"textbox","name":"Email address"}` checks the browser's computed role and accessible name. Omit the name to check the role alone. Set lang to check the declared language after inheritance. Use this to verify labels, landmarks, dialogs and live regions in the relevant interaction state.
 
 The `text` step waits for an element's trimmed text to match. Pair it with `rendered` when the text must also be visible to the user.

@@ -6,7 +6,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import type { SourceEntry } from "./compiler.js";
 import { serve, type ApiHandler } from "./serve.js";
 import { locate } from "./repair.js";
-import { findDateLabelOverlaps } from "./input-layout.js";
+import { describeUnboundLabel, findDateLabelOverlaps, findUnboundLabels } from "./input-layout.js";
 
 export type View = {
   width: number;
@@ -522,6 +522,11 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
         const capture = async (checkpoint?: string) => {
           const result = await inspectPage(page, inspect);
           diagnostics.push(...result.checks.map(entry => ({ ...entry, page: result.page, checkpoint })));
+          for (const finding of await page.evaluate(findUnboundLabels, inspect?.id)) {
+            diagnostics.push({
+              code: "unbound-label", id: finding.id, page: result.page, checkpoint, message: describeUnboundLabel(finding),
+            });
+          }
           for (const finding of await page.evaluate(findDateLabelOverlaps, inspect?.id)) {
             diagnostics.push({
               code: "control-label-overlap", id: finding.id, page: result.page, checkpoint,

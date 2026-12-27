@@ -112,6 +112,33 @@ test("reports a functional regression when confirmation binds the wrong form fie
   assert.equal(await readFile(fixed, "utf8"), original.replace("from=email", 'from="email"'));
 });
 
+test("reports a broken explicit label in a trusted component and rechecks its repair", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "label-target-"));
+  const input = join(work, "label.solui");
+  const host = join(work, "label.host.js");
+  const output = join(work, "site");
+  await writeFile(input, 'app labels version=1 { page home "Booking" { heading title "Booking"; slot widget component=dateWidget {} } }');
+  const component = id => "window.solui.define('dateWidget', root => {" +
+    "root.innerHTML = '<label for=\"visit\">Appointment date <input type=\"date\" name=\"visit\"" + id + "></label>'; });";
+  const build = () => exec(process.execPath, ["dist/cli.js", "build", input, output, "--host", host]);
+  const view = [{ width: 390, height: 844 }];
+  await writeFile(host, component(""));
+  await build();
+  const broken = await verify(output, view);
+  const finding = broken.results[0].diagnostics.find(entry => entry.code === "unbound-label");
+  assert.equal(broken.passed, false);
+  assert.equal(finding?.id, "widget");
+  assert.match(finding.message, /for="visit".*nested input has name="visit".*matching ID/);
+  assert.match(finding.file, /label\.solui$/);
+  await writeFile(host, component(' id="visit"'));
+  await build();
+  const fixed = await verify(output, view);
+  assert.equal(fixed.passed, true, JSON.stringify(fixed.results[0].diagnostics));
+  const inspected = await verify(output, view, [], { id: "widget", accessibility: true });
+  assert.match(inspected.results[0].accessibility.tree, /textbox "Appointment date"/);
+});
+
 test("exercises filtered collections, form validation, dialog focus and keyboard cancel", async () => {
   await mkdir(".solui", { recursive: true });
   const output = await mkdtemp(join(".solui", "workboard-"));
