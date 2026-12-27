@@ -53,7 +53,8 @@ const brandTask = requestedTask === "booking-brand";
 const scopedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "scoped-style";
 const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
-const exactRevision = bookingTask || directoryTask;
+const preferencesGrammar = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-grammar";
+const exactRevision = bookingTask || directoryTask || preferencesGrammar;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
 const keepDraft = guide === "keep-draft";
 const focusDiagnostics = keepDraft || guide === "focus-diagnostics";
@@ -71,7 +72,7 @@ const separateLabels = routeFocus || guide === "external-labels";
 const visualChecks = separateLabels || guide === "visual";
 const scopedFields = visualChecks || guide === "field-scope";
 const comparableExamples = scopedFields || guide === "examples" || guide === "field-hints";
-const targetedRepair = directoryTask || comparableExamples || guide === "targeted";
+const targetedRepair = directoryTask || preferencesGrammar || comparableExamples || guide === "targeted";
 const repairFeedback = targetedRepair || guide === "rendered";
 const constrained = repairFeedback || guide === "constrained";
 const preciseFeedback = constrained || guide === "diagnostic";
@@ -108,17 +109,19 @@ const directoryProtocol = directoryDescribeState ? "paired-v46" : directoryResol
   directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24";
 const protocol = directoryTask ? directoryProtocol : brandTask ? scopedBrand ? "paired-v37" : typedBrand ? "paired-v20" : "paired-v18" :
   bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
-  requestedTask === "functional" ? "paired-v9" : "paired-v7";
+  preferencesGrammar ? "paired-v50" : requestedTask === "functional" ? "paired-v9" : "paired-v7";
 const original = directoryTask ? directoryCopy.description : mixedLocale ? bookingNotice : bookingTask ? bookingDescription :
   "Save your preferred name. You can change it again any time.";
 const revision = directoryTask ? directoryCopy.revision : mixedLocale ? revisedBookingNotice :
   bookingTask ? "Choose a date first, then enter the email address to show on your receipt." :
   "Set the name you want us to use. Saving a new name replaces the previous preference.";
-const maxOutputTokens = constrained ? 5000 : bookingTask ? 3000 : 2000;
-const baseBookingGrammar = constrained && bookingTask ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
+const maxOutputTokens = preferencesGrammar ? 2000 : constrained ? 5000 : bookingTask ? 3000 : 2000;
+const baseBookingGrammar = constrained && (bookingTask || preferencesGrammar)
+  ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
 const bookingSetup = "((state | action | navigation) ws)*";
 const bookingGrammar = bookingRecovery ? baseBookingGrammar.replace("(declaration ws)+",
-  [bookingSetup, "page ws", bookingSetup, "page ws", bookingSetup].join(" ")) : baseBookingGrammar;
+  [bookingSetup, "page ws", bookingSetup, "page ws", bookingSetup].join(" ")) :
+  preferencesGrammar ? baseBookingGrammar.replace("(declaration ws)+", "((state | action) ws)* page ws ((state | action) ws)*") : baseBookingGrammar;
 const directoryGrammarName = directoryBounded ? "directory-feedback.gbnf" : "directory.gbnf";
 const directoryGrammarSource = directoryGuide ? await readFile(new URL(directoryGrammarName, import.meta.url), "utf8") : undefined;
 const directoryGrammar = directoryFeedback && !directoryBounded
@@ -186,7 +189,10 @@ if (preciseFeedback) focusedSyntax.push(
   'The form action can contain these two steps: set receiptText from=guestEmail; go receiptDetails; Substitute the actual input and page IDs.',
   "SOLUI supplies native required and email validation. The form action only runs after validation. SOLUI actions use declarations, with no JavaScript statements inside.",
 );
-const soluiSyntax = (focusedGuide ? focusedSyntax : [...syntax, ...(bookingTask ? bookingSyntax : [])]).join("\n");
+const soluiSyntax = (preferencesGrammar ? [...syntax,
+  "Use one page. SOLUI renders its main landmark. Put the heading, description, form and live text directly in that page.",
+  "Set the initial bound status to an empty string. Read the submitted name from the actual input ID in the form action.",
+] : focusedGuide ? focusedSyntax : [...syntax, ...(bookingTask ? bookingSyntax : [])]).join("\n");
 const webSyntax = [
   'Reply with one JSON object with string fields html, css, js. Include a whole HTML document with linked ./app.css and ./app.js.',
   'Place styles and scripts in their separate fields. Use semantic HTML, normal CSS and native browser APIs. Use system fonts and a small coherent layout.',
@@ -578,10 +584,13 @@ try {
       ...(constrained && { constraints: {
         solui: directoryBounded ? directoryGrammarName : directoryFeedback ? "directory.gbnf plus service feedback properties" :
           directoryGuide ? directoryGrammarName : bookingRecovery ? "booking.gbnf with two required pages" :
-            bookingGrammar ? "booking.gbnf" : "required JSON string fields",
+            preferencesGrammar ? "booking.gbnf with one required page" : bookingGrammar ? "booking.gbnf" : "required JSON string fields",
         browserStacks: "required JSON string fields", revision: "required JSON string fields",
       } }),
       ...(repairFeedback && { retries: "Exact artifact edits with compact observations from the rendered page." }),
+      ...(preferencesGrammar && {
+        preferencesGrammar: "Constrain one page in SOLUI and require an exact description edit after the keyboard, validation, layout and accessibility checks pass. All stacks retain the previous draft for a targeted repair.",
+      }),
       ...(comparableExamples && { comparableExamples: "Each stack receives a one-field museum pass with two routes." }),
       ...(scopedFields && { fieldRepair: "SOLUI can repair a form reference through the compiler's scoped field choices." }),
       ...(typedBrand && { brandGuidance: "Style-specific guidance for pixel radii and both widths." }),
@@ -819,7 +828,8 @@ try {
               if (directoryReferenceScoped) pendingFieldRepair = directoryReferenceRepair(repairTarget, error);
               else if (scopedFields) pendingFieldRepair = fieldRepair(repairTarget, error);
             }
-            defects = keepDraft && rejectedEdit ? rejectedEditFeedback(error, previousDefects) : buildFeedback(error, finish, repairTarget);
+            defects = (keepDraft || preferencesGrammar) && rejectedEdit
+              ? rejectedEditFeedback(error, previousDefects) : buildFeedback(error, finish, repairTarget);
           }
           const missingScreen = defects.some(defect =>
             defect.startsWith("App requires at least one page") || defect.startsWith("Start on Booking"));

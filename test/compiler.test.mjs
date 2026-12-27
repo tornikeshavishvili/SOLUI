@@ -48,6 +48,17 @@ test("identifies a duplicate positional label and a title after a property", () 
   });
 });
 
+test("points an extra main declaration to the page that supplies the landmark", () => {
+  const source = 'app demo version=1 { page home "Settings" { main content { heading title "Preferences"; } } }';
+  assert.throws(() => compile(source), error => {
+    assert.match(error.message, /Unknown visual element main/);
+    assert.match(error.detail.hint, /page supplies the browser main landmark/);
+    assert.equal(source.slice(error.location.start, error.location.end), "main");
+    assert.match(source.slice(error.detail.related[0].location.start), /^page home/);
+    return true;
+  });
+});
+
 test("benchmark accounting includes failed runs and counts cached input once", () => {
   const record = {
     task: "repair", stack: "solui", model: "example", tokenizer: "example",

@@ -24,7 +24,11 @@ node dist/cli.js metrics .solui/paired-example/runs.json --paired
 
 The paired report keeps the all-attempt totals and lists results matched by seed within the same task, model, tokenizer, protocol and mode. It shows missing partners, failed rounds, repeated defect reports, unresolved manual checks from accepted rounds, and revision token use. New runs record per-round elapsed time. Older artifacts report unavailable timings as null. The token comparison for pairs that both pass requires complete token records for every included pair. A shared automated pass still leaves any recorded manual checks open.
 
-The current protocol checks semantic roles, empty submission, two keyboard saves, literal rendering, layout at 360 and 1,200 pixels, and automated accessibility. A hand-authored reference for each stack passes the same checks before model runs begin. The model receives neither the reference source nor its result.
+The Preferences rubric checks semantic roles, empty submission, two keyboard saves, literal rendering, layout at 360 and 1,200 pixels, and automated accessibility. A hand-authored reference for each stack passes the same checks before model runs begin. The model receives the feature brief and stack instructions.
+
+Qwen3.5-9B repeated the legacy Preferences protocol across three seeds. Native HTML/CSS/JS completed one run. SOLUI and React + MUI completed zero. The SOLUI drafts repeated a heading label or placed an extra main element inside the page. The compiler now identifies the quoted token and the unsupported main declaration. [9B runs](results/qwen35-9b-preferences-v7.runs.json) · [Configuration](results/qwen35-9b-preferences-v7.metadata.json)
+
+For Preferences v50, set SOLUI_BENCH_GUIDE to preferences-grammar without setting SOLUI_BENCH_TASK. The SOLUI decoder allows one page, which supplies the main landmark. Every stack can make exact edits to its failed draft. After the first pass, the revision is an exact replacement of the description. V50 keeps the Preferences browser rubric, the five-call budget and the 2,000-token output ceiling per call. [Preferences verification](paired.mjs)
 
 The integration test also bundles a real React component as a SOLUI host module. It verifies that the component updates declared SOLUI state and unmounts when its owning row is removed.
 

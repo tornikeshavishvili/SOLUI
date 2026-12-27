@@ -337,7 +337,15 @@ export function compile(source: string) {
       }
       node = { ...node, props: resolved };
     }
-    if (!visual.has(node.kind)) fail(node, "Unknown visual element " + node.kind);
+    if (!visual.has(node.kind)) {
+      const message = "Unknown visual element " + node.kind;
+      if (node.kind !== "main") fail(node, message);
+      const page = containingPage(parent);
+      throw new SourceError(message, { ...node.location, end: node.location.start + node.kind.length }, undefined, {
+        hint: "A page supplies the browser main landmark. Place the content inside the page.",
+        related: page ? [{ location: sourceMap[page]!.location }] : [],
+      });
+    }
     if (node.kind === "page" && parent) fail(node, "Pages must be top-level");
     if (node.kind === "form" && formId) fail(node, "Forms cannot be nested");
     const previous = sourceMap[id];
