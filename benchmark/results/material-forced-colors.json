@@ -1,0 +1,242 @@
+{
+  "platform": "win32",
+  "node": "v24.21.0",
+  "playwright": "1.66.1",
+  "axeIntegration": "4.14.1",
+  "results": {
+    "appointment": {
+      "passed": true,
+      "build": "28bf66417ee68ec56a0483869bca91a1b5fa6bc73c567872663b83d372d38fb1",
+      "results": [
+        {
+          "view": {
+            "width": 390,
+            "height": 844,
+            "engine": "chromium",
+            "forcedColors": "active"
+          },
+          "manualAccessibility": [],
+          "accessibilityReview": [],
+          "scenarios": [
+            {
+              "name": "appointment in forced colors",
+              "passed": true
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "view": {
+            "width": 1280,
+            "height": 800,
+            "engine": "chromium",
+            "scheme": "dark",
+            "forcedColors": "active"
+          },
+          "manualAccessibility": [],
+          "accessibilityReview": [],
+          "scenarios": [
+            {
+              "name": "appointment in forced colors",
+              "passed": true
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "view": {
+            "width": 390,
+            "height": 844,
+            "engine": "firefox",
+            "forcedColors": "active"
+          },
+          "manualAccessibility": [],
+          "accessibilityReview": [],
+          "scenarios": [
+            {
+              "name": "appointment in forced colors",
+              "passed": true
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "view": {
+            "width": 1280,
+            "height": 800,
+            "engine": "firefox",
+            "scheme": "dark",
+            "forcedColors": "active"
+          },
+          "manualAccessibility": [],
+          "accessibilityReview": [],
+          "scenarios": [
+            {
+              "name": "appointment in forced colors",
+              "passed": true
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "view": {
+            "width": 390,
+            "height": 844,
+            "engine": "webkit",
+            "forcedColors": "active"
+          },
+          "manualAccessibility": [],
+          "accessibilityReview": [],
+          "scenarios": [
+            {
+              "name": "appointment in forced colors",
+              "passed": true
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "view": {
+            "width": 1280,
+            "height": 800,
+            "engine": "webkit",
+            "scheme": "dark",
+            "forcedColors": "active"
+          },
+          "manualAccessibility": [],
+          "accessibilityReview": [],
+          "scenarios": [
+            {
+              "name": "appointment in forced colors",
+              "passed": true
+            }
+          ],
+          "diagnostics": []
+        }
+      ],
+      "unverified": [
+        "subjective visual quality",
+        "intent behind clipping or overflow",
+        "manual accessibility",
+        "interaction paths and browser states outside the supplied scenarios"
+      ]
+    },
+    "workboard": {
+      "passed": true,
+      "build": "fd6814f95580d037742ff7b2f0365d4e2db39cb78cfc9677f513dcce14c14ffc",
+      "results": [
+        {
+          "view": {
+            "width": 390,
+            "height": 844,
+            "engine": "chromium",
+            "forcedColors": "active"
+          },
+          "manualAccessibility": [],
+          "accessibilityReview": [],
+          "scenarios": [
+            {
+              "name": "workboard in forced colors",
+              "passed": true
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "view": {
+            "width": 1280,
+            "height": 800,
+            "engine": "chromium",
+            "scheme": "dark",
+            "forcedColors": "active"
+          },
+          "manualAccessibility": [],
+          "accessibilityReview": [],
+          "scenarios": [
+            {
+              "name": "workboard in forced colors",
+              "passed": true
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "view": {
+            "width": 390,
+            "height": 844,
+            "engine": "firefox",
+            "forcedColors": "active"
+          },
+          "manualAccessibility": [],
+          "accessibilityReview": [],
+          "scenarios": [
+            {
+              "name": "workboard in forced colors",
+              "passed": true
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "view": {
+            "width": 1280,
+            "height": 800,
+            "engine": "firefox",
+            "scheme": "dark",
+            "forcedColors": "active"
+          },
+          "manualAccessibility": [],
+          "accessibilityReview": [],
+          "scenarios": [
+            {
+              "name": "workboard in forced colors",
+              "passed": true
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "view": {
+            "width": 390,
+            "height": 844,
+            "engine": "webkit",
+            "forcedColors": "active"
+          },
+          "manualAccessibility": [],
+          "accessibilityReview": [],
+          "scenarios": [
+            {
+              "name": "workboard in forced colors",
+              "passed": true
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "view": {
+            "width": 1280,
+            "height": 800,
+            "engine": "webkit",
+            "scheme": "dark",
+            "forcedColors": "active"
+          },
+          "manualAccessibility": [],
+          "accessibilityReview": [],
+          "scenarios": [
+            {
+              "name": "workboard in forced colors",
+              "passed": true
+            }
+          ],
+          "diagnostics": []
+        }
+      ],
+      "unverified": [
+        "subjective visual quality",
+        "intent behind clipping or overflow",
+        "manual accessibility",
+        "interaction paths and browser states outside the supplied scenarios"
+      ]
+    }
+  }
+}

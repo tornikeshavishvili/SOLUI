@@ -103,6 +103,8 @@ Action values can read "$state.name", "$form.field" and "$item.field". The speci
 
 Material colors follow the accent seed. Theme can be light, dark or auto. Style declarations can override colors, typography, spacing, alignment, sizing and layout. A trusted CSS file can define additional styles, fonts and animations. Use the assets build option to package an approved local asset directory. The browser layout uses logical sizing and spacing in right-to-left and left-to-right directions.
 
+Default navigation underlines the current page. The default theme uses system colors and visible borders for filled buttons, elevated cards and dialogs in forced-colors mode. Set `forcedColors` to `"active"` in a verification view to check these states while preserving the chosen viewport and browser. [Forced-colors behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors)
+
 Set lang and dir on a page, component instance, container, or individual rendered element to mark mixed-language content. Descendants inherit the enclosing language and direction. A message uses its local language, with fallback from a regional tag to the primary language. Direction accepts ltr, rtl or auto. A component parameter named lang or dir retains its meaning on the instance. Its value can be used on a declaration inside the component. [Language of parts](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html) · [HTML direction](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir)
 
 Scoped browser inspection reports the selected element's declared language after inheritance, its computed direction, and its visible status text.

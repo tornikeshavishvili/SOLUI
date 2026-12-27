@@ -8,7 +8,15 @@ import { serve, type ApiHandler } from "./serve.js";
 import { locate } from "./repair.js";
 import { findDateLabelOverlaps } from "./input-layout.js";
 
-export type View = { width: number; height: number; scheme?: "light" | "dark"; engine?: "chromium" | "firefox" | "webkit"; textScale?: number; locale?: string };
+export type View = {
+  width: number;
+  height: number;
+  scheme?: "light" | "dark";
+  engine?: "chromium" | "firefox" | "webkit";
+  textScale?: number;
+  locale?: string;
+  forcedColors?: "active" | "none";
+};
 export type Step =
   | { op: "fill" | "press"; id: string; value: string }
   | { op: "click"; id: string }
@@ -52,7 +60,8 @@ export function parseSuite(input: unknown) {
   if (!input || typeof input !== "object") throw new Error("Expected a verification suite");
   const suite = input as Record<string, unknown>;
   if (suite.views !== undefined && (!Array.isArray(suite.views) || suite.views.some(view =>
-    !view || typeof view !== "object" || (view.scheme !== undefined && view.scheme !== "light" && view.scheme !== "dark")))) {
+    !view || typeof view !== "object" || (view.scheme !== undefined && view.scheme !== "light" && view.scheme !== "dark") ||
+    (view.forcedColors !== undefined && view.forcedColors !== "active" && view.forcedColors !== "none")))) {
     throw new Error("Expected valid view entries");
   }
   if (suite.exceptions !== undefined && (!Array.isArray(suite.exceptions) || suite.exceptions.some(entry =>
@@ -408,7 +417,8 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
     : await readMap(dir);
   if (!views.length || views.some(view => !Number.isSafeInteger(view.width) || view.width < 1 ||
     !Number.isSafeInteger(view.height) || view.height < 1 || (view.engine && !["chromium", "firefox", "webkit"].includes(view.engine)) ||
-    (view.textScale !== undefined && (!Number.isFinite(view.textScale) || view.textScale < 1 || view.textScale > 4)))) {
+    (view.textScale !== undefined && (!Number.isFinite(view.textScale) || view.textScale < 1 || view.textScale > 4)) ||
+    (view.forcedColors !== undefined && view.forcedColors !== "active" && view.forcedColors !== "none"))) {
     throw new Error("Invalid view configuration");
   }
   for (const view of views) {
@@ -456,6 +466,7 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
         const context = await browser.newContext({
           viewport: { width: view.width, height: view.height },
           colorScheme: view.scheme ?? "light",
+          forcedColors: view.forcedColors,
           locale: view.locale,
           serviceWorkers: "block",
         });

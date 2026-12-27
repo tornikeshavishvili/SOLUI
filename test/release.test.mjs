@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { buildFile, parseScenarios, verify } from "../dist/index.js";
+import { parseSuite } from "../dist/verify.js";
 import availability from "../examples/availability.api.mjs";
 import { openDirectory } from "../examples/directory-store.mjs";
 
@@ -54,4 +55,47 @@ test("release examples pass their supplied scenarios on three browser engines", 
       }));
     });
   }
+});
+
+test("Material navigation and surfaces retain visible cues in forced colors", async t => {
+  await mkdir(".solui", { recursive: true });
+  const root = await mkdtemp(join(".solui", "forced-colors-"));
+  const cases = {
+    appointment: [
+      { op: "css", id: "bookingLink", property: "text-decoration-line", value: "underline" },
+      { op: "css", id: "receiptLink", property: "text-decoration-line", value: "none" },
+      { op: "press", id: "bookingLink", value: "Tab" },
+      { op: "focused", id: "receiptLink", value: true },
+      { op: "css", id: "receiptLink", property: "outline-style", value: "solid" },
+      { op: "press", id: "receiptLink", value: "Enter" },
+      { op: "focused", id: "receipt", value: true },
+      { op: "css", id: "receiptLink", property: "text-decoration-line", value: "underline" },
+      { op: "css", id: "bookingLink", property: "text-decoration-line", value: "none" },
+    ],
+    workboard: [
+      { op: "css", id: "cards--project--item--atlas", property: "border-top-width", value: "1px" },
+      { op: "press", id: "create", value: "Enter" },
+      { op: "visible", id: "composer", value: true },
+      { op: "css", id: "composer", property: "border-top-style", value: "solid" },
+      { op: "press", id: "name", value: "Escape" },
+      { op: "visible", id: "composer", value: false },
+      { op: "focused", id: "create", value: true },
+    ],
+  };
+  const forcedViews = ["chromium", "firefox", "webkit"].flatMap(engine => [
+    { width: 390, height: 844, engine, forcedColors: "active" },
+    { width: 1280, height: 800, engine, scheme: "dark", forcedColors: "active" },
+  ]);
+  for (const [app, steps] of Object.entries(cases)) await t.test(app, async selected => {
+    const output = join(root, app);
+    await buildFile("examples/" + app + ".solui", output);
+    const suite = parseSuite({ views: forcedViews, scenarios: [{ name: app + " in forced colors", steps }] });
+    const result = await verify(output, suite.views, suite.scenarios);
+    const report = join(root, app + ".report.json");
+    await writeFile(report, JSON.stringify(result, null, 2) + "\n");
+    selected.diagnostic(JSON.stringify({ report, manualAccessibility: result.results.map(view => view.manualAccessibility) }));
+    assert.equal(result.passed, true, JSON.stringify(result, null, 2));
+    assert.ok(result.results.every(view => view.scenarios.length === 1 && view.scenarios[0].passed));
+    assert.ok(result.results.every(view => !view.manualAccessibility?.includes("color-contrast")), JSON.stringify(result, null, 2));
+  });
 });

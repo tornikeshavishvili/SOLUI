@@ -91,6 +91,8 @@ nav a {
 nav a[aria-current=page] {
   background: var(--secondary-container);
   color: var(--on-secondary-container);
+  text-decoration: underline;
+  text-decoration-thickness: .12em;
 }
 .stack, .card, .repeat, .grid {
   display: grid;
@@ -231,6 +233,15 @@ img, video { display: block; block-size: auto; border-radius: 1rem; }
 progress { inline-size: 100%; }
 [data-solui-error] { border-radius: 1rem; padding: 1rem; background: var(--error-container); color: var(--on-error-container); }
 [role=status]:empty, [role=status]:has(> [data-solui-status-text]:empty) { margin: 0; }
+@media (forced-colors: active) {
+  .card.elevated, dialog { border: 1px solid CanvasText; }
+  button.filled, button.tonal,
+  :is(button.filled, button.tonal):enabled:hover {
+    color: CanvasText;
+    background-color: transparent;
+    border-color: currentColor;
+  }
+}
 @media (max-width: 599px) {
   .app-bar { gap: .75rem; }
   .app-bar:has(nav) { padding-block-start: 1rem; }
