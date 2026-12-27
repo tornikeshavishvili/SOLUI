@@ -44,23 +44,51 @@ function isEditableForm(node: Element): boolean {
   return editableControls.has(node.kind) && !Object.hasOwn(node.props, "private") && node.children.every(isEditableForm);
 }
 
+function language(node: Element, fallback?: string): string {
+  const tag = string(node, "lang", fallback);
+  try {
+    new Intl.Locale(tag);
+    return tag;
+  } catch {
+    throw new SourceError("Invalid language tag", node.values.lang ?? node.location);
+  }
+}
+
+function directionOf(node: Element, fallback?: string): string {
+  const value = string(node, "dir", fallback);
+  if (!["ltr", "rtl", "auto"].includes(value)) {
+    throw new SourceError("Invalid text direction", node.values.dir ?? node.location);
+  }
+  return value;
+}
+
+function localization(node: Element, parameters: readonly Element[] = []) {
+  const lang = node.props.lang !== undefined && !parameters.some(parameter => parameter.id === "lang") ? language(node) : undefined;
+  const dir = node.props.dir !== undefined && !parameters.some(parameter => parameter.id === "dir") ? directionOf(node) : undefined;
+  return { lang, attrs: (lang ? ' lang="' + escape(lang) + '"' : "") + (dir ? ' dir="' + dir + '"' : "") };
+}
+
+type RenderContext = {
+  path?: string[];
+  instance?: Location;
+  parent?: string;
+  formId?: string;
+  repeatId?: string;
+  params?: ReadonlyMap<string, Scalar>;
+  locale?: string;
+};
+
 export function compile(source: string) {
   const root = parse(source);
   if (root.kind !== "app") fail(root, "Root must be an app");
   properties(root, "version title lang dir theme accent icon brand", "version");
   if (root.props.version !== 1) fail(root, "Supported language version is 1");
-  const direction = string(root, "dir", "ltr");
+  const direction = directionOf(root, "ltr");
   const theme = string(root, "theme", "light");
   const accent = string(root, "accent", "#6750a4");
-  const lang = string(root, "lang", "en");
-  if (!["ltr", "rtl", "auto"].includes(direction)) fail(root, "Invalid text direction");
+  const lang = language(root, "en");
   if (!["light", "dark", "auto"].includes(theme)) fail(root, "Invalid theme");
   if (!/^#[0-9a-f]{6}$/i.test(accent)) fail(root, "Accent must be a six-digit hex color");
-  try {
-    new Intl.Locale(lang);
-  } catch {
-    fail(root, "Invalid language tag");
-  }
   const config: RuntimeConfig = {
     initial: Object.create(null), collections: Object.create(null), actions: Object.create(null),
     services: Object.create(null), pages: [],
@@ -206,13 +234,13 @@ export function compile(source: string) {
       }),
     };
   }
-  const translate = (node: Element, key: string) => {
+  const translate = (node: Element, key: string, locale: string) => {
     const message = messages.get(key);
     if (!message) fail(node, "Unknown message " + key);
-    const wanted = lang.toLowerCase();
+    const wanted = locale.toLowerCase();
     const translations = new Map(Object.entries(message.props).map(([tag, value]) => [tag.toLowerCase(), value]));
     const value = translations.get(wanted) ?? translations.get(wanted.split("-")[0]!);
-    if (typeof value !== "string") fail(node, "Missing translation " + lang + " for " + key);
+    if (typeof value !== "string") fail(node, "Missing translation " + locale + " for " + key);
     return value;
   };
   for (const action of root.children.filter((node) => node.kind === "action")) {
@@ -276,9 +304,8 @@ export function compile(source: string) {
   }
 
   let renderedCount = 0;
-  function render(
-    node: Element, id: string, path: string[], instance?: Location, parent?: string,
-    formId?: string, repeatId?: string, params?: ReadonlyMap<string, Scalar>,
+  function render(node: Element, id: string,
+    { path = [], instance, parent, formId, repeatId, params, locale: parentLocale = lang }: RenderContext = {},
   ): string {
     if (++renderedCount > 10000) fail(node, "Maximum expanded element count is 10000");
     if (id.includes("--item--")) fail(node, "The --item-- separator is reserved");
@@ -327,7 +354,7 @@ export function compile(source: string) {
     sourceMap[id] = { kind: node.kind, location: node.location, values: node.values, instance, repeat: repeatId, parent,
       requirement: requirement || undefined, binding, writes: binding ? writes.get(binding) : undefined,
       explicitClip: explicitClip || undefined };
-    const attrs = ' data-solui="' + id + '"' + (style ? ' data-style="' + style + '"' : "") + (privateContent ? " data-private" : "");
+    const baseAttrs = ' data-solui="' + id + '"' + (style ? ' data-style="' + style + '"' : "") + (privateContent ? " data-private" : "");
     if (node.kind === "use") {
       if (node.children.length) fail(node, "Component instances cannot contain children");
       const name = string(node, "component");
@@ -335,7 +362,8 @@ export function compile(source: string) {
       if (!component) fail(node, "Unknown component " + name);
       if (path.includes(name) || path.length >= 16) fail(node, "Recursive or excessively nested component " + name);
       const declared = component.children.filter((child) => child.kind === "param");
-      properties(node, ["component", ...declared.map((param) => param.id)].join(" "), "component");
+      properties(node, ["component", "lang", "dir", ...declared.map((param) => param.id)].join(" "), "component");
+      const locale = localization(node, declared);
       const args = new Map<string, Scalar>();
       for (const param of declared) {
         const value = node.props[param.id] ?? param.props.default;
@@ -343,8 +371,18 @@ export function compile(source: string) {
         args.set(param.id, value);
       }
       const child = component.children.find((entry) => entry.kind !== "param")!;
-      return "<div" + attrs + ">" +
-        render(child, nestedId(id, child.id), [...path, name], instance ?? node.location, id, formId, repeatId, args) + "</div>";
+      return "<div" + baseAttrs + locale.attrs + ">" +
+        render(child, nestedId(id, child.id), {
+          path: [...path, name], instance: instance ?? node.location, parent: id,
+          formId, repeatId, params: args, locale: locale.lang ?? parentLocale,
+        }) + "</div>";
+    }
+    const local = localization(node);
+    const locale = local.lang ?? parentLocale;
+    const attrs = baseAttrs + local.attrs;
+    if (local.attrs) {
+      const { lang: _lang, dir: _dir, ...props } = node.props;
+      node = { ...node, props };
     }
     if (!containers.has(node.kind) && node.children.length) fail(node, node.kind + " cannot contain children");
     const action = (property = "action") => {
@@ -362,8 +400,9 @@ export function compile(source: string) {
     };
     const inner = () => node.children.map((child) =>
       render(child, path.length || repeatId || node.kind === "repeat" ? nestedId(id, child.id) : child.id,
-        path, instance, id, node.kind === "form" ? id : formId, node.kind === "repeat" ? id : repeatId, params)).join("\n");
-    const labelValue = () => node.props.message === undefined ? string(node, "label") : translate(node, string(node, "message"));
+        { path, instance, parent: id, formId: node.kind === "form" ? id : formId,
+          repeatId: node.kind === "repeat" ? id : repeatId, params, locale })).join("\n");
+    const labelValue = () => node.props.message === undefined ? string(node, "label") : translate(node, string(node, "message"), locale);
     const label = () => escape(labelValue());
     const hotLabel = (allow = true) => {
       if (allow && !repeatId && !privateNodes.has(id) && !insideHotRegion.has(id)) hotLabels[id] = labelValue();
@@ -435,7 +474,7 @@ export function compile(source: string) {
       case "image":
       case "audio":
       case "video":
-        return renderMedia(node, attrs, lang, assets);
+        return renderMedia(node, attrs, locale, assets);
       case "progress": {
         properties(node, "label message value max bind");
         requireLabel();
@@ -500,16 +539,17 @@ export function compile(source: string) {
         const columnIds = new Set<string>();
         const columns = node.children.map(column => {
           if (column.kind !== "column" || column.children.length || columnIds.has(column.id) || column.id.includes("--item--")) fail(column, "Expected a unique table column");
-          properties(column, "label private", "label");
+          properties(column, "label private lang dir", "label");
           columnIds.add(column.id);
           fields.add(column.id);
-          return '<th scope="col">' + escape(string(column, "label")) + "</th>";
+          return '<th scope="col"' + localization(column).attrs + ">" + escape(string(column, "label")) + "</th>";
         });
         const cells = node.children.map(column => {
           const cell = nestedId(id, column.id);
           if (Object.hasOwn(sourceMap, cell)) fail(column, "Duplicate rendered cell ID " + cell);
           sourceMap[cell] = { kind: "column", location: column.location, values: column.values, parent: id, repeat: id };
-          return '<td data-solui="' + cell + '" data-field="' + column.id + '"' + (flag(column, "private") ? " data-private" : "") + "></td>";
+          return '<td data-solui="' + cell + '" data-field="' + column.id + '"' + localization(column).attrs +
+            (flag(column, "private") ? " data-private" : "") + "></td>";
         });
         const fallback = empty ? '<tr data-empty hidden><td colspan="' + columns.length + '">' + empty + "</td></tr>" : "";
         return '<div class="table-scroll" role="region" tabindex="0" aria-label="' + label() + '"' + attrs + '><table><caption>' +
@@ -547,7 +587,7 @@ export function compile(source: string) {
         if (role === "status") {
           // Keep the semantic status and let an explicit child announce the changing text.
           return open + ' role="status" aria-atomic="true" aria-live="off">' +
-            '<span data-solui-status-text aria-live="polite" aria-atomic="true"' + field + ">" + content + "</span>" + close;
+            '<span data-solui-status-text aria-live="polite" aria-atomic="true"' + local.attrs + field + ">" + content + "</span>" + close;
         }
         return open + field + (role ? ' role="' + role + '"' + (role === "alert" ? ' aria-atomic="true"' : "") : "") + ">" + content + close;
       }
@@ -582,11 +622,11 @@ export function compile(source: string) {
           const values = new Set<Scalar>();
           const options = node.children.map((option) => {
             if (option.kind !== "option" || option.children.length) fail(option, "Select expects option declarations");
-            properties(option, "label value disabled", "label value");
+            properties(option, "label value disabled lang dir", "label value");
             const optionValue = String(option.props.value!);
             if (values.has(optionValue)) fail(option, "Duplicate option value " + optionValue);
             values.add(optionValue);
-            return '<option value="' + escape(optionValue) + '"' + (String(value ?? "") === optionValue ? " selected" : "") +
+            return '<option value="' + escape(optionValue) + '"' + localization(option).attrs + (String(value ?? "") === optionValue ? " selected" : "") +
               (flag(option, "disabled") ? " disabled" : "") + ">" + escape(string(option, "label")) + "</option>";
           });
           if (value !== undefined && !values.has(String(value))) fail(node, "Select value has no matching option");
@@ -603,11 +643,11 @@ export function compile(source: string) {
             (type === "checkbox" ? (value === true ? " checked" : "") : value === undefined ? "" : ' value="' + escape(value) + '"') + ">";
           if (dateId) {
             // Some screen readers expose focus on native date segments before the input's name.
-            return '<fieldset class="field date-field"><legend><label for="' + dateId + '">' +
+            return '<fieldset class="field date-field"' + local.attrs + '><legend><label for="' + dateId + '">' +
               label() + "</label></legend>" + html + "</fieldset>";
           }
         }
-        return '<label class="field">' + label() + html + "</label>";
+        return '<label class="field"' + local.attrs + ">" + label() + html + "</label>";
       }
       case "button": {
         properties(node, "label message action submit disabled disabledWhen focusableWhenDisabled variant icon iconOnly");
@@ -631,8 +671,8 @@ export function compile(source: string) {
         return fail(node, "Unsupported element " + node.kind);
     }
   }
-  const navigation = root.children.filter(node => node.kind === "nav").map(node => render(node, node.id, [])).join("\n");
-  const body = root.children.filter(node => node.kind === "page").map(node => render(node, node.id, [])).join("\n");
+  const navigation = root.children.filter(node => node.kind === "nav").map(node => render(node, node.id)).join("\n");
+  const body = root.children.filter(node => node.kind === "page").map(node => render(node, node.id)).join("\n");
   let expanded = 0;
   for (const [id, view] of collectionViews) {
     const items = config.collections[view.name]!;

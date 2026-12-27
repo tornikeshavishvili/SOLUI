@@ -714,7 +714,7 @@ test("a 1000-row catalogue updates an existing item, sorts a directory, and reta
   }
 });
 
-test("long German copy and a regional Arabic locale render without horizontal reflow defects", async () => {
+test("mixed German and Arabic regions translate, inherit direction and reflow across browsers", async () => {
   await mkdir(".solui", { recursive: true });
   const work = await mkdtemp(join(".solui", "translations-"));
   const input = join(work, "language.solui");
@@ -722,19 +722,30 @@ test("long German copy and a regional Arabic locale render without horizontal re
     { locale: "de-AT", direction: "ltr", title: "Benachrichtigungseinstellungen für das gesamte Benutzerkonto verwalten" },
     { locale: "ar-EG", direction: "rtl", title: "إعدادات الإشعارات وتفضيلات الحساب" },
   ];
-  for (const { locale, direction, title } of cases) {
+  for (const [index, { locale, direction, title }] of cases.entries()) {
+    const translated = cases[1 - index];
     const output = join(work, locale);
     await writeFile(input, 'app language "Preferences" version=1 lang=' + locale + " dir=" + direction + ' {' +
       ' message settings de="' + cases[0].title + '" ar="' + cases[1].title + '";' +
-      ' page home "Preferences" { heading title message=settings; } }');
+      ' component notice { text caption message=settings role=status; }' +
+      ' page home "Preferences" { heading title message=settings;' +
+      ' use localized component=notice lang=' + translated.locale + " dir=" + translated.direction + '; } }');
     await exec(process.execPath, ["dist/cli.js", "build", input, output]);
-    const report = await verify(output, [{ width: 320, height: 800, textScale: 2 }], [
+    const html = await readFile(join(output, "index.html"), "utf8");
+    assert.ok(html.includes('data-solui="localized" lang="' + translated.locale + '" dir="' + translated.direction + '"'));
+    const report = await verify(output, ["chromium", "firefox", "webkit"].map(engine => ({ width: 320, height: 800, textScale: 2, engine })), [
       { name: locale, steps: [
         { op: "text", id: "title", value: title },
         { op: "css", id: "title", property: "direction", value: direction },
+        { op: "text", id: "localized--caption", value: translated.title },
+        { op: "css", id: "localized--caption", property: "direction", value: translated.direction },
       ] },
     ]);
     assert.equal(report.passed, true, JSON.stringify(report));
+    const inspected = await verify(output, [{ width: 320, height: 800, textScale: 2 }], [], { id: "localized--caption" });
+    assert.equal(inspected.results[0].elements[0].label, translated.title);
+    assert.equal(inspected.results[0].elements[0].style.lang, translated.locale);
+    assert.equal(inspected.results[0].elements[0].style.direction, translated.direction);
   }
 });
 

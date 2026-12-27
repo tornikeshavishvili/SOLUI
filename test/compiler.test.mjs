@@ -160,6 +160,18 @@ test("validates opt-in service deadlines", async () => {
   assert.throws(() => compile(directory.replace("timeout=10000", 'timeoutMessage="Try later"')), /timeoutMessage requires timeout/);
 });
 
+test("applies local language metadata to form controls, live text and component parameters", () => {
+  const source = 'app localized "Support" version=1 lang=en {' +
+    'message fieldName en="Appointment" ar="موعد";' +
+    'component dateControl { param lang; input date message=fieldName type=date lang="$lang" dir=rtl; }' +
+    'page home "Support" { use dateBlock component=dateControl lang=ar-EG; text notice message=fieldName lang=ar live=true; } }';
+  const { html } = compile(source);
+  assert.match(html, /data-solui="dateBlock"><fieldset class="field date-field" lang="ar-EG" dir="rtl"><legend><label[^>]+>موعد<\/label>/);
+  assert.match(html, /data-solui="notice" lang="ar".*data-solui-status-text[^>]+lang="ar">موعد<\/span>/);
+  assert.throws(() => compile(source.replace("lang=ar live=true", 'lang="ar bad" live=true')), /Invalid language tag/);
+  assert.throws(() => compile(source.replace("dir=rtl", "dir=vertical")), /Invalid text direction/);
+});
+
 test("validates service feedback outputs and renders an atomic status region", async () => {
   const directory = await readFile("examples/directory.solui", "utf8");
   assert.match(compile(directory).html, /data-solui="searchStatus"[^>]+role="status" aria-atomic="true" aria-live="off"><span data-solui-status-text aria-live="polite" aria-atomic="true"><\/span><\/p>/);

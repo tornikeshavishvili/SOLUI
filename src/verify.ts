@@ -196,8 +196,10 @@ async function inspectPage(page: Page, inspect?: InspectOptions) {
     const snapshot = options.enabled ? visible.slice(options.offset, options.offset + options.limit).map((node) => {
       const box = node.getBoundingClientRect();
       const control = node instanceof HTMLInputElement || node instanceof HTMLSelectElement || node instanceof HTMLTextAreaElement;
+      const liveText = node.firstElementChild;
+      const textNode = liveText?.hasAttribute("data-solui-status-text") ? liveText : node;
       const text = control ? node.labels?.[0]?.textContent :
-        [...node.childNodes].filter((child) => child.nodeType === Node.TEXT_NODE).map((child) => child.textContent).join("");
+        [...textNode.childNodes].filter((child) => child.nodeType === Node.TEXT_NODE).map((child) => child.textContent).join("");
       const style = getComputedStyle(node);
       return {
         id: node.dataset.solui,
@@ -213,7 +215,7 @@ async function inspectPage(page: Page, inspect?: InspectOptions) {
         ...((elements.length === 1 || node.dataset.solui === options.scope) && { style: {
           display: style.display, color: style.color, background: style.backgroundColor,
           overflow: style.overflow, gap: style.gap, padding: style.padding, fontSize: style.fontSize,
-          direction: style.direction, position: style.position,
+          lang: node.closest("[lang]")?.getAttribute("lang") ?? undefined, direction: style.direction, position: style.position,
         } }),
       };
     }) : [];
