@@ -6,13 +6,13 @@ import { arch, cpus, platform } from "node:os";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { chromium } from "playwright";
+import { chromium, webkit } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import { prepareBuild, publish } from "../dist/build.js";
 import { summarizeRuns } from "../dist/metrics.js";
 import { verify } from "../dist/verify.js";
 import { bookingReferences, references } from "./references.mjs";
-import { assessBooking } from "./booking.mjs";
+import { assessBooking, probeDateInput } from "./booking.mjs";
 import { bookingObservation } from "./booking-observation.mjs";
 import { bookingDescription, bookingNotice, revisedBookingNotice, localizedParagraph } from "./booking-locale.mjs";
 import { applyArtifactEdits, ArtifactEditError, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, editsSchema } from "./repair-artifact.mjs";
@@ -53,7 +53,8 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const exactRevision = bookingTask || directoryTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const focusPaint = guide === "focus-paint";
+const dateFallback = guide === "date-fallback";
+const focusPaint = dateFallback || guide === "focus-paint";
 const formDiagnostics = focusPaint || guide === "form-diagnostics";
 const bookingRecovery = formDiagnostics || guide === "complete-booking";
 const mixedLocale = bookingRecovery || guide === "mixed-locale";
@@ -82,6 +83,7 @@ const bookingProtocols = {
   "complete-booking": "paired-v39",
   "form-diagnostics": "paired-v40",
   "focus-paint": "paired-v41",
+  "date-fallback": "paired-v42",
 };
 const directoryProtocol = directoryResolvedIds ? "paired-v36" : directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
   directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
@@ -132,7 +134,8 @@ const bookingConstraints = (bookingTask && preciseFeedback ? "\nKeep the applica
   (routeFocus ? " Move keyboard focus into the newly visible main whenever a navigation link or successful form submission changes the screen." : "") +
   (mixedLocale ? "\nKeep the document and the Booking main in English and left-to-right. Add the Arabic privacy notice " +
     JSON.stringify(bookingNotice) + " as its own visible paragraph, with inherited HTML lang=ar and dir=rtl. Include the notice literally exactly once in the source." : "") +
-  (formDiagnostics ? " Place the notice inside the Booking main alongside the form. The Receipt status displays the submitted email." : "");
+  (formDiagnostics ? " Place the notice inside the Booking main alongside the form. The Receipt status displays the submitted email." : "") +
+  (dateFallback ? "\nWork in browsers without a native date input. When the browser falls back to text, accept YYYY-MM-DD and report a validation message for malformed or impossible calendar dates before submitting." : "");
 const syntax = [
   'Reply with one JSON object whose only property, "source", is a string containing literal SOLUI code. The value is a DSL program, including braces and semicolons.',
   'SOLUI declarations use kind ID then properties name=value. Quoted positional text is a title for app/page and a label elsewhere.',
@@ -356,11 +359,12 @@ async function build(dir, stack, artifact) {
   }
 }
 
-async function assess(browser, dir, expected, manualChecks = new Set(), observations, checkBrand = false, inputChecks) {
+async function assess(targets, dir, expected, manualChecks = new Set(), observations, checkBrand = false, inputChecks) {
   const preview = await previewArtifact(dir, directoryTask);
   try {
     const failures = new Set();
-    for (const viewport of views) {
+    const configurations = targets.flatMap(target => views.map(viewport => ({ ...target, viewport })));
+    for (const { browser, allowDateFallback, viewport } of configurations) {
       const context = await browser.newContext({ viewport, serviceWorkers: "block", reducedMotion: "reduce" });
       try {
         await context.route("**/*", route => {
@@ -383,10 +387,10 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
         }
         if (bookingTask) {
           const defects = await assessBooking(page, viewport, expected, manualChecks, observations, {
-            targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint,
+            targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback,
           });
           if (checkBrand && defects.length === 0) defects.push(...await assessBrand(page, viewport, scopedBrand));
-          for (const defect of defects) failures.add(defect);
+          for (const defect of defects) failures.add(allowDateFallback ? "WebKit date fallback. " + defect : defect);
           if (defects.length && observations) observations.add(JSON.stringify(await bookingObservation(page)));
           continue;
         }
@@ -490,7 +494,16 @@ const work = await mkdtemp(join(".solui", "paired-"));
 try {
   await ready();
   const browser = await chromium.launch();
+  const targets = [{ browser, allowDateFallback: false }];
   try {
+    if (dateFallback) {
+      const fallbackBrowser = await webkit.launch();
+      targets.push({ browser: fallbackBrowser, allowDateFallback: true });
+      const states = await Promise.all(targets.map(target => probeDateInput(target.browser)));
+      if (states[0] !== "date" || states[1] !== "text") {
+        throw new Error("The date-fallback benchmark requires Chromium with native date entry and WebKit without it. Observed " + states.join(" and ") + ".");
+      }
+    }
     const weights = createHash("sha256");
     for await (const chunk of createReadStream(modelPath)) weights.update(chunk);
     const compiler = createHash("sha256");
@@ -525,6 +538,8 @@ try {
     const metadata = {
       protocol, model, device, modelSha256: weights.digest("hex"),
       compilerSha256: compiler.digest("hex"), runnerSha256: runner.digest("hex"), browser: browser.version(), node: process.version,
+      ...(dateFallback && { browserTargets: targets.map(target => ({ engine: target.browser.browserType().name(),
+        version: target.browser.version(), dateInputType: target.allowDateFallback ? "text" : "date" })) }),
       host: { platform: platform(), arch: arch(), cpu: cpus()[0]?.model },
       inference: [version.stdout.trim(), version.stderr.trim()].filter(Boolean).join("\n"),
       repeats, task, stackVersions: JSON.parse(await readFile(new URL("./package.json", import.meta.url), "utf8")).dependencies,
@@ -559,6 +574,9 @@ try {
       }),
       ...(focusPaint && {
         focusPaint: "Check whether the visible main focus outline changes Arabic notice glyph pixels on Booking. Give every stack the same repair feedback.",
+      }),
+      ...(dateFallback && {
+        dateFallback: "Run both widths on Chromium with a native date field and WebKit with a text fallback. Check the validation message, valid submission and preserved values before accepting each attempt.",
       }),
       ...(directoryTask && {
         service: "Read-only access to the project directory service on a fresh SQLite database with the checked-in directory seed on each verification.",
@@ -595,24 +613,24 @@ try {
       }),
     };
     const originals = directoryTask ? directoryReferences(original, directoryContrast, directoryFeedback, directoryBounded) :
-      bookingTask ? bookingReferences(bookingDescription, mixedLocale ? bookingNotice : undefined, { focusPaint }) : references(original);
+      bookingTask ? bookingReferences(bookingDescription, mixedLocale ? bookingNotice : undefined, { focusPaint, dateFallback }) : references(original);
     const referenceManualChecks = {};
     for (const [stack, reference] of Object.entries(originals)) {
       const directory = await mkdtemp(join(work, "reference-" + stack + "-"));
       await build(directory, stack, reference);
       const manualChecks = new Set();
-      const defects = await assess(browser, directory, original, manualChecks);
+      const defects = await assess(targets, directory, original, manualChecks);
       if (defects.length) throw new Error("Benchmark reference failed for " + stack + ": " + JSON.stringify(defects));
       if (brandTask) {
         const seed = brandSeed(stack, reference);
         const branded = { ...seed.artifact, [seed.field]: seed.artifact[seed.field].replace(seed.excerpt, () => seed.replacement) };
         await build(directory, stack, branded);
-        const brandedDefects = await assess(browser, directory, original, manualChecks, undefined, true);
+        const brandedDefects = await assess(targets, directory, original, manualChecks, undefined, true);
         if (brandedDefects.length) throw new Error("Branded reference failed for " + stack + ": " + JSON.stringify(brandedDefects));
         referenceManualChecks[stack] = [...manualChecks];
       } else if (exactRevision) {
         await build(directory, stack, replaceDescription(reference, { find: original, replace: revision }));
-        const revisedDefects = await assess(browser, directory, revision, manualChecks);
+        const revisedDefects = await assess(targets, directory, revision, manualChecks);
         if (revisedDefects.length) throw new Error("Revised reference failed for " + stack + ": " + JSON.stringify(revisedDefects));
         referenceManualChecks[stack] = [...manualChecks];
       }
@@ -651,7 +669,7 @@ try {
         let defects = [];
         if (seeded) {
           await build(dir, stack, working);
-          defects = await assess(browser, dir, expected, new Set(), undefined, brandTask);
+          defects = await assess(targets, dir, expected, new Set(), undefined, brandTask);
           const expectedDefect = brandTask ? "Confirm appointment" : requestedTask === "functional" ? "Keyboard save must show" : "Rendered content clips";
           if (!defects.length || defects.some(defect => !defect.startsWith(expectedDefect))) {
             throw new Error("Seed for " + stack + " did not isolate its intended defect: " + JSON.stringify(defects));
@@ -731,7 +749,7 @@ try {
             }
             if (exactRevision && expected === revision) candidate = replaceDescription(working, candidate);
             await build(dir, stack, candidate);
-            defects = await assess(browser, dir, expected, manualChecks, observations, brandTask, inputChecks);
+            defects = await assess(targets, dir, expected, manualChecks, observations, brandTask, inputChecks);
             if (directoryDescriptionScoped && !revising && defects.some(defect => defect.startsWith("The description must show "))) {
               pendingFieldRepair = directoryDescriptionRepair(repairTarget, observations, expected);
             }
@@ -833,7 +851,7 @@ try {
     }
     console.log(JSON.stringify({ output: work, summary: summarizeRuns(runs) }, null, 2));
   } finally {
-    await browser.close();
+    await Promise.all(targets.map(target => target.browser.close()));
   }
 } finally {
   server.kill();

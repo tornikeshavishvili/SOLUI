@@ -4,6 +4,19 @@ import { bookingObservation } from "./booking-observation.mjs";
 import { checkBookingLanguages } from "./booking-locale.mjs";
 import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
 
+export async function probeDateInput(browser) {
+  const page = await browser.newPage();
+  try {
+    return await page.evaluate(() => {
+      const input = document.createElement("input");
+      input.type = "date";
+      return input.type;
+    });
+  } finally {
+    await page.close();
+  }
+}
+
 export async function assessBooking(page, viewport, expected, manualChecks, observations, {
   targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics, focusPaint, allowDateFallback,
 }) {

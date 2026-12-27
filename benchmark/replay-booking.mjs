@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { firefox, webkit } from "playwright";
 import { previewArtifact } from "./artifact-preview.mjs";
-import { assessBooking } from "./booking.mjs";
+import { assessBooking, probeDateInput } from "./booking.mjs";
 import { revisedBookingNotice } from "./booking-locale.mjs";
 
 const args = process.argv.slice(2);
@@ -42,15 +42,9 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
   const browser = await engine.launch();
   const results = [];
   try {
-    const probe = await browser.newPage();
-    const dateInputType = await probe.evaluate(() => {
-      const input = document.createElement("input");
-      input.setAttribute("type", "date");
-      return input.type;
-    });
-    await probe.close();
-    const replayDateFallback = allowDateFallback && dateInputType === "text";
+    const dateInputType = await probeDateInput(browser);
     for (const item of cases) {
+      const replayDateFallback = (allowDateFallback || item.protocol === "paired-v42") && dateInputType === "text";
       const boundary = await previewArtifact(item.output);
       try {
         for (const viewport of [{ width: 360, height: 780 }, { width: 1200, height: 800 }]) {
@@ -71,7 +65,7 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
             await page.goto(boundary.url);
             const manualChecks = new Set();
             const observations = new Set();
-            const focusPaint = item.protocol === "paired-v41";
+            const focusPaint = ["paired-v41", "paired-v42"].includes(item.protocol);
             const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, observations, {
               mixedLocale: true, routeFocus: true, targetedRepair: true, visualChecks: true,
               formDiagnostics: focusPaint || item.protocol === "paired-v40", focusPaint,

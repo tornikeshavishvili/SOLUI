@@ -31,7 +31,29 @@ export function references(description) {
   };
 }
 
-export function bookingReferences(description, notice, { focusPaint = false } = {}) {
+function prepareDateFallback(input) {
+  if (input.type === "date") return;
+  input.placeholder = "YYYY-MM-DD";
+  input.setAttribute("aria-description", "Enter the date as YYYY-MM-DD");
+  const validate = () => {
+    const parts = /^(\d{4,})-(\d{2})-(\d{2})$/.exec(input.value);
+    let valid = input.value === "";
+    if (parts) {
+      const [year, month, day] = parts.slice(1).map(Number);
+      const date = new Date(0);
+      date.setUTCFullYear(year, month - 1, day);
+      valid = year > 0 && date.getUTCFullYear() === year &&
+        date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+    }
+    input.setCustomValidity(valid ? "" : "Enter a valid date as YYYY-MM-DD.");
+  };
+  input.addEventListener("input", validate);
+  input.addEventListener("change", validate);
+  validate();
+}
+
+export function bookingReferences(description, notice, { focusPaint = false, dateFallback = false } = {}) {
+  const dateFallbackSource = dateFallback ? prepareDateFallback.toString() + "\n" : "";
   return {
     solui: {
       source: 'app booking "Appointment desk" version=1 { state booked value=""; ' +
@@ -58,21 +80,24 @@ export function bookingReferences(description, notice, { focusPaint = false } = 
         "main,nav{max-width:36rem;margin:auto}nav{display:flex;flex-wrap:wrap;gap:1rem;padding-block:.5rem}" +
         "form,label{display:grid;gap:.5rem}button,input{font:inherit;padding:.6rem;max-width:100%}" +
         "a{color:#34347e}p{overflow-wrap:anywhere}" + (focusPaint ? "main:focus-visible{outline-offset:3px}" : ""),
-      js: 'const pages=[...document.querySelectorAll("main")];function route(focus=false){' +
+      js: dateFallbackSource + 'const pages=[...document.querySelectorAll("main")];function route(focus=false){' +
         'const active=location.hash==="#receipt"?"receipt":"booking";for(const page of pages)page.hidden=page.id!==active;' +
         'for(const link of document.querySelectorAll("nav a")){if(link.hash==="#"+active)link.setAttribute("aria-current","page");' +
         'else link.removeAttribute("aria-current");}if(focus)document.getElementById(active).focus();}' +
         'addEventListener("hashchange",()=>route(true));route();const form=document.querySelector("form");' +
+        (dateFallback ? 'prepareDateFallback(form.elements.namedItem("date"));' : "") +
         'form.addEventListener("submit",event=>{event.preventDefault();' +
         'document.querySelector(\'[role="status"]\').textContent=new FormData(form).get("email");location.hash="receipt";});',
     },
     "react-mui": {
       jsx: 'import React,{useEffect,useState} from "react";import {createRoot} from "react-dom/client";' +
         'import {Box,Button,Container,Link,OutlinedInput,Stack,Typography} from "@mui/material";' +
+        dateFallbackSource +
         'function App(){const [route,setRoute]=useState(location.hash==="#receipt"?"receipt":"booking");' +
         'const [saved,setSaved]=useState("");useEffect(()=>{const change=()=>setRoute(location.hash==="#receipt"?"receipt":"booking");' +
         'addEventListener("hashchange",change);return()=>removeEventListener("hashchange",change);},[]);' +
         'useEffect(()=>{if(location.hash)document.getElementById(route).focus();},[route]);' +
+        (dateFallback ? 'useEffect(()=>{prepareDateFallback(document.getElementById("date"));},[]);' : "") +
         'return <Container maxWidth="sm" sx={{py:3}}><Stack component="nav" direction="row" spacing={2} aria-label="Appointment pages">' +
         '<Link href="#booking" aria-current={route==="booking"?"page":undefined}>Booking</Link>' +
         '<Link href="#receipt" aria-current={route==="receipt"?"page":undefined}>Receipt</Link></Stack>' +
