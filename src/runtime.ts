@@ -17,6 +17,8 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
   type Effect = () => void;
   const state = new Map(Object.entries(config.initial));
   const pages = [...document.querySelectorAll<HTMLElement>("[data-page]")];
+  const routeTitle = pages.length > 1 ? document.head.querySelector("title") : null;
+  const applicationTitle = document.title;
   const bindings = new Map<string, Set<HTMLElement>>();
   const deferredLiveText = new Set<HTMLElement>();
   const temporalInputs = makeTemporalFallback();
@@ -129,7 +131,14 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
     for (const node of pages) {
       node.hidden = node.dataset.page !== active;
       node.toggleAttribute("data-entered", !node.hidden && focus);
-      if (!node.hidden && focus) node.focus();
+      if (node.hidden) continue;
+      if (routeTitle) {
+        const label = node.getAttribute("aria-label")?.trim();
+        routeTitle.textContent = label || applicationTitle;
+        if (label && node.lang) routeTitle.lang = node.lang;
+        else routeTitle.removeAttribute("lang");
+      }
+      if (focus) node.focus();
     }
     for (const link of document.querySelectorAll<HTMLAnchorElement>("nav a[href^='#']")) {
       if (link.hash === "#" + active) link.setAttribute("aria-current", "page");

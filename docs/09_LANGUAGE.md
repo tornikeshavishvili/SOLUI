@@ -38,7 +38,7 @@ app feedback "Feedback" version=1 theme=auto {
 | Declaration | Meaning |
 |---|---|
 | app | Root with version 1. The title defaults to the first page's title. Accepts lang, dir, theme, accent, icon and brand. |
-| page | A route with a title and a browser main landmark. The first page is the entry route. |
+| page | A route with a title and a browser main landmark. The first page is the entry route. In a multi-page app, the browser title uses the current page title and language. |
 | nav | Labeled header navigation containing links to pages. |
 | state | One scalar value. It can be edited and bound to the view. |
 | collection | Keyed item declarations with named scalar fields. |

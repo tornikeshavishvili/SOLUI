@@ -39,7 +39,7 @@ node dist/cli.js serve .solui/review-directory 8414 --api examples/directory.api
 
 | App | Manual check |
 | --- | --- |
-| Appointment | Tab to Email address and submit `invalid` with a filled date. Listen for the error and verify the form retains focus on the invalid field. Enter `case@example.test`, submit, and confirm focus and the announcement move to Confirmation. Return to booking and check the retained values. |
+| Appointment | Tab to Email address and submit `invalid` with a filled date. Listen for the error and verify focus moves to the invalid field. Enter `case@example.test`, submit, and confirm focus, the announcement and the browser tab title move to Confirmation. Return to booking and check the retained values. |
 | Workboard | Open Add project with Enter and listen for the dialog name and first field. Dismiss with Escape and with Cancel on separate visits and check focus returns to Add project. Save a fixture project and listen for the success status. |
 | Arabic Availability | Focus the date field and listen for `تاريخ الاستشارة`. Submit `2026-01-15` and listen for `التاريخ خارج نطاق الحجز. اختر يومًا آخر.`. Retry with `2030-01-15` and listen for `يتوفر موعد واحد.`. Record the language and intelligibility of each announcement. |
 | Directory | Read the Find a teammate and Add a teammate headings in order. Tab through Name or team, Search, Full name, Team and Add teammate, then reverse the order with Shift+Tab. Search for `a` and then `Unmatched programme`. Listen for the validation and empty-result announcements. |

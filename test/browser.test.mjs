@@ -967,6 +967,53 @@ test("localized controls preserve script-specific translations during locale fal
   assert.equal(report.passed, true, JSON.stringify(report));
 });
 
+test("browser titles follow the active route and its language", async t => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "route-title-"));
+  const source = join(work, "language.solui");
+  const output = join(work, "site");
+  await writeFile(source, 'app service "Service desk" version=1 lang=en {' +
+    ' nav routes "Pages" { link homeLink "Home" to=home; link bookingLink "Booking" to=booking; }' +
+    ' page home "Customer support" { heading homeTitle "Customer support"; }' +
+    ' page booking "حجز الموعد" lang=ar-EG dir=rtl { heading bookingTitle "حجز الموعد"; }' +
+    ' page untitled "" lang=ar-EG { heading untitledTitle "الدعم"; } }');
+  await exec(process.execPath, ["dist/cli.js", "build", source, output]);
+  const { server, url } = await serve(output);
+  try {
+    for (const engine of [chromium, firefox, webkit]) {
+      await t.test(engine.name(), async () => {
+        const browser = await engine.launch();
+        try {
+          const page = await browser.newPage();
+          const title = page.locator("head title");
+          const assertTitle = async (text, language) => {
+            await page.waitForFunction(expected => document.title === expected, text, { timeout: 3000 });
+            assert.equal(await title.evaluate(node => node.closest("[lang]").lang), language);
+          };
+          await page.goto(url);
+          await assertTitle("Customer support", "en");
+          await page.getByRole("link", { name: "Booking" }).press("Enter");
+          await assertTitle("حجز الموعد", "ar-EG");
+          assert.equal(await page.getByRole("main").evaluate(node => node === document.activeElement), true);
+          await page.goBack();
+          await assertTitle("Customer support", "en");
+          await page.goto(url + "#booking");
+          await assertTitle("حجز الموعد", "ar-EG");
+          await page.goto(url + "#missing");
+          await assertTitle("Customer support", "en");
+          await page.goto(url + "#untitled");
+          await assertTitle("Service desk", "en");
+          assert.equal(await page.locator(".brand").textContent(), "Service desk");
+        } finally {
+          await browser.close();
+        }
+      });
+    }
+  } finally {
+    server.close();
+  }
+});
+
 test("localized select options display and submit the same choice in three browser engines", async t => {
   await mkdir(".solui", { recursive: true });
   const work = await mkdtemp(join(".solui", "localized-select-"));
@@ -975,7 +1022,7 @@ test("localized select options display and submit the same choice in three brows
   await writeFile(source, 'app language "Documents" version=1 lang=en {' +
     ' message category de="Dokumente" zh-Hant="文件" zh-Hant-HK="證明文件";' +
     ' state choice value=""; action submit { set choice from=document; }' +
-    ' page home "Documents" lang=zh-Hant-TW { heading title "文件"; form choices action=submit {' +
+    ' page home "Customer documents" lang=zh-Hant-TW { heading title "文件"; form choices action=submit {' +
     ' select document "文件類型" value=local {' +
     ' option local value=local message=category;' +
     ' option regional value=regional message=category lang=zh-Hant-HK;' +
@@ -991,6 +1038,7 @@ test("localized select options display and submit the same choice in three brows
         try {
           const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
           await page.goto(url);
+          assert.equal(await page.title(), "Documents");
           const select = page.getByRole("combobox", { name: "文件類型" });
           const labels = await select.getByRole("option").evaluateAll(options => options.map(option =>
             [option.textContent, option.closest("[lang]").lang]));
