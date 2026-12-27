@@ -1,0 +1,63 @@
+{
+  "protocol": "paired-v40",
+  "model": "Gemma4-E2B-Q4_K_M",
+  "device": "Vulkan1",
+  "modelSha256": "6dd7ac24fe13a238898e16e253ebc7a72fa27fb83f2658c2f6c241df3af5937d",
+  "compilerSha256": "796e7d342862c17216ececf7ffc94a4fdd50cf5fb8d5344b1ac91df940f10a78",
+  "runnerSha256": "8e11f90cde06ce31adb587f2b8d9cc0ee9433c3156b51b2547b47d68b26cf048",
+  "browser": "161.0.8219.4",
+  "node": "v24.21.0",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX"
+  },
+  "inference": "version: 1.2.0-dev (build 13723, commit a08d6ab72)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "repeats": 3,
+  "task": "mixed-locale-booking-generation-and-targeted-revision",
+  "stackVersions": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 780
+    },
+    {
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "maxCalls": 5,
+  "temperature": 0.15,
+  "maxOutputTokens": 5000,
+  "constraints": {
+    "solui": "booking.gbnf with two required pages",
+    "browserStacks": "required JSON string fields",
+    "revision": "required JSON string fields"
+  },
+  "retries": "Exact artifact edits with compact observations from the rendered page.",
+  "comparableExamples": "Each stack receives a one-field museum pass with two routes and a scoped Arabic paragraph.",
+  "fieldRepair": "SOLUI can repair a form reference through the compiler's scoped field choices.",
+  "visualChecks": [
+    "control-label-overlap"
+  ],
+  "exampleChange": "The MUI example uses an outside label associated with OutlinedInput.",
+  "routeFocus": "Four keyboard transitions must put focus within the visible main. The native example provides explicit head and body tags.",
+  "mixedLocale": "Both widths check English LTR and scoped Arabic lang and RTL direction after navigation and revision. Revise only the Arabic notice.",
+  "generationRecovery": "Allow one complete generation retry in every stack after an absent initial screen or a rejected exact repair, within the original five calls.",
+  "formDiagnostics": "Report explicit labels with a broken target and an Arabic notice visible on the wrong route. The brief explicitly locates the notice inside Booking.",
+  "referenceManualChecks": {
+    "solui": [],
+    "html-css-js": [],
+    "react-mui": [
+      "Book an appointment at 360px: color-contrast for #date, #email",
+      "Book an appointment at 1200px: color-contrast for #date, #email"
+    ]
+  }
+}

@@ -53,7 +53,8 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const exactRevision = bookingTask || directoryTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const bookingRecovery = guide === "complete-booking";
+const formDiagnostics = guide === "form-diagnostics";
+const bookingRecovery = formDiagnostics || guide === "complete-booking";
 const mixedLocale = bookingRecovery || guide === "mixed-locale";
 const routeFocus = mixedLocale || guide === "route-focus";
 const separateLabels = routeFocus || guide === "external-labels";
@@ -78,6 +79,7 @@ const bookingProtocols = {
   "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22", "route-focus": "paired-v23",
   "mixed-locale": "paired-v38",
   "complete-booking": "paired-v39",
+  "form-diagnostics": "paired-v40",
 };
 const directoryProtocol = directoryResolvedIds ? "paired-v36" : directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
   directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
@@ -127,7 +129,8 @@ const bookingConstraints = (bookingTask && preciseFeedback ? "\nKeep the applica
   (visualChecks ? " Place the date label where it never intersects the native date text, including when the control is empty." : "") +
   (routeFocus ? " Move keyboard focus into the newly visible main whenever a navigation link or successful form submission changes the screen." : "") +
   (mixedLocale ? "\nKeep the document and the Booking main in English and left-to-right. Add the Arabic privacy notice " +
-    JSON.stringify(bookingNotice) + " as its own visible paragraph, with inherited HTML lang=ar and dir=rtl. Include the notice literally exactly once in the source." : "");
+    JSON.stringify(bookingNotice) + " as its own visible paragraph, with inherited HTML lang=ar and dir=rtl. Include the notice literally exactly once in the source." : "") +
+  (formDiagnostics ? " Place the notice inside the Booking main alongside the form. The Receipt status displays the submitted email." : "");
 const syntax = [
   'Reply with one JSON object whose only property, "source", is a string containing literal SOLUI code. The value is a DSL program, including braces and semicolons.',
   'SOLUI declarations use kind ID then properties name=value. Quoted positional text is a title for app/page and a label elsewhere.',
@@ -377,7 +380,9 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
           continue;
         }
         if (bookingTask) {
-          const defects = await assessBooking(page, viewport, expected, manualChecks, observations, { targetedRepair, visualChecks, routeFocus, mixedLocale });
+          const defects = await assessBooking(page, viewport, expected, manualChecks, observations, {
+            targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics,
+          });
           if (checkBrand && defects.length === 0) defects.push(...await assessBrand(page, viewport, scopedBrand));
           for (const defect of defects) failures.add(defect);
           if (defects.length && observations) observations.add(JSON.stringify(await bookingObservation(page)));
@@ -487,11 +492,12 @@ try {
     const weights = createHash("sha256");
     for await (const chunk of createReadStream(modelPath)) weights.update(chunk);
     const compiler = createHash("sha256");
-    for (const file of ["language", "compiler", "runtime", "collections", "extensions", "theme"]) {
+    for (const file of ["language", "compiler", "runtime", "collections", "extensions", "theme", "assets", "values", "temporal-input", "build", "project"]) {
       compiler.update(await readFile(new URL("../dist/" + file + ".js", import.meta.url)));
     }
     compiler.update(await readFile(new URL("../styles/material.css", import.meta.url)));
     const runner = createHash("sha256");
+    runner.update(await readFile(new URL("../dist/input-layout.js", import.meta.url)));
     for (const file of ["paired.mjs", "references.mjs", "booking.mjs", "artifact-preview.mjs"]) {
       runner.update(await readFile(new URL(file, import.meta.url)));
     }
@@ -544,6 +550,9 @@ try {
       }),
       ...(bookingRecovery && {
         generationRecovery: "Allow one complete generation retry in every stack after an absent initial screen or a rejected exact repair, within the original five calls.",
+      }),
+      ...(formDiagnostics && {
+        formDiagnostics: "Report explicit labels with a broken target and an Arabic notice visible on the wrong route. The brief explicitly locates the notice inside Booking.",
       }),
       ...(directoryTask && {
         service: "Read-only access to the project directory service on a fresh SQLite database with the checked-in directory seed on each verification.",

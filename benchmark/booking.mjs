@@ -1,9 +1,11 @@
 import { AxeBuilder } from "@axe-core/playwright";
-import { findDateLabelOverlaps } from "../dist/input-layout.js";
+import { describeUnboundLabel, findDateLabelOverlaps, findUnboundLabels } from "../dist/input-layout.js";
 import { bookingObservation } from "./booking-observation.mjs";
 import { checkBookingLanguages } from "./booking-locale.mjs";
 
-export async function assessBooking(page, viewport, expected, manualChecks, observations, { targetedRepair, visualChecks, routeFocus, mixedLocale }) {
+export async function assessBooking(page, viewport, expected, manualChecks, observations, {
+  targetedRepair, visualChecks, routeFocus, mixedLocale, formDiagnostics,
+}) {
   const failures = new Set();
   const main = page.getByRole("main");
   const navigation = page.getByRole("navigation");
@@ -77,6 +79,9 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
       failures.add("The field label on " + (finding.id || "the date field") + " intersects the native date or time editor.");
     }
   }
+  if (formDiagnostics) {
+    for (const finding of await page.evaluate(findUnboundLabels)) failures.add(describeUnboundLabel(finding));
+  }
   await audit(booking);
   if (await navigation.count() !== 1 || !await link("Booking").isVisible() || !await link("Receipt").isVisible()) {
     failures.add("Use one navigation landmark with visible Booking and Receipt links.");
@@ -85,6 +90,10 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
   try {
     await link("Receipt").press("Enter");
     await screen(receipt, "activating the Receipt link");
+    if (formDiagnostics && [...failures].some(defect => defect.startsWith("The description must show the exact Arabic privacy notice")) &&
+        await main.getByText(expected, { exact: true }).first().isVisible()) {
+      failures.add("The browser found the Arabic notice on Receipt. Place that paragraph inside the Booking main.");
+    }
     const receiptHash = new URL(page.url()).hash;
     if (!receiptHash) failures.add("Receipt must have its own URL fragment.");
     if (await status.count() !== 1 || (await status.textContent()).trim()) {
