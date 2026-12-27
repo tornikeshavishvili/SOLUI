@@ -30,6 +30,12 @@ Qwen3.5-9B repeated the legacy Preferences protocol across three seeds. Native H
 
 For Preferences v50, set SOLUI_BENCH_GUIDE to preferences-grammar without setting SOLUI_BENCH_TASK. The SOLUI decoder allows one page, which supplies the main landmark. Every stack can make exact edits to its failed draft. After the first pass, the revision is an exact replacement of the description. V50 keeps the Preferences browser rubric, the five-call budget and the 2,000-token output ceiling per call. [Preferences verification](paired.mjs)
 
+Qwen3.5-9B v50 passed all three SOLUI and all three native runs and their 24 Firefox and WebKit replays. SOLUI used 2,265 tokens versus 4,500 for native HTML/CSS/JS. Peak input was 518 versus 254 tokens. React + MUI completed no runs. Token savings and peak context moved in different directions on this task. [9B runs](results/qwen35-9b-preferences-v50.runs.json) · [Configuration](results/qwen35-9b-preferences-v50.metadata.json) · [Cross-browser replay](results/qwen35-9b-preferences-v50-cross-browser.json)
+
+Gemma 4 E2B v50 passed all three SOLUI runs and their 12 replay views. All six baseline runs failed. Native drafts failed to expose a required, correctly named text box. React + MUI had truncated output, a missing landmark or an undeclared import. The Gemma v50 cohort gives no matched token comparison. [Gemma runs](results/gemma4-e2b-unsloth-preferences-v50.runs.json) · [Configuration](results/gemma4-e2b-unsloth-preferences-v50.metadata.json) · [Cross-browser replay](results/gemma4-e2b-unsloth-preferences-v50-cross-browser.json)
+
+Set SOLUI_BENCH_GUIDE to preferences-compact for v51. Keep the v50 brief, grammar, revision contract and browser checks. Give SOLUI just the page, form action and live-text guidance for the first generation. Give every stack the exact patch instructions when it needs a repair.
+
 The integration test also bundles a real React component as a SOLUI host module. It verifies that the component updates declared SOLUI state and unmounts when its owning row is removed.
 
 ## Default design review

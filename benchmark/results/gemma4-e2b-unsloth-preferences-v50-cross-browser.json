@@ -1,0 +1,199 @@
+{
+  "experiments": [
+    {
+      "model": "Gemma4-E2B-Unsloth-Q4_K_M",
+      "task": "preferences-generation-and-revision",
+      "protocol": "paired-v50",
+      "compilerSha256": "a52da7660bd0c305732ae932f322c01b85b758a5643fcf9e252a3770c95296b3",
+      "runnerSha256": "7faefaca7f59b99853365946e8f73ee107f35edb5a8e73fd14abe935afebf506",
+      "accepted": 3
+    }
+  ],
+  "cases": [
+    {
+      "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/1/solui",
+      "protocol": "paired-v50",
+      "stack": "solui",
+      "pair": "1",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "596005b5a8f55c24d06ef12a43a077b2a2341a2afc9a487aa787738898d7b5b3",
+        "app.js": "59aa8b9759feb091c24aca60b10996bd324b9fb2f82890bf7082abe516736dcc",
+        "app.css": "345a7c448f3d7c630ec552a8735a3309f50958858105ba3a74bddbf45dfa5a6b",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/2/solui",
+      "protocol": "paired-v50",
+      "stack": "solui",
+      "pair": "2",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "596005b5a8f55c24d06ef12a43a077b2a2341a2afc9a487aa787738898d7b5b3",
+        "app.js": "59aa8b9759feb091c24aca60b10996bd324b9fb2f82890bf7082abe516736dcc",
+        "app.css": "345a7c448f3d7c630ec552a8735a3309f50958858105ba3a74bddbf45dfa5a6b",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/3/solui",
+      "protocol": "paired-v50",
+      "stack": "solui",
+      "pair": "3",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "596005b5a8f55c24d06ef12a43a077b2a2341a2afc9a487aa787738898d7b5b3",
+        "app.js": "59aa8b9759feb091c24aca60b10996bd324b9fb2f82890bf7082abe516736dcc",
+        "app.css": "345a7c448f3d7c630ec552a8735a3309f50958858105ba3a74bddbf45dfa5a6b",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "results": [
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v50",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v50",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/2/solui",
+          "protocol": "paired-v50",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/2/solui",
+          "protocol": "paired-v50",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/3/solui",
+          "protocol": "paired-v50",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/3/solui",
+          "protocol": "paired-v50",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "results": [
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v50",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v50",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/2/solui",
+          "protocol": "paired-v50",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/2/solui",
+          "protocol": "paired-v50",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/3/solui",
+          "protocol": "paired-v50",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/preferences-generation-and-revision/3/solui",
+          "protocol": "paired-v50",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        }
+      ]
+    }
+  ]
+}
