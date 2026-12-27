@@ -204,7 +204,7 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
           });
           composer.addEventListener("close", () => {
             window.projectStatusAtClose = status.textContent;
-            window.projectStatusHeightAtClose = status.getBoundingClientRect().height;
+            window.projectStatusBoxAtClose = [status.offsetTop, status.getBoundingClientRect().height];
             const closedAt = performance.now();
             const observer = new MutationObserver(() => {
               window.projectStatusDelay = performance.now() - closedAt;
@@ -224,11 +224,12 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
         assert.equal(await page.evaluate(() => window.projectStatusDuringClose), "");
         const statusDelay = await page.evaluate(() => window.projectStatusDelay);
         assert.ok(statusDelay >= 100, "Live status changed " + statusDelay + " ms after close");
-        const statusHeights = await page.getByRole("status").evaluate(node => [
-          window.projectStatusHeightAtClose, node.getBoundingClientRect().height,
-        ]);
-        assert.ok(statusHeights[0] > 0);
-        assert.deepEqual(statusHeights, [statusHeights[0], statusHeights[0]]);
+        const statusBoxes = await page.getByRole("status").evaluate(node => ({
+          atClose: window.projectStatusBoxAtClose,
+          afterUpdate: [node.offsetTop, node.getBoundingClientRect().height],
+        }));
+        assert.ok(statusBoxes.atClose[1] > 0);
+        assert.deepEqual(statusBoxes.atClose, statusBoxes.afterUpdate);
         const dates = await page.locator("[data-key] .date-field").evaluateAll(groups => groups.map(group => {
           const input = group.querySelector("input");
           return { id: input.id, linked: group.querySelector("label").control === input };
