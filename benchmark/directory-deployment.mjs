@@ -143,6 +143,7 @@ export async function launchDirectoryDeployment({ caddy, site, database, workspa
           measureService: () => measurement ??= message(backend, "measurement", () => backend.send("measure"))
             .finally(() => { measurement = undefined; }),
           httpsOptions: { ignoreHTTPSErrors: true, httpCredentials: { username, password, origin } },
+          certificateAuthorityPath: caPath,
           servicePort: backendPort,
         };
       }

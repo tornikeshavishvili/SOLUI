@@ -4,9 +4,9 @@ Record the commit, reviewer, date and any failed or unverified check. Include th
 
 ## Owner checklist
 
-1. Review the screenshots and return the issues you find, with the affected screen and width.
-2. Try the keyboard and screen-reader flows below and return any missing, confusing or unintelligible announcements.
-3. Provide the target host and HTTPS origin, expected peak usage, contact access rules and acceptable latency and recovery limits. Identify a staging database for write and recovery tests.
+1. Review the default and blinded comparison screenshots. Return the comparison scores and any issues, including the affected screen and width.
+2. Try the keyboard and screen-reader flows below. Record any missing, confusing or unintelligible announcements and review the Arabic audio clips.
+3. Provide the target host and HTTPS origin, expected peak usage, contact access rules and acceptable latency and recovery limits. Identify a staging database for write and recovery tests. Credentials can stay in the deployment environment when you run the read-only check. [Deployment check](11_DIRECTORY_DEPLOYMENT.md#verify-the-deployment)
 
 ## Default design and comparison
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readFile } from "node:fs/promises";
+import { appendFile, mkdir, mkdtemp, readFile } from "node:fs/promises";
 import { cpus } from "node:os";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -29,6 +29,7 @@ const navigation = [];
 const caddy = process.env.SOLUI_DIRECTORY_CADDY;
 const run = promisify(execFile);
 const backupScript = fileURLToPath(new URL("../examples/directory-backup.mjs", import.meta.url));
+const checkScript = fileURLToPath(new URL("../examples/directory-check.mjs", import.meta.url));
 
 function summarize(samples) {
   const sorted = [...samples].sort((a, b) => a - b);
@@ -232,6 +233,28 @@ try {
   if (caddy) {
     await proof("authorization required for application and API", async () => {
       for (const path of ["/", "/api/directory?q=Design"]) assert.equal((await deployed.request(path, { anonymous: true })).status, 401);
+    });
+    await proof("the deployment check validates TLS and rejects stale export bytes", async () => {
+      const { username, password } = deployed.httpsOptions.httpCredentials;
+      const env = {
+        ...process.env,
+        NODE_EXTRA_CA_CERTS: deployed.certificateAuthorityPath,
+        SOLUI_CHECK_USER: username,
+        SOLUI_CHECK_PASSWORD: password
+      };
+      const { stdout } = await run(process.execPath, [checkScript, url, exported], { env });
+      assert.deepEqual(JSON.parse(stdout), {
+        origin: new URL(url).origin,
+        verifiedFiles: ["index.html", "app.css", "app.js", "host.js", "roboto.woff2", "third-party-licenses.txt"],
+        anonymousAccess: 401,
+        apiValidation: 422
+      });
+      const stale = join(work, "stale-public");
+      await exportSite(site, stale);
+      await appendFile(join(stale, "app.js"), "\n");
+      await assert.rejects(run(process.execPath, [checkScript, url, stale], { env }), {
+        code: 1, stderr: /^app\.js differs from the reviewed export\./
+      });
     });
     await proof("production startup leaves an empty directory unseeded", async () => {
       const database = new DatabaseSync(databasePath, { readOnly: true });
@@ -468,7 +491,7 @@ try {
 }
 assert.deepEqual(await readFile(manifestPath), manifest, "Build changed during the workload");
 console.log(JSON.stringify({
-  protocol: caddy ? "directory-https-soak-v5" : "directory-soak-v1",
+  protocol: caddy ? "directory-https-soak-v6" : "directory-soak-v1",
   ...(caddy && { gateway: deployed.version, transportChecks, browserCertificateMode: "Isolated browser accepts the local test issuer. The Node client verifies TLS and the server name using the generated root." }),
   node: process.version,
   chromium: chromiumVersion,
