@@ -11,6 +11,7 @@ import { assessDirectory, directoryCopy, openDirectoryFixture } from "./director
 import { directoryReferences } from "./directory-references.mjs";
 import { previewArtifact } from "./artifact-preview.mjs";
 import { bookingDescription, bookingNotice, checkBookingLanguages } from "./booking-locale.mjs";
+import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
 import { bookingReferences } from "./references.mjs";
 
 test("a bundled React component integrates with SOLUI state and unmounts with its collection row", async t => {
@@ -110,6 +111,29 @@ test("booking benchmark detects hidden or incorrectly localized Arabic copy", as
       if (error) assert.match(Array.from(failures).join("\n"), error);
       else assert.deepEqual(Array.from(failures), []);
     }
+  } finally {
+    await browser.close();
+  }
+});
+
+test("booking focus paint detects an outline over Arabic text and verifies an offset repair", async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
+    await page.setContent('<style>main { margin:16px; }' +
+      'main:focus-visible { outline:3px solid #111; outline-offset:-3px; }' +
+      'p { font:20px sans-serif; }</style><main tabindex="-1">' +
+      '<h1>Booking</h1><p lang="ar" dir="rtl">' + bookingNotice + '</p></main>');
+    const main = page.getByRole("main");
+    await main.focus();
+    const before = await checkBookingFocusPaint(page, bookingNotice);
+    assert.ok(before.noticeInkPixels > 0);
+    assert.ok(before.overlappingPixels > 0);
+    await page.addStyleTag({ content: "main:focus-visible { outline-offset: 3px; }" });
+    const after = await checkBookingFocusPaint(page, bookingNotice);
+    assert.equal(after.noticeInkPixels, before.noticeInkPixels);
+    assert.equal(after.overlappingPixels, 0);
+    assert.equal(await main.evaluate(node => node.matches(":focus-visible") && getComputedStyle(node).outlineStyle), "solid");
   } finally {
     await browser.close();
   }

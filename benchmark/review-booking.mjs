@@ -5,6 +5,7 @@ import { chromium } from "playwright";
 import { assessBooking } from "./booking.mjs";
 import { previewArtifact } from "./artifact-preview.mjs";
 import { revisedBookingNotice } from "./booking-locale.mjs";
+import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
 
 const [workspace, seed] = process.argv.slice(2);
 if (!workspace || !seed) throw new Error("Usage: node benchmark/review-booking.mjs <paired-workspace> <seed>");
@@ -69,6 +70,7 @@ try {
           };
           await main.getByText(revisedBookingNotice, { exact: true }).waitFor();
           await capture("booking");
+          const bookingFocusPaint = await checkBookingFocusPaint(page, revisedBookingNotice);
           await date.fill("2027-02-15");
           await email.fill("invalid-email");
           await button.press("Enter");
@@ -84,9 +86,11 @@ try {
             throw new Error("Expected both booking fields to survive the return.");
           }
           await capture("return");
+          const returnFocusPaint = await checkBookingFocusPaint(page, revisedBookingNotice);
           const blocked = await page.evaluate(() => [...new Set(window.reviewBlockedAssets)]);
           if (errors.length || replayBlocked.length || blocked.length) throw new Error("Unexpected browser errors or blocked assets for " + variant);
-          evidence.push({ variant, width: viewport.width, height: viewport.height, run: run.id, manualChecks: [...manualChecks] });
+          evidence.push({ variant, width: viewport.width, height: viewport.height, run: run.id,
+            bookingFocusPaint, returnFocusPaint, manualChecks: [...manualChecks] });
         } finally { await context.close(); }
       }
     } finally { await new Promise(resolve => site.server.close(resolve)); }
@@ -111,5 +115,12 @@ for (const state of states) {
       "[" + name + "](" + name + "-" + width + "-" + state + ".png)").join(" | ") + " |");
   }
 }
+const focusOverlap = evidence.flatMap(({ variant, width, bookingFocusPaint, returnFocusPaint }) =>
+  [["Booking", bookingFocusPaint], ["Return", returnFocusPaint]]
+    .filter(([, measurement]) => measurement?.overlappingPixels)
+    .map(([state, measurement]) =>
+      "- " + variant + " at " + width + " px, " + state + ". The focus outline overlaps " +
+      measurement.overlappingPixels + " Arabic text pixels."));
+if (focusOverlap.length) report.push("", "## Focus outline findings", "", ...focusOverlap);
 await writeFile(join(output, "review.md"), report.join("\n") + "\n");
 console.log(join(output, "review.md"));
