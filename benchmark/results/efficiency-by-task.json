@@ -1,0 +1,1185 @@
+{
+  "eligible": "Require complete token data on both stacks for every paired seed and at least one shared automated pass.",
+  "win": "Count all attempts. Require lower total tokens and elapsed time per pass, a lower peak input, at least as many passes, and no additional reported defects or regressions.",
+  "archive": {
+    "runs": 867,
+    "comparisons": 209
+  },
+  "byTaskAndBaseline": [
+    {
+      "task": "booking-brand-revision",
+      "baseline": "html-css-js",
+      "comparisons": 7,
+      "eligible": 5,
+      "wins": 0
+    },
+    {
+      "task": "booking-brand-revision",
+      "baseline": "react-mui",
+      "comparisons": 7,
+      "eligible": 5,
+      "wins": 1
+    },
+    {
+      "task": "booking-generation-and-targeted-revision",
+      "baseline": "html-css-js",
+      "comparisons": 19,
+      "eligible": 1,
+      "wins": 1
+    },
+    {
+      "task": "booking-generation-and-targeted-revision",
+      "baseline": "react-mui",
+      "comparisons": 19,
+      "eligible": 5,
+      "wins": 3
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": "html-css-js",
+      "comparisons": 27,
+      "eligible": 19,
+      "wins": 15
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": "react-mui",
+      "comparisons": 27,
+      "eligible": 6,
+      "wins": 4
+    },
+    {
+      "task": "seeded-form-state-repair",
+      "baseline": "html-css-js",
+      "comparisons": 7,
+      "eligible": 3,
+      "wins": 0
+    },
+    {
+      "task": "seeded-form-state-repair",
+      "baseline": "react-mui",
+      "comparisons": 7,
+      "eligible": 3,
+      "wins": 0
+    },
+    {
+      "task": "preferences-generation-and-revision",
+      "baseline": "html-css-js",
+      "comparisons": 21,
+      "eligible": 7,
+      "wins": 6
+    },
+    {
+      "task": "preferences-generation-and-revision",
+      "baseline": "react-mui",
+      "comparisons": 18,
+      "eligible": 0,
+      "wins": 0
+    },
+    {
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "baseline": "html-css-js",
+      "comparisons": 19,
+      "eligible": 4,
+      "wins": 4
+    },
+    {
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "baseline": "react-mui",
+      "comparisons": 19,
+      "eligible": 4,
+      "wins": 4
+    },
+    {
+      "task": "seeded-mobile-clipping-repair",
+      "baseline": "html-css-js",
+      "comparisons": 6,
+      "eligible": 4,
+      "wins": 1
+    },
+    {
+      "task": "seeded-mobile-clipping-repair",
+      "baseline": "react-mui",
+      "comparisons": 6,
+      "eligible": 4,
+      "wins": 4
+    }
+  ],
+  "wins": [
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 30106,
+        "msPerPass": 32722,
+        "peakInput": 2722,
+        "defects": 2,
+        "regressions": 0
+      },
+      "model": "Gemma4-E2B-local",
+      "tokenizer": "Gemma4-E2B-local GGUF",
+      "protocol": "paired-v26",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 2233.3333333333335,
+        "msPerPass": 4795,
+        "peakInput": 1627,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 3539.6666666666665,
+        "msPerPass": 8838.666666666666,
+        "peakInput": 2640,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Gemma4-E2B-Q4_K_M",
+      "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+      "protocol": "paired-v33",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1889,
+        "msPerPass": 7001.666666666667,
+        "peakInput": 1178,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 3688.3333333333335,
+        "msPerPass": 9314.333333333334,
+        "peakInput": 2801,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Gemma4-E2B-Q4_K_M",
+      "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+      "protocol": "paired-v36",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1657.3333333333333,
+        "msPerPass": 5647.333333333333,
+        "peakInput": 1202,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 33876,
+        "msPerPass": 65518,
+        "peakInput": 2567,
+        "defects": 2,
+        "regressions": 0
+      },
+      "model": "Gemma4-E2B-Q4_K_M",
+      "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+      "protocol": "paired-v40",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 2418,
+        "msPerPass": 5024,
+        "peakInput": 1181,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 2,
+        "tokensPerPass": 17883,
+        "msPerPass": 34738,
+        "peakInput": 2858,
+        "defects": 1,
+        "regressions": 0
+      },
+      "model": "Gemma4-E2B-Q4_K_M",
+      "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+      "protocol": "paired-v41",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 2,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 2418,
+        "msPerPass": 5117.666666666667,
+        "peakInput": 1181,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "seeded-mobile-clipping-repair",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 1020,
+        "msPerPass": 3176.6666666666665,
+        "peakInput": 337,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Gemma4-E2B-local",
+      "tokenizer": "Gemma4-E2B-local GGUF",
+      "protocol": "paired-v6",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 232,
+        "msPerPass": 1849.6666666666667,
+        "peakInput": 203,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "seeded-mobile-clipping-repair",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 5676,
+        "msPerPass": 21744,
+        "peakInput": 406,
+        "defects": 4,
+        "regressions": 0
+      },
+      "model": "Gemma4-E2B-local",
+      "tokenizer": "Gemma4-E2B-local GGUF",
+      "protocol": "paired-v6",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 232,
+        "msPerPass": 1849.6666666666667,
+        "peakInput": 203,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "seeded-mobile-clipping-repair",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 646,
+        "msPerPass": 2505.3333333333335,
+        "peakInput": 339,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Gemma4-E2B-local",
+      "tokenizer": "Gemma4-E2B-local GGUF",
+      "protocol": "paired-v7",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 259,
+        "msPerPass": 1783.6666666666667,
+        "peakInput": 230,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 2700.3333333333335,
+        "msPerPass": 9018,
+        "peakInput": 1351,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Gemma4-E2B-Unsloth-Q4_K_M",
+      "tokenizer": "Gemma4-E2B-Unsloth-Q4_K_M GGUF",
+      "protocol": "paired-v46",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1718,
+        "msPerPass": 6439.666666666667,
+        "peakInput": 1286,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "booking-brand-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 381,
+        "msPerPass": 3507.3333333333335,
+        "peakInput": 299,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v20",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 370,
+        "msPerPass": 3110.6666666666665,
+        "peakInput": 296,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "booking-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 1666.3333333333333,
+        "msPerPass": 8246.666666666666,
+        "peakInput": 878,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v19",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1074.3333333333333,
+        "msPerPass": 4360,
+        "peakInput": 732,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "booking-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 1814.6666666666667,
+        "msPerPass": 8682.333333333334,
+        "peakInput": 955,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v22",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1063.6666666666667,
+        "msPerPass": 4452,
+        "peakInput": 752,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "booking-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 2,
+        "tokensPerPass": 4933,
+        "msPerPass": 9479.5,
+        "peakInput": 1454,
+        "defects": 1,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v23",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 2,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1083.6666666666667,
+        "msPerPass": 4338.333333333333,
+        "peakInput": 772,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "booking-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 1896,
+        "msPerPass": 9173.666666666666,
+        "peakInput": 975,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v23",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1083.6666666666667,
+        "msPerPass": 4338.333333333333,
+        "peakInput": 772,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 21835,
+        "msPerPass": 52420,
+        "peakInput": 2006,
+        "defects": 2,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v25",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 2,
+        "tokensPerPass": 5861.5,
+        "msPerPass": 11167,
+        "peakInput": 1572,
+        "defects": 1,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 1955.3333333333333,
+        "msPerPass": 7403.666666666667,
+        "peakInput": 1192,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v26",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1613,
+        "msPerPass": 5435.666666666667,
+        "peakInput": 1165,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 2699.3333333333335,
+        "msPerPass": 7925.333333333333,
+        "peakInput": 2109,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v27",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1640,
+        "msPerPass": 5314.333333333333,
+        "peakInput": 1193,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 4202.666666666667,
+        "msPerPass": 9268,
+        "peakInput": 2159,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v29",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1563.3333333333333,
+        "msPerPass": 5889,
+        "peakInput": 1153,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 4202.666666666667,
+        "msPerPass": 9046,
+        "peakInput": 2159,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v30",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1563.3333333333333,
+        "msPerPass": 5816.666666666667,
+        "peakInput": 1153,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 4202.666666666667,
+        "msPerPass": 9249,
+        "peakInput": 2159,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v31",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1563.3333333333333,
+        "msPerPass": 5884,
+        "peakInput": 1153,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 4202.666666666667,
+        "msPerPass": 9259,
+        "peakInput": 2159,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v32",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1563.3333333333333,
+        "msPerPass": 5951,
+        "peakInput": 1153,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 4202.666666666667,
+        "msPerPass": 9127.666666666666,
+        "peakInput": 2159,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v33",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1563.3333333333333,
+        "msPerPass": 5963.666666666667,
+        "peakInput": 1153,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 2,
+        "tokensPerPass": 7204.5,
+        "msPerPass": 14878.5,
+        "peakInput": 2116,
+        "defects": 1,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v34",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 2,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1588,
+        "msPerPass": 5951.333333333333,
+        "peakInput": 1177,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 2,
+        "tokensPerPass": 7204.5,
+        "msPerPass": 14833,
+        "peakInput": 2116,
+        "defects": 1,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v35",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 2,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1588,
+        "msPerPass": 5858.333333333333,
+        "peakInput": 1177,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 2340.3333333333335,
+        "msPerPass": 10752,
+        "peakInput": 1284,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v35",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1588,
+        "msPerPass": 5858.333333333333,
+        "peakInput": 1177,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 2,
+        "tokensPerPass": 7204.5,
+        "msPerPass": 14830,
+        "peakInput": 2116,
+        "defects": 1,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v36",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 2,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1588,
+        "msPerPass": 5879,
+        "peakInput": 1177,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 2340.3333333333335,
+        "msPerPass": 10702.333333333334,
+        "peakInput": 1284,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v36",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1588,
+        "msPerPass": 5879,
+        "peakInput": 1177,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "preferences-generation-and-revision",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 47337,
+        "msPerPass": 202487,
+        "peakInput": 2260,
+        "defects": 2,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v7",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1364.3333333333333,
+        "msPerPass": 3621.6666666666665,
+        "peakInput": 559,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 2,
+        "tokensPerPass": 7504,
+        "msPerPass": 16110,
+        "peakInput": 2361,
+        "defects": 1,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v38",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 2,
+        "tokensPerPass": 4731,
+        "msPerPass": 9020,
+        "peakInput": 1161,
+        "defects": 1,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 23229,
+        "msPerPass": 56668,
+        "peakInput": 2265,
+        "defects": 3,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v39",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1546.3333333333333,
+        "msPerPass": 4824.333333333333,
+        "peakInput": 1115,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 3197.3333333333335,
+        "msPerPass": 8449,
+        "peakInput": 1582,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v40",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1540.6666666666667,
+        "msPerPass": 4718.333333333333,
+        "peakInput": 1135,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 24312,
+        "msPerPass": 57883,
+        "peakInput": 2475,
+        "defects": 2,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v40",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1540.6666666666667,
+        "msPerPass": 4718.333333333333,
+        "peakInput": 1135,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 4083,
+        "msPerPass": 12732,
+        "peakInput": 1653,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v41",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1540.6666666666667,
+        "msPerPass": 4855,
+        "peakInput": 1135,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 30434,
+        "msPerPass": 69068,
+        "peakInput": 2684,
+        "defects": 9,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v41",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1540.6666666666667,
+        "msPerPass": 4855,
+        "peakInput": 1135,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "seeded-mobile-clipping-repair",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 261,
+        "msPerPass": 2309.6666666666665,
+        "peakInput": 235,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v7",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 247,
+        "msPerPass": 1907,
+        "peakInput": 225,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "preferences-generation-and-revision",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 10601,
+        "msPerPass": 47688,
+        "peakInput": 3592,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "tokenizer": "Qwen3.5-4B-Q4_K_M GGUF",
+      "protocol": "paired-v4",
+      "mode": "text",
+      "attempts": 1,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 1,
+        "tokensPerPass": 1150,
+        "msPerPass": 4022,
+        "peakInput": 550,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "seeded-mobile-clipping-repair",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 310.3333333333333,
+        "msPerPass": 2883.6666666666665,
+        "peakInput": 235,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+      "protocol": "paired-v7",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 257,
+        "msPerPass": 2029.3333333333333,
+        "peakInput": 225,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 2064,
+        "msPerPass": 11635.666666666666,
+        "peakInput": 1277,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+      "protocol": "paired-v46",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1666,
+        "msPerPass": 7934.666666666667,
+        "peakInput": 1259,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "baseline": {
+        "passed": 3,
+        "tokensPerPass": 2001,
+        "msPerPass": 11045.333333333334,
+        "peakInput": 1284,
+        "defects": 0,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+      "protocol": "paired-v46",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 3,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1666,
+        "msPerPass": 7934.666666666667,
+        "peakInput": 1259,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "preferences-generation-and-revision",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 17877,
+        "msPerPass": 80639,
+        "peakInput": 1639,
+        "defects": 3,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+      "protocol": "paired-v52",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 639.3333333333334,
+        "msPerPass": 3965.6666666666665,
+        "peakInput": 455,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "preferences-generation-and-revision",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 17877,
+        "msPerPass": 79381,
+        "peakInput": 1639,
+        "defects": 3,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+      "protocol": "paired-v54",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 1012,
+        "msPerPass": 4228,
+        "peakInput": 478,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "preferences-generation-and-revision",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 17877,
+        "msPerPass": 79341,
+        "peakInput": 1639,
+        "defects": 3,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+      "protocol": "paired-v55",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 574,
+        "msPerPass": 3802.3333333333335,
+        "peakInput": 263,
+        "defects": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "task": "preferences-generation-and-revision",
+      "baseline": {
+        "passed": 1,
+        "tokensPerPass": 17877,
+        "msPerPass": 80167,
+        "peakInput": 1639,
+        "defects": 3,
+        "regressions": 0
+      },
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+      "protocol": "paired-v57",
+      "mode": "text",
+      "attempts": 3,
+      "verifiedPairs": 1,
+      "candidate": {
+        "passed": 3,
+        "tokensPerPass": 482.3333333333333,
+        "msPerPass": 3376,
+        "peakInput": 254,
+        "defects": 0,
+        "regressions": 0
+      }
+    }
+  ]
+}
