@@ -146,7 +146,7 @@
         "height": 844
       },
       "filename": "workboard-390-initial.png",
-      "sha256": "c898b926b579e0c2b44666a842a6349b35a1e278061e8f7375e7ecbd279bc3ad",
+      "sha256": "b7f70730d63d2638b28237f07d8aa05aca44723b7b31f39fc5f7679cde560762",
       "main": "board",
       "language": "en",
       "direction": "ltr",
@@ -163,7 +163,7 @@
         "height": 844
       },
       "filename": "workboard-390-filtered-projects.png",
-      "sha256": "88ba26c1d2b5fb7bea3c49dc5f4a60f64f6dfb5f30a673332e8167f389f896b3",
+      "sha256": "927a1cdc544f631797ff4b717e9c08764c6d79508fc43921749ba257ab8d9834",
       "main": "board",
       "language": "en",
       "direction": "ltr",
@@ -180,7 +180,7 @@
         "height": 844
       },
       "filename": "workboard-390-project-dialog.png",
-      "sha256": "433ee158d4fbf13a84d7d004a9edb80b01f717033fd716281a2a10023d727af3",
+      "sha256": "d9f4dd4cf30f7a35f948cb1c7a97c74cd1f858cfcaa9991c819db7a72bd665fd",
       "main": "board",
       "language": "en",
       "direction": "ltr",
@@ -197,7 +197,7 @@
         "height": 844
       },
       "filename": "workboard-390-required-name.png",
-      "sha256": "18365571c7e362025faabec663aaccf3f739de4eeff94ca57895f7f7a77831cd",
+      "sha256": "ce7a3e776bf922c175498bb04171039fa272e0fbb003ed7ae16e86fb7dcc6359",
       "main": "board",
       "language": "en",
       "direction": "ltr",
@@ -214,7 +214,7 @@
         "height": 844
       },
       "filename": "workboard-390-project-added.png",
-      "sha256": "b5b17cfb21e9d16feda0f772a4170380de5183cfca34e6043f9a3c268ac37a89",
+      "sha256": "f836582c1f628ae32a669e4c2e0cb5dd644fa857a45cca0b135b36bdc8469687",
       "main": "board",
       "language": "en",
       "direction": "ltr",
@@ -231,7 +231,7 @@
         "height": 800
       },
       "filename": "workboard-1280-initial.png",
-      "sha256": "2342f8e596d48983a65b51e9ac8cd7ab6a34803bee136872e11c4ea104ef99c9",
+      "sha256": "ced2840e0e9ba7f0a7b71dc52259e0a970eb2319a5b0172e794a422c7468d964",
       "main": "board",
       "language": "en",
       "direction": "ltr",
@@ -248,7 +248,7 @@
         "height": 800
       },
       "filename": "workboard-1280-filtered-projects.png",
-      "sha256": "55888d9c4e94abf929f6d34b7b7030207b74c42fe102ce39047e00ff0769e403",
+      "sha256": "9fd24252aac82d37edf2ab611bfedc6f02c99657712adf273c618a8a8940c658",
       "main": "board",
       "language": "en",
       "direction": "ltr",
@@ -265,7 +265,7 @@
         "height": 800
       },
       "filename": "workboard-1280-project-dialog.png",
-      "sha256": "e8172f472f0e91e36a4d6de35a1e48b908940a7c8fcbd5367943ae15fff2887a",
+      "sha256": "97e0a6432d1083458ce62b0f0518e18286d96581624f89d590d2809aeecbf8b1",
       "main": "board",
       "language": "en",
       "direction": "ltr",
@@ -282,7 +282,7 @@
         "height": 800
       },
       "filename": "workboard-1280-required-name.png",
-      "sha256": "01d65a9a9219ec60adb69d0a6060c72224a8170086d76bb49a258eb2fb821187",
+      "sha256": "e9078a22fd3466994beea8224be295154aebdd4fb71933718795340902cf12c5",
       "main": "board",
       "language": "en",
       "direction": "ltr",
@@ -299,7 +299,7 @@
         "height": 800
       },
       "filename": "workboard-1280-project-added.png",
-      "sha256": "42ae384ec6370ec34d0ddde43b90433e4688ca532c507f71ef587cc04ef6a9da",
+      "sha256": "de09f7c6101466fa871a4b0c4e5c91b5501d18920f2a175407de9d39c3354685",
       "main": "board",
       "language": "en",
       "direction": "ltr",

@@ -4,6 +4,7 @@ app studio "Studio" version=1 theme=auto accent="#315e51" icon=layers {
   state query value="";
   state selected value="";
   state status value="";
+  style statusLine minHeight="1.5em";
   collection projects {
     item atlas name="Atlas map" group=Design owner="Mia Chen" stage="In review";
     item habitat name="Habitat field guide" group=Editorial owner="Alex Reed" stage="In progress";
@@ -51,7 +52,7 @@ app studio "Studio" version=1 theme=auto accent="#315e51" icon=layers {
       input search "Find projects" type=search bind=query placeholder="Search by project, team or owner";
       button create message=addLabel icon=add action=start;
     }
-    text update bind=status live=true;
+    text update bind=status live=true style=statusLine;
     repeat cards collection=projects filter=query empty="No projects found" grid=true {
       card project variant=elevated {
         badge teamName field=group;
