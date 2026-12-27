@@ -108,6 +108,10 @@ The review packet also measures whether the focused main's outline paints over A
 
 Set SOLUI_BENCH_GUIDE to focus-paint for v41. Every stack receives the same failure and repair feedback when the main focus outline paints over Arabic text, including after keyboard navigation. The preflight references keep their focus cues and move the native and React outlines outside the text. The remaining acceptance checks and call budget follow v40.
 
+Qwen completed all three SOLUI and all three native runs using 4,622 vs. 12,249 total tokens. Peak input was 1,135 vs. 1,653 tokens. The third-seed React + MUI run also passed, with manual contrast follow-up for both fields. Gemma completed all three SOLUI runs, two native runs, and zero React + MUI runs. Across its two shared native successes, SOLUI used 6,049 vs. 21,898 tokens. The focus diagnostic was cleared in six accepted baseline runs across the two cohorts. The reported savings apply to the common automated rubric. Independent visual assessment remains open. [Qwen runs](results/qwen35-4b-mixed-locale-booking-v41.runs.json) · [Qwen configuration](results/qwen35-4b-mixed-locale-booking-v41.metadata.json) · [Gemma runs](results/gemma4-e2b-mixed-locale-booking-v41.runs.json) · [Gemma configuration](results/gemma4-e2b-mixed-locale-booking-v41.metadata.json)
+
+All 24 v41 Firefox replays passed. All 24 Windows WebKit replays failed the benchmark's native date-control assertion. On that build, an input declared with type=date reported type=text in a blank page. The pixel comparison runs on both engines using a detached canvas. [Cross-browser replay](results/mixed-locale-booking-v41-cross-browser.json)
+
 ### Targeted responsive branding
 
 Set SOLUI_BENCH_TASK to booking-brand and SOLUI_BENCH_GUIDE to typed for v20. The model receives the source excerpt for the confirmation button's style and makes one exact replacement. The browser verifies the target fill and both corner radii at 360px and 1,200px and repeats the booking workflow. The exploratory v18 cohorts used uneven patch response constraints. V20 applies the same JSON patch contract to each stack and supplies style syntax guidance.
