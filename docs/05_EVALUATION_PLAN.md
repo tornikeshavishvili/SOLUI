@@ -1,7 +1,7 @@
 # SOLUI — Proposed Evaluation and Benchmark Plan
 
 **Version:** 1.0  
-**Status:** Proposed follow-up research plan, organized from the discussion. No benchmark has been run and no numerical threshold has been approved.
+**Status:** Original research plan, written before the benchmark runs. Current protocols and measured results are recorded in the [benchmark report](../benchmark/README.md). Numerical acceptance thresholds remain open.
 
 ## 1. Hypothesis and evaluation objective
 

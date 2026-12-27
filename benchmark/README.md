@@ -22,7 +22,9 @@ node dist/cli.js metrics .solui/paired-example/runs.json
 node dist/cli.js metrics .solui/paired-example/runs.json --paired
 ~~~
 
-The paired report keeps the all-attempt totals and lists results matched by seed within the same task, model, tokenizer, protocol and mode. It shows missing partners, failed rounds, repeated defect reports, unresolved manual checks from accepted rounds, and revision token use. New runs record per-round elapsed time. Older artifacts report unavailable timings as null. The token comparison for pairs that both pass requires complete token records for every included pair. A shared automated pass still leaves any recorded manual checks open.
+The paired report keeps the all-attempt totals and lists results matched by seed within the same task, model, tokenizer, protocol and mode. It shows missing partners, failed rounds, repeated defect reports, unresolved manual checks from accepted rounds, and revision token use. New runs record per-round elapsed time. Older artifacts report unavailable timings as null. Matched total tokens and peak input both require complete token records for every pair that passes. A shared automated pass still leaves any recorded manual checks open.
+
+Across the 810 archived trials, 67 of 195 versioned comparisons had matched automated passes with complete token data. SOLUI used both fewer total tokens and a smaller peak input in 47 of those 67 comparisons. Of the 67, 36 have recorded manual follow-ups or incomplete manual-check coverage. Each comparison covers one task, model, tokenizer, protocol, mode and baseline. Iterations of the same task remain distinct experiments. All-attempt totals and completion rates still apply when comparing across stacks.
 
 The Preferences rubric checks semantic roles, empty submission, two keyboard saves, literal rendering, layout at 360 and 1,200 pixels, and automated accessibility. A hand-authored reference for each stack passes the same checks before model runs begin. The model receives the feature brief and stack instructions.
 

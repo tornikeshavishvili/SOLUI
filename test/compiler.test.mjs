@@ -114,6 +114,7 @@ test("paired benchmark accounting retains failures, missing partners, and qualit
   assert.equal(comparison.pairedRuns, 2);
   assert.equal(comparison.verifiedPairs, 1);
   assert.deepEqual(comparison.verifiedPairTokens, { candidate: 62, baseline: 50 });
+  assert.deepEqual(comparison.verifiedPairPeakInputTokens, { candidate: 40, baseline: 40 });
   assert.deepEqual(comparison.verifiedPairElapsedMs, { candidate: 200, baseline: 100 });
   assert.deepEqual(comparison.pairs[0].candidate.evidence.revision, { rounds: 1, totalTokens: 12, elapsedMs: 39 });
   assert.deepEqual(comparison.pairs[0].baseline.evidence.manualChecks, ["Check label contrast"]);
@@ -121,7 +122,9 @@ test("paired benchmark accounting retains failures, missing partners, and qualit
   assert.equal(comparison.pairs[1].candidate.evidence.failedRounds, 2);
   assert.equal(comparison.pairs[2].baseline, null);
   assert.equal(report.totals[0].tokensPerVerifiedTask, null);
-  assert.equal(compareRuns([paired[0], { ...paired[1], usageComplete: false }]).comparisons[0].verifiedPairTokens, null);
+  const [missingUsage] = compareRuns([paired[0], { ...paired[1], usageComplete: false }]).comparisons;
+  assert.equal(missingUsage.verifiedPairTokens, null);
+  assert.equal(missingUsage.verifiedPairPeakInputTokens, null);
   assert.throws(() => compareRuns([...paired, { ...paired[0], id: "different-run" }]), /Duplicate benchmark pair/);
   assert.throws(() => compareRuns([{ ...record, id: "opaque" }]), /Missing pair identifier/);
 });

@@ -211,6 +211,10 @@ export function compareRuns(json: unknown, candidate = "solui") {
           candidate: verifiedPairs.reduce((sum, pair) => sum + pair.candidate!.observedTokens, 0),
           baseline: verifiedPairs.reduce((sum, pair) => sum + pair.baseline!.observedTokens, 0),
         } : null,
+        verifiedPairPeakInputTokens: exactUsage ? {
+          candidate: verifiedPairs.reduce((peak, pair) => Math.max(peak, pair.candidate!.peakInputTokens!), 0),
+          baseline: verifiedPairs.reduce((peak, pair) => Math.max(peak, pair.baseline!.peakInputTokens!), 0),
+        } : null,
         verifiedPairElapsedMs: verifiedPairs.length ? {
           candidate: verifiedPairs.reduce((sum, pair) => sum + pair.candidate!.elapsedMs, 0),
           baseline: verifiedPairs.reduce((sum, pair) => sum + pair.baseline!.elapsedMs, 0),
