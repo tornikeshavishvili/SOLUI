@@ -21,19 +21,35 @@ const readLog = () => readFile(log, "utf8").catch(error => {
 });
 const speech = text => [...text.matchAll(/SPEECH OUTPUT: '(.+?)'\s*(?:\{|$)/gm)].map(match => match[1]);
 
+async function settleSpeech() {
+  let previous = (await readLog()).length;
+  let quiet = 0;
+  for (let retry = 0; retry < 24 && quiet < 4; retry++) {
+    await delay(100);
+    const current = (await readLog()).length;
+    quiet = current === previous ? quiet + 1 : 0;
+    previous = current;
+  }
+}
+
 async function listen(check, expected, act) {
+  await settleSpeech();
   const before = (await readLog()).length;
-  await act();
+  const browserEvidence = await act();
   let heard = [];
   for (let retry = 0; retry < 35; retry++) {
     heard = speech((await readLog()).slice(before));
     if (heard.some(line => expected.test(line))) break;
     await delay(100);
   }
-  findings.push({ check, expected: expected.source, announced: heard.some(line => expected.test(line)), heard: heard.slice(-12) });
+  findings.push({ check, expected: expected.source, announced: heard.some(line => expected.test(line)), heard: heard.slice(-12),
+    ...(typeof browserEvidence === "string" && { browserEvidence }) });
 }
 
-const browser = await chromium.launch({ headless: false, args: ["--force-renderer-accessibility"] });
+const browser = await chromium.launch({
+  headless: false,
+  args: ["--force-renderer-accessibility", "--disable-translate-trigger"],
+});
 const directory = openDirectory(join(workspace, "directory.sqlite"));
 const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, serviceWorkers: "block" });
 const page = await context.newPage();
@@ -94,7 +110,10 @@ try {
   });
   await open("availability", { host: "examples/availability.host.js" }, availability, async () => {
     assert.equal(await page.locator("html").getAttribute("lang"), "ar");
-    await listen("Arabic date label", /تاريخ الاستشارة/u, () => element("requested").focus());
+    await listen("Arabic date label", /تاريخ الاستشارة/u, async () => {
+      await element("requested").focus();
+      return element("requested").ariaSnapshot();
+    });
     await element("requested").fill("2026-01-15");
     await element("lookupButton").focus();
     await listen("Arabic out-of-range status", /التاريخ خارج نطاق الحجز/u, async () => {
@@ -106,6 +125,7 @@ try {
     await listen("Arabic success status", /يتوفر موعد واحد/u, async () => {
       key("Return");
       await element("result").getByText("يتوفر موعد واحد.").waitFor();
+      return element("result").ariaSnapshot();
     });
   });
   await open("directory", { host: "examples/directory.host.js" }, directory.handler, async () => {

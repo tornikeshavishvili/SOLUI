@@ -1,0 +1,122 @@
+{
+  "commit": "4631bae",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52039812928",
+  "platform": "linux",
+  "browser": "161.0.8219.4",
+  "screenReader": "46.1",
+  "findings": [
+    {
+      "check": "Booking email label",
+      "expected": "email address",
+      "announced": true,
+      "heard": [
+        "Screen reader on.",
+        "Appointment desk - Google Chrome for Testing frame.",
+        "main content Book an appointment",
+        "form",
+        "Email address entry required.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Booking route focus",
+      "expected": "main content confirmation",
+      "announced": true,
+      "heard": [
+        "return",
+        "main content Confirmation.",
+        "clickable.",
+        "Browse mode"
+      ]
+    },
+    {
+      "check": "Workboard dialog opening",
+      "expected": "new project|project name",
+      "announced": true,
+      "heard": [
+        "return",
+        "Project name entry required."
+      ]
+    },
+    {
+      "check": "Workboard restored trigger focus",
+      "expected": "add project",
+      "announced": true,
+      "heard": [
+        "escape",
+        "Add project push button."
+      ]
+    },
+    {
+      "check": "Workboard save status",
+      "expected": "project added",
+      "announced": true,
+      "heard": [
+        "New project dialog",
+        "Project name entry.",
+        "Focus mode",
+        "return",
+        "leaving form.",
+        "main content Project board",
+        "Add project push button.",
+        "Browse mode",
+        "Project added"
+      ]
+    },
+    {
+      "check": "Arabic date label",
+      "expected": "تاريخ الاستشارة",
+      "announced": false,
+      "heard": [
+        "This dialog is not currently focused. Press Alt-Shift A to focus this dialog.",
+        "Finished loading مواعيد الاستشارة.",
+        "Page has 2 landmarks, 1 heading, 1 form.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Arabic out-of-range status",
+      "expected": "التاريخ خارج نطاق الحجز",
+      "announced": true,
+      "heard": [
+        "01",
+        "return",
+        "التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+      ]
+    },
+    {
+      "check": "Arabic success status",
+      "expected": "يتوفر موعد واحد",
+      "announced": false,
+      "heard": [
+        "return"
+      ]
+    },
+    {
+      "check": "Directory search label",
+      "expected": "name or team",
+      "announced": true,
+      "heard": [
+        "Name or team entry required."
+      ]
+    },
+    {
+      "check": "Directory invalid search status",
+      "expected": "enter at least two letters",
+      "announced": true,
+      "heard": [
+        "return",
+        "Enter at least two letters and try again."
+      ]
+    },
+    {
+      "check": "Directory empty search status",
+      "expected": "no teammates found",
+      "announced": true,
+      "heard": [
+        "return",
+        "No teammates found."
+      ]
+    }
+  ]
+}
