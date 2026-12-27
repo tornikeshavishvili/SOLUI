@@ -113,7 +113,7 @@ An unknown action or state reference can report `reference.kind`, `reference.nam
 
 A scenario step like `{"op":"rendered","id":"summary","value":true}` requires a rendered box with visible CSS, nonzero opacity through its ancestors and a nonempty area after overflow clipping. An expected value of false also accepts an absent element. The verifier waits for the requested state and reports the element and requirement if it fails.
 
-A scenario step like `{"op":"accessible","id":"email","role":"textbox","name":"Email address"}` checks the browser's computed role and accessible name. Omit the name to check the role alone. Use this to verify labels, landmarks, dialogs and live regions in the relevant interaction state.
+A scenario step like `{"op":"accessible","id":"email","role":"textbox","name":"Email address"}` checks the browser's computed role and accessible name. Omit the name to check the role alone. Set lang to check the declared language after inheritance. Use this to verify labels, landmarks, dialogs and live regions in the relevant interaction state.
 
 The `text` step waits for an element's trimmed text to match. Pair it with `rendered` when the text must also be visible to the user.
 
@@ -123,7 +123,7 @@ A button with `disabledWhen` can also use `focusableWhenDisabled=true` to retain
 
 Guarded repair also accepts a declaration operation. Give it a rendered ID or action step address, the exact expected declaration text and the replacement declaration with the same ID. Supply null to remove the declaration. The compiler validates references and the browser suite checks the resulting app before the command saves the source.
 
-In guarded repair, a scenario step like `{"op":"preserve","id":"email","properties":["value","width","style:padding"]}` measures the original element and compares the candidate at the same scenario step in every configured browser view. Supported properties are visible, width, height, text, value, and style followed by a colon and a CSS property. Width and height are rounded to CSS pixels. A difference blocks saving and reports the affected element and property names. Measurements stay in the repair process. Original-app scenarios run through their last preservation step, so use an isolated service for scenarios that write data.
+In guarded repair, a scenario step like `{"op":"preserve","id":"email","properties":["value","width","style:padding"]}` measures the original element and compares the candidate at the same scenario step in every configured browser view. Supported properties are visible, width, height, text, value, lang, and style followed by a colon and a CSS property. Width and height are rounded to CSS pixels. A difference blocks saving and reports the affected element and property names. Measurements stay in the repair process. Original-app scenarios run through their last preservation step, so use an isolated service for scenarios that write data.
 
 Version 1 remains the source format for all current examples. Unsupported version numbers produce a compile error. Incompatible language changes require a new version and migration instructions.
 

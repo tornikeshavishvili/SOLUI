@@ -20,7 +20,7 @@ export type Step =
   | { op: "check" | "checked" | "disabled"; id: string; value: boolean }
   | { op: "noOverlap"; id: string; value: string }
   | { op: "echo"; id: string; value: string }
-  | { op: "accessible"; id: string; role: string; name?: string }
+  | { op: "accessible"; id: string; role: string; name?: string; lang?: string }
   | { op: "visible" | "rendered" | "valid" | "focused"; id: string; value: boolean }
   | { op: "text" | "value"; id: string; value: string };
 export type Scenario = { name: string; steps: Step[]; requirement?: string };
@@ -43,7 +43,7 @@ class PreservationMismatch extends Error {
 }
 
 const idPattern = /^[a-zA-Z_][\w~-]*$/;
-const preserveProperty = /^(width|height|visible|text|value|style:-?[a-z][a-z-]*)$/;
+const preserveProperty = /^(width|height|visible|text|value|lang|style:-?[a-z][a-z-]*)$/;
 
 export const defaultViews: View[] = [{ width: 390, height: 844 }, { width: 1280, height: 800 }, { width: 844, height: 390, scheme: "dark" }];
 
@@ -103,7 +103,17 @@ export function parseScenarios(input: unknown): Scenario[] {
       if ((op === "noOverlap" || op === "echo") && typeof value === "string" && idPattern.test(value) && id !== value) return { id, op, value };
       if (op === "accessible" && "role" in step && typeof step.role === "string" && /^[a-z][a-z-]*$/.test(step.role) &&
         (!("name" in step) || typeof step.name === "string")) {
-        return { id, op, role: step.role, ...("name" in step && typeof step.name === "string" && { name: step.name }) };
+        const lang = "lang" in step ? step.lang : undefined;
+        if (lang !== undefined && typeof lang !== "string") throw new Error("Accessible language must be a valid language tag");
+        if (lang !== undefined) {
+          try {
+            new Intl.Locale(lang);
+          } catch {
+            throw new Error("Accessible language must be a valid language tag");
+          }
+        }
+        return { id, op, role: step.role, ...("name" in step && typeof step.name === "string" && { name: step.name }),
+          ...(lang !== undefined && { lang }) };
       }
       if ((op === "visible" || op === "rendered" || op === "valid" || op === "focused") && typeof value === "boolean") return { id, op, value };
       throw new Error("Unknown operation or invalid value in scenario " + scenario.name);
@@ -236,6 +246,7 @@ async function preserve(page: Page, step: Extract<Step, { op: "preserve" }>) {
         case "height": observed.height = Math.round(box.height); break;
         case "visible": observed.visible = Boolean(node.getClientRects().length && style.visibility === "visible"); break;
         case "text": observed.text = node.textContent?.trim() ?? ""; break;
+        case "lang": observed.lang = node.closest("[lang]")?.getAttribute("lang")?.toLowerCase() ?? ""; break;
         case "value":
           if (!control) throw new Error("Preserving a value requires a form control");
           observed.value = node instanceof HTMLInputElement && node.type === "checkbox" ? node.checked : node.value;
@@ -271,6 +282,12 @@ async function stepThrough(page: Page, step: Exclude<Step, { op: "preserve" }>) 
         throw new Error("Expected accessible role " + role + name);
       }
       throw error;
+    }
+    if (step.lang !== undefined) {
+      const declared = await element.evaluate(node => node.closest("[lang]")?.getAttribute("lang") ?? "");
+      if (declared.toLowerCase() !== step.lang.toLowerCase()) {
+        throw new Error("Expected language " + JSON.stringify(step.lang) + ", got " + JSON.stringify(declared));
+      }
     }
     return;
   }

@@ -733,15 +733,23 @@ test("mixed German and Arabic regions translate, inherit direction and reflow ac
     await exec(process.execPath, ["dist/cli.js", "build", input, output]);
     const html = await readFile(join(output, "index.html"), "utf8");
     assert.ok(html.includes('data-solui="localized" lang="' + translated.locale + '" dir="' + translated.direction + '"'));
-    const report = await verify(output, ["chromium", "firefox", "webkit"].map(engine => ({ width: 320, height: 800, textScale: 2, engine })), [
+    const report = await verify(output, ["chromium", "firefox", "webkit"].map(engine => ({ width: 320, height: 800, textScale: 2, engine })), parseScenarios([
       { name: locale, steps: [
         { op: "text", id: "title", value: title },
         { op: "css", id: "title", property: "direction", value: direction },
         { op: "text", id: "localized--caption", value: translated.title },
+        { op: "accessible", id: "localized--caption", role: "status", lang: translated.locale },
         { op: "css", id: "localized--caption", property: "direction", value: translated.direction },
       ] },
-    ]);
+    ]));
     assert.equal(report.passed, true, JSON.stringify(report));
+    if (index === 0) {
+      const wrongLanguage = await verify(output, [{ width: 320, height: 800 }], parseScenarios([
+        { name: "incorrect language", steps: [{ op: "accessible", id: "localized--caption", role: "status", lang: "fr" }] },
+      ]));
+      assert.equal(wrongLanguage.passed, false);
+      assert.ok(wrongLanguage.results[0].diagnostics.some(entry => entry.message.includes('Expected language "fr", got "ar-EG"')));
+    }
     const inspected = await verify(output, [{ width: 320, height: 800, textScale: 2 }], [], { id: "localized--caption" });
     assert.equal(inspected.results[0].elements[0].label, translated.title);
     assert.equal(inspected.results[0].elements[0].style.lang, translated.locale);
