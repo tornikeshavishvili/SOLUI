@@ -1,0 +1,366 @@
+{
+  "browser": "161.0.8219.4",
+  "reproduction": "node benchmark/review-defaults.mjs",
+  "captures": 54,
+  "documentOverflowCount": 0,
+  "comparison": {
+    "viewportWidths": [
+      390,
+      1280
+    ],
+    "captures": 36,
+    "identicalHashes": 35,
+    "changedCapture": "appointment-390-invalid-email.png",
+    "changedPixels": 3,
+    "changedPixelBounds": {
+      "left": 41,
+      "top": 303,
+      "right": 44,
+      "bottom": 304
+    }
+  },
+  "evidence": [
+    {
+      "app": "appointment",
+      "state": "initial",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "appointment-320-initial.png",
+      "sha256": "c00220ab4b0692c473d46bfb9ce3ffe4e11b945b7fb334c19942e89140cd88bd",
+      "main": "booking",
+      "language": "en",
+      "direction": "ltr",
+      "focus": null,
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "appointment",
+      "state": "invalid email",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "appointment-320-invalid-email.png",
+      "sha256": "d0cc22893ac5a34c9a947b3b23a88d888d9e31e72893dcd7bf51a04b7738bd10",
+      "main": "booking",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "email",
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "appointment",
+      "state": "confirmation",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "appointment-320-confirmation.png",
+      "sha256": "b01e7e0e5ff6943b00b11bb907fe09e5245ba4f22209c312ae1a3fbe445e54de",
+      "main": "receipt",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "receipt",
+      "fragment": "#receipt",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "appointment",
+      "state": "return with fields preserved",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "appointment-320-return-with-fields-preserved.png",
+      "sha256": "d4edb997401839f6db00f257a9d4be65de041302a6a3b916386a9105fd26931b",
+      "main": "booking",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "booking",
+      "fragment": "#booking",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "workboard",
+      "state": "initial",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "workboard-320-initial.png",
+      "sha256": "674d2c2748a4beb60fe4b59f4a48e44e3cf2949cf71ee659991d3d91e95fe5e7",
+      "main": "board",
+      "language": "en",
+      "direction": "ltr",
+      "focus": null,
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "workboard",
+      "state": "filtered projects",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "workboard-320-filtered-projects.png",
+      "sha256": "ae7b4157a76cd0f02976e639b7ec3bb8e3599b27e78122dd92831f3ec216ae1e",
+      "main": "board",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "search",
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "workboard",
+      "state": "project dialog",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "workboard-320-project-dialog.png",
+      "sha256": "072aefc925e315daa1e8d9f16aa15ade1f2a5ce02c244c18b864d31a22c81fd7",
+      "main": "board",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "name",
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "workboard",
+      "state": "required name",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "workboard-320-required-name.png",
+      "sha256": "792bb3c6af32d97cde3ec96bb90e32a1ce67b521c4b85cee7fefb861ddd4cf39",
+      "main": "board",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "name",
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "workboard",
+      "state": "project added",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "workboard-320-project-added.png",
+      "sha256": "87033edb91b8a5cea97c4eff5908816d71f37ef583efb22f35cfdd7b51a7de7e",
+      "main": "board",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "create",
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "availability",
+      "state": "initial",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "availability-320-initial.png",
+      "sha256": "400308051f76e452122fa030519e2725f91d6f02ab296dfa1d1534d42c5651af",
+      "main": "lookup",
+      "language": "ar",
+      "direction": "rtl",
+      "focus": null,
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "availability",
+      "state": "out of range",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "availability-320-out-of-range.png",
+      "sha256": "c1269a7c260aac158f7cbcd2acc36cbb983aa8cb390f7af2ded368165553e0f2",
+      "main": "lookup",
+      "language": "ar",
+      "direction": "rtl",
+      "focus": "lookupButton",
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "availability",
+      "state": "retry succeeds",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "availability-320-retry-succeeds.png",
+      "sha256": "a69cdb05f743c918c054f7e7770d22d8f74cc86d6237d73c10c59c0f942339d4",
+      "main": "lookup",
+      "language": "ar",
+      "direction": "rtl",
+      "focus": "lookupButton",
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "availability",
+      "state": "no availability",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "availability-320-no-availability.png",
+      "sha256": "03111e368f732ccdb84229d42a8ea82ef24b6c148ba28a80c761c3ed2916faba",
+      "main": "lookup",
+      "language": "ar",
+      "direction": "rtl",
+      "focus": "lookupButton",
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "directory",
+      "state": "initial",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "directory-320-initial.png",
+      "sha256": "c3a9ddd7131b28b3661797be075c4f96194580c5d24508110cf3a9d4fba832e9",
+      "main": "main",
+      "language": "en",
+      "direction": "ltr",
+      "focus": null,
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "directory",
+      "state": "invalid search",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "directory-320-invalid-search.png",
+      "sha256": "dd7deeb174d179e45a0354ec992a30ecd3d4656441b16e6a8790a52f3f927041",
+      "main": "main",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "submit",
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "directory",
+      "state": "search in progress",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "directory-320-search-in-progress.png",
+      "sha256": "8247b5b8beabd806982e13b108d23e6ecd282d8716562475848191815f4ea644",
+      "main": "main",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "submit",
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "directory",
+      "state": "search results",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "directory-320-search-results.png",
+      "sha256": "7bdeb460bdf8234c44c281ce828394e2600e9348b95b3892b7aedca98e812f03",
+      "main": "main",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "submit",
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    {
+      "app": "directory",
+      "state": "no results",
+      "viewport": {
+        "width": 320,
+        "height": 800
+      },
+      "textScale": 2,
+      "filename": "directory-320-no-results.png",
+      "sha256": "f0e792dbdf7a4087f8f6de9a35b3ed963a83282a6c1be41aade58dcfe89c3413",
+      "main": "main",
+      "language": "en",
+      "direction": "ltr",
+      "focus": "submit",
+      "fragment": "",
+      "rootFontSize": "32px",
+      "documentWidth": 320,
+      "viewportWidth": 320
+    }
+  ]
+}

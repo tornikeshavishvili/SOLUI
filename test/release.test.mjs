@@ -2,12 +2,14 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
-import { buildFile, parseScenarios, verify } from "../dist/index.js";
+import { chromium, firefox, webkit } from "playwright";
+import { buildFile, parseScenarios, serve, verify } from "../dist/index.js";
 import { parseSuite } from "../dist/verify.js";
 import availability from "../examples/availability.api.mjs";
 import { openDirectory } from "../examples/directory-store.mjs";
 
 const layouts = [
+  { width: 320, height: 800, textScale: 2 },
   { width: 390, height: 844 },
   { width: 1280, height: 800 },
   { width: 844, height: 390, scheme: "dark" },
@@ -54,6 +56,54 @@ test("release examples pass their supplied scenarios on three browser engines", 
         manualAccessibility: [...new Set(result.results.flatMap(view => view.manualAccessibility ?? []))],
       }));
     });
+  }
+});
+
+test("Material headings and action labels keep their words intact at 320px with enlarged text", async () => {
+  await mkdir(".solui", { recursive: true });
+  const root = await mkdtemp(join(".solui", "release-reflow-"));
+  for (const [app, ids] of [
+    ["workboard", ["cards--project--actions--done--item--atlas"]],
+    ["availability", ["lookupButton"]],
+    ["directory", ["title", "addHeading"]],
+  ]) {
+    const output = join(root, app);
+    await buildFile("examples/" + app + ".solui", output);
+    const { server, url } = await serve(output, 0);
+    try {
+      for (const engine of [chromium, firefox, webkit]) {
+        const browser = await engine.launch();
+        try {
+          const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+          await page.goto(url);
+          await page.evaluate(async () => {
+            document.documentElement.style.fontSize = "200%";
+            await document.fonts.ready;
+          });
+          for (const id of ids) {
+            const splitWords = await page.locator('[data-solui="' + id + '"]').evaluate(element => {
+              const split = [];
+              const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+              for (let node = text.nextNode(); node; node = text.nextNode()) {
+                for (const word of node.textContent.matchAll(/\S+/gu)) {
+                  const range = document.createRange();
+                  range.setStart(node, word.index);
+                  range.setEnd(node, word.index + word[0].length);
+                  const lines = new Set([...range.getClientRects()].map(rect => Math.round(rect.top)));
+                  if (lines.size > 1) split.push(word[0]);
+                }
+              }
+              return split;
+            });
+            assert.deepEqual(splitWords, [], `${app} ${id} in ${engine.name()}`);
+          }
+        } finally {
+          await browser.close();
+        }
+      }
+    } finally {
+      await new Promise(resolve => server.close(resolve));
+    }
   }
 });
 

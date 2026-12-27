@@ -1,0 +1,154 @@
+{
+  "method": "Tokenize minified full and compact reports from the same browser run, with no BOS, escape expansion or model inference.",
+  "tokenizerBuild": "version: 1.2.0-dev (build 13723, commit a08d6ab72)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "views": [
+    {
+      "width": 320,
+      "height": 800,
+      "textScale": 2,
+      "engine": "chromium"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "engine": "chromium"
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "engine": "chromium"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scheme": "dark",
+      "engine": "chromium"
+    },
+    {
+      "width": 320,
+      "height": 800,
+      "textScale": 2,
+      "engine": "firefox"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "engine": "firefox"
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "engine": "firefox"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scheme": "dark",
+      "engine": "firefox"
+    },
+    {
+      "width": 320,
+      "height": 800,
+      "textScale": 2,
+      "engine": "webkit"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "engine": "webkit"
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "engine": "webkit"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scheme": "dark",
+      "engine": "webkit"
+    }
+  ],
+  "results": [
+    {
+      "name": "appointment",
+      "build": "36e7aa1b160ff27d32a0b7af12e7b09271829f9dd3b909a6ccafed36bda5dec5",
+      "views": 12,
+      "scenarioRuns": 24,
+      "fullSha256": "cc2c98779891a433a3d6d9ef0ec17da27c39a45a5167a5d5d220d6b4e37c5ef8",
+      "summarySha256": "c4b7145793ebc433e4161df2d4547a32bb9466a1fd3190f3412f0f03297231ba",
+      "measurements": [
+        {
+          "tokenizer": "Gemma4-E2B-Unsloth-Q4_K_M",
+          "full": 877,
+          "summary": 418
+        },
+        {
+          "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M",
+          "full": 881,
+          "summary": 423
+        }
+      ]
+    },
+    {
+      "name": "availability",
+      "build": "3abb173ee82888a5ee85a9ee9b7e7b94e9b2266ff3d8e698e48e329da13689d0",
+      "views": 12,
+      "scenarioRuns": 12,
+      "fullSha256": "7e7fbeb2488332afce13815a76856b18c03b08e8a6f51f087d90066bc008c36b",
+      "summarySha256": "c83b3f9b7803c088d39bda28291cd7888706243c928addbd767f7bd509a2faec",
+      "measurements": [
+        {
+          "tokenizer": "Gemma4-E2B-Unsloth-Q4_K_M",
+          "full": 808,
+          "summary": 448
+        },
+        {
+          "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M",
+          "full": 812,
+          "summary": 453
+        }
+      ]
+    },
+    {
+      "name": "directory",
+      "build": "4db4e0d9814f33046a38597b64a18997858fe7dd93d59b75d7ccac42adc98fe2",
+      "views": 12,
+      "scenarioRuns": 24,
+      "fullSha256": "26cdcaeb0796d244e7bbc7fbc759a9b244cbacf01e8509bd725be6cc6c47e996",
+      "summarySha256": "211218bcae4a905622e7338d1ac1cd157eee0b0a2537bce0cd314f860270154c",
+      "measurements": [
+        {
+          "tokenizer": "Gemma4-E2B-Unsloth-Q4_K_M",
+          "full": 975,
+          "summary": 428
+        },
+        {
+          "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M",
+          "full": 979,
+          "summary": 433
+        }
+      ]
+    },
+    {
+      "name": "workboard-branded",
+      "build": "55f00db64fcd29cf7d8872ee2fd0e8774af2e5638a8a56e4508968712311b412",
+      "views": 12,
+      "scenarioRuns": 24,
+      "fullSha256": "37abf0f97011f1517b950c8325dcf8fd15627a1ffaa3020a6b309a2677899b2f",
+      "summarySha256": "1349b4eb602574f52eabdcb963f744eb0f230f37b44e3d26a2762cb34cb682cb",
+      "measurements": [
+        {
+          "tokenizer": "Gemma4-E2B-Unsloth-Q4_K_M",
+          "full": 941,
+          "summary": 427
+        },
+        {
+          "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M",
+          "full": 945,
+          "summary": 432
+        }
+      ]
+    }
+  ]
+}

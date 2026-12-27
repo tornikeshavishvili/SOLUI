@@ -10,7 +10,11 @@ import { openDirectory } from "../examples/directory-store.mjs";
 await mkdir(".solui", { recursive: true });
 const workspace = await mkdtemp(join(".solui", "release-design-review-"));
 const directory = openDirectory(join(workspace, "contacts.sqlite"));
-const viewports = [{ width: 390, height: 844 }, { width: 1280, height: 800 }];
+const views = [
+  { label: "Phone", viewport: { width: 390, height: 844 }, textScale: 1 },
+  { label: "Desktop", viewport: { width: 1280, height: 800 }, textScale: 1 },
+  { label: "Narrow with enlarged text", viewport: { width: 320, height: 800 }, textScale: 2 },
+];
 const examples = [
   {
     name: "appointment", title: "Appointment desk",
@@ -110,7 +114,7 @@ try {
     await buildFile("examples/" + example.name + ".solui", output, example.build);
     const { server, url } = await serve(output, 0, example.api);
     try {
-      for (const viewport of viewports) {
+      for (const { viewport, textScale } of views) {
         const context = await browser.newContext({ viewport, locale: example.locale, serviceWorkers: "block", reducedMotion: "reduce" });
         try {
           const origin = new URL(url).origin;
@@ -120,6 +124,13 @@ try {
           page.setDefaultTimeout(4000);
           const errors = [];
           page.on("pageerror", error => errors.push(error.message));
+          if (textScale > 1) {
+            await page.addInitScript(scale => {
+              document.addEventListener("DOMContentLoaded", () => {
+                document.documentElement.style.fontSize = scale * 100 + "%";
+              });
+            }, textScale);
+          }
           await page.goto(url);
           await page.getByRole("main").waitFor();
           const field = id => page.locator('[data-solui="' + id + '"]');
@@ -135,10 +146,12 @@ try {
               direction: getComputedStyle(document.body).direction,
               focus: document.activeElement?.getAttribute("data-solui"),
               fragment: location.hash,
+              rootFontSize: getComputedStyle(document.documentElement).fontSize,
               documentWidth: document.documentElement.scrollWidth,
               viewportWidth: document.documentElement.clientWidth,
             }));
-            evidence.push({ app: example.name, state, viewport, filename, sha256: createHash("sha256").update(screenshot).digest("hex"),
+            assert.ok(layout.documentWidth <= layout.viewportWidth + 1, filename + " scrolls horizontally");
+            evidence.push({ app: example.name, state, viewport, textScale, filename, sha256: createHash("sha256").update(screenshot).digest("hex"),
               main: region, ...layout });
           };
           await capture("initial");
@@ -163,7 +176,8 @@ const review = [
   "Review hierarchy, spacing, legibility, visible focus and form feedback. At each width, check whether someone can tell what to do next during loading, errors and recovery. Note the screenshot, visible issue and whether it blocks the interaction. Browser validation popups may appear outside a screenshot.",
 ];
 for (const example of examples) {
-  review.push("", "## " + example.title, "", "| State | Phone | Desktop |", "| --- | --- | --- |");
+  review.push("", "## " + example.title, "", "| State | " + views.map(view => view.label).join(" | ") + " |",
+    "| " + Array(views.length + 1).fill("---").join(" | ") + " |");
   const captures = evidence.filter(item => item.app === example.name);
   for (const state of new Set(captures.map(item => item.state))) {
     const variants = captures.filter(item => item.state === state);

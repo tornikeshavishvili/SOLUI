@@ -38,7 +38,7 @@ To select one engine, run `npm run test:accessibility -- firefox` or use `chromi
 
 ## Default design and comparison
 
-1. Run `npm run compile` and `node benchmark/review-defaults.mjs`. Open the printed review index. It has 36 captures from Appointment, Workboard, Arabic Availability and Directory at phone and desktop widths.
+1. Run `npm run compile` and `node benchmark/review-defaults.mjs`. Open the printed review index. It has 54 captures from Appointment, Workboard, Arabic Availability and Directory at phone and desktop widths, including a 320 CSS pixel view with doubled text.
 2. Check hierarchy, readable labels, visible focus, separation between controls, and whether feedback makes the next step clear. Review the invalid, busy, empty and recovery states in the index. Use the live app for focus or browser validation messages that a screenshot cannot show.
 3. For the blinded benchmark review, use the booking, directory and Preferences screenshot indexes and the same criteria for each variant. Record issues and whether they hinder task completion before opening the key or capture manifest. The results apply to the reviewed artifacts. [Preferences review evidence](../benchmark/README.md#reproduce) · [Directory review](../benchmark/README.md#arabic-directory) · [Booking review](../benchmark/README.md#mixed-language-booking)
 
