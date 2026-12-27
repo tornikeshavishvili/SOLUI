@@ -325,7 +325,17 @@ export function compile(source: string) {
     if (!containers.has(node.kind) && node.children.length) fail(node, node.kind + " cannot contain children");
     const action = (property = "action") => {
       const name = string(node, property);
-      if (!Object.hasOwn(config.actions, name)) fail(node, "Unknown action " + name);
+      if (!Object.hasOwn(config.actions, name)) {
+        const declarations = root.children.filter(child => child.kind === "action");
+        const choices = declarations.slice(0, 8);
+        const hint = choices.length
+          ? "Reference a declared action. Available names " + JSON.stringify(choices.map(choice => choice.id)) +
+            (declarations.length > choices.length ? " and " + (declarations.length - choices.length) + " more." : ".")
+          : "Declare an action in the app and reference its ID.";
+        throw new SourceError("Unknown action " + name, node.values[property] ?? node.location, undefined, {
+          hint, related: choices.map(choice => ({ location: choice.identifier })),
+        });
+      }
       const references = handlers.get(name) ?? [];
       references.push({ node, form: node.kind === "form" ? id : formId, repeat: repeatId });
       handlers.set(name, references);

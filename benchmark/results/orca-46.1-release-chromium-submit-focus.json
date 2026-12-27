@@ -1,0 +1,123 @@
+{
+  "commit": "86923af",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52041760912",
+  "platform": "linux",
+  "engine": "chromium",
+  "browser": "161.0.8219.4",
+  "screenReader": "46.1",
+  "findings": [
+    {
+      "check": "Booking email label",
+      "expected": "email address",
+      "announced": true,
+      "heard": [
+        "Screen reader on.",
+        "Appointment desk - Google Chrome for Testing frame.",
+        "main content Book an appointment",
+        "form",
+        "Email address entry required.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Booking route focus",
+      "expected": "main content confirmation",
+      "announced": true,
+      "heard": [
+        "return",
+        "main content Confirmation.",
+        "clickable."
+      ]
+    },
+    {
+      "check": "Workboard dialog opening",
+      "expected": "new project|project name",
+      "announced": true,
+      "heard": [
+        "return",
+        "New project dialog",
+        "form",
+        "Project name entry required.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Workboard restored trigger focus",
+      "expected": "add project",
+      "announced": true,
+      "heard": [
+        "escape",
+        "Add project push button.",
+        "Browse mode"
+      ]
+    },
+    {
+      "check": "Workboard save status",
+      "expected": "project added",
+      "announced": false,
+      "heard": [
+        "return",
+        "leaving form.",
+        "main content Project board",
+        "Add project push button."
+      ]
+    },
+    {
+      "check": "Arabic date label",
+      "expected": "تاريخ الاستشارة",
+      "announced": true,
+      "heard": [
+        "main content المواعيد المتاحة",
+        "form",
+        "Month تاريخ الاستشارة 0 spin button.",
+        "Focus mode"
+      ],
+      "browserEvidence": "- textbox \"تاريخ الاستشارة\" [required]"
+    },
+    {
+      "check": "Arabic out-of-range status",
+      "expected": "التاريخ خارج نطاق الحجز",
+      "announced": true,
+      "heard": [
+        "return",
+        "التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+      ]
+    },
+    {
+      "check": "Arabic success status",
+      "expected": "يتوفر موعد واحد",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "browserEvidence": "- status: يتوفر موعد واحد."
+    },
+    {
+      "check": "Directory search label",
+      "expected": "name or team",
+      "announced": true,
+      "heard": [
+        "main content Team directory",
+        "form",
+        "Name or team entry required.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Directory invalid search status",
+      "expected": "enter at least two letters",
+      "announced": false,
+      "heard": [
+        "return"
+      ]
+    },
+    {
+      "check": "Directory empty search status",
+      "expected": "no teammates found",
+      "announced": false,
+      "heard": [
+        "return"
+      ]
+    }
+  ]
+}

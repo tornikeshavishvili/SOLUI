@@ -139,6 +139,18 @@ test("locates a mismatched field reference at the action value and reports choic
     error.detail?.related.length === 1 && error.detail.related[0].location.line < error.location.line);
 });
 
+test("locates an unknown action reference and reports available declarations", async () => {
+  const directory = await readFile("examples/directory.solui", "utf8");
+  const source = directory.replace("action=lookup", "action=missingLookup");
+  assert.throws(() => compile(source), error => {
+    if (!(error instanceof SourceError) || error.message !== "Unknown action missingLookup") return false;
+    const related = error.detail.related.map(({ location }) => source.slice(location.start, location.end));
+    return source.slice(error.location.start, error.location.end) === "missingLookup" &&
+      error.detail.hint === 'Reference a declared action. Available names ["lookup","addContact"].' &&
+      JSON.stringify(related) === '["lookup","addContact"]';
+  });
+});
+
 test("validates opt-in service deadlines", async () => {
   const directory = await readFile("examples/directory.solui", "utf8");
   assert.doesNotThrow(() => compile(directory));

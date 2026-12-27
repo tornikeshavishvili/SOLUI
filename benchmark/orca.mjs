@@ -39,12 +39,18 @@ async function listen(check, expected, act) {
   const before = (await readLog()).length;
   const browserEvidence = await act();
   let heard = [];
+  let trace = "";
   for (let retry = 0; retry < 35; retry++) {
-    heard = speech((await readLog()).slice(before));
+    trace = (await readLog()).slice(before);
+    heard = speech(trace);
     if (heard.some(line => expected.test(line))) break;
     await delay(100);
   }
-  findings.push({ check, expected: expected.source, announced: heard.some(line => expected.test(line)), heard: heard.slice(-12),
+  const announced = heard.some(line => expected.test(line));
+  const events = announced ? [] : trace.split("\n").map(line => line.trim()).filter(line =>
+    /live region|liveregion|object:text-changed:insert|object:children-changed:add|object:state-changed:focused|flushing/i.test(line)
+  ).slice(-24);
+  findings.push({ check, expected: expected.source, announced, heard: heard.slice(-12), ...(events.length && { events }),
     ...(typeof browserEvidence === "string" && { browserEvidence }) });
 }
 
@@ -108,6 +114,7 @@ try {
       key("Return");
       await element("composer").waitFor({ state: "hidden" });
       await element("update").getByText("Project added").waitFor();
+      return element("update").ariaSnapshot();
     });
   });
   await open("availability", { host: "examples/availability.host.js" }, availability, async () => {
@@ -121,6 +128,7 @@ try {
     await listen("Arabic out-of-range status", /التاريخ خارج نطاق الحجز/u, async () => {
       key("Return");
       await element("result").getByText("التاريخ خارج نطاق الحجز. اختر يومًا آخر.").waitFor();
+      return element("result").ariaSnapshot();
     });
     await element("requested").fill("2030-01-15");
     await element("lookupButton").focus();
@@ -137,12 +145,14 @@ try {
     await listen("Directory invalid search status", /enter at least two letters/i, async () => {
       key("Return");
       await element("searchStatus").getByText("Enter at least two letters and try again.").waitFor();
+      return element("searchStatus").ariaSnapshot();
     });
     await element("query").fill("Unmatched programme");
     await element("submit").focus();
     await listen("Directory empty search status", /no teammates found/i, async () => {
       key("Return");
       await element("searchStatus").getByText("No teammates found.").waitFor();
+      return element("searchStatus").ariaSnapshot();
     });
   });
 } finally {

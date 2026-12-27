@@ -120,6 +120,8 @@ The focused profile restored the Arabic date label and successful lookup announc
 
 The loading-text delay still left missed announcements in both browsers. The runtime then deferred live text outside the Workboard modal until it closed. Firefox announced the save confirmation on the next run. Its log still showed focus leaving the form when a pending request disabled the active button. The release services now use the opt-in focusable disabled button mode. The SQLite deadline test verifies focus retention, recovery and rejection of repeat submissions through the button. [Chromium request timing](../benchmark/results/orca-46.1-release-chromium-service-timing.json) · [Firefox request timing](../benchmark/results/orca-46.1-release-firefox-service-timing.json) · [Chromium modal changes](../benchmark/results/orca-46.1-release-chromium-modal-dismissal.json) · [Firefox modal changes](../benchmark/results/orca-46.1-release-firefox-modal-dismissal.json)
 
+The focus-preserving change passed all 54 release scenarios. Orca still missed four phrases per engine. The audit records the browser accessibility snapshot and relevant Orca event log lines for diagnosis. [Chromium submit focus findings](../benchmark/results/orca-46.1-release-chromium-submit-focus.json) · [Firefox submit focus findings](../benchmark/results/orca-46.1-release-firefox-submit-focus.json)
+
 The guarded repair suite revises the wording in each release app, replays its existing scenarios, and compares protected properties and behavior with the original render. It passed 30 scenario runs and 30 preservation checkpoints across Chromium, Firefox and WebKit. Use npm run test:regression to repeat the check.
 
 ~~~sh
