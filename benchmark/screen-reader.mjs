@@ -159,12 +159,8 @@ try {
       await element("composer").waitFor();
     });
     await listen("Workboard restored trigger focus", /add project/i, async () => {
-      key("Escape");
-      if (nvda && await element("composer").isVisible()) {
-        // NVDA may use the first Escape to return to browse mode.
-        await delay(150);
-        if (await element("composer").isVisible()) key("Escape");
-      }
+      if (nvda) await element("dismiss").focus();
+      key(nvda ? "Return" : "Escape");
       await element("composer").waitFor({ state: "hidden" });
       assert.ok(await element("create").evaluate(node => node === document.activeElement));
     });
@@ -219,7 +215,10 @@ try {
     });
   });
 } finally {
-  const result = { platform: process.platform, engine, browser: browser.version(), screenReader, controls, findings, failures };
+  const distribution = orca
+    ? (await readFile("/etc/os-release", "utf8")).match(/^PRETTY_NAME="?([^"\n]+)"?$/m)?.[1]
+    : undefined;
+  const result = { platform: process.platform, distribution, engine, browser: browser.version(), screenReader, controls, findings, failures };
   await writeFile(join(workspace, "findings.json"), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result, null, 2));
   await browser.close();

@@ -18,12 +18,16 @@ permissions:
 
 jobs:
   orca:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, firefox]
+        runner: [ubuntu-24.04]
+        include:
+          - browser: firefox
+            runner: ubuntu-26.04
     env:
       SOLUI_SCREEN_BROWSER: ${{ matrix.browser }}
     steps:

@@ -12,7 +12,13 @@ export LC_ALL=C.UTF-8
 mkdir -m 700 "$XDG_RUNTIME_DIR" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$workspace/prefs"
 
 # Keep automatic page reading from competing with focus and live-region checks.
-cat >"$workspace/prefs/user-settings.conf" <<'JSON'
+if [[ "$(gsettings list-relocatable-schemas)" == *org.gnome.Orca.Document* ]]; then
+  dbus-update-activation-environment XDG_RUNTIME_DIR XDG_CONFIG_HOME XDG_DATA_HOME
+  gsettings set org.gnome.Orca.Document:/org/gnome/orca/default/document/ say-all-on-load false
+  preferences=()
+else
+  preferences=(--user-prefs="$workspace/prefs")
+  cat >"$workspace/prefs/user-settings.conf" <<'JSON'
 {
   "general": { "sayAllOnLoad": false },
   "profiles": { "default": { "profile": ["Default", "default"] } },
@@ -20,15 +26,16 @@ cat >"$workspace/prefs/user-settings.conf" <<'JSON'
   "keybindings": {}
 }
 JSON
+fi
 
 pulseaudio --start --exit-idle-time=-1
 openbox >"$workspace/openbox.log" 2>&1 &
 manager=$!
-orca --user-prefs="$workspace/prefs" --debug-file="$workspace/speech.log" >"$workspace/orca.log" 2>&1 &
+orca "${preferences[@]}" --debug-file="$workspace/speech.log" >"$workspace/orca.log" 2>&1 &
 reader=$!
 trap 'kill "$reader" "$manager" 2>/dev/null || true; pulseaudio --kill || true' EXIT
 
-if ! node benchmark/screen-reader.mjs "$workspace"; then
+if ! timeout --kill-after=10s 180s node benchmark/screen-reader.mjs "$workspace"; then
   tail -n 15 "$workspace/orca.log"
   exit 1
 fi
