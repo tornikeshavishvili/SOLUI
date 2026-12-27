@@ -53,6 +53,8 @@ After the HTTPS workload, the verifier takes an online SQLite snapshot into the 
 
 Before the timed workload, the verifier lets an authenticated browser write commit and drops its response. It then restarts the service and verifies that the unchanged browser submission receives the original acknowledgement and finds one contact. It also verifies the response to a changed request with the same key and checks the original acknowledgement against the restored snapshot.
 
+The verifier also stages one write from each of four authenticated browser sessions at the same restart. Two writes commit before the stop and lose their responses. The other two requests reach Caddy during the outage and receive 502. All four sessions keep their input values and retry with their original keys. The restored snapshot and reopened original must each contain one row for every recovered contact.
+
 ## Measured workload
 
 The Windows reference run used Caddy 2.11.9, Node 24.21.0 and Chromium 161.0.8219.4 on an Intel Core Ultra 9 285HX. Four browsers completed 500 cycles each against a directory seeded with 512 fixture contacts. Both the snapshot restore and the reopened original contained all 2,512 workload records and the separate retry fixture. Browser errors and SOLUI runtime errors were both zero. [Write recovery run](../benchmark/results/directory-https-write-recovery.json) · [Prior snapshot restore run](../benchmark/results/directory-https-snapshot-restore.json)
@@ -67,3 +69,5 @@ The Windows reference run used Caddy 2.11.9, Node 24.21.0 and Chromium 161.0.821
 | SQLite service process RSS | 80 | 62.23 to 75.54 MiB |
 
 The timed workload took 135.008 seconds on loopback. The backup and concurrent search took 22 ms. The service restart and first successful browser search against the copy took 152 ms. The separate write retry took 120 ms through restart. These are individual recovery observations. The target deployment review needs measurements on the intended host and network.
+
+The v4 run completed the four-session restart and all 2,000 workload cycles with zero browser errors. The four retries succeeded in 48–53 ms after the service returned. The interval from requesting shutdown to service readiness was 101 ms, including the two outage responses. Both SQLite copies held the four recovered contacts and all 2,512 workload contacts. The 2,000 timed creates had a 72.72 ms p95 on loopback. [Concurrent restart run](../benchmark/results/directory-https-concurrent-write-recovery.json)

@@ -68,6 +68,7 @@ function observePage(page, client) {
 const contactName = (client, cycle) => "Soak contact " + client + "-" + String(cycle).padStart(3, "0");
 const contactTeam = client => "Soak browser " + client;
 const fixtureName = index => "Fixture " + String(index).padStart(4, "0");
+const restartTeam = "Restart cohort verification";
 async function namesFrom(site, query) {
   const endpoint = new URL("/api/directory", site.url);
   endpoint.searchParams.set("q", query);
@@ -84,6 +85,108 @@ async function verifyPersisted(site) {
       Array.from({ length: cycles }, (_, index) => contactName(client, index + 1)).sort());
   }
   assert.deepEqual(await namesFrom(site, "Soak fixture"), Array.from({ length: fixtureCount }, (_, index) => fixtureName(index)));
+}
+
+async function recoverConcurrentWrites(site, connectBrowser) {
+  const endpoint = new URL("/api/directory", site.url).href;
+  const releaseRequests = Promise.withResolvers();
+  const attempts = [];
+  const isWrite = request => request.method() === "POST" && request.url() === endpoint;
+  try {
+    for (let index = 0; index < clients; index++) {
+      const context = await connectBrowser();
+      const attempt = { context, name: "Restart fixture contact " + (index + 1), commitBeforeRestart: index % 2 === 0 };
+      attempts.push(attempt);
+      const page = await context.newPage();
+      attempt.page = page;
+      page.setDefaultTimeout(8000);
+      await observePage(page, "restart-" + (index + 1));
+      await page.goto(site.url);
+      await page.getByRole("textbox", { name: "Full name" }).fill(attempt.name);
+      await page.getByRole("textbox", { name: "Team" }).fill(restartTeam);
+    }
+    const preparations = await Promise.allSettled(attempts.map(async attempt => {
+      const { page, commitBeforeRestart } = attempt;
+      const staged = Promise.withResolvers();
+      await page.route(endpoint, async route => {
+        try {
+          if (commitBeforeRestart) {
+            const response = await route.fetch({ timeout: 5000 });
+            attempt.firstStatus = response.status();
+            await response.dispose();
+          }
+          staged.resolve();
+          await releaseRequests.promise;
+          if (commitBeforeRestart) {
+            await route.abort();
+          } else {
+            const response = await route.fetch({ timeout: 5000 });
+            attempt.firstStatus = response.status();
+            try {
+              await route.fulfill({ response });
+            } finally {
+              await response.dispose();
+            }
+          }
+        } catch (error) {
+          attempt.error = error.message;
+          staged.resolve();
+          await route.abort().catch(() => {});
+        }
+      }, { times: 1 });
+      try {
+        const [request] = await Promise.all([
+          page.waitForRequest(isWrite), page.getByRole("button", { name: "Add teammate" }).click(),
+        ]);
+        attempt.key = await request.headerValue("idempotency-key");
+        await staged.promise;
+      } catch (error) {
+        attempt.error = error.message;
+      }
+    }));
+    const unprepared = preparations.find(result => result.status === "rejected");
+    if (unprepared) throw unprepared.reason;
+    assert.ok(attempts.every(attempt => attempt.key && !attempt.error),
+      attempts.map(({ name, error }) => name + ": " + (error ?? "ready")).join(", "));
+    assert.equal(new Set(attempts.map(attempt => attempt.key)).size, clients);
+    const committed = attempts.filter(attempt => attempt.commitBeforeRestart).map(attempt => attempt.name).sort();
+    assert.deepEqual(await namesFrom(site, restartTeam), committed);
+    const stoppedAt = performance.now();
+    await site.stopService();
+    releaseRequests.resolve();
+    await Promise.all(attempts.map(async attempt => {
+      await attempt.page.getByText("Could not add this contact. Check the details and try again.", { exact: true }).waitFor();
+      assert.equal(attempt.firstStatus, attempt.commitBeforeRestart ? 201 : 502, attempt.error);
+      assert.equal(await attempt.page.getByRole("textbox", { name: "Full name" }).inputValue(), attempt.name);
+      assert.equal(await attempt.page.getByRole("textbox", { name: "Team" }).inputValue(), restartTeam);
+    }));
+    await site.startService();
+    const msThroughRestart = Math.round(performance.now() - stoppedAt);
+    assert.deepEqual(await namesFrom(site, restartTeam), committed);
+    const retries = await Promise.allSettled(attempts.map(async attempt => {
+      const { page } = attempt;
+      const started = performance.now();
+      const [acknowledged] = await Promise.all([
+        page.waitForResponse(response => isWrite(response.request())),
+        page.getByRole("button", { name: "Add teammate" }).click(),
+      ]);
+      await page.getByRole("status").getByText(attempt.name, { exact: true }).waitFor();
+      assert.equal(await acknowledged.request().headerValue("idempotency-key"), attempt.key);
+      assert.equal(acknowledged.status(), 201);
+      assert.deepEqual(await page.evaluate(() => window.soakErrors), []);
+      return { name: attempt.name, commitBeforeRestart: attempt.commitBeforeRestart,
+        firstStatus: attempt.firstStatus, retryStatus: acknowledged.status(), reusedKey: true,
+        retryMs: Math.round(performance.now() - started) };
+    }));
+    const failed = retries.find(result => result.status === "rejected");
+    if (failed) throw failed.reason;
+    assert.deepEqual(await namesFrom(site, restartTeam), attempts.map(attempt => attempt.name).sort());
+    return { clientCount: clients, committedBeforeRestart: committed.length, persistedAfterRetry: clients,
+      msThroughRestart, requests: retries.map(result => result.value) };
+  } finally {
+    releaseRequests.resolve();
+    await Promise.allSettled(attempts.map(attempt => attempt.context.close()));
+  }
 }
 
 await mkdir(".solui", { recursive: true });
@@ -115,6 +218,7 @@ const proof = async (name, task) => { await task(); transportChecks.push(name); 
 const retryContact = { name: "Unacknowledged fixture write", team: "Retry verification" };
 let retryKey;
 let writeRecovery;
+let concurrentWriteRecovery;
 let chromiumVersion;
 let elapsedMs;
 let recovery;
@@ -232,6 +336,9 @@ try {
           await context.close();
         }
       });
+      await proof("four browsers recover writes across one service restart", async () => {
+        concurrentWriteRecovery = await recoverConcurrentWrites(deployed, connectBrowser);
+      });
     }
     const started = performance.now();
     const workload = Array.from({ length: clients }, async (_, client) => {
@@ -308,6 +415,9 @@ try {
           await search(page, contactName(0, cycles), "search-exact", 1, contactName(0, cycles), false);
           const restoreMs = Math.round(performance.now() - restoreStarted);
           await verifyPersisted(deployed);
+          assert.deepEqual(await namesFrom(deployed, restartTeam),
+            concurrentWriteRecovery.requests.map(request => request.name).sort());
+          concurrentWriteRecovery.restoredCount = concurrentWriteRecovery.requests.length;
           const restoredRetry = await deployed.request("/api/directory", {
             method: "POST",
             headers: { "content-type": "application/json", origin: new URL(url).origin, "idempotency-key": retryKey },
@@ -341,12 +451,15 @@ try {
   await verifyPersisted(second);
   if (recovery) assert.deepEqual(await namesFrom(second, "Restored fixture write"), []);
   if (writeRecovery) assert.deepEqual(await namesFrom(second, retryContact.name), [retryContact.name]);
+  if (concurrentWriteRecovery) {
+    assert.deepEqual(await namesFrom(second, restartTeam), concurrentWriteRecovery.requests.map(request => request.name).sort());
+  }
 } finally {
   await second.close();
 }
 assert.deepEqual(await readFile(manifestPath), manifest, "Build changed during the workload");
 console.log(JSON.stringify({
-  protocol: caddy ? "directory-https-soak-v3" : "directory-soak-v1",
+  protocol: caddy ? "directory-https-soak-v4" : "directory-soak-v1",
   ...(caddy && { gateway: deployed.version, transportChecks, browserCertificateMode: "Isolated browser accepts the local test issuer. The Node client verifies TLS and the server name using the generated root." }),
   node: process.version,
   chromium: chromiumVersion,
@@ -356,6 +469,7 @@ console.log(JSON.stringify({
   persistedContactCount: clients * cycles + fixtureCount,
   ...(recovery && { recovery }),
   ...(writeRecovery && { writeRecovery }),
+  ...(concurrentWriteRecovery && { concurrentWriteRecovery }),
   browserErrors: browserErrors.length,
   navigation: summarize(navigation),
   measurements: Object.fromEntries(Object.entries(bins).map(([name, values]) => [name, summarize(values)])),
