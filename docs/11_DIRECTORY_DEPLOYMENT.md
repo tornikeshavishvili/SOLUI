@@ -46,3 +46,18 @@ node benchmark/directory-soak.mjs 500 512
 ~~~
 
 The extended workload uses four Chromium sessions. It measures navigation, create and search latency, mounted nodes and service memory. The production release review still needs the intended host, expected demand, account policy, and performance and availability budgets.
+
+## Measured workload
+
+The Windows reference run used Caddy 2.11.9, Node 24.21.0 and Chromium 161.0.8219.4 on an Intel Core Ultra 9 285HX. Four browsers completed 500 cycles each against a directory seeded with 512 fixture contacts. The run checked all 2,512 workload records after reopening SQLite. Browser errors and SOLUI runtime errors were both zero. [Current run](../benchmark/results/directory-https-soak.json) · [Initial run](../benchmark/results/directory-https-soak-initial.json)
+
+| Check | Samples | Result |
+|---|---:|---:|
+| Initial navigation and visible search field | 4 | 50.31 ms maximum |
+| Create contact | 2,000 | 73.20 ms p95 |
+| Search for one match | 2,000 | 72.17 ms p95 |
+| Search returning 512 mounted results | 404 | 91.89 ms p95 |
+| Browser DOM after the sampled full searches | 80 | 4,653 nodes at each sample |
+| SQLite service process RSS | 80 | 62.02 to 74.49 MiB |
+
+The timed workload took 134.819 seconds on loopback. Navigation had four observations. The RSS samples measure the Node service process, and the DOM samples describe the browser state. The target deployment review needs measurements on the intended host and network.
