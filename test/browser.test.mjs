@@ -1278,6 +1278,28 @@ test("detects seeded vertical clipping, off-screen content and low contrast", as
   }
 });
 
+test("reports document overflow from content without a SOLUI ID", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "document-overflow-"));
+  const source = join(work, "app.solui");
+  const css = join(work, "decoration.css");
+  const output = join(work, "site");
+  await writeFile(source, 'app layout version=1 { page home "Home" { heading title "Home"; } ' +
+    'page details "Details" { heading heading "Details"; } }');
+  await writeFile(css, '@media (max-width:400px){main[data-page="details"]::after{' +
+    'content:"";display:block;inline-size:120vw;block-size:2px}}');
+  await exec(process.execPath, ["dist/cli.js", "build", source, output, "--css", css]);
+  const report = await verify(output, ["chromium", "firefox", "webkit"].flatMap(engine => [
+    { width: 390, height: 844, engine }, { width: 1200, height: 800, engine },
+  ]));
+  assert.equal(report.passed, false);
+  for (const { view, diagnostics } of report.results) {
+    const overflow = diagnostics.filter(finding => finding.code === "document-overflow");
+    assert.deepEqual(overflow.map(finding => finding.page), view.width === 390 ? ["details"] : [], JSON.stringify(diagnostics));
+    assert.ok(overflow.every(finding => finding.severity === "error" && /390px viewport/.test(finding.message)));
+  }
+});
+
 test("branded CSS preserves the complete Workboard interaction under desktop and mobile layouts", async () => {
   await mkdir(".solui", { recursive: true });
   const output = await mkdtemp(join(".solui", "branded-"));

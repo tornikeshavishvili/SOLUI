@@ -139,6 +139,8 @@ A failed scenario can include up to six recent browser events from the current d
 
 Browser verification checks visible HTML labels that explicitly reference a form control. A broken association reports the label target and identifies a nested native control when present. For a trusted component, the finding links to the owning slot.
 
+Full-page verification reports horizontal document overflow when no SOLUI element already explains it. The diagnostic records the route, document width and viewport width. This covers overflow from CSS decorations and markup without a SOLUI ID.
+
 A scenario step like `{"op":"accessible","id":"email","role":"textbox","name":"Email address"}` checks the browser's computed role and accessible name. Omit the name to check the role alone. Set lang to check the declared language after inheritance. Use this to verify labels, landmarks, dialogs and live regions in the relevant interaction state.
 
 A scenario step like `{"op":"tab","id":"email"}` presses Tab from the browser's current focus and requires focus to land on email. Set `"value":"previous"` to use Shift+Tab. This checks the order selected by the browser, including tab order inside native dialogs.

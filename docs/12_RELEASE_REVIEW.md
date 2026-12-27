@@ -7,6 +7,7 @@ Record the commit, reviewer, date and any failed or unverified check. Include th
 1. Review the default and blinded comparison screenshots. Return the comparison scores and any issues, including the affected screen and width.
 2. Try the keyboard and screen-reader flows below. Record any missing, confusing or unintelligible announcements and review the Arabic audio clips.
 3. Provide the target host and HTTPS origin, expected peak usage, contact access rules and acceptable latency and recovery limits. Identify a staging database for write and recovery tests. Credentials can stay in the deployment environment when you run the read-only check. [Deployment check](11_DIRECTORY_DEPLOYMENT.md#verify-the-deployment)
+4. Agree the efficiency acceptance criteria against the paired results. SOLUI reduces total tokens on the matched Preferences run but uses a larger peak prompt. The matched Arabic Directory runs show savings on both measures. Use the blinded review to check quality for the artifacts being compared. [Benchmark evidence](../benchmark/README.md#reproduce)
 
 ## Local verification
 

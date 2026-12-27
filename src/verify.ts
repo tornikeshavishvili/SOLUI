@@ -191,6 +191,8 @@ async function inspectPage(page: Page, inspect?: InspectOptions) {
   const scope = inspect?.id;
   const locator = scope ? target(page, scope).locator("xpath=. | .//*[@data-solui]") : page.locator("[data-solui]");
   return locator.evaluateAll((elements, options) => {
+    const root = document.documentElement;
+    const viewportWidth = root.clientWidth;
     const visible = elements.filter((node): node is HTMLElement =>
       node instanceof HTMLElement && node.getClientRects().length > 0 && getComputedStyle(node).visibility === "visible");
     const checks = visible.flatMap((node) => {
@@ -198,12 +200,12 @@ async function inspectPage(page: Page, inspect?: InspectOptions) {
       const box = node.getBoundingClientRect();
       const style = getComputedStyle(node);
       const results: { code: string; id?: string; message: string }[] = [];
-      if (box.width > 0 && (box.left < -1 || box.right > document.documentElement.clientWidth + 1)) {
+      if (box.width > 0 && (box.left < -1 || box.right > viewportWidth + 1)) {
         let ancestor = node.parentElement;
         while (ancestor && ancestor !== document.body) {
           const container = ancestor.getBoundingClientRect();
           if (["auto", "scroll"].includes(getComputedStyle(ancestor).overflowX) &&
-            container.left >= -1 && container.right <= document.documentElement.clientWidth + 1) break;
+            container.left >= -1 && container.right <= viewportWidth + 1) break;
           ancestor = ancestor.parentElement;
         }
         if (!ancestor || ancestor === document.body) {
@@ -223,6 +225,12 @@ async function inspectPage(page: Page, inspect?: InspectOptions) {
       }
       return results;
     });
+    if (!options.scope && root.scrollWidth > viewportWidth + 1 && !checks.some(entry => entry.code === "viewport-overflow")) {
+      checks.push({
+        code: "document-overflow",
+        message: "Document content is " + root.scrollWidth + "px wide in a " + viewportWidth + "px viewport",
+      });
+    }
     const visibleNodes = new Set(visible);
     const candidates = new Map<Element, { id: string; box: DOMRect }[]>();
     for (const node of visible) {
