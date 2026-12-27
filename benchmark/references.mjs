@@ -1,3 +1,5 @@
+import { localizedParagraph } from "./booking-locale.mjs";
+
 export function references(description) {
   return {
     solui: {
@@ -29,13 +31,14 @@ export function references(description) {
   };
 }
 
-export function bookingReferences(description) {
+export function bookingReferences(description, notice) {
   return {
     solui: {
       source: 'app booking "Appointment desk" version=1 { state booked value=""; ' +
         'action book { set booked from=email; go receipt; } ' +
         'nav menu label="Appointment pages" { link bookingLink "Booking" to=booking; link receiptLink "Receipt" to=receipt; } ' +
         'page booking "Booking" { heading bookHeading "Book an appointment"; text description ' + JSON.stringify(description) + '; ' +
+        (notice ? localizedParagraph("solui", notice) : "") +
         'form bookingForm action=book { input date "Appointment date" type=date required=true; ' +
         'input email "Email address" type=email required=true; button confirm "Confirm appointment" submit=true; } } ' +
         'page receipt "Receipt" { heading receiptHeading "Appointment receipt"; text result bind=booked live=true; ' +
@@ -46,6 +49,7 @@ export function bookingReferences(description) {
         '<title>Appointment desk</title><link rel="stylesheet" href="./app.css">' +
         '<nav aria-label="Appointment pages"><a href="#booking">Booking</a><a href="#receipt">Receipt</a></nav>' +
         '<main id="booking" tabindex="-1"><h1>Book an appointment</h1><p>' + description + '</p>' +
+        (notice ? localizedParagraph("html-css-js", notice) : "") +
         '<form><label>Appointment date<input type="date" name="date" required></label>' +
         '<label>Email address<input type="email" name="email" required></label><button>Confirm appointment</button></form></main>' +
         '<main id="receipt" tabindex="-1" hidden><h1>Appointment receipt</h1><p role="status"></p>' +
@@ -74,6 +78,7 @@ export function bookingReferences(description) {
         '<Link href="#receipt" aria-current={route==="receipt"?"page":undefined}>Receipt</Link></Stack>' +
         '<Box component="main" id="booking" tabIndex={-1} hidden={route!=="booking"} sx={{mt:3}}>' +
         '<Typography component="h1" variant="h4">Book an appointment</Typography><p>' + description + '</p>' +
+        (notice ? localizedParagraph("react-mui", notice) : "") +
         '<Stack component="form" spacing={2} onSubmit={event=>{event.preventDefault();' +
         'setSaved(new FormData(event.currentTarget).get("email"));location.hash="receipt";}}>' +
         '<Stack spacing={0.5}><Typography component="label" htmlFor="date">Appointment date</Typography>' +

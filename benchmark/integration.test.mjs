@@ -10,6 +10,8 @@ import { serve } from "../dist/serve.js";
 import { assessDirectory, directoryCopy, openDirectoryFixture } from "./directory-case.mjs";
 import { directoryReferences } from "./directory-references.mjs";
 import { previewArtifact } from "./artifact-preview.mjs";
+import { bookingDescription, bookingNotice, checkBookingLanguages } from "./booking-locale.mjs";
+import { bookingReferences } from "./references.mjs";
 
 test("a bundled React component integrates with SOLUI state and unmounts with its collection row", async t => {
   await mkdir(".solui", { recursive: true });
@@ -86,6 +88,31 @@ test("the benchmark preview renders Material UI styles injected by the browser b
       assert.equal(await button.evaluate(node => getComputedStyle(node).backgroundColor), "rgb(32, 83, 75)");
     } finally { await browser.close(); }
   } finally { await new Promise(resolve => boundary.server.close(resolve)); }
+});
+
+test("booking benchmark detects hidden or incorrectly localized Arabic copy", async () => {
+  const html = bookingReferences(bookingDescription, bookingNotice)["html-css-js"].html
+    .replace('<link rel="stylesheet" href="./app.css">', "").replace('<script src="./app.js" defer></script>', "");
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
+    for (const [document, error] of [
+      [html],
+      [html.replace('lang="ar"', 'lang="en"'), /language to ar/],
+      [html.replace('dir="rtl"', 'style="direction:rtl"'), /HTML direction to rtl/],
+      [html.replace('dir="rtl"', 'dir="rtl" style="opacity:0"'), /visible, unclipped paragraph/],
+      [html.replace('<html lang="en">', '<html lang="ar" dir="rtl">'), /Booking main in English/],
+      [html.replace(bookingNotice, "An unrelated notice"), /exact Arabic privacy notice/],
+    ]) {
+      await page.setContent(document);
+      const failures = new Set();
+      await checkBookingLanguages(page.getByRole("main"), bookingNotice, failures, new Set());
+      if (error) assert.match(Array.from(failures).join("\n"), error);
+      else assert.deepEqual(Array.from(failures), []);
+    }
+  } finally {
+    await browser.close();
+  }
 });
 
 test("directory benchmark verifies SQLite recovery, result visibility, input contrast, and live regions", async () => {

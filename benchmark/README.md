@@ -76,6 +76,12 @@ Set SOLUI_BENCH_GUIDE to route-focus for v23. The brief and acceptance checks re
 
 Qwen v23 passed all three SOLUI and React + MUI runs and two native HTML/CSS/JS runs. SOLUI used 3,251 tokens and 13.015 seconds. React + MUI used 5,688 tokens and 27.521 seconds, with the same unresolved input contrast checks at both widths. In the two seeds that both SOLUI and native HTML/CSS/JS passed, SOLUI used 2,167 tokens and native HTML/CSS/JS used 2,800. The native cohort used 9,866 tokens including the failed seed. [Qwen v23 runs](results/qwen35-4b-booking-v23.runs.json) · [Qwen v23 configuration](results/qwen35-4b-booking-v23.metadata.json)
 
+### Mixed-language booking
+
+Set SOLUI_BENCH_GUIDE to mixed-locale with the booking task for v38. The shared brief adds an Arabic privacy notice to the English booking page. Each stack receives a museum example with an equivalent language boundary. The browser checks the notice's visible text, inherited HTML language and direction, English LTR content, and the existing booking and focus behavior at both widths. The revision changes just the Arabic notice and replays the same checks. All hand-authored references passed before the 18 model runs.
+
+Qwen completed two of three SOLUI runs, one of three native runs, and two of three React + MUI runs. All-attempt tokens were 9,462, 17,241, and 15,008 respectively. The one matched SOLUI and React + MUI success used 1,194 vs. 1,989 tokens with peak input of 852 vs. 1,055. Axe flagged the React + MUI input contrast for manual review on both accepted runs. No native success shared a seed with a SOLUI success. Gemma completed zero runs across all three stacks. Only the five Qwen runs satisfied the full automated rubric. [Qwen runs](results/qwen35-4b-mixed-locale-booking-v38.runs.json) · [Qwen configuration](results/qwen35-4b-mixed-locale-booking-v38.metadata.json) · [Gemma runs](results/gemma4-e2b-mixed-locale-booking-v38.runs.json) · [Gemma configuration](results/gemma4-e2b-mixed-locale-booking-v38.metadata.json)
+
 ### Targeted responsive branding
 
 Set SOLUI_BENCH_TASK to booking-brand and SOLUI_BENCH_GUIDE to typed for v20. The model receives the source excerpt for the confirmation button's style and makes one exact replacement. The browser verifies the target fill and both corner radii at 360px and 1,200px and repeats the booking workflow. The exploratory v18 cohorts used uneven patch response constraints. V20 applies the same JSON patch contract to each stack and supplies style syntax guidance.

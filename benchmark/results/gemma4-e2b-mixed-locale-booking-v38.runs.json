@@ -1,0 +1,1397 @@
+[
+  {
+    "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-QpZ9Pa",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v38",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 4517,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 861,
+        "output": 37,
+        "cachedInput": 0
+      },
+      {
+        "input": 999,
+        "output": 114,
+        "cachedInput": 0
+      },
+      {
+        "input": 1005,
+        "output": 120,
+        "cachedInput": 0
+      },
+      {
+        "input": 1001,
+        "output": 120,
+        "cachedInput": 0
+      },
+      {
+        "input": 1001,
+        "output": 256,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "App requires at least one page at 1:1"
+        ],
+        "tokens": {
+          "input": 861,
+          "output": 37,
+          "cachedInput": 0
+        },
+        "elapsedMs": 700,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "App requires at least one page at 1:1"
+        ],
+        "tokens": {
+          "input": 999,
+          "output": 114,
+          "cachedInput": 0
+        },
+        "elapsedMs": 820,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1005,
+          "output": 120,
+          "cachedInput": 0
+        },
+        "elapsedMs": 795,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1001,
+          "output": 120,
+          "cachedInput": 0
+        },
+        "elapsedMs": 774,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1001,
+          "output": 256,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1428,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-1LaZqJ",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v38",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 15131,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 961,
+        "output": 1192,
+        "cachedInput": 0
+      },
+      {
+        "input": 2392,
+        "output": 863,
+        "cachedInput": 0
+      },
+      {
+        "input": 2427,
+        "output": 211,
+        "cachedInput": 0
+      },
+      {
+        "input": 2282,
+        "output": 68,
+        "cachedInput": 0
+      },
+      {
+        "input": 2284,
+        "output": 65,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have its own URL fragment.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 961,
+          "output": 1192,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7015,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have its own URL fragment.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 2392,
+          "output": 863,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5720,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2427,
+          "output": 211,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1341,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field html."
+        ],
+        "tokens": {
+          "input": 2282,
+          "output": 68,
+          "cachedInput": 0
+        },
+        "elapsedMs": 519,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2284,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "elapsedMs": 536,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-J2Z0Q1",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v38",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 13834,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1100,
+        "output": 1089,
+        "cachedInput": 0
+      },
+      {
+        "input": 2373,
+        "output": 113,
+        "cachedInput": 0
+      },
+      {
+        "input": 2375,
+        "output": 229,
+        "cachedInput": 0
+      },
+      {
+        "input": 2288,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2286,
+        "output": 65,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Book an appointment accessibility label: Form elements must have labels Affected elements #date, #email.",
+          "Receipt must have an initially empty status region.",
+          "Booking needs visible native required Appointment date and Email address fields and a Confirm appointment button."
+        ],
+        "tokens": {
+          "input": 1100,
+          "output": 1089,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6416,
+        "manualChecks": [
+          "Book an appointment at 360px: aria-prohibited-attr for .css-18g8xtw",
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: aria-prohibited-attr for .css-18g8xtw",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The field label on date intersects the native date or time editor.",
+          "Receipt must have an initially empty status region.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link."
+        ],
+        "tokens": {
+          "input": 2373,
+          "output": 113,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4827,
+        "manualChecks": [
+          "Book an appointment at 360px: aria-prohibited-attr for .css-18g8xtw",
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: aria-prohibited-attr for .css-18g8xtw",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2375,
+          "output": 229,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1556,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2288,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "elapsedMs": 520,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2286,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "elapsedMs": 515,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/html-css-js",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-zS7RzI",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v38",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 17108,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 961,
+        "output": 1124,
+        "cachedInput": 0
+      },
+      {
+        "input": 2255,
+        "output": 1040,
+        "cachedInput": 0
+      },
+      {
+        "input": 2182,
+        "output": 75,
+        "cachedInput": 0
+      },
+      {
+        "input": 2180,
+        "output": 105,
+        "cachedInput": 0
+      },
+      {
+        "input": 2180,
+        "output": 105,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 961,
+          "output": 1124,
+          "cachedInput": 0
+        },
+        "elapsedMs": 9242,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field html."
+        ],
+        "tokens": {
+          "input": 2255,
+          "output": 1040,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5483,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2182,
+          "output": 75,
+          "cachedInput": 0
+        },
+        "elapsedMs": 540,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2180,
+          "output": 105,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1174,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2180,
+          "output": 105,
+          "cachedInput": 0
+        },
+        "elapsedMs": 669,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/react-mui",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-k6yko8",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v38",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 7137,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1100,
+        "output": 979,
+        "cachedInput": 0
+      },
+      {
+        "input": 2205,
+        "output": 77,
+        "cachedInput": 0
+      },
+      {
+        "input": 2167,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2167,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2167,
+        "output": 65,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unexpected closing \"Input\" tag does not match opening \"InputLabel\" tag at 28:59\nSource line \"            <InputLabel id=\\\"date-label\\\">Appointment date</Input>\""
+        ],
+        "tokens": {
+          "input": 1100,
+          "output": 979,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5079,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2205,
+          "output": 77,
+          "cachedInput": 0
+        },
+        "elapsedMs": 576,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2167,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "elapsedMs": 502,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2167,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "elapsedMs": 488,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2167,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "elapsedMs": 493,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-slLk1y",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v38",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3267,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 861,
+        "output": 37,
+        "cachedInput": 0
+      },
+      {
+        "input": 999,
+        "output": 114,
+        "cachedInput": 0
+      },
+      {
+        "input": 1005,
+        "output": 120,
+        "cachedInput": 0
+      },
+      {
+        "input": 1001,
+        "output": 120,
+        "cachedInput": 0
+      },
+      {
+        "input": 1001,
+        "output": 120,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "App requires at least one page at 1:1"
+        ],
+        "tokens": {
+          "input": 861,
+          "output": 37,
+          "cachedInput": 0
+        },
+        "elapsedMs": 353,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "App requires at least one page at 1:1"
+        ],
+        "tokens": {
+          "input": 999,
+          "output": 114,
+          "cachedInput": 0
+        },
+        "elapsedMs": 698,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1005,
+          "output": 120,
+          "cachedInput": 0
+        },
+        "elapsedMs": 736,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1001,
+          "output": 120,
+          "cachedInput": 0
+        },
+        "elapsedMs": 734,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1001,
+          "output": 120,
+          "cachedInput": 0
+        },
+        "elapsedMs": 746,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-AJWG6I",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v38",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 16908,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1100,
+        "output": 1044,
+        "cachedInput": 0
+      },
+      {
+        "input": 2248,
+        "output": 91,
+        "cachedInput": 0
+      },
+      {
+        "input": 2420,
+        "output": 1001,
+        "cachedInput": 0
+      },
+      {
+        "input": 2360,
+        "output": 115,
+        "cachedInput": 0
+      },
+      {
+        "input": 2407,
+        "output": 115,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "locator.evaluate: Error: strict mode violation: getByRole('main') resolved to 2 elements:"
+        ],
+        "tokens": {
+          "input": 1100,
+          "output": 1044,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5551,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Set the Arabic privacy notice's inherited HTML language to ar and HTML direction to rtl.",
+          "Book an appointment accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds Affected elements .css-qxkrmd.",
+          "Book an appointment accessibility label: Form elements must have labels Affected elements #date, #email.",
+          "Use working keyboard navigation between Booking and Receipt with the requested headings."
+        ],
+        "tokens": {
+          "input": 2248,
+          "output": 91,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4399,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for .MuiFormControl-root.MuiFormControl-fullWidth.css-17qa0m8:nth-child(1) > label:nth-child(1), #date, .MuiFormControl-root.MuiFormControl-fullWidth.css-17qa0m8:nth-child(2) > label:nth-child(1), #email",
+          "Book an appointment at 1200px: color-contrast for .MuiFormControl-root.MuiFormControl-fullWidth.css-17qa0m8:nth-child(1) > label:nth-child(1), #date, .MuiFormControl-root.MuiFormControl-fullWidth.css-17qa0m8:nth-child(2) > label:nth-child(1), #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "documentLanguage": {
+              "lang": "en",
+              "dir": "",
+              "computedDir": "ltr"
+            },
+            "mainLanguage": {
+              "lang": "en",
+              "dir": "",
+              "computedDir": "ltr"
+            },
+            "paragraphs": [
+              {
+                "text": "Choose a date and enter your email to book.",
+                "lang": "en",
+                "dir": "",
+                "computedDir": "ltr",
+                "visible": true,
+                "fits": true
+              },
+              {
+                "text": "يظهر عنوان بريدك الإلكتروني على إيصال الموعد.",
+                "lang": "en",
+                "dir": "",
+                "computedDir": "ltr",
+                "visible": true,
+                "fits": true
+              }
+            ]
+          },
+          {
+            "fragment": "#receipt",
+            "landmarks": [],
+            "headings": [],
+            "links": [],
+            "forms": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \"}\" but found \"عنوان\" at 58:193\nSource line \"        <Typography component=\\\"p\\\" sx={{mt: 3, fontSize: '0.875rem', color: 'gray'}}><Typography component=\\\"p\\\" sx={{mt: 3, fontSize: '0.875rem', color: 'gray', dir: 'rtl', lang: 'ar'}>يظهر عنوان بريدك الإلكتروني على إيصال الموعد.</Typography\""
+        ],
+        "tokens": {
+          "input": 2420,
+          "output": 1001,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5363,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \"}\" but found \"عنوان\" at 58:292\nSource line \"        <Typography component=\\\"p\\\" sx={{mt: 3, fontSize: '0.875rem', color: 'gray'}}><Typography component=\\\"p\\\" sx={{mt: 3, fontSize: '0.875rem', color: 'gray', dir: 'rtl', lang: 'ar'}><Typography component=\\\"p\\\" sx={{mt: 3, fontSize: '0.875rem\""
+        ],
+        "tokens": {
+          "input": 2360,
+          "output": 115,
+          "cachedInput": 0
+        },
+        "elapsedMs": 789,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \"}\" but found \"عنوان\" at 58:391\nSource line \"        <Typography component=\\\"p\\\" sx={{mt: 3, fontSize: '0.875rem', color: 'gray'}}><Typography component=\\\"p\\\" sx={{mt: 3, fontSize: '0.875rem', color: 'gray', dir: 'rtl', lang: 'ar'}><Typography component=\\\"p\\\" sx={{mt: 3, fontSize: '0.875rem\""
+        ],
+        "tokens": {
+          "input": 2407,
+          "output": 115,
+          "cachedInput": 0
+        },
+        "elapsedMs": 804,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-RwwpsW",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v38",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3276,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 861,
+        "output": 37,
+        "cachedInput": 0
+      },
+      {
+        "input": 999,
+        "output": 114,
+        "cachedInput": 0
+      },
+      {
+        "input": 1005,
+        "output": 120,
+        "cachedInput": 0
+      },
+      {
+        "input": 1001,
+        "output": 120,
+        "cachedInput": 0
+      },
+      {
+        "input": 1001,
+        "output": 120,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "App requires at least one page at 1:1"
+        ],
+        "tokens": {
+          "input": 861,
+          "output": 37,
+          "cachedInput": 0
+        },
+        "elapsedMs": 355,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "App requires at least one page at 1:1"
+        ],
+        "tokens": {
+          "input": 999,
+          "output": 114,
+          "cachedInput": 0
+        },
+        "elapsedMs": 692,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1005,
+          "output": 120,
+          "cachedInput": 0
+        },
+        "elapsedMs": 751,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1001,
+          "output": 120,
+          "cachedInput": 0
+        },
+        "elapsedMs": 737,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 1001,
+          "output": 120,
+          "cachedInput": 0
+        },
+        "elapsedMs": 741,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-GaG9wy",
+    "tokenizer": "Gemma4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-v38",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 18594,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 961,
+        "output": 1150,
+        "cachedInput": 0
+      },
+      {
+        "input": 2348,
+        "output": 1420,
+        "cachedInput": 0
+      },
+      {
+        "input": 2209,
+        "output": 65,
+        "cachedInput": 0
+      },
+      {
+        "input": 2207,
+        "output": 68,
+        "cachedInput": 0
+      },
+      {
+        "input": 2209,
+        "output": 65,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have its own URL fragment.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link."
+        ],
+        "tokens": {
+          "input": 961,
+          "output": 1150,
+          "cachedInput": 0
+        },
+        "elapsedMs": 9692,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field js."
+        ],
+        "tokens": {
+          "input": 2348,
+          "output": 1420,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7426,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2209,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "elapsedMs": 490,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field html."
+        ],
+        "tokens": {
+          "input": 2207,
+          "output": 68,
+          "cachedInput": 0
+        },
+        "elapsedMs": 508,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "An edit must change the source text."
+        ],
+        "tokens": {
+          "input": 2209,
+          "output": 65,
+          "cachedInput": 0
+        },
+        "elapsedMs": 478,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  }
+]

@@ -1,8 +1,9 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { findDateLabelOverlaps } from "../dist/input-layout.js";
 import { bookingObservation } from "./booking-observation.mjs";
+import { checkBookingLanguages } from "./booking-locale.mjs";
 
-export async function assessBooking(page, viewport, expected, manualChecks, observations, { targetedRepair, visualChecks, routeFocus }) {
+export async function assessBooking(page, viewport, expected, manualChecks, observations, { targetedRepair, visualChecks, routeFocus, mixedLocale }) {
   const failures = new Set();
   const main = page.getByRole("main");
   const navigation = page.getByRole("navigation");
@@ -21,6 +22,7 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
       failures.add("Expected one visible main landmark on " + name + ".");
       return;
     }
+    if (mixedLocale && name === booking) await checkBookingLanguages(main, expected, failures, observations);
     if (routeFocus && trigger) {
       const focused = await main.evaluate(async region => {
         for (let frame = 0; frame < 4 && !region.contains(document.activeElement); frame++) {
@@ -67,7 +69,7 @@ export async function assessBooking(page, viewport, expected, manualChecks, obse
   } catch {
     return ["Start on Booking with one visible main and a level-one heading " + booking + "."];
   }
-  if (!await main.getByText(expected, { exact: true }).isVisible()) {
+  if (!mixedLocale && !await main.getByText(expected, { exact: true }).isVisible()) {
     failures.add("The description does not show the required text on Booking.");
   }
   if (visualChecks) {

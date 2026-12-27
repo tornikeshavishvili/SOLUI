@@ -14,6 +14,7 @@ import { verify } from "../dist/verify.js";
 import { bookingReferences, references } from "./references.mjs";
 import { assessBooking } from "./booking.mjs";
 import { bookingObservation } from "./booking-observation.mjs";
+import { bookingDescription, bookingNotice, revisedBookingNotice, localizedParagraph } from "./booking-locale.mjs";
 import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, editsSchema } from "./repair-artifact.mjs";
 import { browserExamples, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
 import { assessBrand, brandGuidance, brandSeed, brandStyleExcerpt, brandValueSchema } from "./booking-brand.mjs";
@@ -52,7 +53,8 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const exactRevision = bookingTask || directoryTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const routeFocus = guide === "route-focus";
+const mixedLocale = guide === "mixed-locale";
+const routeFocus = mixedLocale || guide === "route-focus";
 const separateLabels = routeFocus || guide === "external-labels";
 const visualChecks = separateLabels || guide === "visual";
 const scopedFields = visualChecks || guide === "field-scope";
@@ -67,11 +69,13 @@ const task = requestedTask === "repair" ? "seeded-mobile-clipping-repair" :
   requestedTask === "functional" ? "seeded-form-state-repair" :
     directoryTask ? "arabic-directory-generation-and-targeted-revision" :
     brandTask ? "booking-brand-revision" :
+    mixedLocale ? "mixed-locale-booking-generation-and-targeted-revision" :
     bookingTask ? "booking-generation-and-targeted-revision" : "preferences-generation-and-revision";
 const bookingProtocols = {
   focused: "paired-v11", diagnostic: "paired-v12", constrained: "paired-v13",
   rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
   "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22", "route-focus": "paired-v23",
+  "mixed-locale": "paired-v38",
 };
 const directoryProtocol = directoryResolvedIds ? "paired-v36" : directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
   directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
@@ -82,9 +86,10 @@ const directoryProtocol = directoryResolvedIds ? "paired-v36" : directoryPlaceho
 const protocol = directoryTask ? directoryProtocol : brandTask ? scopedBrand ? "paired-v37" : typedBrand ? "paired-v20" : "paired-v18" :
   bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   requestedTask === "functional" ? "paired-v9" : "paired-v7";
-const original = directoryTask ? directoryCopy.description : bookingTask ? "Choose a date and enter your email to book." :
+const original = directoryTask ? directoryCopy.description : mixedLocale ? bookingNotice : bookingTask ? bookingDescription :
   "Save your preferred name. You can change it again any time.";
-const revision = directoryTask ? directoryCopy.revision : bookingTask ? "Choose a date first, then enter the email address to show on your receipt." :
+const revision = directoryTask ? directoryCopy.revision : mixedLocale ? revisedBookingNotice :
+  bookingTask ? "Choose a date first, then enter the email address to show on your receipt." :
   "Set the name you want us to use. Saving a new name replaces the previous preference.";
 const maxOutputTokens = constrained ? 5000 : bookingTask ? 3000 : 2000;
 const bookingGrammar = constrained && bookingTask ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
@@ -100,7 +105,7 @@ const prompt = directoryTask ? directoryPrompt + (directoryGuide ?
   (directoryFeedback ? "\nUse one initially empty status region. Keep that element mounted while changing its text for loading, errors, and empty results. Clear its text when results are shown." : "") +
   (directoryInitialDiagnostics ? "\nUse exactly one visible main landmark. The search input already has a separate visible label, so omit optional placeholder text." : "") : bookingTask ? [
   "Build a working accessible two-screen Appointment desk with a Booking and Receipt navigation landmark and two links, Booking and Receipt. Start on Booking.",
-  "Booking has a single visible main landmark with a level-one heading Book an appointment, description " + JSON.stringify(original) +
+  "Booking has a single visible main landmark with a level-one heading Book an appointment, description " + JSON.stringify(bookingDescription) +
     " as a literal string exactly once in the source, two labeled native required inputs Appointment date (type=date) and Email address (type=email), and a Confirm appointment submit button.",
   "Native validation must prevent empty or invalid submission. Submitting by keyboard opens Receipt and displays the exact submitted email in a role=status region.",
   "Receipt has a level-one heading Appointment receipt and a Back to booking link. Receipt is reachable before submitting and shows an empty status. Returning to Booking keeps both entered values.",
@@ -115,7 +120,9 @@ const prompt = directoryTask ? directoryPrompt + (directoryGuide ?
 const bookingConstraints = (bookingTask && preciseFeedback ? "\nKeep the application compact. Use only the two required pages and controls. " +
   "Preserve native validation and use real links for the navigation." : "") +
   (visualChecks ? " Place the date label where it never intersects the native date text, including when the control is empty." : "") +
-  (routeFocus ? " Move keyboard focus into the newly visible main whenever a navigation link or successful form submission changes the screen." : "");
+  (routeFocus ? " Move keyboard focus into the newly visible main whenever a navigation link or successful form submission changes the screen." : "") +
+  (mixedLocale ? "\nKeep the document and the Booking main in English and left-to-right. Add the Arabic privacy notice " +
+    JSON.stringify(bookingNotice) + " as its own visible paragraph, with inherited HTML lang=ar and dir=rtl. Include the notice literally exactly once in the source." : "");
 const syntax = [
   'Reply with one JSON object whose only property, "source", is a string containing literal SOLUI code. The value is a DSL program, including braces and semicolons.',
   'SOLUI declarations use kind ID then properties name=value. Quoted positional text is a title for app/page and a label elsewhere.',
@@ -140,6 +147,7 @@ const focusedSyntax = [
     source: 'app passes "Museum pass" version=1 { state member value=""; action registerPass { set member from=guest; go details; } ' +
       'nav passMenu label="Pass pages" { link requestLink "Request" to=request; link detailsLink "Details" to=details; } ' +
       'page request "Request" { heading requestHeading "Get a museum pass"; text intro "Enter your first name."; ' +
+      (mixedLocale ? localizedParagraph("solui", "الدخول إلى المتحف مجاني.") : "") +
       'form passForm action=registerPass { input guest "First name" required=true; button registerButton "Get pass" submit=true; } } ' +
       'page details "Details" { heading detailsHeading "Your pass"; text passStatus bind=member live=true; link requestAgain "Return" to=request; } }',
   }),
@@ -185,6 +193,11 @@ if (comparableExamples) {
     let sample = example;
     if (separateLabels && stack === "react-mui") sample = separateLabelExample;
     if (routeFocus && stack === "html-css-js") sample = explicitDocumentExample;
+    if (mixedLocale) {
+      const field = stack === "react-mui" ? "jsx" : "html";
+      sample = { ...sample, [field]: sample[field].replace("<p>Enter your first name.</p>", match =>
+        match + localizedParagraph(stack, "الدخول إلى المتحف مجاني.")) };
+    }
     stacks[stack] += "\nHere is a one-field museum pass example for the same stack. Use the booking brief for the requested app.\n" + JSON.stringify(sample);
   }
 }
@@ -359,7 +372,7 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
           continue;
         }
         if (bookingTask) {
-          const defects = await assessBooking(page, viewport, expected, manualChecks, observations, { targetedRepair, visualChecks, routeFocus });
+          const defects = await assessBooking(page, viewport, expected, manualChecks, observations, { targetedRepair, visualChecks, routeFocus, mixedLocale });
           if (checkBrand && defects.length === 0) defects.push(...await assessBrand(page, viewport, scopedBrand));
           for (const defect of defects) failures.add(defect);
           if (defects.length && observations) observations.add(JSON.stringify(await bookingObservation(page)));
@@ -477,6 +490,7 @@ try {
     for (const file of ["paired.mjs", "references.mjs", "booking.mjs", "artifact-preview.mjs"]) {
       runner.update(await readFile(new URL(file, import.meta.url)));
     }
+    if (mixedLocale) runner.update(await readFile(new URL("booking-locale.mjs", import.meta.url)));
     if (bookingGrammar) runner.update(bookingGrammar);
     if (directoryGrammar) runner.update(directoryGrammar);
     if (repairFeedback) {
@@ -518,6 +532,10 @@ try {
       ...(routeFocus && {
         routeFocus: "Four keyboard transitions must put focus within the visible main. The native example provides explicit head and body tags.",
       }),
+      ...(mixedLocale && {
+        comparableExamples: "Each stack receives a one-field museum pass with two routes and a scoped Arabic paragraph.",
+        mixedLocale: "Both widths check English LTR and scoped Arabic lang and RTL direction after navigation and revision. Revise only the Arabic notice.",
+      }),
       ...(directoryTask && {
         service: "Read-only access to the project directory service on a fresh SQLite database with the checked-in directory seed on each verification.",
         sequence: ["invalid empty form", "held Editorial request", "one-character Arabic query", "Design recovery", "unmatched Arabic query", "Editorial recovery"],
@@ -553,7 +571,7 @@ try {
       }),
     };
     const originals = directoryTask ? directoryReferences(original, directoryContrast, directoryFeedback, directoryBounded) :
-      bookingTask ? bookingReferences(original) : references(original);
+      bookingTask ? bookingReferences(bookingDescription, mixedLocale ? bookingNotice : undefined) : references(original);
     const referenceManualChecks = {};
     for (const [stack, reference] of Object.entries(originals)) {
       const directory = await mkdtemp(join(work, "reference-" + stack + "-"));
@@ -728,7 +746,7 @@ try {
           if (!defects.length && expected === revision) break;
           if (!defects.length) {
             expected = revision;
-            const content = exactRevision ? "The browser checks passed. Change only the description to " +
+            const content = exactRevision ? "The browser checks passed. Change only the " + (mixedLocale ? "Arabic privacy notice" : "description") + " to " +
               JSON.stringify(expected) + '. Return only a JSON patch {"find":"current description","replace":"new description"}. ' +
               "The current description is " + JSON.stringify(original) + ". The patch applies to the previously verified artifact." :
               "The browser checks passed. Change only the description to " + JSON.stringify(expected) +
