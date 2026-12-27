@@ -434,6 +434,8 @@ test("a deadline releases a stalled service and ignores its eventual SQLite resp
     await searchbox.fill("design");
     await search.click();
     await entered.promise;
+    const feedback = page.locator('[data-solui="searchStatus"]');
+    await feedback.getByText("Searching…").waitFor();
     await page.getByText("The request timed out. Please try again.", { exact: true }).waitFor();
     assert.ok(await search.isEnabled());
     assert.equal(await page.evaluate(() => window.directoryTimedOut), "design");
@@ -448,6 +450,7 @@ test("a deadline releases a stalled service and ignores its eventual SQLite resp
       names: window.solui.rows("people").map(row => row.fields.name),
     })), { status: "success", busy: false, names: ["Alex Reed", "Nina West"] });
     assert.equal(await page.getByRole("heading", { name: "Mia Chen" }).count(), 0);
+    assert.equal(await feedback.textContent(), "");
   } finally {
     await browser.close();
   }

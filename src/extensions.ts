@@ -73,7 +73,8 @@ export function installExtensions(
     values.set(service.status, "loading");
     if (service.busy) values.set(service.busy, true);
     if (service.error) values.set(service.error, "");
-    if (service.feedback) values.set(service.feedback, service.loadingMessage ?? "");
+    const { feedback, loadingMessage } = service;
+    if (feedback) values.set(feedback, "");
     return async () => {
       const superseded = active.get(name);
       const controller = new AbortController();
@@ -84,6 +85,12 @@ export function installExtensions(
       if (service.busy) finish.set(service.busy, false);
       let timer: number | undefined;
       let timedOut = false;
+      // Brief requests can announce their result without a competing loading message.
+      const loadingTimer = feedback && loadingMessage ? window.setTimeout(() => {
+        if (active.get(name) === controller && !controller.signal.aborted) {
+          commit(new Map([[feedback, loadingMessage]]), new Map());
+        }
+      }, 150) : undefined;
       try {
         const run = () => provider.run(Object.freeze(params), controller.signal);
         const value = service.timeout === undefined ? await run() : await Promise.race([
@@ -110,24 +117,25 @@ export function installExtensions(
         }
         const empty = Array.isArray(value) ? value.length === 0 : value === "";
         finish.set(service.status, empty ? "empty" : "success");
-        if (service.feedback) {
+        if (feedback) {
           const message = empty ? service.emptyMessage : service.successMessage ??
             (service.announceResult && !Array.isArray(value) ? String(value) : undefined);
-          finish.set(service.feedback, message ?? "");
+          finish.set(feedback, message ?? "");
         }
         commit(finish, rows);
       } catch (error) {
         if (active.get(name) !== controller || (controller.signal.aborted && !timedOut)) return;
         finish.delete(service.result);
         finish.set(service.status, "error");
-        if (service.error || service.feedback) {
+        if (service.error || feedback) {
           const message = error instanceof Error ? serviceMessages.get(error) : undefined;
-          const feedback = timedOut ? service.timeoutMessage ?? service.failure : message ?? service.failure;
-          if (service.error) finish.set(service.error, feedback);
-          if (service.feedback) finish.set(service.feedback, feedback);
+          const displayMessage = timedOut ? service.timeoutMessage ?? service.failure : message ?? service.failure;
+          if (service.error) finish.set(service.error, displayMessage);
+          if (feedback) finish.set(feedback, displayMessage);
         }
         commit(finish, new Map());
       } finally {
+        if (loadingTimer !== undefined) window.clearTimeout(loadingTimer);
         if (timer !== undefined) window.clearTimeout(timer);
         if (active.get(name) === controller) active.delete(name);
       }

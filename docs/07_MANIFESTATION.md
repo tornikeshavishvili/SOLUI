@@ -116,6 +116,8 @@ The screen-reader workflow builds the same apps and sends keyboard input to Chro
 
 After suppressing the prompt, Chromium exposed both Arabic strings correctly. Orca reported an exception while placing the caret during automatic page reading, and eight checks missed their expected utterance. The audit uses an isolated Orca profile with automatic page reading off for the focus and live-region checks. [Browser evidence and utterances](../benchmark/results/orca-46.1-release-translation-isolated.json) · [Orca page-load settings](https://gnome.pages.gitlab.gnome.org/orca/help/features_reading_documents_native_navigation.html)
 
+The focused profile restored the Arabic date label and successful lookup announcements in Chromium. Orca sometimes spoke the loading message for a fast request and missed the result that followed. A pending service now waits 150 ms before displaying its loading message. A second browser run captured more missed announcements in Firefox, including the Date label and the Workboard save message after its dialog closed. [Focused Chromium findings](../benchmark/results/orca-46.1-release-focus-profile.json) · [Chromium matrix](../benchmark/results/orca-46.1-release-chromium-matrix.json) · [Firefox matrix](../benchmark/results/orca-46.1-release-firefox-matrix.json)
+
 The guarded repair suite revises the wording in each release app, replays its existing scenarios, and compares protected properties and behavior with the original render. It passed 30 scenario runs and 30 preservation checkpoints across Chromium, Firefox and WebKit. Use npm run test:regression to repeat the check.
 
 ~~~sh
