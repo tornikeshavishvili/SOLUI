@@ -42,7 +42,11 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
           ? document.activeElement?.closest("dialog:modal") ?? document.querySelector("dialog:modal")
           : null;
         if (modal && !modal.contains(node)) deferredLiveText.add(node);
-        else node.textContent = String(value);
+        else {
+          const liveText = node.firstElementChild;
+          const content = liveText?.hasAttribute("data-solui-status-text") ? liveText : node;
+          content.textContent = String(value);
+        }
       }
     }
     if (when) setVisibility(node, state.get(when) !== JSON.parse(equals!));

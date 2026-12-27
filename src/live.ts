@@ -123,7 +123,11 @@ function browserLive() {
         previous.remove();
       }
       const focused = document.activeElement;
-      for (const [node, label] of updates) node.textContent = label;
+      for (const [node, label] of updates) {
+        const liveText = node.firstElementChild;
+        const content = liveText?.hasAttribute("data-solui-status-text") ? liveText : node;
+        content.textContent = label;
+      }
       for (const [element, region] of regions) {
         if (region.form) reconcile(element, region.children);
         else element.replaceChildren(region.children);

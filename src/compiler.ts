@@ -540,10 +540,16 @@ export function compile(source: string) {
         const role = string(node, "role", live ? "status" : "");
         if (role && !["status", "alert", "note", "log"].includes(role)) fail(node, "Unsupported text role " + role);
         if (live && !["status", "alert", "log"].includes(role)) fail(node, "A live region requires a live role");
-        const atomic = role === "status" || role === "alert" ? ' aria-atomic="true"' : "";
-        return "<" + tag + attrs + classes + (bind ? ' data-bind="' + bind + '"' : "") + (node.props.field === undefined ? "" : itemField()) +
-          (role ? ' role="' + role + '"' + atomic : "") + ">" +
-          (bind ? escape(config.initial[bind]!) : hotLabel(node.props.field === undefined)) + "</" + tag + ">";
+        const field = node.props.field === undefined ? "" : itemField();
+        const content = bind ? escape(config.initial[bind]!) : hotLabel(!field);
+        const open = "<" + tag + attrs + classes + (bind ? ' data-bind="' + bind + '"' : "");
+        const close = "</" + tag + ">";
+        if (role === "status") {
+          // Keep the semantic status and let an explicit child announce the changing text.
+          return open + ' role="status" aria-atomic="true" aria-live="off">' +
+            '<span data-solui-status-text aria-live="polite" aria-atomic="true"' + field + ">" + content + "</span>" + close;
+        }
+        return open + field + (role ? ' role="' + role + '"' + (role === "alert" ? ' aria-atomic="true"' : "") : "") + ">" + content + close;
       }
       case "input":
       case "textarea":
@@ -691,8 +697,9 @@ export function compile(source: string) {
   const js = "(" + browserRuntime.toString() + ")(JSON.parse(" + JSON.stringify(JSON.stringify(config)) + "), " +
     collectionRenderer.toString() + ", " + installExtensions.toString() + ");\n";
   const colors = palette(accent, root.children.filter(node => node.kind === "color"));
-  let compatibleHtml = html.replace(/(<(?:p|span|h[1-6]) data-solui="([^"]+)"[^>]*>)[^<]*/g, (markup, start: string, id: string) =>
-    Object.hasOwn(hotLabels, id) || sourceMap[id]?.binding ? start : markup);
+  let compatibleHtml = html.replace(/(<(?:p|span|h[1-6]) data-solui="([^"]+)"[^>]*>)(<span data-solui-status-text[^>]*>)?[^<]*/g,
+    (markup, start: string, id: string, liveText?: string) =>
+      Object.hasOwn(hotLabels, id) || sourceMap[id]?.binding ? start + (liveText ?? "") : markup);
   for (const region of hotRegions.values()) {
     const close = region.form ? "</form>" : "</div>";
     compatibleHtml = compatibleHtml.replace(region.markup + region.children + close, () => region.markup + close);

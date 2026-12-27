@@ -128,13 +128,18 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
   const submit = main.getByRole("button", { name: copy.submit, exact: true });
   const endpoint = url => url.origin === new URL(page.url()).origin && url.pathname === "/api/directory";
   const headings = main.getByRole("heading", { level: 2 });
+  let statusRegion;
   let liveRegion;
-  const status = message => main.getByText(message, { exact: true }).and(main.getByRole("status").or(main.getByRole("alert")));
+  const status = message => main.getByRole("status").or(main.getByRole("alert")).filter({
+    hasText: new RegExp("^\\s*" + RegExp.escape(message) + "\\s*$"),
+  });
   const requireStatus = async (message, timeout) => {
     const node = status(message);
     await node.waitFor({ state: "visible", timeout });
     if (checkRenderedText && !await node.evaluate(renderedText)) failures.add("Display the status visibly: " + message);
-    if (persistentStatus && !await node.evaluate((current, initial) => current === initial, liveRegion ?? null)) {
+    if (persistentStatus && !await node.evaluate((current, { region, live, message }) =>
+      current === region && current.contains(live) && live.textContent.trim() === message && live.getAttribute("aria-live") !== "off",
+    { region: statusRegion ?? null, live: liveRegion ?? null, message })) {
       failures.add("Use the same live status element throughout the search.");
     }
   };
@@ -212,8 +217,16 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
     if (!await submit.isEnabled() || await headings.count()) failures.add("Start ready to search without any results.");
     if (persistentStatus) {
       const initial = main.getByRole("status");
-      if (await initial.count() === 1) liveRegion = await initial.elementHandle();
-      if (!liveRegion || !await liveRegion.evaluate(node => !node.textContent.trim() && node.getAttribute("aria-live") !== "off")) {
+      if (await initial.count() === 1) {
+        statusRegion = await initial.elementHandle();
+        liveRegion = await statusRegion.evaluateHandle(node => {
+          if (node.textContent.trim()) return null;
+          if (node.getAttribute("aria-live") !== "off") return node;
+          const active = node.querySelectorAll('[aria-live="polite"],[aria-live="assertive"]');
+          return active.length === 1 ? active[0] : null;
+        });
+      }
+      if (!liveRegion?.asElement()) {
         failures.add("Start with one empty live status element in the main landmark.");
       }
     }
@@ -251,7 +264,7 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
       if (await status(copy.loading).isVisible() || await status(copy.error).isVisible() || await status(copy.empty).isVisible()) {
         failures.add("Clear the previous status after a successful match.");
       }
-      if (liveRegion && !await liveRegion.evaluate(node => node.isConnected && !node.textContent.trim())) {
+      if (statusRegion && !await statusRegion.evaluate(node => node.isConnected && !node.textContent.trim())) {
         failures.add("Keep the same live status element mounted and empty after a successful match.");
       }
     };
@@ -299,6 +312,7 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
     }
     failures.add(stage + " at " + width + "px: " + reason);
   } finally {
+    await statusRegion?.dispose();
     await liveRegion?.dispose();
   }
   if (observations && failures.size) {

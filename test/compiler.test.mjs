@@ -162,7 +162,7 @@ test("validates opt-in service deadlines", async () => {
 
 test("validates service feedback outputs and renders an atomic status region", async () => {
   const directory = await readFile("examples/directory.solui", "utf8");
-  assert.match(compile(directory).html, /data-solui="searchStatus"[^>]+role="status" aria-atomic="true"><\/p>/);
+  assert.match(compile(directory).html, /data-solui="searchStatus"[^>]+role="status" aria-atomic="true" aria-live="off"><span data-solui-status-text aria-live="polite" aria-atomic="true"><\/span><\/p>/);
   assert.throws(() => compile(directory.replace("feedback=searchFeedback", "feedback=busy")), /feedback requires a text state/);
   assert.throws(() => compile(directory.replace("feedback=searchFeedback", "feedback=issue")), /outputs must be distinct: issue/);
   assert.throws(() => compile(directory.replace("feedback=searchFeedback", "")), /messages require a feedback state/);

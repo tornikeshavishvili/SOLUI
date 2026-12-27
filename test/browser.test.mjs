@@ -582,7 +582,8 @@ test("live preview applies text, CSS, and action edits while preserving browser 
   const work = await mkdtemp(join(".solui", "live-"));
   const input = join(work, "appointment.solui");
   const output = join(work, "build");
-  await writeFile(input, original);
+  const fixture = original.replace("form bookingForm", 'text guidance "Appointment details" role=status; form bookingForm');
+  await writeFile(input, fixture);
   const preview = await watchApp(input, output, 0);
   t.after(() => preview.server.close());
   const browser = await chromium.launch();
@@ -598,11 +599,15 @@ test("live preview applies text, CSS, and action edits while preserving browser 
     await field.evaluate(element => {
       window.testNode = element;
     });
-    const edited = original.replace("Choose a date and enter your email to confirm your appointment.", "Select a date to book.")
+    const statusText = page.locator('[data-solui="guidance"] [aria-live="polite"]');
+    await statusText.evaluate(node => { window.testStatusText = node; });
+    const edited = fixture.replace("Choose a date and enter your email to confirm your appointment.", "Select a date to book.")
+      .replace("Appointment details", "Booking details")
       .replace("text intro label=", "text intro maxWidth=300 label=");
     await writeFile(input, edited);
     const intro = page.locator('[data-solui="intro"]');
     await page.waitForFunction(() => document.querySelector('[data-solui="intro"]').textContent === "Select a date to book.");
+    assert.equal(await statusText.evaluate(node => window.testStatusText === node && node.textContent === "Booking details"), true);
     assert.equal(await intro.evaluate(node => getComputedStyle(node).maxInlineSize), "300px");
     assert.equal(await field.evaluate(element => window.testNode === element && document.activeElement === element), true);
     assert.equal(await field.inputValue(), "keep@example.test");

@@ -230,7 +230,7 @@ img, video, audio { max-inline-size: 100%; }
 img, video { display: block; block-size: auto; border-radius: 1rem; }
 progress { inline-size: 100%; }
 [data-solui-error] { border-radius: 1rem; padding: 1rem; background: var(--error-container); color: var(--on-error-container); }
-[role=status]:empty { margin: 0; }
+[role=status]:empty, [role=status]:has(> [data-solui-status-text]:empty) { margin: 0; }
 @media (max-width: 599px) {
   .app-bar { gap: .75rem; }
   .app-bar:has(nav) { padding-block-start: 1rem; }
