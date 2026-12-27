@@ -291,6 +291,11 @@ try {
     });
   });
   await open("directory", { host: "examples/directory.host.js" }, directory.handler, async () => {
+    // Begin inside the document, as on a route change. The native launch can
+    // leave NVDA in browser chrome until it receives the first document focus.
+    const main = page.getByRole("main");
+    await main.focus();
+    assert.ok(await main.evaluate(node => document.activeElement === node));
     const controlsInOrder = [
       { id: "query", name: /name or team/i },
       { id: "submit", name: /\bsearch\b/i },
@@ -303,7 +308,16 @@ try {
       const direction = reverse ? "Shift+Tab" : "Tab";
       await listen("Directory " + direction + " to " + id, name, async () => {
         key(reverse ? "ShiftTab" : "Tab");
-        await page.waitForFunction(id => document.activeElement?.getAttribute("data-solui") === id, id);
+        try {
+          await page.waitForFunction(id => document.activeElement?.getAttribute("data-solui") === id, id);
+        } catch (error) {
+          const focus = await page.evaluate(() => ({
+            documentHasFocus: document.hasFocus(),
+            tag: document.activeElement?.tagName,
+            id: document.activeElement?.getAttribute("data-solui"),
+          }));
+          throw new Error("Directory " + direction + " expected " + id + " but observed " + JSON.stringify(focus), { cause: error });
+        }
         return element(id).ariaSnapshot();
       });
     }
