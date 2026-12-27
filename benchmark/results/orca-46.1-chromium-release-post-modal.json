@@ -1,0 +1,276 @@
+{
+  "commit": "204e654",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52044467767",
+  "platform": "linux",
+  "distribution": "Ubuntu 24.04.5 LTS",
+  "engine": "chromium",
+  "browser": "161.0.8219.4",
+  "screenReader": "46.1",
+  "controls": [
+    {
+      "check": "Native implicit status",
+      "expected": "implicit control updated",
+      "announced": true,
+      "heard": [
+        "Screen reader on.",
+        "Google Chrome for Testing frame.",
+        "document web.",
+        "Update implicit status push button.",
+        "Finished loading Live region reference.",
+        "Page has 1 landmark, 1 heading.",
+        "Update implicit status.",
+        "implicit control updated."
+      ],
+      "browserEvidence": "- status: implicit control updated."
+    },
+    {
+      "check": "Native explicit status",
+      "expected": "explicit control updated",
+      "announced": true,
+      "heard": [
+        "Update explicit status push button.",
+        "return",
+        "explicit control updated."
+      ],
+      "browserEvidence": "- status: explicit control updated."
+    }
+  ],
+  "findings": [
+    {
+      "check": "Booking email label",
+      "expected": "email address",
+      "announced": true,
+      "heard": [
+        "main content Book an appointment",
+        "form",
+        "Email address entry required.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Booking route focus",
+      "expected": "main content confirmation",
+      "announced": true,
+      "heard": [
+        "return",
+        "main content Confirmation.",
+        "clickable."
+      ]
+    },
+    {
+      "check": "Workboard dialog opening",
+      "expected": "new project|project name",
+      "announced": true,
+      "heard": [
+        "main content Project board",
+        "Add project push button.",
+        "return",
+        "New project dialog",
+        "form",
+        "Project name entry required.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Workboard restored trigger focus",
+      "expected": "add project",
+      "announced": true,
+      "heard": [
+        "escape",
+        "Add project push button.",
+        "Browse mode"
+      ]
+    },
+    {
+      "check": "Workboard save status",
+      "expected": "project added",
+      "announced": false,
+      "heard": [
+        "Save project push button.",
+        "return",
+        "leaving form.",
+        "main content Project board",
+        "Add project push button."
+      ],
+      "events": [
+        "02:30:04.090966 - EVENT MANAGER: Dequeued object:children-changed:add for [landmark: 'Project board'] in [application: 'Google Chrome for Testing'] (1, 0, [label])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add (queue size: 0) vvvvv",
+        "02:30:04.091020 - EVENT MANAGER: object:children-changed:add for [landmark: 'Project board'] in [application: 'Google Chrome for Testing'] (1, 0, [label]) is not obsoleted",
+        "02:30:04.091073 - OBJECT EVENT: object:children-changed:add for [landmark: 'Project board'] in [application: 'Google Chrome for Testing'] (1, 0, [label])",
+        "02:30:04.096587 - EVENT MANAGER: Processing object:children-changed:add: script for event is active",
+        "^^^^^ PROCESS OBJECT EVENT object:children-changed:add ^^^^^",
+        "02:30:04.121168 - EVENT MANAGER: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 13, Project added)",
+        "02:30:04.121645 - EVENT MANAGER: Queueing object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 13, Project added)",
+        "02:30:04.122791 - EVENT MANAGER: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'Project added'])",
+        "02:30:04.123970 - EVENT MANAGER: Queueing object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'Project added'])",
+        "02:30:04.124153 - EVENT MANAGER: Dequeued object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 13, Project added)",
+        "vvvvv PROCESS OBJECT EVENT object:text-changed:insert (queue size: 1) vvvvv",
+        "02:30:04.124254 - EVENT MANAGER: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 13, Project added) is not obsoleted",
+        "02:30:04.124350 - OBJECT EVENT: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 13, Project added)",
+        "02:30:04.130980 - EVENT MANAGER: Processing object:text-changed:insert: script for event is active",
+        "02:30:04.132403 - FOCUS MANAGER: Active window is [frame: 'Studio - Google Chrome for Testing'] script_utilities.handleAsLiveRegion > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:30:04.135857 - WEB: Event to be handled as live region",
+        "02:30:04.135956 - FOCUS MANAGER: Active window is [frame: 'Studio - Google Chrome for Testing'] liveregions._getPath > script_utilities.documentFrame > script_utilities.sanityCheckActiveWindow > focus_manager.get_active_window",
+        "02:30:04.137066 - FOCUS MANAGER: Active window is [frame: 'Studio - Google Chrome for Testing'] liveregions._getPath > script_utilities.documentFrame > script_utilities.activeDocument > focus_manager.get_active_window",
+        "^^^^^ PROCESS OBJECT EVENT object:text-changed:insert ^^^^^",
+        "02:30:04.145025 - EVENT MANAGER: Dequeued object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'Project added'])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add (queue size: 0) vvvvv",
+        "02:30:04.145084 - EVENT MANAGER: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'Project added']) is not obsoleted",
+        "02:30:04.145145 - OBJECT EVENT: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'Project added'])"
+      ],
+      "browserEvidence": "- status: Project added"
+    },
+    {
+      "check": "Arabic date label",
+      "expected": "تاريخ الاستشارة",
+      "announced": true,
+      "heard": [
+        "banner مواعيد الاستشارة.",
+        "main content المواعيد المتاحة",
+        "form",
+        "Month تاريخ الاستشارة 0 spin button.",
+        "Focus mode"
+      ],
+      "browserEvidence": "- textbox \"تاريخ الاستشارة\" [required]"
+    },
+    {
+      "check": "Arabic out-of-range status",
+      "expected": "التاريخ خارج نطاق الحجز",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "^^^^^ PROCESS OBJECT EVENT object:state-changed:focused ^^^^^",
+        "02:30:09.571168 - WEB: Flushing live region messages",
+        "02:30:09.723447 - EVENT MANAGER: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.)",
+        "02:30:09.723778 - EVENT MANAGER: Queueing object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.)",
+        "02:30:09.724502 - EVENT MANAGER: Dequeued object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.)",
+        "vvvvv PROCESS OBJECT EVENT object:text-changed:insert (queue size: 1) vvvvv",
+        "02:30:09.724580 - EVENT MANAGER: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.) is not obsoleted",
+        "02:30:09.724643 - OBJECT EVENT: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.)",
+        "02:30:09.725039 - EVENT MANAGER: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.'])",
+        "02:30:09.726123 - EVENT MANAGER: Queueing object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.'])",
+        "02:30:09.730280 - EVENT MANAGER: Processing object:text-changed:insert: script for event is active",
+        "02:30:09.731818 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة - Google Chrome for Testing'] script_utilities.handleAsLiveRegion > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:30:09.734195 - WEB: Event to be handled as live region",
+        "02:30:09.734273 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة - Google Chrome for Testing'] liveregions._getPath > script_utilities.documentFrame > script_utilities.sanityCheckActiveWindow > focus_manager.get_active_window",
+        "02:30:09.735361 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة - Google Chrome for Testing'] liveregions._getPath > script_utilities.documentFrame > script_utilities.activeDocument > focus_manager.get_active_window",
+        "^^^^^ PROCESS OBJECT EVENT object:text-changed:insert ^^^^^",
+        "02:30:09.750265 - EVENT MANAGER: Dequeued object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.'])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add (queue size: 0) vvvvv",
+        "02:30:09.750356 - EVENT MANAGER: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.']) is not obsoleted",
+        "02:30:09.750422 - OBJECT EVENT: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.'])"
+      ],
+      "browserEvidence": "- status: التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+    },
+    {
+      "check": "Arabic success status",
+      "expected": "يتوفر موعد واحد",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "^^^^^ PROCESS OBJECT EVENT object:state-changed:focused ^^^^^",
+        "02:30:13.981070 - WEB: Flushing live region messages",
+        "02:30:14.018843 - WEB: Ignoring deletion from live region",
+        "02:30:14.135015 - EVENT MANAGER: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 16, يتوفر موعد واحد.)",
+        "02:30:14.135172 - EVENT MANAGER: Queueing object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 16, يتوفر موعد واحد.)",
+        "02:30:14.135620 - EVENT MANAGER: Dequeued object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 16, يتوفر موعد واحد.)",
+        "vvvvv PROCESS OBJECT EVENT object:text-changed:insert (queue size: 1) vvvvv",
+        "02:30:14.135698 - EVENT MANAGER: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 16, يتوفر موعد واحد.) is not obsoleted",
+        "02:30:14.135757 - OBJECT EVENT: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 16, يتوفر موعد واحد.)",
+        "02:30:14.143832 - EVENT MANAGER: Processing object:text-changed:insert: script for event is active",
+        "02:30:14.146334 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة - Google Chrome for Testing'] script_utilities.handleAsLiveRegion > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:30:14.153036 - WEB: Event to be handled as live region",
+        "02:30:14.153180 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة - Google Chrome for Testing'] liveregions._getPath > script_utilities.documentFrame > script_utilities.sanityCheckActiveWindow > focus_manager.get_active_window",
+        "02:30:14.155232 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة - Google Chrome for Testing'] liveregions._getPath > script_utilities.documentFrame > script_utilities.activeDocument > focus_manager.get_active_window",
+        "^^^^^ PROCESS OBJECT EVENT object:text-changed:insert ^^^^^",
+        "02:30:14.189859 - EVENT MANAGER: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'يتوفر موعد واحد.'])",
+        "02:30:14.192260 - EVENT MANAGER: Queueing object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'يتوفر موعد واحد.'])",
+        "02:30:14.203155 - EVENT MANAGER: Dequeued object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'يتوفر موعد واحد.'])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add (queue size: 0) vvvvv",
+        "02:30:14.203246 - EVENT MANAGER: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'يتوفر موعد واحد.']) is not obsoleted",
+        "02:30:14.203527 - OBJECT EVENT: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'يتوفر موعد واحد.'])"
+      ],
+      "browserEvidence": "- status: يتوفر موعد واحد."
+    },
+    {
+      "check": "Directory search label",
+      "expected": "name or team",
+      "announced": true,
+      "heard": [
+        "banner Team directory.",
+        "main content Team directory",
+        "form",
+        "Name or team entry required.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Directory invalid search status",
+      "expected": "enter at least two letters",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "^^^^^ PROCESS OBJECT EVENT object:state-changed:focused ^^^^^",
+        "02:30:19.483407 - WEB: Flushing live region messages",
+        "02:30:19.640531 - EVENT MANAGER: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 41, Enter at least two letters and try again.)",
+        "02:30:19.640786 - EVENT MANAGER: Queueing object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 41, Enter at least two letters and try again.)",
+        "02:30:19.641227 - EVENT MANAGER: Dequeued object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 41, Enter at least two letters and try again.)",
+        "vvvvv PROCESS OBJECT EVENT object:text-changed:insert (queue size: 0) vvvvv",
+        "02:30:19.641281 - EVENT MANAGER: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 41, Enter at least two letters and try again.) is not obsoleted",
+        "02:30:19.641374 - OBJECT EVENT: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 41, Enter at least two letters and try again.)",
+        "02:30:19.642394 - EVENT MANAGER: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'Enter at least two letters and try again.'])",
+        "02:30:19.643626 - EVENT MANAGER: Queueing object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'Enter at least two letters and try again.'])",
+        "02:30:19.649499 - EVENT MANAGER: Processing object:text-changed:insert: script for event is active",
+        "02:30:19.650981 - FOCUS MANAGER: Active window is [frame: 'Team directory - Google Chrome for Testing'] script_utilities.handleAsLiveRegion > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:30:19.653448 - WEB: Event to be handled as live region",
+        "02:30:19.653514 - FOCUS MANAGER: Active window is [frame: 'Team directory - Google Chrome for Testing'] liveregions._getPath > script_utilities.documentFrame > script_utilities.sanityCheckActiveWindow > focus_manager.get_active_window",
+        "02:30:19.654844 - FOCUS MANAGER: Active window is [frame: 'Team directory - Google Chrome for Testing'] liveregions._getPath > script_utilities.documentFrame > script_utilities.activeDocument > focus_manager.get_active_window",
+        "^^^^^ PROCESS OBJECT EVENT object:text-changed:insert ^^^^^",
+        "02:30:19.672639 - EVENT MANAGER: Dequeued object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'Enter at least two letters and try again.'])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add (queue size: 0) vvvvv",
+        "02:30:19.672691 - EVENT MANAGER: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'Enter at least two letters and try again.']) is not obsoleted",
+        "02:30:19.672747 - OBJECT EVENT: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'Enter at least two letters and try again.'])"
+      ],
+      "browserEvidence": "- status: Enter at least two letters and try again."
+    },
+    {
+      "check": "Directory empty search status",
+      "expected": "no teammates found",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "^^^^^ PROCESS OBJECT EVENT object:state-changed:focused ^^^^^",
+        "02:30:23.892444 - WEB: Flushing live region messages",
+        "02:30:23.942598 - WEB: Ignoring deletion from live region",
+        "02:30:24.047050 - EVENT MANAGER: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 19, No teammates found.)",
+        "02:30:24.047186 - EVENT MANAGER: Queueing object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 19, No teammates found.)",
+        "02:30:24.047954 - EVENT MANAGER: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'No teammates found.'])",
+        "02:30:24.048833 - EVENT MANAGER: Queueing object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'No teammates found.'])",
+        "02:30:24.048985 - EVENT MANAGER: Dequeued object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 19, No teammates found.)",
+        "vvvvv PROCESS OBJECT EVENT object:text-changed:insert (queue size: 2) vvvvv",
+        "02:30:24.049070 - EVENT MANAGER: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 19, No teammates found.) is not obsoleted",
+        "02:30:24.049122 - OBJECT EVENT: object:text-changed:insert for [status bar] in [application: 'Google Chrome for Testing'] (0, 19, No teammates found.)",
+        "02:30:24.052857 - EVENT MANAGER: Processing object:text-changed:insert: script for event is active",
+        "02:30:24.053755 - FOCUS MANAGER: Active window is [frame: 'Team directory - Google Chrome for Testing'] script_utilities.handleAsLiveRegion > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:30:24.056029 - WEB: Event to be handled as live region",
+        "02:30:24.056097 - FOCUS MANAGER: Active window is [frame: 'Team directory - Google Chrome for Testing'] liveregions._getPath > script_utilities.documentFrame > script_utilities.sanityCheckActiveWindow > focus_manager.get_active_window",
+        "02:30:24.056996 - FOCUS MANAGER: Active window is [frame: 'Team directory - Google Chrome for Testing'] liveregions._getPath > script_utilities.documentFrame > script_utilities.activeDocument > focus_manager.get_active_window",
+        "^^^^^ PROCESS OBJECT EVENT object:text-changed:insert ^^^^^",
+        "02:30:24.068234 - EVENT MANAGER: Dequeued object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'No teammates found.'])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add (queue size: 0) vvvvv",
+        "02:30:24.068284 - EVENT MANAGER: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'No teammates found.']) is not obsoleted",
+        "02:30:24.068377 - OBJECT EVENT: object:children-changed:add for [status bar] in [application: 'Google Chrome for Testing'] (0, 0, [static: 'No teammates found.'])"
+      ],
+      "browserEvidence": "- status: No teammates found."
+    }
+  ],
+  "failures": []
+}

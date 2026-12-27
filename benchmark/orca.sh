@@ -10,6 +10,9 @@ export ACCESSIBILITY_ENABLED=1
 export GTK_MODULES=gail:atk-bridge
 export LC_ALL=C.UTF-8
 mkdir -m 700 "$XDG_RUNTIME_DIR" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$workspace/prefs"
+if command -v dpkg-query >/dev/null 2>&1; then
+  export SOLUI_ORCA_VERSION="$(dpkg-query -W -f='${Version}' orca)"
+fi
 
 # Keep automatic page reading from competing with focus and live-region checks.
 if [[ "$(gsettings list-relocatable-schemas)" == *org.gnome.Orca.Document* ]]; then

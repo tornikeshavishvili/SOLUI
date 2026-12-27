@@ -21,7 +21,7 @@ const log = join(workspace, "speech.log");
 const findings = [];
 const controls = [];
 const failures = [];
-const screenReader = nvda ? "NVDA " + nvda : execFileSync("orca", ["--version"], { encoding: "utf8" }).trim();
+const screenReader = nvda ? "NVDA " + nvda : "Orca " + (process.env.SOLUI_ORCA_VERSION ?? "unknown version");
 const readLog = () => readFile(log, "utf8").catch(error => {
   if (error.code === "ENOENT") return "";
   throw error;

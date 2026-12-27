@@ -126,6 +126,8 @@ The trace shows that Orca received and processed live-region events for the expe
 
 Native HTML controls test both the implicit polite status role and an explicit polite setting. The Orca 46.1 matrix missed one or both native controls. NVDA 2026.3.3 logged both native announcements and 10 of 11 release checks on Chromium. The missing phrase was the Workboard save confirmation after modal dismissal. The Windows evidence comes from NVDA's speech log. The CI runner reported an unavailable audio device. Audible playback still needs verification. [Chromium and Orca](../benchmark/results/orca-46.1-chromium-release-reader-matrix.json) · [Firefox and Orca](../benchmark/results/orca-46.1-firefox-release-reader-matrix.json) · [Chromium and NVDA](../benchmark/results/nvda-2026.3.3-chromium-release-reader-matrix.json)
 
+The Workboard save text now updates after the browser has rendered the restored live region. NVDA logged both native controls and all 11 release checks after that change. Orca 46.1 still missed several release messages. [NVDA after the modal change](../benchmark/results/nvda-2026.3.3-chromium-release-post-modal.json) · [Chromium and Orca](../benchmark/results/orca-46.1-chromium-release-post-modal.json) · [Firefox and Orca](../benchmark/results/orca-46.1-firefox-release-post-modal.json)
+
 The guarded repair suite revises the wording in each release app, replays its existing scenarios, and compares protected properties and behavior with the original render. It passed 30 scenario runs and 30 preservation checkpoints across Chromium, Firefox and WebKit. Use npm run test:regression to repeat the check.
 
 ~~~sh
