@@ -139,6 +139,18 @@ test("locates a mismatched field reference at the action value and reports choic
     error.detail?.related.length === 1 && error.detail.related[0].location.line < error.location.line);
 });
 
+test("identifies both page declarations that render a duplicate ID", () => {
+  const duplicate = example.replace("text confirmationLabel", "text intro");
+  assert.throws(() => compile(duplicate), error => {
+    if (!(error instanceof SourceError) || !error.detail) return false;
+    const first = error.detail.related[0].location;
+    return error.message === "Duplicate rendered ID intro" &&
+      duplicate.slice(error.location.start, error.location.end) === "intro" &&
+      duplicate.slice(first.start, first.end).startsWith("text intro") &&
+      error.detail.hint.startsWith('The declarations are on pages "booking" and "receipt".');
+  });
+});
+
 test("locates an unknown action reference and reports available declarations", async () => {
   const directory = await readFile("examples/directory.solui", "utf8");
   const source = directory.replace("action=lookup", "action=missingLookup");

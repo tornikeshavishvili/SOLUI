@@ -310,6 +310,14 @@ export function compile(source: string) {
   }
 
   let renderedCount = 0;
+  function containingPage(id?: string): string | undefined {
+    while (id) {
+      const entry = sourceMap[id];
+      if (entry?.kind === "page") return id;
+      id = entry?.parent;
+    }
+  }
+
   function render(node: Element, id: string,
     { path = [], instance, parent, formId, repeatId, params, locale: parentLocale = lang }: RenderContext = {},
   ): string {
@@ -334,8 +342,16 @@ export function compile(source: string) {
     if (node.kind === "form" && formId) fail(node, "Forms cannot be nested");
     const previous = sourceMap[id];
     if (previous) {
+      const earlierPage = containingPage(id);
+      const currentPage = containingPage(parent);
+      let scope = "";
+      if (earlierPage && currentPage) {
+        scope = earlierPage === currentPage
+          ? "Both declarations are on page " + JSON.stringify(earlierPage) + ". "
+          : "The declarations are on pages " + JSON.stringify(earlierPage) + " and " + JSON.stringify(currentPage) + ". ";
+      }
       throw new SourceError("Duplicate rendered ID " + id, node.identifier, undefined, {
-        hint: "Every rendered element needs a distinct ID, including on different pages. Rename one declaration and update its references.",
+        hint: scope + "Every rendered element needs a distinct ID, including on different pages. Rename one declaration and update its references.",
         related: [{ location: previous.instance ?? previous.location }],
       });
     }
