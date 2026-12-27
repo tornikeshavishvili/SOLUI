@@ -1,0 +1,32 @@
+{
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52066011564",
+  "commit": "3d430214ab0b6e1442bf237b76610e15b4d92e4e",
+  "runner": "windows-2025",
+  "scope": "NVDA speech traces and app-script findings. The hosted runner reported no available audio device.",
+  "browsers": [
+    {
+      "artifact": "nvda-chromium",
+      "sha256": "e9d5822fc5776f2a1530844f475f043fcf37e3989798d9efaa11e860e6a4fdd8",
+      "browser": "chromium",
+      "browserVersion": "161.0.8219.4",
+      "screenReader": "NVDA 2026.3.3",
+      "announcedReleaseChecks": 22,
+      "reportedAppFailures": 0,
+      "noAudioDeviceLine": 22,
+      "espeakInitializationFailedLine": 41,
+      "oneCoreFallbackLoadedLine": 72
+    },
+    {
+      "artifact": "nvda-firefox",
+      "sha256": "c0fa011cd1d7e005a42f7d521f7273d568646003d9241472713eaa889237ecde",
+      "browser": "firefox",
+      "browserVersion": "162.0.1",
+      "screenReader": "NVDA 2026.3.3",
+      "announcedReleaseChecks": 22,
+      "reportedAppFailures": 0,
+      "noAudioDeviceLine": 22,
+      "espeakInitializationFailedLine": 41,
+      "oneCoreFallbackLoadedLine": 72
+    }
+  ]
+}

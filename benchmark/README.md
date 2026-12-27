@@ -40,7 +40,7 @@ The v9 functional trial supplies a concrete guarded patch for each stack. SOLUI 
 
 ## Screen-reader voice selection
 
-The Windows workflow retains the NVDA findings and speech trace for Chromium and Firefox, including failed checks when the trace is available. The log records text and requested language commands. Playback and pronunciation require audio evidence.
+The Windows workflow retains the NVDA findings and speech trace for Chromium and Firefox, including failed checks when the trace is available. Both hosted sessions passed 22 release announcement checks and recorded that eSpeak failed to initialize because there was no audio device. NVDA then loaded OneCore. Playback and pronunciation require audio evidence. [Windows audio endpoint evidence](results/nvda-hosted-audio-endpoint.json)
 
 The Linux screen-reader workflow retains `voice-routing.json` alongside the speech trace and audio capture. To reproduce the report, pass the extracted session directories containing `findings.json`, `speech.log` and `audio.json`.
 
@@ -145,6 +145,10 @@ Set SOLUI_BENCH_GUIDE to submit-diagnostics for v47. The browser examples scope 
 Qwen3.5-9B v47 passed all three SOLUI runs and 12 browser replay views. All six baseline runs failed. The native drafts reached the form flow, and all three ended with focus paint overlapping Arabic notice text. Their attempted styles targeted the input while the browser measurement identified a 1 px automatic outline on the Booking main. [9B runs](results/qwen35-9b-mixed-locale-booking-v47.runs.json) · [Configuration](results/qwen35-9b-mixed-locale-booking-v47.metadata.json) · [Browser replay](results/qwen35-9b-mixed-locale-booking-v47-cross-browser.json)
 
 Set SOLUI_BENCH_GUIDE to focus-diagnostics for v48. When the existing pixel check detects focus paint over text, each stack sees the affected main selector and the computed outline style, width and offset. Both browser paths, the five-call budget and the exact revision contract still apply. [Focus paint regression](integration.test.mjs)
+
+Qwen3.5-9B v48 passed all three SOLUI runs for 3,964 tokens and all 12 Firefox and WebKit replay views. All six baseline runs failed. The final failures included rejected no-op edits, duplicate JavaScript declarations and invalid JSX. [9B runs](results/qwen35-9b-mixed-locale-booking-v48.runs.json) · [Configuration](results/qwen35-9b-mixed-locale-booking-v48.metadata.json) · [Browser replay](results/qwen35-9b-mixed-locale-booking-v48-cross-browser.json)
+
+Set SOLUI_BENCH_GUIDE to keep-draft for v49. A rejected exact edit leaves the draft available, retains the previous browser or build diagnostic, and reports how to correct the edit. Repeated rejection replaces the prior edit error. Fresh generation remains available when the initial screen is missing or the first output is truncated. The task, browser gates and budget follow v48. [Guarded edit regression](repair-artifact.test.mjs)
 
 ### Targeted responsive branding
 

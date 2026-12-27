@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { compile } from "../dist/index.js";
-import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair } from "./repair-artifact.mjs";
+import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, rejectedEditFeedback } from "./repair-artifact.mjs";
 import { directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
 import { directoryReferences } from "./directory-references.mjs";
 import { directoryCopy } from "./directory-case.mjs";
@@ -25,6 +25,27 @@ test("applies only unique, ordered edits to declared source fields", () => {
   ]) {
     assert.throws(() => applyArtifactEdits(artifact, { edits: [edit] }));
   }
+});
+
+test("a rejected exact edit retains the last browser defect and leaves the draft intact", () => {
+  const artifact = { css: "main{outline-offset:0}input{outline-offset:0}" };
+  const defect = "The Booking main focus outline paints over the Arabic notice.";
+  let feedback = [defect];
+  for (const find of ["outline-offset:0", "outline-offset:-3px"]) {
+    assert.throws(() => applyArtifactEdits(artifact, { edits: [{ field: "css", find, replace: "outline-offset:3px" }] }, true), error => {
+      feedback = rejectedEditFeedback(error, feedback);
+      return true;
+    });
+    assert.equal(feedback.length, 2);
+    assert.equal(feedback[0], defect);
+    assert.match(feedback[1], /^Rejected edit\. Find text must match exactly once/);
+    assert.equal(artifact.css, "main{outline-offset:0}input{outline-offset:0}");
+  }
+  assert.match(feedback[1], /including whitespace and punctuation/);
+  const repaired = applyArtifactEdits(artifact, { edits: [{
+    field: "css", find: "main{outline-offset:0}", replace: "main{outline-offset:3px}",
+  }] }, true);
+  assert.equal(repaired.css, "main{outline-offset:3px}input{outline-offset:0}");
 });
 
 test("repairs only the action operand identified by the compiler's form-field diagnostic", () => {

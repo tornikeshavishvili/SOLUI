@@ -1,6 +1,11 @@
 const string = { type: "string" };
 
-export class ArtifactEditError extends Error {}
+export class ArtifactEditError extends Error {
+  constructor(message, hint) {
+    super(message);
+    this.hint = hint;
+  }
+}
 
 export const editsSchema = {
   type: "object",
@@ -29,15 +34,25 @@ export function applyArtifactEdits(artifact, proposal, requireChange = false) {
       typeof edit.find !== "string" || !edit.find || typeof edit.replace !== "string") {
       throw new ArtifactEditError("Each edit needs a source field and exact find and replace text.");
     }
-    if (requireChange && edit.find === edit.replace) throw new ArtifactEditError("An edit must change the source text.");
+    if (requireChange && edit.find === edit.replace) {
+      throw new ArtifactEditError("An edit must change the source text.",
+        "Replace text in " + edit.field + " with a different value that addresses the original diagnostic.");
+    }
     const text = updated[edit.field];
     const offset = text.indexOf(edit.find);
     if (offset < 0 || text.indexOf(edit.find, offset + 1) >= 0) {
-      throw new ArtifactEditError("Find text must match exactly once in field " + edit.field + ".");
+      throw new ArtifactEditError("Find text must match exactly once in field " + edit.field + ".", offset < 0
+        ? "Copy the exact current source, including whitespace and punctuation."
+        : "Include nearby source text so the match identifies one location.");
     }
     updated[edit.field] = text.slice(0, offset) + edit.replace + text.slice(offset + edit.find.length);
   }
   return updated;
+}
+
+export function rejectedEditFeedback(error, previous) {
+  const diagnostic = "Rejected edit. " + error.message + (error.hint ? " " + error.hint : "");
+  return [...previous.filter(defect => !defect.startsWith("Rejected edit. ")), diagnostic];
 }
 
 export function artifactEditSchema(fields) {

@@ -15,7 +15,8 @@ import { bookingReferences, references } from "./references.mjs";
 import { assessBooking, probeDateInput } from "./booking.mjs";
 import { bookingObservation } from "./booking-observation.mjs";
 import { bookingDescription, bookingNotice, revisedBookingNotice, localizedParagraph } from "./booking-locale.mjs";
-import { applyArtifactEdits, ArtifactEditError, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, editsSchema } from "./repair-artifact.mjs";
+import { applyArtifactEdits, ArtifactEditError, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, editsSchema,
+  rejectedEditFeedback } from "./repair-artifact.mjs";
 import { browserExamples, calendarValidationExample, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
 import { assessBrand, brandGuidance, brandSeed, brandStyleExcerpt, brandValueSchema } from "./booking-brand.mjs";
 import { directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
@@ -54,7 +55,8 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const exactRevision = bookingTask || directoryTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const focusDiagnostics = guide === "focus-diagnostics";
+const keepDraft = guide === "keep-draft";
+const focusDiagnostics = keepDraft || guide === "focus-diagnostics";
 const submitDiagnostics = focusDiagnostics || guide === "submit-diagnostics";
 const calendarGuidance = submitDiagnostics || guide === "calendar-guidance";
 const routeDiagnostics = calendarGuidance || guide === "route-diagnostics";
@@ -95,6 +97,7 @@ const bookingProtocols = {
   "calendar-guidance": "paired-v45",
   "submit-diagnostics": "paired-v47",
   "focus-diagnostics": "paired-v48",
+  "keep-draft": "paired-v49",
 };
 const directoryProtocol = directoryDescribeState ? "paired-v46" : directoryResolvedIds ? "paired-v36" :
   directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
@@ -595,7 +598,9 @@ try {
         mixedLocale: "Both widths check English LTR and scoped Arabic lang and RTL direction after navigation and revision. Revise only the Arabic notice.",
       }),
       ...(bookingRecovery && {
-        generationRecovery: "Allow one complete generation retry in every stack after an absent initial screen or a rejected exact repair, within the original five calls.",
+        generationRecovery: keepDraft
+          ? "Allow one complete generation retry for an absent initial screen. Retain the parsed artifact and original diagnostics when its exact edit is rejected."
+          : "Allow one complete generation retry in every stack after an absent initial screen or a rejected exact repair, within the original five calls.",
       }),
       ...(formDiagnostics && {
         formDiagnostics: "Report explicit labels with a broken target and an Arabic notice visible on the wrong route. The brief explicitly locates the notice inside Booking.",
@@ -814,14 +819,14 @@ try {
               if (directoryReferenceScoped) pendingFieldRepair = directoryReferenceRepair(repairTarget, error);
               else if (scopedFields) pendingFieldRepair = fieldRepair(repairTarget, error);
             }
-            defects = buildFeedback(error, finish, repairTarget);
+            defects = keepDraft && rejectedEdit ? rejectedEditFeedback(error, previousDefects) : buildFeedback(error, finish, repairTarget);
           }
           const missingScreen = defects.some(defect =>
             defect.startsWith("App requires at least one page") || defect.startsWith("Start on Booking"));
           const retryTruncatedDraft = freshDraft && !revising && !repairTarget && !parsed &&
             finish === "length" && attempt < 4;
           const regenerate = bookingRecovery && !regenerated && !revising && attempt < 4 &&
-            (missingScreen || rejectedEdit);
+            (missingScreen || rejectedEdit && !keepDraft);
           await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
           rounds.push({
             revision: revising, defects, tokens: calls.at(-1), elapsedMs: Math.round(performance.now() - roundStarted),

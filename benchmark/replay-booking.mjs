@@ -44,7 +44,7 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
   try {
     const dateInputType = await probeDateInput(browser);
     for (const item of cases) {
-      const focusDiagnostics = item.protocol === "paired-v48";
+      const focusDiagnostics = ["paired-v48", "paired-v49"].includes(item.protocol);
       const submitDiagnostics = item.protocol === "paired-v47" || focusDiagnostics;
       const routeDiagnostics = ["paired-v44", "paired-v45"].includes(item.protocol) || submitDiagnostics;
       const twoBrowserProtocol = item.protocol === "paired-v42" || item.protocol === "paired-v43" || routeDiagnostics;
