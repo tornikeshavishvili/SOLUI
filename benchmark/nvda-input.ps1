@@ -12,6 +12,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Key') {
 using System;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
+using System.Threading;
 
 public static class SoluiDesktopKeyboard
 {
@@ -61,20 +62,38 @@ public static class SoluiDesktopKeyboard
         };
     }
 
+    private static void Send(params Input[] events)
+    {
+        if (SendInput((uint)events.Length, events, Marshal.SizeOf(typeof(Input))) != events.Length)
+            throw new Win32Exception(Marshal.GetLastWin32Error());
+    }
+
     public static void Press(ushort virtualKey, ushort modifier)
     {
         const uint keyUp = 2;
         uint extended = virtualKey == 0x24 ? 1u : 0u;
-        var events = modifier != 0
-            ? new[] { Key(modifier, 0), Key(virtualKey, extended), Key(virtualKey, extended | keyUp), Key(modifier, keyUp) }
-            : new[] { Key(virtualKey, extended), Key(virtualKey, extended | keyUp) };
-        if (SendInput((uint)events.Length, events, Marshal.SizeOf(typeof(Input))) != events.Length)
-            throw new Win32Exception(Marshal.GetLastWin32Error());
+        if (modifier == 0)
+        {
+            Send(Key(virtualKey, extended), Key(virtualKey, extended | keyUp));
+            return;
+        }
+        // Keep the modifier held while the screen reader processes the chord.
+        Send(Key(modifier, 0));
+        try
+        {
+            Thread.Sleep(35);
+            Send(Key(virtualKey, extended), Key(virtualKey, extended | keyUp));
+            Thread.Sleep(75);
+        }
+        finally
+        {
+            Send(Key(modifier, keyUp));
+        }
     }
 }
 '@
     $keys = @{ Return = 0x0D; Escape = 0x1B; ControlHome = 0x24; HeadingLevelTwo = 0x32; Tab = 0x09; ShiftTab = 0x09 }
-    $modifiers = @{ ControlHome = 0x11; ShiftTab = 0x10 }
+    $modifiers = @{ ControlHome = 0x11; ShiftTab = 0xA0 }
     [SoluiDesktopKeyboard]::Press($keys[$Key], [System.UInt16]$modifiers[$Key])
 } else {
     $shell = New-Object -ComObject WScript.Shell

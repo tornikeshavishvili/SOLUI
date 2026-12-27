@@ -296,6 +296,13 @@ try {
     const main = page.getByRole("main");
     await main.focus();
     assert.ok(await main.evaluate(node => document.activeElement === node));
+    await page.evaluate(() => {
+      document.addEventListener("keydown", event => {
+        if (event.key !== "Tab") return;
+        window.soluiAuditTab = { shift: event.shiftKey, trusted: event.isTrusted,
+          id: event.target instanceof Element ? event.target.getAttribute("data-solui") : null };
+      }, true);
+    });
     const controlsInOrder = [
       { id: "query", name: /name or team/i },
       { id: "submit", name: /\bsearch\b/i },
@@ -307,6 +314,7 @@ try {
     for (const { id, name, reverse } of [...controlsInOrder, ...backwards]) {
       const direction = reverse ? "Shift+Tab" : "Tab";
       await listen("Directory " + direction + " to " + id, name, async () => {
+        await page.evaluate(() => { window.soluiAuditTab = null; });
         key(reverse ? "ShiftTab" : "Tab");
         try {
           await page.waitForFunction(id => document.activeElement?.getAttribute("data-solui") === id, id);
@@ -315,6 +323,7 @@ try {
             documentHasFocus: document.hasFocus(),
             tag: document.activeElement?.tagName,
             id: document.activeElement?.getAttribute("data-solui"),
+            lastTab: window.soluiAuditTab,
           }));
           throw new Error("Directory " + direction + " expected " + id + " but observed " + JSON.stringify(focus), { cause: error });
         }
