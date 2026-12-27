@@ -1,0 +1,143 @@
+{
+  "commit": "5964933",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52043961505",
+  "platform": "win32",
+  "engine": "chromium",
+  "browser": "161.0.8219.4",
+  "screenReader": "NVDA 2026.3.3",
+  "controls": [
+    {
+      "check": "Native implicit status",
+      "expected": "implicit control updated",
+      "announced": true,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'implicit control updated. ']"
+      ],
+      "browserEvidence": "- status: implicit control updated."
+    },
+    {
+      "check": "Native explicit status",
+      "expected": "explicit control updated",
+      "announced": true,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'explicit control updated. ']"
+      ],
+      "browserEvidence": "- status: explicit control updated."
+    }
+  ],
+  "findings": [
+    {
+      "check": "Booking email label",
+      "expected": "email address",
+      "announced": true,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'Book an appointment', 'main landmark', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_US'), 'form landmark', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_US'), 'Email address', 'edit', 'required', CancellableSpeech (still valid), 'blank']"
+      ]
+    },
+    {
+      "check": "Booking route focus",
+      "expected": "confirmation",
+      "announced": true,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'Confirmation', 'main landmark', 'Appointment confirmation', 'heading', 'level 1', 'Email address', 'Back to booking']"
+      ]
+    },
+    {
+      "check": "Workboard dialog opening",
+      "expected": "new project|project name",
+      "announced": true,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'New project', 'dialog', 'Project name￼\\nOwner￼\\nTeam￼', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_US'), 'form landmark', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_US'), 'New project', 'dialog', 'Project name￼\\nOwner￼\\nTeam￼', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_US'), 'form landmark', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_US'), 'Project name', 'edit', 'required', CancellableSpeech (still valid), 'blank']"
+      ]
+    },
+    {
+      "check": "Workboard restored trigger focus",
+      "expected": "add project",
+      "announced": true,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'Cancel', 'button']",
+        "[LangChangeCommand ('en_US'), 'banner landmark', 'Workspace', 'navigation landmark', 'same page', 'link', 'current page', 'Board']",
+        "[LangChangeCommand ('en_US'), 'Project board', 'main landmark', 'Add project', 'button']"
+      ]
+    },
+    {
+      "check": "Workboard save status",
+      "expected": "project added",
+      "announced": false,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'banner landmark', 'Workspace', 'navigation landmark', 'same page', 'link', 'current page', 'Board']",
+        "[LangChangeCommand ('en_US'), 'Project board', 'main landmark', 'Add project', 'button']"
+      ],
+      "browserEvidence": "- status: Project added"
+    },
+    {
+      "check": "Arabic date label",
+      "expected": "تاريخ الاستشارة",
+      "announced": true,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'المواعيد المتاحة', 'main landmark', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_US'), 'form landmark', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_US'), 'تاريخ الاستشارة', 'date edit', 'required', 'invalid entry', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_US'), 'Month تاريخ الاستشارة', 'spin button', '0', CancellableSpeech (still valid)]"
+      ],
+      "browserEvidence": "- textbox \"تاريخ الاستشارة\" [required]"
+    },
+    {
+      "check": "Arabic out-of-range status",
+      "expected": "التاريخ خارج نطاق الحجز",
+      "announced": true,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'unavailable']",
+        "[LangChangeCommand ('en_US'), 'التاريخ خارج نطاق الحجز. اختر يومًا آخر. ']"
+      ],
+      "browserEvidence": "- status: التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+    },
+    {
+      "check": "Arabic success status",
+      "expected": "يتوفر موعد واحد",
+      "announced": true,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'unavailable']",
+        "[LangChangeCommand ('en_US'), 'يتوفر موعد واحد. ']"
+      ],
+      "browserEvidence": "- status: يتوفر موعد واحد."
+    },
+    {
+      "check": "Directory search label",
+      "expected": "name or team",
+      "announced": true,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'Team directory', 'main landmark', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_US'), 'form landmark', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_US'), 'Name or team', 'edit', 'required', CancellableSpeech (still valid), 'blank']"
+      ]
+    },
+    {
+      "check": "Directory invalid search status",
+      "expected": "enter at least two letters",
+      "announced": true,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'unavailable']",
+        "[LangChangeCommand ('en_US'), 'Enter at least two letters and try again. ']"
+      ],
+      "browserEvidence": "- status: Enter at least two letters and try again."
+    },
+    {
+      "check": "Directory empty search status",
+      "expected": "no teammates found",
+      "announced": true,
+      "heard": [
+        "[LangChangeCommand ('en_US'), 'unavailable']",
+        "[LangChangeCommand ('en_US'), 'No teammates found. ']"
+      ],
+      "browserEvidence": "- status: No teammates found."
+    }
+  ],
+  "failures": []
+}

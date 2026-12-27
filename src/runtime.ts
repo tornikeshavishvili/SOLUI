@@ -72,11 +72,14 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
 
   document.addEventListener("close", event => {
     if (!(event.target instanceof HTMLDialogElement) || !deferredLiveText.size) return;
-    const pending = [...deferredLiveText];
-    deferredLiveText.clear();
-    for (const node of pending) {
-      if (node.isConnected) refresh(node);
-    }
+    // Let the browser expose the live region again before changing its text.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const pending = [...deferredLiveText];
+      deferredLiveText.clear();
+      for (const node of pending) {
+        if (node.isConnected) refresh(node);
+      }
+    }));
   }, true);
 
   register(document, true);

@@ -16,6 +16,7 @@ if [[ "$(gsettings list-relocatable-schemas)" == *org.gnome.Orca.Document* ]]; t
   dbus-update-activation-environment XDG_RUNTIME_DIR XDG_CONFIG_HOME XDG_DATA_HOME
   gsettings set org.gnome.Orca.Document:/org/gnome/orca/default/document/ say-all-on-load false
   preferences=()
+  if [[ "${GITHUB_ACTIONS:-}" == true ]]; then preferences+=(--replace); fi
 else
   preferences=(--user-prefs="$workspace/prefs")
   cat >"$workspace/prefs/user-settings.conf" <<'JSON'

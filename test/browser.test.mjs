@@ -154,11 +154,15 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
               window.projectStatusAtCommit = document.querySelector('[data-solui="update"]').textContent;
             }
           });
+          document.querySelector('[data-solui="composer"]').addEventListener("close", () => {
+            window.projectStatusAtClose = document.querySelector('[data-solui="update"]').textContent;
+          }, { once: true });
         });
         await page.getByRole("button", { name: "Save project" }).click();
         await page.getByRole("heading", { name: "Sample" }).waitFor();
         assert.equal(await page.evaluate(() => window.projectStatusAtCommit), "");
         await page.getByRole("status").getByText("Project added").waitFor();
+        assert.equal(await page.evaluate(() => window.projectStatusAtClose), "");
         const result = await page.evaluate(() => {
           const api = window.solui;
           const board = api.rows("projects");

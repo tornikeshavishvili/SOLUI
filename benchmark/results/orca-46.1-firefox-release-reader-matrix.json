@@ -1,0 +1,332 @@
+{
+  "commit": "5964933",
+  "run": "https://github.com/tornikeshavishvili/SOLUI/actions/runs/52043961505",
+  "platform": "linux",
+  "distribution": "Ubuntu 24.04.5 LTS",
+  "engine": "firefox",
+  "browser": "162.0.1",
+  "screenReader": "46.1",
+  "controls": [
+    {
+      "check": "Native implicit status",
+      "expected": "implicit control updated",
+      "announced": true,
+      "heard": [
+        "main content",
+        "Update implicit status push button.",
+        "return",
+        "implicit control updated."
+      ],
+      "browserEvidence": "- status: implicit control updated."
+    },
+    {
+      "check": "Native explicit status",
+      "expected": "explicit control updated",
+      "announced": false,
+      "heard": [
+        "Update explicit status push button.",
+        "return"
+      ],
+      "events": [
+        "02:24:44.787419 - WINDOW: [frame: 'Live region reference — Nightly']",
+        "02:24:44.788965 - WEB: Flushing live region messages",
+        "02:24:44.799829 - WINDOW: [frame: 'Live region reference — Nightly']",
+        "02:24:44.802978 - EVENT MANAGER: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'explicit control updated.'])",
+        "02:24:44.804747 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'explicit control updated.'])",
+        "02:24:44.805985 - EVENT MANAGER: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 25, explicit control updated.)",
+        "02:24:44.806154 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 25, explicit control updated.)",
+        "02:24:44.808153 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'explicit control updated.'])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add:system (queue size: 1) vvvvv",
+        "02:24:44.808299 - EVENT MANAGER: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'explicit control updated.']) is not obsoleted",
+        "02:24:44.808406 - OBJECT EVENT: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'explicit control updated.'])",
+        "02:24:44.824456 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:24:44.832581 - FOCUS MANAGER: Active window is [frame: 'Live region reference — Nightly'] script.onChildrenAdded > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:24:44.835014 - WEB: Ignoring because live region event not to be handled.",
+        "^^^^^ PROCESS OBJECT EVENT object:children-changed:add:system ^^^^^",
+        "02:24:44.835237 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 25, explicit control updated.)",
+        "vvvvv PROCESS OBJECT EVENT object:text-changed:insert:system (queue size: 0) vvvvv",
+        "02:24:44.835294 - EVENT MANAGER: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 25, explicit control updated.) is not obsoleted",
+        "02:24:44.835392 - OBJECT EVENT: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 25, explicit control updated.)",
+        "02:24:44.842187 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "02:24:44.844664 - FOCUS MANAGER: Active window is [frame: 'Live region reference — Nightly'] script.onTextInserted > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:24:44.850575 - WEB: Event to be handled as live region",
+        "02:24:44.850637 - FOCUS MANAGER: Active window is [frame: 'Live region reference — Nightly'] bookmarks.getURIKey > script_utilities.documentFrame > script_utilities.sanityCheckActiveWindow > focus_manager.get_active_window",
+        "02:24:44.852230 - FOCUS MANAGER: Active window is [frame: 'Live region reference — Nightly'] bookmarks.getURIKey > script_utilities.documentFrame > script_utilities.activeDocument > focus_manager.get_active_window"
+      ],
+      "browserEvidence": "- status: explicit control updated."
+    }
+  ],
+  "findings": [
+    {
+      "check": "Booking email label",
+      "expected": "email address",
+      "announced": true,
+      "heard": [
+        "banner Appointment desk.",
+        "main content Book an appointment",
+        "invalid entry",
+        "Email address entry required.",
+        "invalid entry.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Booking route focus",
+      "expected": "main content confirmation",
+      "announced": true,
+      "heard": [
+        "return",
+        "main content Confirmation."
+      ]
+    },
+    {
+      "check": "Workboard dialog opening",
+      "expected": "new project|project name",
+      "announced": true,
+      "heard": [
+        "main content Project board",
+        "Add project push button.",
+        "return",
+        "Project name entry required.",
+        "invalid entry.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Workboard restored trigger focus",
+      "expected": "add project",
+      "announced": true,
+      "heard": [
+        "escape",
+        "main content Project board",
+        "Add project push button.",
+        "Browse mode"
+      ]
+    },
+    {
+      "check": "Workboard save status",
+      "expected": "project added",
+      "announced": false,
+      "heard": [
+        "return",
+        "main content Project board",
+        "Add project push button."
+      ],
+      "events": [
+        "02:24:53.830431 - EVENT MANAGER: Dequeued object:children-changed:add:system for [document web: 'Studio'] in [application: 'Firefox'] (1, 0, [landmark: 'Project board'])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add:system (queue size: 4) vvvvv",
+        "02:24:53.830640 - EVENT MANAGER: object:children-changed:add:system for [document web: 'Studio'] in [application: 'Firefox'] (1, 0, [landmark: 'Project board']) is not obsoleted",
+        "02:24:53.830736 - OBJECT EVENT: object:children-changed:add:system for [document web: 'Studio'] in [application: 'Firefox'] (1, 0, [landmark: 'Project board'])",
+        "02:24:53.843233 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "^^^^^ PROCESS OBJECT EVENT object:children-changed:add:system ^^^^^",
+        "02:24:53.851243 - EVENT MANAGER: Dequeued object:state-changed:focused for [push button: 'Add project'] in [application: 'Firefox'] (1, 0, 0)",
+        "vvvvv PROCESS OBJECT EVENT object:state-changed:focused (queue size: 2) vvvvv",
+        "02:24:53.851328 - EVENT MANAGER: object:state-changed:focused for [push button: 'Add project'] in [application: 'Firefox'] (1, 0, 0) is not obsoleted",
+        "02:24:53.851381 - OBJECT EVENT: object:state-changed:focused for [push button: 'Add project'] in [application: 'Firefox'] (1, 0, 0)",
+        "02:24:53.856731 - EVENT MANAGER: Processing object:state-changed:focused: script for event is active",
+        "^^^^^ PROCESS OBJECT EVENT object:state-changed:focused ^^^^^",
+        "02:24:53.922997 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'Project added'])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add:system (queue size: 1) vvvvv",
+        "02:24:53.923071 - EVENT MANAGER: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'Project added']) is not obsoleted",
+        "02:24:53.923127 - OBJECT EVENT: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'Project added'])",
+        "02:24:53.930320 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:24:53.933758 - FOCUS MANAGER: Active window is [frame: 'Studio — Nightly'] script.onChildrenAdded > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:24:53.935152 - WEB: Ignoring because live region event not to be handled.",
+        "^^^^^ PROCESS OBJECT EVENT object:children-changed:add:system ^^^^^",
+        "02:24:53.935295 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 13, Project added)",
+        "vvvvv PROCESS OBJECT EVENT object:text-changed:insert:system (queue size: 0) vvvvv",
+        "02:24:53.935344 - EVENT MANAGER: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 13, Project added) is not obsoleted",
+        "02:24:53.935398 - OBJECT EVENT: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 13, Project added)"
+      ],
+      "browserEvidence": "- status: Project added"
+    },
+    {
+      "check": "Arabic date label",
+      "expected": "تاريخ الاستشارة",
+      "announced": false,
+      "heard": [
+        "banner مواعيد الاستشارة.",
+        "main content المواعيد المتاحة",
+        "invalid entry",
+        "Month mm spin button.",
+        "Focus mode"
+      ],
+      "events": [
+        "02:24:58.658200 - GRABS REMOVED: ENABLED BINDING for 'Review live region announcement (enabled: True)': F3 mods=256 clicks=1 grab ids=[]",
+        "02:24:58.658221 - GRABS REMOVED: ENABLED BINDING for 'Review live region announcement (enabled: True)': F4 mods=256 clicks=1 grab ids=[]",
+        "02:24:58.658243 - GRABS REMOVED: ENABLED BINDING for 'Review live region announcement (enabled: True)': F5 mods=256 clicks=1 grab ids=[]",
+        "02:24:58.658266 - GRABS REMOVED: ENABLED BINDING for 'Review live region announcement (enabled: True)': F6 mods=256 clicks=1 grab ids=[]",
+        "02:24:58.658289 - GRABS REMOVED: ENABLED BINDING for 'Review live region announcement (enabled: True)': F7 mods=256 clicks=1 grab ids=[]",
+        "02:24:58.658307 - GRABS REMOVED: ENABLED BINDING for 'Review live region announcement (enabled: True)': F8 mods=256 clicks=1 grab ids=[]",
+        "02:24:58.658325 - GRABS REMOVED: ENABLED BINDING for 'Review live region announcement (enabled: True)': F9 mods=256 clicks=1 grab ids=[]",
+        "02:24:58.658334 - LIVE REGION MANAGER: Refreshing handlers.",
+        "02:24:58.658349 - LIVE REGION MANAGER: Handlers set up. Suspended: True",
+        "02:24:58.658356 - LIVE REGION MANAGER: Refreshing bindings.",
+        "02:24:58.658390 - LIVE REGION MANAGER: Bindings set up. Suspended: True",
+        "02:24:58.658501 - DISABLED BINDING for 'Advance live region politeness setting (enabled: False)': backslash mods=0 clicks=1 grab ids=[]",
+        "DISABLED BINDING for 'Set default live region politeness level to off (enabled: False)': backslash mods=1 clicks=1 grab ids=[]",
+        "DISABLED BINDING for 'Monitor live regions (enabled: False)': backslash mods=257 clicks=1 grab ids=[]",
+        "DISABLED BINDING for 'Review live region announcement (enabled: False)': F1 mods=256 clicks=1 grab ids=[]",
+        "DISABLED BINDING for 'Review live region announcement (enabled: False)': F2 mods=256 clicks=1 grab ids=[]",
+        "DISABLED BINDING for 'Review live region announcement (enabled: False)': F3 mods=256 clicks=1 grab ids=[]",
+        "DISABLED BINDING for 'Review live region announcement (enabled: False)': F4 mods=256 clicks=1 grab ids=[]",
+        "DISABLED BINDING for 'Review live region announcement (enabled: False)': F5 mods=256 clicks=1 grab ids=[]",
+        "DISABLED BINDING for 'Review live region announcement (enabled: False)': F6 mods=256 clicks=1 grab ids=[]",
+        "DISABLED BINDING for 'Review live region announcement (enabled: False)': F7 mods=256 clicks=1 grab ids=[]",
+        "DISABLED BINDING for 'Review live region announcement (enabled: False)': F8 mods=256 clicks=1 grab ids=[]",
+        "DISABLED BINDING for 'Review live region announcement (enabled: False)': F9 mods=256 clicks=1 grab ids=[]",
+        "^^^^^ PROCESS OBJECT EVENT object:state-changed:focused ^^^^^"
+      ],
+      "browserEvidence": "- textbox \"تاريخ الاستشارة\" [required]"
+    },
+    {
+      "check": "Arabic out-of-range status",
+      "expected": "التاريخ خارج نطاق الحجز",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "^^^^^ PROCESS OBJECT EVENT object:state-changed:focused ^^^^^",
+        "02:25:03.164257 - WEB: Flushing live region messages",
+        "02:25:03.207159 - EVENT MANAGER: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.'])",
+        "02:25:03.210650 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.'])",
+        "02:25:03.211212 - EVENT MANAGER: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.)",
+        "02:25:03.211346 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.)",
+        "02:25:03.211838 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.'])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add:system (queue size: 2) vvvvv",
+        "02:25:03.211967 - EVENT MANAGER: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.']) is not obsoleted",
+        "02:25:03.212054 - OBJECT EVENT: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'التاريخ خارج نطاق الحجز. اختر يومًا آخر.'])",
+        "02:25:03.230742 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:25:03.239119 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة — Nightly'] script.onChildrenAdded > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:25:03.243048 - WEB: Ignoring because live region event not to be handled.",
+        "^^^^^ PROCESS OBJECT EVENT object:children-changed:add:system ^^^^^",
+        "02:25:03.243270 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.)",
+        "vvvvv PROCESS OBJECT EVENT object:text-changed:insert:system (queue size: 1) vvvvv",
+        "02:25:03.243372 - EVENT MANAGER: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.) is not obsoleted",
+        "02:25:03.243459 - OBJECT EVENT: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 40, التاريخ خارج نطاق الحجز. اختر يومًا آخر.)",
+        "02:25:03.254174 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "02:25:03.258500 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة — Nightly'] script.onTextInserted > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:25:03.264911 - WEB: Event to be handled as live region",
+        "02:25:03.264962 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة — Nightly'] liveregions._getPath > script_utilities.documentFrame > script_utilities.sanityCheckActiveWindow > focus_manager.get_active_window",
+        "02:25:03.265919 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة — Nightly'] liveregions._getPath > script_utilities.documentFrame > script_utilities.activeDocument > focus_manager.get_active_window",
+        "^^^^^ PROCESS OBJECT EVENT object:text-changed:insert:system ^^^^^"
+      ],
+      "browserEvidence": "- status: التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+    },
+    {
+      "check": "Arabic success status",
+      "expected": "يتوفر موعد واحد",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "02:25:07.877161 - WEB: Ignoring removal from live region.",
+        "02:25:07.880154 - EVENT MANAGER: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'يتوفر موعد واحد.'])",
+        "02:25:07.882951 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'يتوفر موعد واحد.'])",
+        "02:25:07.883445 - EVENT MANAGER: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 16, يتوفر موعد واحد.)",
+        "02:25:07.883625 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 16, يتوفر موعد واحد.)",
+        "02:25:07.889847 - WEB: Ignoring deletion from live region",
+        "02:25:07.890310 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'يتوفر موعد واحد.'])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add:system (queue size: 2) vvvvv",
+        "02:25:07.890426 - EVENT MANAGER: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'يتوفر موعد واحد.']) is not obsoleted",
+        "02:25:07.890553 - OBJECT EVENT: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'يتوفر موعد واحد.'])",
+        "02:25:07.899079 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:25:07.902326 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة — Nightly'] script.onChildrenAdded > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:25:07.904376 - WEB: Ignoring because live region event not to be handled.",
+        "^^^^^ PROCESS OBJECT EVENT object:children-changed:add:system ^^^^^",
+        "02:25:07.904695 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 16, يتوفر موعد واحد.)",
+        "vvvvv PROCESS OBJECT EVENT object:text-changed:insert:system (queue size: 1) vvvvv",
+        "02:25:07.905091 - EVENT MANAGER: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 16, يتوفر موعد واحد.) is not obsoleted",
+        "02:25:07.905184 - OBJECT EVENT: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 16, يتوفر موعد واحد.)",
+        "02:25:07.910220 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "02:25:07.911539 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة — Nightly'] script.onTextInserted > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:25:07.915587 - WEB: Event to be handled as live region",
+        "02:25:07.915641 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة — Nightly'] liveregions._getPath > script_utilities.documentFrame > script_utilities.sanityCheckActiveWindow > focus_manager.get_active_window",
+        "02:25:07.917328 - FOCUS MANAGER: Active window is [frame: 'مواعيد الاستشارة — Nightly'] liveregions._getPath > script_utilities.documentFrame > script_utilities.activeDocument > focus_manager.get_active_window",
+        "^^^^^ PROCESS OBJECT EVENT object:text-changed:insert:system ^^^^^"
+      ],
+      "browserEvidence": "- status: يتوفر موعد واحد."
+    },
+    {
+      "check": "Directory search label",
+      "expected": "name or team",
+      "announced": true,
+      "heard": [
+        "banner Team directory.",
+        "main content Team directory",
+        "invalid entry",
+        "Name or team entry required.",
+        "invalid entry.",
+        "Focus mode"
+      ]
+    },
+    {
+      "check": "Directory invalid search status",
+      "expected": "enter at least two letters",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "^^^^^ PROCESS OBJECT EVENT object:state-changed:focused ^^^^^",
+        "02:25:13.669728 - WEB: Flushing live region messages",
+        "02:25:13.698513 - EVENT MANAGER: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'Enter at least two letters and try again.'])",
+        "02:25:13.700714 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'Enter at least two letters and try again.'])",
+        "02:25:13.701338 - EVENT MANAGER: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 41, Enter at least two letters and try again.)",
+        "02:25:13.701467 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 41, Enter at least two letters and try again.)",
+        "02:25:13.702076 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'Enter at least two letters and try again.'])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add:system (queue size: 2) vvvvv",
+        "02:25:13.702194 - EVENT MANAGER: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'Enter at least two letters and try again.']) is not obsoleted",
+        "02:25:13.702275 - OBJECT EVENT: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'Enter at least two letters and try again.'])",
+        "02:25:13.715698 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:25:13.722608 - FOCUS MANAGER: Active window is [frame: 'Team directory — Nightly'] script.onChildrenAdded > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:25:13.726216 - WEB: Ignoring because live region event not to be handled.",
+        "^^^^^ PROCESS OBJECT EVENT object:children-changed:add:system ^^^^^",
+        "02:25:13.726442 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 41, Enter at least two letters and try again.)",
+        "vvvvv PROCESS OBJECT EVENT object:text-changed:insert:system (queue size: 1) vvvvv",
+        "02:25:13.726542 - EVENT MANAGER: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 41, Enter at least two letters and try again.) is not obsoleted",
+        "02:25:13.726623 - OBJECT EVENT: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 41, Enter at least two letters and try again.)",
+        "02:25:13.735179 - EVENT MANAGER: Processing object:text-changed:insert:system: script for event is active",
+        "02:25:13.738532 - FOCUS MANAGER: Active window is [frame: 'Team directory — Nightly'] script.onTextInserted > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:25:13.744499 - WEB: Event to be handled as live region",
+        "02:25:13.744562 - FOCUS MANAGER: Active window is [frame: 'Team directory — Nightly'] liveregions._getPath > script_utilities.documentFrame > script_utilities.sanityCheckActiveWindow > focus_manager.get_active_window",
+        "02:25:13.746233 - FOCUS MANAGER: Active window is [frame: 'Team directory — Nightly'] liveregions._getPath > script_utilities.documentFrame > script_utilities.activeDocument > focus_manager.get_active_window",
+        "^^^^^ PROCESS OBJECT EVENT object:text-changed:insert:system ^^^^^"
+      ],
+      "browserEvidence": "- status: Enter at least two letters and try again."
+    },
+    {
+      "check": "Directory empty search status",
+      "expected": "no teammates found",
+      "announced": false,
+      "heard": [
+        "return"
+      ],
+      "events": [
+        "02:25:18.168129 - WEB: Flushing live region messages",
+        "02:25:18.200831 - WEB: Ignoring removal from live region.",
+        "02:25:18.206997 - WEB: Ignoring deletion from live region",
+        "02:25:18.207839 - EVENT MANAGER: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'No teammates found.'])",
+        "02:25:18.209477 - EVENT MANAGER: Queueing object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'No teammates found.'])",
+        "02:25:18.209649 - EVENT MANAGER: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 19, No teammates found.)",
+        "02:25:18.209752 - EVENT MANAGER: Queueing object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 19, No teammates found.)",
+        "02:25:18.219667 - EVENT MANAGER: Dequeued object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'No teammates found.'])",
+        "vvvvv PROCESS OBJECT EVENT object:children-changed:add:system (queue size: 2) vvvvv",
+        "02:25:18.219798 - EVENT MANAGER: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'No teammates found.']) is not obsoleted",
+        "02:25:18.220247 - OBJECT EVENT: object:children-changed:add:system for [status bar] in [application: 'Firefox'] (-1, 0, [unknown: 'No teammates found.'])",
+        "02:25:18.234996 - EVENT MANAGER: Processing object:children-changed:add:system: script for event is active",
+        "02:25:18.238598 - FOCUS MANAGER: Active window is [frame: 'Team directory — Nightly'] script.onChildrenAdded > script_utilities.handleAsLiveRegion > script_utilities.activeDocument > focus_manager.get_active_window",
+        "02:25:18.240622 - WEB: Ignoring because live region event not to be handled.",
+        "^^^^^ PROCESS OBJECT EVENT object:children-changed:add:system ^^^^^",
+        "02:25:18.240874 - EVENT MANAGER: Dequeued object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 19, No teammates found.)",
+        "vvvvv PROCESS OBJECT EVENT object:text-changed:insert:system (queue size: 1) vvvvv",
+        "02:25:18.240977 - EVENT MANAGER: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 19, No teammates found.) is not obsoleted",
+        "02:25:18.241063 - OBJECT EVENT: object:text-changed:insert:system for [status bar] in [application: 'Firefox'] (0, 19, No teammates found.)"
+      ],
+      "browserEvidence": "- status: No teammates found."
+    }
+  ],
+  "failures": []
+}
