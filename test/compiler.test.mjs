@@ -28,6 +28,26 @@ test("escapes content and reports unsupported operations", () => {
     /Expected = after property desk/.test(error.message) && error.detail.hint.includes("one identifier after app"));
 });
 
+test("identifies a duplicate positional label and a title after a property", () => {
+  const duplicate = 'app demo version=1 { page home { heading title "Preferences" "Settings"; } }';
+  assert.throws(() => compile(duplicate), error => {
+    assert.match(error.message, /Unexpected quoted text in heading title/);
+    assert.match(error.detail.hint, /single label/);
+    assert.equal(duplicate.slice(error.location.start, error.location.end), '"Settings"');
+    const [previous] = error.detail.related;
+    assert.equal(duplicate.slice(previous.location.start, previous.location.end), '"Preferences"');
+    return true;
+  });
+
+  const misplaced = 'app demo version=1 "Preferences" { page home { heading title "Settings"; } }';
+  assert.throws(() => compile(misplaced), error => {
+    assert.match(error.message, /Unexpected quoted text in app demo/);
+    assert.match(error.detail.hint, /title immediately after the ID.*title="text"/);
+    assert.equal(misplaced.slice(error.location.start, error.location.end), '"Preferences"');
+    return true;
+  });
+});
+
 test("benchmark accounting includes failed runs and counts cached input once", () => {
   const record = {
     task: "repair", stack: "solui", model: "example", tokenizer: "example",

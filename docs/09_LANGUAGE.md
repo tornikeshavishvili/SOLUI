@@ -16,7 +16,7 @@ identifier  = ( letter | "_" ) { letter | digit | "_" | "-" } ;
 
 Identifiers use ASCII letters. Strings use JSON quoting and escapes. Put Unicode content inside strings. Numbers are finite decimal literals and can use fractions or exponents. Bare identifiers denote text except for the two booleans. A hash begins a line comment outside strings. Source locations count lines and columns from one and UTF-16 offsets from zero.
 
-A positional string immediately after an ID sets title on an app or page and label elsewhere. The equivalent named property is also available. Use a semicolon to end a leaf and braces to enclose children. Duplicate properties and invalid references produce compile errors.
+A single positional string immediately after an ID sets title on an app or page and label elsewhere. The equivalent named property is also available. Use a semicolon to end a leaf and braces to enclose children. Duplicate properties and invalid references produce compile errors.
 
 ~~~solui
 app feedback "Feedback" version=1 theme=auto {
@@ -38,7 +38,7 @@ app feedback "Feedback" version=1 theme=auto {
 | Declaration | Meaning |
 |---|---|
 | app | Root with version 1. The title defaults to the first page's title. Accepts lang, dir, theme, accent, icon and brand. |
-| page | A route with a title. The first page is the entry route. |
+| page | A route with a title and a browser main landmark. The first page is the entry route. |
 | nav | Labeled header navigation containing links to pages. |
 | state | One scalar value. It can be edited and bound to the view. |
 | collection | Keyed item declarations with named scalar fields. |

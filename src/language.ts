@@ -86,11 +86,11 @@ export function parse(source: string): Element {
     const values: Record<string, Location> = Object.create(null);
     const assignments: Record<string, Location> = Object.create(null);
     const children: Element[] = [];
+    const textProperty = kind === "app" || kind === "page" ? "title" : "label";
     if (token.startsWith('"')) {
-      const key = kind === "app" || kind === "page" ? "title" : "label";
-      values[key] = location;
-      assignments[key] = location;
-      props[key] = readValue();
+      values[textProperty] = location;
+      assignments[textProperty] = location;
+      props[textProperty] = readValue();
     }
     while (identifier.test(token)) {
       const propertyLocation = location;
@@ -106,6 +106,15 @@ export function parse(source: string): Element {
       values[key] = location;
       assignments[key] = { ...propertyLocation, end: location.end };
       props[key] = readValue();
+    }
+    if (token.startsWith('"')) {
+      const previous = values[textProperty];
+      throw new SourceError("Unexpected quoted text in " + kind + " " + id, location, undefined, {
+        hint: previous
+          ? "Give " + kind + " " + id + " a single " + textProperty + ". The earlier value is already set."
+          : "Put the quoted " + textProperty + " immediately after the ID or write " + textProperty + '="text".',
+        related: [{ location: previous ?? idLocation }],
+      });
     }
     let end = location.start;
     if (token === "{") {
