@@ -137,8 +137,26 @@ export function compile(source: string) {
     }
   }
   if (!config.pages.length) fail(root, "App requires at least one page");
-  const stateExists = (node: Element, target: string) => {
-    if (!Object.hasOwn(config.initial, target)) fail(node, "Unknown state " + target);
+  const unknownReference = (node: Element, kind: "action" | "state", target: string, property: string): never => {
+    const declarations = root.children.filter(child => child.kind === kind);
+    const choices = declarations.slice(0, 8);
+    const names = choices.map(choice => choice.id);
+    const location = node.values[property] ?? node.location;
+    const expected = source.slice(location.start, location.end);
+    const hint = names.length
+      ? "Reference a declared " + kind + ". Available names " + JSON.stringify(names) +
+        (declarations.length > choices.length ? " and " + (declarations.length - choices.length) + " more." : ".")
+      : "Declare a " + kind + " in the app and reference its ID.";
+    throw new SourceError("Unknown " + kind + " " + target, location, undefined, {
+      hint, related: choices.map(choice => ({ location: choice.identifier })),
+      ...(names.length && declarations.length === choices.length && (expected === target || expected === JSON.stringify(target)) &&
+        { reference: { kind, names, expected } }),
+    });
+  };
+  const stateExists = (node: Element, target: string, property?: string) => {
+    if (Object.hasOwn(config.initial, target)) return;
+    if (property) unknownReference(node, "state", target, property);
+    fail(node, "Unknown state " + target);
   };
   const writes = new Map<string, NonNullable<SourceEntry["writes"]>>();
   const claimed = new Set<string>();
@@ -325,17 +343,7 @@ export function compile(source: string) {
     if (!containers.has(node.kind) && node.children.length) fail(node, node.kind + " cannot contain children");
     const action = (property = "action") => {
       const name = string(node, property);
-      if (!Object.hasOwn(config.actions, name)) {
-        const declarations = root.children.filter(child => child.kind === "action");
-        const choices = declarations.slice(0, 8);
-        const hint = choices.length
-          ? "Reference a declared action. Available names " + JSON.stringify(choices.map(choice => choice.id)) +
-            (declarations.length > choices.length ? " and " + (declarations.length - choices.length) + " more." : ".")
-          : "Declare an action in the app and reference its ID.";
-        throw new SourceError("Unknown action " + name, node.values[property] ?? node.location, undefined, {
-          hint, related: choices.map(choice => ({ location: choice.identifier })),
-        });
-      }
+      if (!Object.hasOwn(config.actions, name)) unknownReference(node, "action", name, property);
       const references = handlers.get(name) ?? [];
       references.push({ node, form: node.kind === "form" ? id : formId, repeat: repeatId });
       handlers.set(name, references);
@@ -426,7 +434,7 @@ export function compile(source: string) {
         properties(node, "label message value max bind");
         requireLabel();
         const bind = string(node, "bind");
-        if (bind) stateExists(node, bind);
+        if (bind) stateExists(node, bind, "bind");
         const value = bind ? config.initial[bind] : node.props.value;
         const max = node.props.max ?? 100;
         if (typeof max !== "number" || max <= 0 || (value !== undefined && (typeof value !== "number" || value < 0 || value > max))) fail(node, "Invalid progress range");
@@ -455,7 +463,7 @@ export function compile(source: string) {
       case "when": {
         properties(node, "state equals", "state equals");
         const state = string(node, "state");
-        stateExists(node, state);
+        stateExists(node, state, "state");
         const expected = node.props.equals!;
         const tag = formId ? "fieldset" : "div";
         return "<" + tag + ' class="stack condition"' + attrs + ' data-when="' + state + '" data-equals="' +
@@ -472,7 +480,7 @@ export function compile(source: string) {
         collectionViews.set(id, { node, name, fields });
         const filter = string(node, "filter");
         const sort = string(node, "sort");
-        if (filter) stateExists(node, filter);
+        if (filter) stateExists(node, filter, "filter");
         if (sort) fields.add(sort);
         const data = ' data-collection="' + name + '"' + (filter ? ' data-filter="' + filter + '"' : "") +
           (sort ? ' data-sort="' + escape(sort) + '"' : "");
@@ -520,7 +528,7 @@ export function compile(source: string) {
         const tag = badge ? "span" : "p";
         const classes = ' class="' + (badge ? "badge " : "") + variant + '"';
         const bind = string(node, "bind");
-        if (node.props.bind !== undefined) stateExists(node, bind);
+        if (node.props.bind !== undefined) stateExists(node, bind, "bind");
         if (bind && (node.props.label !== undefined || node.props.message !== undefined)) fail(node, "Bind is an exclusive content source");
         const live = flag(node, "live");
         const role = string(node, "role", live ? "status" : "");
@@ -547,7 +555,7 @@ export function compile(source: string) {
         }
         const bind = string(node, "bind");
         if (bind) {
-          stateExists(node, bind);
+          stateExists(node, bind, "bind");
           if (node.props.value !== undefined) fail(node, "A bound control gets its initial value from state");
         }
         const flags = (flag(node, "required") ? " required" : "") + disabled();

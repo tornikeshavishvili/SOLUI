@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { compile } from "../dist/index.js";
-import { applyArtifactEdits, artifactEditSchema } from "./repair-artifact.mjs";
-import { fieldRepair } from "./repair-field.mjs";
+import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair } from "./repair-artifact.mjs";
+import { directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
+import { directoryReferences } from "./directory-references.mjs";
+import { directoryCopy } from "./directory-case.mjs";
 
 test("applies only unique, ordered edits to declared source fields", () => {
   const artifact = { html: '<main role="application">Before</main>', css: "main{}", js: "" };
@@ -40,4 +42,45 @@ test("repairs only the action operand identified by the compiler's form-field di
   const patched = correction.apply({ field: "email" });
   assert.equal(patched.source, source.replace("from=missing", 'from="email"'));
   assert.doesNotThrow(() => compile(patched.source));
+});
+
+test("repairs action and status references without changing the surrounding source or service provider", () => {
+  const reference = directoryReferences(directoryCopy.description, true, true, true).solui;
+  const source = reference.source.replace("action=lookup", "action=missing").replace("bind=problem", "bind=unbound");
+  let action;
+  assert.throws(() => compile(source), error => {
+    action = directoryReferenceRepair({ ...reference, source }, error);
+    return action?.kind === "action";
+  });
+  assert.throws(() => action.apply({ id: "missing" }), /listed action ID/);
+  const remapped = action.apply({ id: "lookup" });
+  assert.equal(remapped.source, source.replace("action=missing", 'action="lookup"'));
+  let state;
+  assert.throws(() => compile(remapped.source), error => {
+    state = directoryReferenceRepair(remapped, error);
+    return state?.kind === "state";
+  });
+  assert.ok(state.messages[1].content.includes("directorySearch writes feedback to problem"));
+  const patched = state.apply({ id: "problem" });
+  assert.equal(patched.source, remapped.source.replace("bind=unbound", 'bind="problem"'));
+  assert.equal(patched.host, reference.host);
+  assert.doesNotThrow(() => compile(patched.source));
+});
+
+test("scopes a description repair to a single rendered value with one source match", () => {
+  const expected = directoryCopy.description;
+  const observations = [JSON.stringify({ description: { expected, observed: "Copy" } })];
+  for (const [field, original] of [
+    ["source", 'text intro "Copy";'],
+    ["html", "<p>Copy</p>"],
+    ["jsx", "<Typography>Copy</Typography>"],
+  ]) {
+    const artifact = { [field]: original };
+    const repair = directoryDescriptionRepair(artifact, observations, expected);
+    assert.equal(repair.kind, "description");
+    assert.deepEqual(repair.apply({ replace: expected }), { [field]: original.replace("Copy", expected) });
+    assert.throws(() => repair.apply({ replace: "Other" }), /exact requested description/);
+    assert.equal(directoryDescriptionRepair({ [field]: original.repeat(2) }, observations, expected), undefined);
+    assert.equal(directoryDescriptionRepair(artifact, [...observations, JSON.stringify({ description: { expected, observed: "Other" } })], expected), undefined);
+  }
 });

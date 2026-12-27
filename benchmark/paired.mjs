@@ -15,10 +15,10 @@ import { verify } from "../dist/verify.js";
 import { bookingReferences, references } from "./references.mjs";
 import { assessBooking } from "./booking.mjs";
 import { bookingObservation } from "./booking-observation.mjs";
-import { applyArtifactEdits, artifactEditSchema, editsSchema } from "./repair-artifact.mjs";
+import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair, editsSchema } from "./repair-artifact.mjs";
 import { browserExamples, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
 import { assessBrand, brandGuidance, brandSeed } from "./booking-brand.mjs";
-import { fieldRepair } from "./repair-field.mjs";
+import { directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
 import { assessDirectory, directoryCopy, directoryPrompt, directorySoluiGuide, openDirectoryFixture } from "./directory-case.mjs";
 import { catalogueExamples, directoryReferences } from "./directory-references.mjs";
 
@@ -35,7 +35,11 @@ if (requestedTask !== undefined && !["repair", "functional", "booking", "booking
   throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking, booking-brand or directory when set");
 }
 const directoryTask = requestedTask === "directory";
-const directoryBounded = directoryTask && process.env.SOLUI_BENCH_GUIDE === "bounded-service";
+const directoryDescriptionScoped = directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-description";
+const directoryCopyDiagnostics = directoryDescriptionScoped || directoryTask && process.env.SOLUI_BENCH_GUIDE === "copy-diagnostics";
+const directoryReferenceScoped = directoryCopyDiagnostics || directoryTask && process.env.SOLUI_BENCH_GUIDE === "scoped-reference";
+const directoryActionDiagnostics = directoryReferenceScoped || directoryTask && process.env.SOLUI_BENCH_GUIDE === "action-diagnostics";
+const directoryBounded = directoryActionDiagnostics || directoryTask && process.env.SOLUI_BENCH_GUIDE === "bounded-service";
 const directoryFeedback = directoryBounded || directoryTask && process.env.SOLUI_BENCH_GUIDE === "persistent-status";
 const directoryContrast = directoryFeedback || directoryTask && process.env.SOLUI_BENCH_GUIDE === "audited-contrast";
 const directoryGuide = directoryContrast || directoryTask && process.env.SOLUI_BENCH_GUIDE === "catalogue-example";
@@ -65,7 +69,10 @@ const bookingProtocols = {
   rendered: "paired-v14", targeted: "paired-v15", examples: "paired-v16", "field-hints": "paired-v17",
   "field-scope": "paired-v19", visual: "paired-v21", "external-labels": "paired-v22", "route-focus": "paired-v23",
 };
-const directoryProtocol = directoryBounded ? "paired-v29" : directoryFeedback ? "paired-v28" :
+const directoryProtocol = directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
+  directoryReferenceScoped ? "paired-v31" :
+  directoryActionDiagnostics ? "paired-v30" :
+  directoryBounded ? "paired-v29" : directoryFeedback ? "paired-v28" :
   directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24";
 const protocol = directoryTask ? directoryProtocol : brandTask ? typedBrand ? "paired-v20" : "paired-v18" : bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   requestedTask === "functional" ? "paired-v9" : "paired-v7";
@@ -367,7 +374,7 @@ async function assess(browser, dir, expected, manualChecks = new Set(), observat
         await page.goto(preview.url, { timeout: 2500 });
         if (directoryTask) {
           const checks = { checkRenderedText: directoryGuide, inputChecks: directoryContrast ? inputChecks ?? [] : undefined,
-            holdEditorial: preview.directory.holdEditorial, persistentStatus: directoryFeedback };
+            holdEditorial: preview.directory.holdEditorial, persistentStatus: directoryFeedback, copyDiagnostics: directoryCopyDiagnostics };
           for (const defect of await assessDirectory(page, viewport, expected, manualChecks, observations, checks)) failures.add(defect);
           continue;
         }
@@ -499,7 +506,7 @@ try {
     }
     if (comparableExamples) runner.update(await readFile(new URL("booking-examples.mjs", import.meta.url)));
     if (brandTask) runner.update(await readFile(new URL("booking-brand.mjs", import.meta.url)));
-    if (scopedFields) runner.update(await readFile(new URL("repair-field.mjs", import.meta.url)));
+    if (scopedFields || directoryReferenceScoped) runner.update(await readFile(new URL("repair-field.mjs", import.meta.url)));
     if (directoryTask) {
       for (const file of ["directory-case.mjs", "directory-references.mjs", "../examples/directory-store.mjs", "../examples/directory.data.json"]) {
         runner.update(await readFile(new URL(file, import.meta.url)));
@@ -541,6 +548,18 @@ try {
       }),
       ...(directoryFeedback && {
         persistentStatus: "One initially empty accessible status element must stay mounted while showing each required message.",
+      }),
+      ...(directoryActionDiagnostics && {
+        actionDiagnostics: "Retry feedback includes the precise location and available action IDs from the compiler.",
+      }),
+      ...(directoryReferenceScoped && {
+        referenceRepair: "Provide locally relevant declarations as choices for a single unknown action or state reference.",
+      }),
+      ...(directoryCopyDiagnostics && {
+        copyDiagnostics: "Show the requested description and nearby visible paragraphs to every stack when the exact-copy check fails.",
+      }),
+      ...(directoryDescriptionScoped && {
+        descriptionRepair: "Give the model a single existing text value to replace when the visible description differs from the brief.",
       }),
     };
     const originals = directoryTask ? directoryReferences(original, directoryContrast, directoryFeedback, directoryBounded) :
@@ -672,12 +691,18 @@ try {
             if (exactRevision && expected === revision) candidate = replaceDescription(working, candidate);
             await build(dir, stack, candidate);
             defects = await assess(browser, dir, expected, manualChecks, observations, brandTask, inputChecks);
+            if (directoryDescriptionScoped && !revising && defects.some(defect => defect.startsWith("The description must show "))) {
+              pendingFieldRepair = directoryDescriptionRepair(repairTarget, observations, expected);
+            }
             if (exactRevision && !brandTask && expected === original && !defects.length) {
               replaceDescription(candidate, { find: original, replace: revision });
               working = candidate;
             }
           } catch (error) {
-            if (scopedFields && stack === "solui" && !revising) pendingFieldRepair = fieldRepair(repairTarget, error);
+            if (stack === "solui" && !revising) {
+              if (directoryReferenceScoped) pendingFieldRepair = directoryReferenceRepair(repairTarget, error);
+              else if (scopedFields) pendingFieldRepair = fieldRepair(repairTarget, error);
+            }
             defects = buildFeedback(error, finish, repairTarget);
           }
           await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
@@ -686,7 +711,8 @@ try {
             ...(exactRevision ? { manualChecks: [...manualChecks] } : {}),
             ...(inputChecks && { inputContrast: inputChecks }),
             ...(observations && { repairing, observations: [...observations].map(value => JSON.parse(value)) }),
-            ...(fieldScope && { fieldScoped: true }),
+            ...(fieldScope && (fieldScope.kind === "description" ? { descriptionScoped: true } :
+              fieldScope.kind ? { referenceScoped: fieldScope.kind } : { fieldScoped: true })),
           });
           const artifactContext = repairFeedback && !revising && repairTarget && defects.length ? JSON.stringify(repairTarget) : answer ?? "";
           messages.splice(2, messages.length - 2, { role: "assistant", content: artifactContext });
@@ -720,8 +746,11 @@ try {
             const details = observations?.size ? "\nObserved browser state " + [...observations].join(" ") : "";
             const instructions = repairFeedback && !revising && repairTarget ? "\n" + patchInstructions : " Repair the artifact and return JSON.";
             const feedback = "Browser or build diagnostics: " + JSON.stringify(defects) + details;
+            const correction = directoryCopyDiagnostics && defects.some(defect => defect.startsWith("The description must show "))
+              ? "\nRestore the exact requested description. Keep all other requirements."
+              : "\nFix the reported defect first. Keep other requirements, including the current description.";
             const prompt = targetedRepair && !revising
-              ? feedback + "\nFix the reported defect first. Keep other requirements, including the current description." + instructions
+              ? feedback + correction + instructions
               : feedback + ". Current required description: " + JSON.stringify(expected) +
                 (exactRevision && revising ? ". Return an exact JSON patch for " + JSON.stringify(original) + "." : "." + instructions);
             messages.push({ role: "user", content: prompt });

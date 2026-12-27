@@ -73,6 +73,8 @@ test("directory benchmark verifies SQLite recovery, result visibility, input con
       { name: "low-contrast", css: 'input[data-solui="term"] { color: #ccc; background: #fff }', defect: /search input text contrast/ },
       { name: "persistent-status", source: persistent.source, persistentStatus: true },
       { name: "conditional-status", persistentStatus: true, defect: /Use the same live status element throughout the search/ },
+      { name: "wrong-description", source: persistent.source.replace(directoryCopy.description, "Unchanged draft"),
+        persistentStatus: true, copyDiagnostics: true, defect: /description must show.*Visible paragraphs.*Unchanged draft/ },
     ]) {
       const output = join(work, trial.name);
       const options = { host };
@@ -91,6 +93,7 @@ test("directory benchmark verifies SQLite recovery, result visibility, input con
         const inputChecks = [];
         const defects = await assessDirectory(page, view, directoryCopy.description, new Set(), undefined, {
           checkRenderedText: true, inputChecks, holdEditorial: fixture.holdEditorial, persistentStatus: trial.persistentStatus,
+          copyDiagnostics: trial.copyDiagnostics,
         });
         assert.equal(inputChecks.length, 2);
         if (trial.defect) assert.match(defects.join("\n"), trial.defect);

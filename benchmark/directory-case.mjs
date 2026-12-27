@@ -117,7 +117,7 @@ function inputTextContrast(node) {
   }));
 }
 
-export async function assessDirectory(page, viewport, expected, manualChecks, observations, { checkRenderedText, inputChecks, holdEditorial, persistentStatus }) {
+export async function assessDirectory(page, viewport, expected, manualChecks, observations, { checkRenderedText, inputChecks, holdEditorial, persistentStatus, copyDiagnostics }) {
   const copy = directoryCopy;
   const failures = new Set();
   const main = page.getByRole("main");
@@ -174,7 +174,13 @@ export async function assessDirectory(page, viewport, expected, manualChecks, ob
     await main.getByRole("heading", { name: copy.title, exact: true, level: 1 }).waitFor({ state: "visible" });
     const description = main.getByText(expected, { exact: true });
     if (!await description.isVisible() || (checkRenderedText && !await description.evaluate(renderedText))) {
-      failures.add("The description must show the requested text.");
+      if (copyDiagnostics) {
+        const paragraphs = await main.locator("p:not([role])").evaluateAll(nodes =>
+          nodes.filter(node => node.getClientRects().length && getComputedStyle(node).visibility === "visible")
+            .map(node => node.textContent.trim().slice(0, 160)).filter(Boolean).slice(0, 3));
+        failures.add("The description must show " + JSON.stringify(expected) + ". Visible paragraphs " + JSON.stringify(paragraphs) + ".");
+        if (paragraphs.length === 1) observations?.add(JSON.stringify({ description: { expected, observed: paragraphs[0] } }));
+      } else failures.add("The description must show the requested text.");
     }
     if (!await page.evaluate(() => document.documentElement.lang === "ar" && document.documentElement.dir === "rtl" &&
       getComputedStyle(document.querySelector("main,[role=main]")).direction === "rtl")) {

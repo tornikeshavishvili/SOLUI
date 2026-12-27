@@ -1,0 +1,75 @@
+{
+  "protocol": "paired-v32",
+  "model": "Qwen3.5-4B-Q4_K_M",
+  "device": "Vulkan1",
+  "modelSha256": "2ebe6eb67cb92adeffc7073c48dd4e3baf79465ac650793dc751cad2b29cf219",
+  "compilerSha256": "f54323d7497b108ac0c58379889523dc1a01c0a726bdf8272344cc7c9067775a",
+  "runnerSha256": "34edabb58cfb1509fce27e23c3dac79b60babda2d306a813d69a63665018d779",
+  "browser": "161.0.8219.4",
+  "node": "v24.21.0",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX"
+  },
+  "inference": "version: 1.2.0-dev (build 13723, commit a08d6ab72)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "repeats": 3,
+  "task": "arabic-directory-generation-and-targeted-revision",
+  "stackVersions": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 780
+    },
+    {
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "maxCalls": 5,
+  "temperature": 0.15,
+  "maxOutputTokens": 5000,
+  "constraints": {
+    "solui": "directory-feedback.gbnf",
+    "browserStacks": "required JSON string fields",
+    "revision": "required JSON string fields"
+  },
+  "retries": "Exact artifact edits with compact observations from the rendered page.",
+  "service": "Read-only access to the project directory service on a fresh SQLite database with the checked-in directory seed on each verification.",
+  "sequence": [
+    "invalid empty form",
+    "held Editorial request",
+    "one-character Arabic query",
+    "Design recovery",
+    "unmatched Arabic query",
+    "Editorial recovery"
+  ],
+  "comparableExamples": "Each stack receives a German museum catalogue with the same service response shape.",
+  "visualChecks": [
+    "visible-search-label",
+    "visible-status-text",
+    "visible-result-text"
+  ],
+  "inputContrast": "At least 4.5:1 for search input text against a measurable solid background.",
+  "persistentStatus": "One initially empty accessible status element must stay mounted while showing each required message.",
+  "actionDiagnostics": "Retry feedback includes the precise location and available action IDs from the compiler.",
+  "referenceRepair": "Provide locally relevant declarations as choices for a single unknown action or state reference.",
+  "copyDiagnostics": "Show the requested description and nearby visible paragraphs to every stack when the exact-copy check fails.",
+  "referenceManualChecks": {
+    "solui": [],
+    "html-css-js": [],
+    "react-mui": [
+      "initial view at 360px: color-contrast for #query",
+      "results at 360px: color-contrast for #query",
+      "initial view at 1200px: color-contrast for #query",
+      "results at 1200px: color-contrast for #query"
+    ]
+  }
+}
