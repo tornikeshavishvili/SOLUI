@@ -40,6 +40,8 @@ The v9 functional trial supplies a concrete guarded patch for each stack. SOLUI 
 
 ## Screen-reader voice selection
 
+The Windows workflow retains the NVDA findings and speech trace for Chromium and Firefox, including failed checks when the trace is available. The log records text and requested language commands. Playback and pronunciation require audio evidence.
+
 The Linux screen-reader workflow retains `voice-routing.json` alongside the speech trace and audio capture. To reproduce the report, pass the extracted session directories containing `findings.json`, `speech.log` and `audio.json`.
 
 ~~~sh

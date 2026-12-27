@@ -88,4 +88,14 @@ jobs:
           npx playwright install $env:SOLUI_SCREEN_BROWSER
           npm run compile
       - name: Observe announcements from the release apps
+        id: nvda
         run: ./benchmark/nvda.ps1 -Version '2026.3.3' -Checksum '30825468ff67afa161c7be0ba28560faa5a93a16a99f7e374a0f966612aeeb8e'
+      - name: Retain Windows screen-reader findings
+        if: always() && steps.nvda.outputs.evidence != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nvda-${{ matrix.browser }}
+          path: |
+            ${{ steps.nvda.outputs.evidence }}/findings.json
+            ${{ steps.nvda.outputs.evidence }}/speech.log
+          retention-days: 7

@@ -13,6 +13,9 @@ $profile = Join-Path $scratch 'profile'
 $installer = Join-Path $scratch 'nvda-setup.exe'
 $log = Join-Path $scratch 'speech.log'
 New-Item -ItemType Directory -Path $scratch, $profile | Out-Null
+if ($env:GITHUB_OUTPUT) {
+    "evidence=$scratch" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+}
 Invoke-WebRequest -Uri "https://download.nvaccess.org/releases/$Version/nvda_$Version.exe" -OutFile $installer
 if ((Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash -ine $Checksum) { throw 'NVDA download checksum mismatch.' }
 $setup = Start-Process -FilePath $installer -ArgumentList '--create-portable-silent', "--portable-path=""$portable""", '--minimal' -WindowStyle Hidden -PassThru -Wait
