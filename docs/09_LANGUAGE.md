@@ -111,6 +111,8 @@ A scenario step like `{"op":"accessible","id":"email","role":"textbox","name":"E
 
 The `text` step waits for an element's trimmed text to match. Pair it with `rendered` when the text must also be visible to the user.
 
+If a native modal makes a bound live region inert, SOLUI applies the latest text when a dialog closes and the region becomes active. State and collection changes commit during the action as usual. [Native modal behavior](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal)
+
 Guarded repair also accepts a declaration operation. Give it a rendered ID or action step address, the exact expected declaration text and the replacement declaration with the same ID. Supply null to remove the declaration. The compiler validates references and the browser suite checks the resulting app before the command saves the source.
 
 In guarded repair, a scenario step like `{"op":"preserve","id":"email","properties":["value","width","style:padding"]}` measures the original element and compares the candidate at the same scenario step in every configured browser view. Supported properties are visible, width, height, text, value, and style followed by a colon and a CSS property. Width and height are rounded to CSS pixels. A difference blocks saving and reports the affected element and property names. Measurements stay in the repair process. Original-app scenarios run through their last preservation step, so use an isolated service for scenarios that write data.

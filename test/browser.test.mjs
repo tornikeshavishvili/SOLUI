@@ -148,8 +148,17 @@ test("keyed rendering and atomic host updates work across browser engines", asyn
         assert.ok(Math.abs(dialog.y + dialog.height / 2 - 390) < 2, JSON.stringify(dialog));
         await page.getByRole("textbox", { name: "Project name" }).fill("Sample");
         await page.getByRole("textbox", { name: "Owner" }).fill("Emily");
+        await page.evaluate(() => {
+          document.addEventListener("solui:change", event => {
+            if (event.detail.state.includes("status")) {
+              window.projectStatusAtCommit = document.querySelector('[data-solui="update"]').textContent;
+            }
+          });
+        });
         await page.getByRole("button", { name: "Save project" }).click();
         await page.getByRole("heading", { name: "Sample" }).waitFor();
+        assert.equal(await page.evaluate(() => window.projectStatusAtCommit), "");
+        await page.getByRole("status").getByText("Project added").waitFor();
         const result = await page.evaluate(() => {
           const api = window.solui;
           const board = api.rows("projects");

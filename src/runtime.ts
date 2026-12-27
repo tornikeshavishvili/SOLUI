@@ -16,6 +16,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
   const state = new Map(Object.entries(config.initial));
   const pages = [...document.querySelectorAll<HTMLElement>("[data-page]")];
   const bindings = new Map<string, Set<HTMLElement>>();
+  const deferredLiveText = new Set<HTMLElement>();
   let nextKey = 0;
 
   function isControl(node: unknown): node is Control {
@@ -36,7 +37,13 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
       else if (isControl(node)) {
         const representsNumber = node instanceof HTMLInputElement && node.type === "number" && node.valueAsNumber === value;
         if (!representsNumber && node.value !== String(value)) node.value = String(value);
-      } else if (node.textContent !== String(value)) node.textContent = String(value);
+      } else if (node.textContent !== String(value)) {
+        const modal = node.matches('[role="status"],[role="alert"],[role="log"]')
+          ? document.activeElement?.closest("dialog:modal") ?? document.querySelector("dialog:modal")
+          : null;
+        if (modal && !modal.contains(node)) deferredLiveText.add(node);
+        else node.textContent = String(value);
+      }
     }
     if (when) setVisibility(node, state.get(when) !== JSON.parse(equals!));
     if (disabledWhen && (isControl(node) || node instanceof HTMLButtonElement)) {
@@ -55,8 +62,18 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
         } else bindings.get(key)?.delete(node);
       }
       if (attach) refresh(node);
+      else deferredLiveText.delete(node);
     }
   }
+
+  document.addEventListener("close", event => {
+    if (!(event.target instanceof HTMLDialogElement) || !deferredLiveText.size) return;
+    const pending = [...deferredLiveText];
+    deferredLiveText.clear();
+    for (const node of pending) {
+      if (node.isConnected) refresh(node);
+    }
+  }, true);
 
   register(document, true);
   const lists = makeCollections(config.collections, state, root => register(root, true), root => register(root, false));
