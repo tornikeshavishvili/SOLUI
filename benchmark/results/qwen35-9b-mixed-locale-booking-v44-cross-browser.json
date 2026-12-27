@@ -1,0 +1,293 @@
+{
+  "experiments": [
+    {
+      "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+      "protocol": "paired-v44",
+      "compilerSha256": "ee4f5cd9be4cd1e43f281cbab864c81c4f4b7e26eb364fa5dc5dfcb08b26fa06",
+      "runnerSha256": "df681607c0c10f8caaff89e9669c4f3e5729ab7051e758771fcf3e64db1ee436",
+      "accepted": 3
+    }
+  ],
+  "cases": [
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+      "protocol": "paired-v44",
+      "stack": "solui",
+      "pair": "1",
+      "files": {
+        "index.html": "19d537a6a0f6778d7fc9754b053998d8f513a69ba7826afd8a4230c12282a0b8",
+        "app.js": "c6ce57ea58e2d79a12b9131c9ea64abc4dd18f605d65d62952726bab40d3926c",
+        "app.css": "345a7c448f3d7c630ec552a8735a3309f50958858105ba3a74bddbf45dfa5a6b",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+      "protocol": "paired-v44",
+      "stack": "solui",
+      "pair": "2",
+      "files": {
+        "index.html": "d0777dc319089218278e2a92f6fd22b01daba159c6554c7749f66e722c70aa97",
+        "app.js": "715166e2b7db120acac058d76e03ac16898ca1f6a50876f30cb8d700eb96a347",
+        "app.css": "345a7c448f3d7c630ec552a8735a3309f50958858105ba3a74bddbf45dfa5a6b",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+      "protocol": "paired-v44",
+      "stack": "solui",
+      "pair": "3",
+      "files": {
+        "index.html": "f3ae320cfe33ebf651ca6004d60dc1386af1e8a6f230794c0f39ca374e149795",
+        "app.js": "b35cef841720ed7f95dcdb6115e6f428a987dfa6b11d5ea3acdc2f78b72523f7",
+        "app.css": "345a7c448f3d7c630ec552a8735a3309f50958858105ba3a74bddbf45dfa5a6b",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "dateInputType": "date",
+      "results": [
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v44",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v44",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v44",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v44",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v44",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v44",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "dateInputType": "text",
+      "results": [
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v44",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v44",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v44",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+          "protocol": "paired-v44",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v44",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+          "protocol": "paired-v44",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

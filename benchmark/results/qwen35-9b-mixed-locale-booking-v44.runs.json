@@ -1,0 +1,2290 @@
+[
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-HWi9rA",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v44",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 22958,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 848,
+        "output": 224,
+        "cachedInput": 0
+      },
+      {
+        "input": 75,
+        "output": 7,
+        "cachedInput": 0
+      },
+      {
+        "input": 101,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Action submitBooking requires form input bookingData at 1:152 Read a field from the attached form. Available names [\"appointmentDate\",\"guestEmail\"]."
+        ],
+        "tokens": {
+          "input": 848,
+          "output": 224,
+          "cachedInput": 0
+        },
+        "elapsedMs": 15136,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 75,
+          "output": 7,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4337,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ],
+        "fieldScoped": true
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 101,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3485,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-YLyqqc",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v44",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 38317,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 905,
+        "output": 877,
+        "cachedInput": 0
+      },
+      {
+        "input": 2149,
+        "output": 46,
+        "cachedInput": 0
+      },
+      {
+        "input": 2155,
+        "output": 71,
+        "cachedInput": 0
+      },
+      {
+        "input": 2174,
+        "output": 107,
+        "cachedInput": 0
+      },
+      {
+        "input": 2191,
+        "output": 158,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 905,
+          "output": 877,
+          "cachedInput": 0
+        },
+        "elapsedMs": 14789,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2149,
+          "output": 46,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7946,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2155,
+          "output": 71,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4716,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2174,
+          "output": 107,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5182,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2191,
+          "output": 158,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5683,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-cBODy6",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v44",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 44550,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1051,
+        "output": 1185,
+        "cachedInput": 0
+      },
+      {
+        "input": 2817,
+        "output": 154,
+        "cachedInput": 0
+      },
+      {
+        "input": 2622,
+        "output": 261,
+        "cachedInput": 0
+      },
+      {
+        "input": 2658,
+        "output": 770,
+        "cachedInput": 0
+      },
+      {
+        "input": 2580,
+        "output": 56,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px on initial display. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Confirm appointment must submit the form containing both native required inputs without a validation override.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px on initial display. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. Confirm appointment must submit the form containing the required date and email inputs without a validation override.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 1051,
+          "output": 1185,
+          "cachedInput": 0
+        },
+        "elapsedMs": 19254,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "main",
+                "tag": "main",
+                "role": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Appointment confirmed for avery+desk@example.test"
+          },
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "main",
+                "tag": "main",
+                "role": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": false
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Booking must have a different URL fragment from Receipt.",
+          "Confirm appointment must submit the form containing both native required inputs without a validation override.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. Confirm appointment must submit the form containing the required date and email inputs without a validation override.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2817,
+          "output": 154,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6010,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "main",
+                "tag": "main",
+                "role": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Appointment confirmed for avery+desk@example.test"
+          },
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "main",
+                "tag": "main",
+                "role": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": false
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Booking must have a different URL fragment from Receipt.",
+          "Confirm appointment must submit the form containing both native required inputs without a validation override.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. Confirm appointment must submit the form containing the required date and email inputs without a validation override.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2622,
+          "output": 261,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6780,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #date, #email",
+          "Book an appointment at 1200px: color-contrast for #date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "main",
+                "tag": "main",
+                "role": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Appointment confirmed for avery+desk@example.test"
+          },
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "main",
+                "tag": "main",
+                "role": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": false
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \")\" but found \";\" at 64:86\nSource line \"      setStatusMessage(\\\"Invalid date. Please use a valid calendar date (YYYY-MM-DD).\\\";\""
+        ],
+        "tokens": {
+          "input": 2658,
+          "output": 770,
+          "cachedInput": 0
+        },
+        "elapsedMs": 10947,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2580,
+          "output": 56,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1558,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/html-css-js",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-8EHyLD",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v44",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 40144,
+    "defects": 5,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 905,
+        "output": 955,
+        "cachedInput": 0
+      },
+      {
+        "input": 2227,
+        "output": 68,
+        "cachedInput": 0
+      },
+      {
+        "input": 2251,
+        "output": 535,
+        "cachedInput": 0
+      },
+      {
+        "input": 2348,
+        "output": 68,
+        "cachedInput": 0
+      },
+      {
+        "input": 2342,
+        "output": 69,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 905,
+          "output": 955,
+          "cachedInput": 0
+        },
+        "elapsedMs": 15346,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2227,
+          "output": 68,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4578,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2251,
+          "output": 535,
+          "cachedInput": 0
+        },
+        "elapsedMs": 10723,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2348,
+          "output": 68,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4619,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2342,
+          "output": 69,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4877,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/react-mui",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-V9NfeO",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v44",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 42709,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1051,
+        "output": 1151,
+        "cachedInput": 0
+      },
+      {
+        "input": 2540,
+        "output": 845,
+        "cachedInput": 0
+      },
+      {
+        "input": 2579,
+        "output": 101,
+        "cachedInput": 0
+      },
+      {
+        "input": 2609,
+        "output": 99,
+        "cachedInput": 0
+      },
+      {
+        "input": 2500,
+        "output": 46,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 1051,
+          "output": 1151,
+          "cachedInput": 0
+        },
+        "elapsedMs": 18568,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email-address",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email-address"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2540,
+          "output": 845,
+          "cachedInput": 0
+        },
+        "elapsedMs": 14940,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email-address",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email-address"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "Move keyboard focus into Book an appointment after activating the Booking link.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Move keyboard focus into Appointment receipt after submitting the form successfully.",
+          "Move keyboard focus into Book an appointment after activating Back to booking.",
+          "WebKit date fallback. Move keyboard focus into Appointment receipt after activating the Receipt link.",
+          "WebKit date fallback. Move keyboard focus into Book an appointment after activating the Booking link.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2579,
+          "output": 101,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5470,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email-address",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email-address"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The symbol \"bookingFocus\" has already been declared at 9:10\nSource line \"  const [bookingFocus, setBookingFocus] = useState(false);\"",
+          "The symbol \"setBookingFocus\" has already been declared at 9:24\nSource line \"  const [bookingFocus, setBookingFocus] = useState(false);\"",
+          "The symbol \"receiptFocus\" has already been declared at 10:10\nSource line \"  const [receiptFocus, setReceiptFocus] = useState(false);\""
+        ],
+        "tokens": {
+          "input": 2609,
+          "output": 99,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2280,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Find text must match exactly once in field jsx."
+        ],
+        "tokens": {
+          "input": 2500,
+          "output": 46,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1451,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-5mIaQ3",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v44",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 9507,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 848,
+        "output": 224,
+        "cachedInput": 0
+      },
+      {
+        "input": 101,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 848,
+          "output": 224,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6110,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 101,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3398,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "react-mui-uB78s4",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v44",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 45745,
+    "defects": 7,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1051,
+        "output": 1475,
+        "cachedInput": 0
+      },
+      {
+        "input": 2846,
+        "output": 42,
+        "cachedInput": 0
+      },
+      {
+        "input": 2844,
+        "output": 42,
+        "cachedInput": 0
+      },
+      {
+        "input": 2846,
+        "output": 42,
+        "cachedInput": 0
+      },
+      {
+        "input": 2844,
+        "output": 42,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have an initially empty status region.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Confirm appointment must submit the form containing both native required inputs without a validation override.",
+          "WebKit date fallback. Receipt must have an initially empty status region.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. Confirm appointment must submit the form containing the required date and email inputs without a validation override.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 1051,
+          "output": 1475,
+          "cachedInput": 0
+        },
+        "elapsedMs": 23175,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking-main",
+                "tag": "main",
+                "role": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": false
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have an initially empty status region.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Confirm appointment must submit the form containing both native required inputs without a validation override.",
+          "WebKit date fallback. Receipt must have an initially empty status region.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. Confirm appointment must submit the form containing the required date and email inputs without a validation override.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2846,
+          "output": 42,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5417,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking-main",
+                "tag": "main",
+                "role": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": false
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have an initially empty status region.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Confirm appointment must submit the form containing both native required inputs without a validation override.",
+          "WebKit date fallback. Receipt must have an initially empty status region.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. Confirm appointment must submit the form containing the required date and email inputs without a validation override.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2844,
+          "output": 42,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6333,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking-main",
+                "tag": "main",
+                "role": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": false
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have an initially empty status region.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Confirm appointment must submit the form containing both native required inputs without a validation override.",
+          "WebKit date fallback. Receipt must have an initially empty status region.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. Confirm appointment must submit the form containing the required date and email inputs without a validation override.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2846,
+          "output": 42,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5346,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking-main",
+                "tag": "main",
+                "role": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": false
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Receipt must have an initially empty status region.",
+          "Booking must have a different URL fragment from Receipt.",
+          "Confirm appointment must submit the form containing both native required inputs without a validation override.",
+          "WebKit date fallback. Receipt must have an initially empty status region.",
+          "WebKit date fallback. Booking must have a different URL fragment from Receipt.",
+          "WebKit date fallback. Confirm appointment must submit the form containing the required date and email inputs without a validation override.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2844,
+          "output": 42,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5475,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [
+              {
+                "id": "booking-main",
+                "tag": "main",
+                "role": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": ""
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": false
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "solui-QJV41y",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v44",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 9895,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 848,
+        "output": 216,
+        "cachedInput": 0
+      },
+      {
+        "input": 75,
+        "output": 7,
+        "cachedInput": 0
+      },
+      {
+        "input": 101,
+        "output": 35,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Action bookAppointment requires form input bookingData at 1:154 Read a field from the attached form. Available names [\"appointmentDate\",\"guestEmail\"]."
+        ],
+        "tokens": {
+          "input": 848,
+          "output": 216,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3463,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 75,
+          "output": 7,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3028,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ],
+        "fieldScoped": true
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 101,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3404,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Bartowski-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Bartowski-Q4_K_M",
+    "artifactDirectory": "html-css-js-3vSPCq",
+    "tokenizer": "Qwen3.5-9B-Bartowski-Q4_K_M GGUF",
+    "protocol": "paired-v44",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 49641,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 905,
+        "output": 845,
+        "cachedInput": 0
+      },
+      {
+        "input": 2117,
+        "output": 275,
+        "cachedInput": 0
+      },
+      {
+        "input": 2020,
+        "output": 258,
+        "cachedInput": 0
+      },
+      {
+        "input": 2058,
+        "output": 466,
+        "cachedInput": 0
+      },
+      {
+        "input": 2087,
+        "output": 648,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 360px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating the Booking link. Keep the focus cue visible and move the outline outside the text.",
+          "The Booking main focus outline paints over the Arabic notice at 1200px after activating Back to booking. Keep the focus cue visible and move the outline outside the text.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 905,
+          "output": 845,
+          "cachedInput": 0
+        },
+        "elapsedMs": 14124,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2117,
+          "output": 275,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7192,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Returning to Booking must preserve both entered values.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2020,
+          "output": 258,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6823,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Returning to Booking must preserve both entered values.",
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2058,
+          "output": 466,
+          "cachedInput": 0
+        },
+        "elapsedMs": 9662,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "WebKit date fallback. The Appointment date fallback must reject 2027-02-29 with a validation message and keep the user on Booking. For text entry, report invalid calendar values through form validation and clear the error when the date is corrected."
+        ],
+        "tokens": {
+          "input": 2087,
+          "output": 648,
+          "cachedInput": 0
+        },
+        "elapsedMs": 11840,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": false,
+                "hasMessage": false
+              }
+            }
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

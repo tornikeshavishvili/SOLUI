@@ -16,7 +16,7 @@ import { assessBooking, probeDateInput } from "./booking.mjs";
 import { bookingObservation } from "./booking-observation.mjs";
 import { bookingDescription, bookingNotice, revisedBookingNotice, localizedParagraph } from "./booking-locale.mjs";
 import { applyArtifactEdits, ArtifactEditError, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, editsSchema } from "./repair-artifact.mjs";
-import { browserExamples, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
+import { browserExamples, calendarValidationExample, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
 import { assessBrand, brandGuidance, brandSeed, brandStyleExcerpt, brandValueSchema } from "./booking-brand.mjs";
 import { directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
 import { assessDirectory, directoryCopy, directoryPrompt, directorySoluiGuide } from "./directory-case.mjs";
@@ -53,7 +53,8 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const exactRevision = bookingTask || directoryTask;
 const guide = requestedTask === "booking" ? process.env.SOLUI_BENCH_GUIDE : undefined;
-const routeDiagnostics = guide === "route-diagnostics";
+const calendarGuidance = guide === "calendar-guidance";
+const routeDiagnostics = calendarGuidance || guide === "route-diagnostics";
 const freshDraft = routeDiagnostics || guide === "fresh-draft";
 const dateFallback = freshDraft || guide === "date-fallback";
 const focusPaint = dateFallback || guide === "focus-paint";
@@ -88,6 +89,7 @@ const bookingProtocols = {
   "date-fallback": "paired-v42",
   "fresh-draft": "paired-v43",
   "route-diagnostics": "paired-v44",
+  "calendar-guidance": "paired-v45",
 };
 const directoryProtocol = directoryResolvedIds ? "paired-v36" : directoryPlaceholderScoped ? "paired-v35" : directoryInitialDiagnostics ? "paired-v34" :
   directoryDescriptionScoped ? "paired-v33" : directoryCopyDiagnostics ? "paired-v32" :
@@ -220,6 +222,15 @@ if (comparableExamples) {
 }
 if (visualChecks) {
   stacks["react-mui"] += "\nFor the native date input, use a separate visible label associated with an OutlinedInput, or keep the date input's floating label shrunk even when empty.";
+}
+if (calendarGuidance) {
+  stacks.solui += "\nUse the native date declaration in the form. SOLUI supplies calendar validation when the browser renders it as text, validates before running the action, and moves focus to the active main.";
+  const browserGuidance = "\nFor a native date input that falls back to text, this standalone helper uses normal form validation:\n" +
+    calendarValidationExample + "\nCall it on the input event to clear stale messages and on submit before checking form.reportValidity(). " +
+    "Use a visible outline with a positive offset and outer space around a focused main. Keep the booking form mounted when hidden.";
+  stacks["html-css-js"] += browserGuidance;
+  stacks["react-mui"] += browserGuidance +
+    " With OutlinedInput, pass the native input element to the helper. Use Box component=\"main\" and a visible positive outlineOffset in its sx styles.";
 }
 const patchInstructions = 'When asked for exact edits, return {"edits":[{"field":"the field name","find":"unique existing text","replace":"new text"}]}. ' +
   "Make only the edits needed by the diagnostics. Use each find string exactly once in its source field. Apply up to four edits in sequence.";
@@ -587,6 +598,9 @@ try {
       }),
       ...(routeDiagnostics && {
         routeDiagnostics: "Report the observed main, nesting and visibility when a heading exists on a failed route. Preserve that parsed artifact for exact edits. Include bounded browser error messages.",
+      }),
+      ...(calendarGuidance && {
+        calendarGuidance: "Explain date fallback, visible focus paint and retaining form values. Both browser stacks receive the same standalone date-validation example. SOLUI receives guidance for its native declaration.",
       }),
       ...(directoryTask && {
         service: "Read-only access to the project directory service on a fresh SQLite database with the checked-in directory seed on each verification.",

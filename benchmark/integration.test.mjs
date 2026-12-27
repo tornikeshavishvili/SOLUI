@@ -11,6 +11,7 @@ import { assessDirectory, directoryCopy, openDirectoryFixture } from "./director
 import { directoryReferences } from "./directory-references.mjs";
 import { previewArtifact } from "./artifact-preview.mjs";
 import { bookingDescription, bookingNotice, checkBookingLanguages } from "./booking-locale.mjs";
+import { calendarValidationExample } from "./booking-examples.mjs";
 import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
 import { describeBookingLandmark } from "./booking-observation.mjs";
 import { bookingReferences } from "./references.mjs";
@@ -151,6 +152,40 @@ test("booking focus paint detects an outline over Arabic text and verifies an of
     assert.equal(after.noticeInkPixels, before.noticeInkPixels);
     assert.equal(after.overlappingPixels, 0);
     assert.equal(await main.evaluate(node => node.matches(":focus-visible") && getComputedStyle(node).outlineStyle), "solid");
+  } finally {
+    await browser.close();
+  }
+});
+
+test("the booking guide's calendar example validates and clears a real text fallback", async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.setContent('<form><label>Visit date <input required maxlength="10"></label>' +
+      '<button type="submit">Request</button><output></output></form>');
+    await page.addScriptTag({ content: calendarValidationExample + `
+      const field = document.querySelector("input");
+      field.addEventListener("input", () => checkCalendarField(field));
+      document.querySelector("form").addEventListener("submit", event => {
+        event.preventDefault();
+        checkCalendarField(field);
+        if (event.currentTarget.reportValidity()) document.querySelector("output").value = field.value;
+      });
+    ` });
+    const input = page.getByRole("textbox", { name: "Visit date" });
+    const submitted = page.locator("output");
+    for (const invalid of ["2027-02-29", "02/15/2027", "0000-01-01"]) {
+      await input.fill(invalid);
+      await input.press("Enter");
+      assert.ok(await input.evaluate(field => field.validity.customError && field.validationMessage.length > 0));
+      assert.equal(await submitted.textContent(), "");
+    }
+    await input.fill("2028-02-29");
+    assert.ok(await input.evaluate(field => field.validity.valid));
+    await input.press("Enter");
+    assert.equal(await submitted.textContent(), "2028-02-29");
+    await input.fill("");
+    assert.ok(await input.evaluate(field => field.validity.valueMissing && !field.validity.customError));
   } finally {
     await browser.close();
   }

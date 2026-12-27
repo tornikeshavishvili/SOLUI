@@ -44,7 +44,7 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
   try {
     const dateInputType = await probeDateInput(browser);
     for (const item of cases) {
-      const routeDiagnostics = item.protocol === "paired-v44";
+      const routeDiagnostics = ["paired-v44", "paired-v45"].includes(item.protocol);
       const twoBrowserProtocol = item.protocol === "paired-v42" || item.protocol === "paired-v43" || routeDiagnostics;
       const replayDateFallback = (allowDateFallback || twoBrowserProtocol) && dateInputType === "text";
       const boundary = await previewArtifact(item.output);

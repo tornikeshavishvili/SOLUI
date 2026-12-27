@@ -71,3 +71,11 @@ export const explicitDocumentExample = {
     .replace('<nav aria-label', '</head><body><nav aria-label')
     .concat('</body></html>'),
 };
+
+export const calendarValidationExample = String.raw`function checkCalendarField(field) {
+  const value = field.value;
+  const time = Date.parse(value + "T00:00:00Z");
+  const iso = Number.isFinite(time) && new Date(time).toISOString().slice(0, 10);
+  const valid = /^\d{4}-\d{2}-\d{2}$/.test(value) && Number(value.slice(0, 4)) > 0 && iso === value;
+  field.setCustomValidity(field.type === "date" || !value || valid ? "" : "Enter a valid date (YYYY-MM-DD).");
+}`;

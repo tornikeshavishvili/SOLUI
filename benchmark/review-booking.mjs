@@ -52,7 +52,7 @@ try {
           });
           await page.goto(site.url);
           const manualChecks = new Set();
-          const routeDiagnostics = run.protocol === "paired-v44";
+          const routeDiagnostics = ["paired-v44", "paired-v45"].includes(run.protocol);
           const focusPaint = ["paired-v41", "paired-v42", "paired-v43"].includes(run.protocol) || routeDiagnostics;
           const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, undefined, {
             targetedRepair: true, visualChecks: true, routeFocus: true, mixedLocale: true,
