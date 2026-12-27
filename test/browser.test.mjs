@@ -92,6 +92,9 @@ test("reports a functional regression when confirmation binds the wrong form fie
   assert.equal(failures[0].id, "confirmationResult");
   assert.match(failures[0].message, /case@example\.test.*2027-01-15/);
   assert.equal(failures[0].writes[0].id, "action/book/0");
+  assert.ok(failures[0].interactions.some(event =>
+    event.event === "submit" && event.id === "bookingForm" && event.submitter === "confirm" && event.prevented));
+  assert.doesNotMatch(JSON.stringify(failures[0].interactions), /case@example\.test|2027-01-15/);
   const withEcho = scenarios.map(scenario => ({
     ...scenario, steps: scenario.steps.map(step => step.id === "confirmationResult" ?
       { op: "echo", id: step.id, value: "email" } : step),

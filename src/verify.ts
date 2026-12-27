@@ -34,8 +34,10 @@ export type Step =
 export type Scenario = { name: string; steps: Step[]; requirement?: string };
 export type Exception = { id: string; code: string; reason: string; page?: string; maxWidth?: number };
 export type InspectOptions = { id?: string; route?: string; offset?: number; limit?: number; scenario?: Scenario; accessibility?: boolean };
+type Interaction = { event: string; id?: string; submitter?: string; prevented: boolean };
+type ScenarioWindow = Window & { __soluiScenarioInteractions?: Interaction[] };
 type Diagnostic = { code: string; id?: string; message: string; page?: string; checkpoint?: string; requirement?: string; step?: number;
-  formField?: { name: string; action?: string } };
+  formField?: { name: string; action?: string }; interactions?: Interaction[] };
 type Measurement = Record<string, string | number | boolean>;
 export type Preservation = { mode: "capture" | "compare"; readings: Map<string, Measurement> };
 class EchoMismatch extends Error {
@@ -494,6 +496,26 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
             api.__reportSoluiError((event as CustomEvent).detail);
           });
         });
+        if (scenarios.length) await page.addInitScript(() => {
+          const interactions: Interaction[] = [];
+          Object.defineProperty(window, "__soluiScenarioInteractions", { value: interactions });
+          const id = (node: Element | null) => {
+            const value = node?.closest<HTMLElement>("[data-solui]")?.dataset.solui;
+            return value && value.length > 256 ? value.slice(0, 253) + "..." : value;
+          };
+          const record = (event: Event) => {
+            const node = event.target;
+            const button = event instanceof SubmitEvent ? event.submitter : null;
+            if (!(node instanceof Element) || node.closest("[data-private]") || button?.closest("[data-private]")) return;
+            const name = id(node);
+            if (!name) return;
+            interactions.push({ event: event.type, id: name, submitter: id(button), prevented: event.defaultPrevented });
+            if (interactions.length > 6) interactions.shift();
+          };
+          window.addEventListener("click", record);
+          window.addEventListener("submit", record);
+          window.addEventListener("invalid", record, true);
+        });
         const manualAccessibility = new Set<string>();
         const accessibilityReview = new Map<string, { rule: string; selector?: string; checkpoint?: string; page?: string; reason: string }>();
         page.on("pageerror", (error) => diagnostics.push({ code: "runtime-error", message: error.message }));
@@ -569,10 +591,13 @@ export async function verify(dir: string, views: View[], scenarios: Scenario[] =
             } catch (error) {
               const message = error instanceof Error ? error.message.split("\n")[0]! : String(error);
               const node = await target(page, step.id).and(page.locator("[data-private], [data-private] *")).count() > 0;
+              const interactions = node ? undefined : await page.evaluate(() =>
+                (window as ScenarioWindow).__soluiScenarioInteractions).catch(() => undefined);
               diagnostics.push({ code: error instanceof PreservationMismatch ? "regression" : "scenario",
                 id: step.id, requirement: scenario.requirement, step: stepIndex + 1,
                 message: scenario.name + " / " + step.op + ": " + (node ? "Assertion failed for private content" : message),
-                ...(!node && error instanceof EchoMismatch && { formField: error.field }) });
+                ...(!node && error instanceof EchoMismatch && { formField: error.field }),
+                ...(interactions?.length && { interactions }) });
               passed = false;
               break;
             }
