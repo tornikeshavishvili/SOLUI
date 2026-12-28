@@ -1,0 +1,28 @@
+{
+  "command": "npm run test:verify",
+  "platform": "win32",
+  "node": "v24.21.0",
+  "runtimeCommit": "68ae1d6",
+  "tests": {
+    "compileBuildSpatial": 50,
+    "package": 1,
+    "browserReleaseRepairIntegration": 79,
+    "failed": 0
+  },
+  "https": {
+    "protocol": "directory-https-soak-v6",
+    "gateway": "v2.11.9",
+    "transportChecks": 11,
+    "clients": 4,
+    "cyclesPerClient": 3,
+    "restoredContacts": 28,
+    "browserErrors": 0
+  },
+  "design": {
+    "browser": "161.0.8219.4",
+    "captures": 54,
+    "doubledText": 18,
+    "overflow": 0,
+    "independentReview": "pending"
+  }
+}

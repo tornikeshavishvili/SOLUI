@@ -8,6 +8,8 @@ The Windows release suite passed 126 tests, followed by local authenticated HTTP
 
 The subsequent Windows verification passed 127 compiler, package, browser, release and repair tests. The HTTPS step initially stopped because Caddy was outside PATH. Rerunning that step with the existing Caddy 2.11.9 executable passed all 11 transport checks and persisted 28 contacts with zero browser errors. The current default design packet contains 54 local captures with zero document overflow. [Windows rerun](../benchmark/results/codex-visual-reasoning-local-verification.json)
 
+The current Windows suite passed all 130 tests and the authenticated HTTPS rehearsal in one run. The rehearsal persisted 28 contacts with zero browser errors. The local design packet was regenerated after the compact heading fix. [Current Windows evidence](../benchmark/results/compact-heading-local-verification.json)
+
 | # | Owner | Status | Acceptance criterion | Evidence | Scope or remaining work |
 |---|---|---|---|---|---|
 | 1 | 1 | Verified | AI can author, inspect and revise a UI from a concise language description. | Scoped language guidance and ID-based source lookup. Both text-only models completed authoring and revision for Preferences and multi-page booking. Both passed all three SOLUI v26 Arabic directory runs through real asynchronous loading, failure and recovery. Gemma repaired a compiler-diagnosed reserved ID, and the earlier v7 and v9 trials demonstrate inspection-guided repair. | Verified on the supported declarative workflows across the two model families |
@@ -38,7 +40,7 @@ The subsequent Windows verification passed 127 compiler, package, browser, relea
 
 ## Release evidence still needed
 
-The continuing GPT‑6.2 Sol comparisons added seven matched app authoring and revision pairs and separate visual and functional repair trials. They measure tokens, peak input, elapsed time, successful verification and repair attempts. Scope and negative results are retained. The public quality comparison still needs the owner's independent review. [Protocol and results](../benchmark/README.md#continuing-codex-sessions)
+The continuing GPT‑6.2 Sol comparisons added seven matched app authoring and revision pairs and separate visual and functional repair trials. They measure tokens, peak input, elapsed time, successful verification and repair attempts. Scope and negative results are retained. The quality comparison still needs the owner's independent review. [Protocol and results](../benchmark/README.md#continuing-codex-sessions)
 
 Owner items 7, 11 and 25 need independent design and accessibility review of the release UIs and comparison artifacts. Owner item 22 needs verification against the intended deployment. No staging environment was supplied for this review.
 
