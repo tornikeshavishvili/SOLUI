@@ -40,6 +40,8 @@ npm run test:regression
 
 Run `npm run test:verify` for the local release suite and `npm run test:accessibility` for the platform's screen-reader audit. [Local prerequisites and reports](docs/12_RELEASE_REVIEW.md#local-verification)
 
+Run `npm run test:layout` while iterating on planning, declarative styles and layout repairs. It runs the spatial unit tests and focused browser workflows. Use the release suite before a milestone.
+
 ## Read in this order
 
 | File | Purpose |

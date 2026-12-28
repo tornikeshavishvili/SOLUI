@@ -4,7 +4,7 @@ import { argbFromHex, Hct, hexFromArgb, SchemeTonalSpot } from "@material/materi
 import { type Element, type Scalar } from "./language.js";
 import { fail, string } from "./values.js";
 
-export const theme = readFileSync(new URL("../styles/material.css", import.meta.url), "utf8");
+export const theme = "@layer solui-defaults {\n" + readFileSync(new URL("../styles/material.css", import.meta.url), "utf8") + "\n}";
 const roles = [
   "primary", "onPrimary", "primaryContainer", "onPrimaryContainer",
   "secondary", "onSecondary", "secondaryContainer", "onSecondaryContainer",
@@ -58,6 +58,18 @@ const dimension = new Map(Object.entries({
   size: "font-size", lineHeight: "line-height", spacing: "letter-spacing", basis: "flex-basis",
   x: "inset-inline-start", y: "inset-block-start",
 }));
+const numericLength = /^\d{1,4}(?:\.\d+)?(?:px|em|rem|vw|vh|%)$/;
+const intrinsicLength = /^(?:auto|fit-content|max-content|min-content)$/;
+const lengthToken = (value: Scalar) => typeof value === "number" ? value + "px" : String(value);
+
+export function appMaxWidth(node: Element) {
+  const value = node.props.maxWidth;
+  if (value === undefined) return;
+  const token = lengthToken(value);
+  if (!numericLength.test(token)) fail({ ...node, location: node.values.maxWidth ?? node.location }, "Invalid length for app maxWidth");
+  return token;
+}
+
 const colorProps = new Map(Object.entries({ bg: "background-color", color: "color", border: "border-color" }));
 const enumerations = new Map<string, [string, string[]]>([
   ["align", ["align-items", ["start", "center", "end", "stretch", "baseline"]]],
@@ -73,10 +85,10 @@ const enumerations = new Map<string, [string, string[]]>([
 
 export function styleProperty(node: Element, name: string, value: Scalar): string {
   if (dimension.has(name)) {
-    const token = typeof value === "number" ? value + "px" : String(value);
-    const length = /^(?:\d{1,4}(?:\.\d+)?(?:px|em|rem|vw|vh|%)|auto|fit-content|max-content|min-content)$/;
-    const offset = /^(?:-?\d{1,4}(?:\.\d+)?(?:px|em|rem|vw|vh|%)|auto)$/;
-    if (!(name === "x" || name === "y" ? offset : length).test(token)) {
+    const token = lengthToken(value);
+    const offset = name === "x" || name === "y";
+    if (!numericLength.test(offset && token.startsWith("-") ? token.slice(1) : token) &&
+      !(offset ? token === "auto" : intrinsicLength.test(token))) {
       fail(node, "Invalid length for " + name);
     }
     return dimension.get(name) + ":" + token;

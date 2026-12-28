@@ -26,6 +26,7 @@
     "build": "npm run compile && node dist/cli.js build examples/appointment.solui .solui/appointment",
     "test": "npm run compile && node --test test/compiler.test.mjs test/build.test.mjs test/spatial.test.mjs",
     "test:browser": "npm run compile && node --test test/browser.test.mjs",
+    "test:layout": "npm run compile && node --test test/spatial.test.mjs && node --test --test-name-pattern=\"projects runtime|layout constraints|cross-module repairs|clipping defect|measured sibling intersections\" test/browser.test.mjs",
     "test:package": "node --test test/package.test.mjs",
     "test:release": "npm run compile && node --test test/release.test.mjs",
     "test:regression": "npm run compile && node --test test/repair-release.test.mjs",

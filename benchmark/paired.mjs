@@ -25,11 +25,13 @@ import { assessDirectory, directoryCopy, directoryPrompt, directorySoluiGuide } 
 import { catalogueExamples, directoryReferences } from "./directory-references.mjs";
 import { previewArtifact } from "./artifact-preview.mjs";
 import { assessPreferences, preferencesCopy } from "./preferences.mjs";
+import { codexTrial } from "./codex-trial.mjs";
 
 const [binary, modelPath, model, repeatInput = "3"] = process.argv.slice(2);
+const codex = binary === "--codex";
 const repeats = Number(repeatInput);
 if (!binary || !modelPath || !model || !Number.isInteger(repeats) || repeats < 1 || repeats > 20) {
-  throw new Error("Usage: node benchmark/paired.mjs <llama-server> <GGUF path> <model label> [repeats]");
+  throw new Error("Usage: node benchmark/paired.mjs <llama-server> <GGUF path> <model label> [repeats] or --codex <codex.js> <model> [repeats]");
 }
 
 const views = [{ width: 360, height: 780 }, { width: 1200, height: 800 }];
@@ -134,7 +136,7 @@ const baseProtocol = encodingBooking ? "paired-booking-encoding-v2" : compareDir
   preferencesFormGuide ? "paired-v57" : preferencesFieldScope ? "paired-v55" : preferencesAdaptExample ? "paired-v54" :
   preferencesIdExample ? "paired-v53" : preferencesExample ? "paired-v52" : compactPreferences ? "paired-v51" :
   preferencesGrammar ? "paired-v50" : requestedTask === "functional" ? "paired-v9" : "paired-v7";
-const protocol = baseProtocol + (diagnosticEdits ? "-compiler-edit" : "");
+const protocol = baseProtocol + (diagnosticEdits ? "-compiler-edit" : "") + (codex ? "-codex" : "");
 const original = directoryTask ? directoryCopy.description : mixedLocale ? bookingNotice : bookingTask ? bookingDescription :
   preferencesCopy.original;
 const revision = directoryTask ? directoryCopy.revision : mixedLocale ? revisedBookingNotice :
@@ -351,20 +353,26 @@ function seededArtifact(stack, reference) {
   return { artifact, field, excerpt };
 }
 
-const runner = createServer();
-await new Promise(resolve => runner.listen(0, "127.0.0.1", resolve));
-const port = runner.address().port;
-await new Promise((resolve, reject) => runner.close(error => error ? reject(error) : resolve()));
-const origin = "http://127.0.0.1:" + port;
-const server = spawn(binary, ["-m", modelPath, "--host", "127.0.0.1", "--port", String(port), "--no-webui",
-  "--device", device, "-ngl", "99", "-c", exactRevision ? "12288" : "8192", "-np", "1", "--reasoning", "off"], { windowsHide: true });
+let server;
+let origin;
 let tail = "";
 let startupError;
-server.on("error", error => { startupError = error; });
-server.stdout.resume();
-server.stderr.on("data", chunk => { tail = (tail + chunk).slice(-3000); });
+if (!codex) {
+  const runner = createServer();
+  await new Promise(resolve => runner.listen(0, "127.0.0.1", resolve));
+  const port = runner.address().port;
+  await new Promise((resolve, reject) => runner.close(error => error ? reject(error) : resolve()));
+  origin = "http://127.0.0.1:" + port;
+  server = spawn(binary, ["-m", modelPath, "--host", "127.0.0.1", "--port", String(port), "--no-webui",
+    "--device", device, "-ngl", "99", "-c", exactRevision ? "12288" : "8192", "-np", "1", "--reasoning", "off"], { windowsHide: true });
+  server.on("error", error => { startupError = error; });
+  server.stdout.resume();
+  server.stderr.on("data", chunk => { tail = (tail + chunk).slice(-3000); });
+}
+const codexClient = codex ? await codexTrial(modelPath, model) : undefined;
 
 async function ready() {
+  if (codex) return;
   for (let attempt = 0; attempt < 150; attempt++) {
     if (startupError) throw startupError;
     if (server.exitCode !== null) throw new Error(tail);
@@ -379,11 +387,11 @@ function responseConstraint(stack, revising, repairTarget, candidateStack) {
   if (scopedBrand) return { json_schema: brandValueSchema };
   if (!constrained && !brandTask) return { response_format: { type: "json_object" } };
   if (repairTarget) return { json_schema: targetedRepair ? artifactEditSchema(Object.keys(repairTarget)) : editsSchema };
-  if (!revising && candidateStack === "solui-plain") return { grammar: plainGrammar };
-  if (!revising && candidateStack === "solui-compact") return { grammar: compactGrammar };
-  if (!revising && stack === "solui" && (bookingGrammar || directoryGrammar)) return { grammar: bookingGrammar ?? directoryGrammar };
+  if (!revising && candidateStack === "solui-plain") return codex ? {} : { grammar: plainGrammar };
+  if (!codex && !revising && candidateStack === "solui-compact") return { grammar: compactGrammar };
+  if (!codex && !revising && stack === "solui" && (bookingGrammar || directoryGrammar)) return { grammar: bookingGrammar ?? directoryGrammar };
   const fields = revising || brandTask ? ["find", "replace"] : stack === "react-mui" ? ["jsx"] :
-    stack === "solui" ? ["source", "host"] : ["html", "css", "js"];
+    stack === "solui" ? (codex && !directoryTask ? ["source"] : ["source", "host"]) : ["html", "css", "js"];
   return {
     json_schema: {
       type: "object",
@@ -395,6 +403,7 @@ function responseConstraint(stack, revising, repairTarget, candidateStack) {
 }
 
 async function ask(messages, calls, seed, constraint) {
+  if (codexClient) return codexClient.ask(messages, calls, constraint);
   const response = await fetch(origin + "/v1/chat/completions", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -417,6 +426,7 @@ async function ask(messages, calls, seed, constraint) {
 }
 
 async function tokenizerCount(content) {
+  if (codex) return null;
   const response = await fetch(origin + "/tokenize", {
     method: "POST", headers: { "content-type": "application/json" },
     body: JSON.stringify({ content, add_special: false }), signal: AbortSignal.timeout(10000),
@@ -566,8 +576,8 @@ try {
         throw new Error("The date-fallback benchmark requires Chromium with native date entry and WebKit without it. Observed " + states.join(" and ") + ".");
       }
     }
-    const weights = createHash("sha256");
-    for await (const chunk of createReadStream(modelPath)) weights.update(chunk);
+    const weights = codex ? undefined : createHash("sha256");
+    if (weights) for await (const chunk of createReadStream(modelPath)) weights.update(chunk);
     const compiler = createHash("sha256");
     for (const file of ["language", "compiler", "runtime", "collections", "extensions", "theme", "assets", "values", "temporal-input", "build", "project"]) {
       compiler.update(await readFile(new URL("../dist/" + file + ".js", import.meta.url)));
@@ -576,6 +586,7 @@ try {
     const runner = createHash("sha256");
     runner.update(await readFile(new URL("../dist/input-layout.js", import.meta.url)));
     for (const file of ["paired.mjs", "references.mjs", "booking.mjs", "artifact-preview.mjs",
+      ...(codex ? ["codex-trial.mjs"] : []),
       ...(focusPaint ? ["booking-focus-paint.mjs"] : [])]) {
       runner.update(await readFile(new URL(file, import.meta.url)));
     }
@@ -599,24 +610,26 @@ try {
         runner.update(await readFile(new URL(file, import.meta.url)));
       }
     }
-    const version = spawnSync(binary, ["--version"], { encoding: "utf8", windowsHide: true });
+    const version = spawnSync(codex ? process.execPath : binary, codex ? [modelPath, "--version"] : ["--version"],
+      { encoding: "utf8", windowsHide: true });
     if (version.status !== 0) throw version.error ?? new Error("Could not identify the inference server version.");
     const metadata = {
-      protocol, model, device, modelSha256: weights.digest("hex"),
+      protocol, model, ...(codex ? { effort: "medium", transport: "Codex CLI", seedControl: "fixed task and settings" } :
+        { device, modelSha256: weights.digest("hex"), temperature: 0.15, maxOutputTokens }),
       compilerSha256: compiler.digest("hex"), runnerSha256: runner.digest("hex"), browser: browser.version(), node: process.version,
       ...(dateFallback && { browserTargets: targets.map(target => ({ engine: target.browser.browserType().name(),
         version: target.browser.version(), dateInputType: target.allowDateFallback ? "text" : "date" })) }),
       host: { platform: platform(), arch: arch(), cpu: cpus()[0]?.model },
       inference: [version.stdout.trim(), version.stderr.trim()].filter(Boolean).join("\n"),
       repeats, task, stackVersions: JSON.parse(await readFile(new URL("./package.json", import.meta.url), "utf8")).dependencies,
-      views, maxCalls: 5, temperature: 0.15, maxOutputTokens,
+      views, maxCalls: 5,
       ...(compareCompact && { encodingComparison: { mode: encodingMode, stacks: candidates, baseline: stacks.solui, compact: compactGuide, ...(compareDirect && { plain: plainGuide }),
         guideTokens: Object.fromEntries(await Promise.all(Object.entries({
           ...stacks, "solui-compact": compactGuide, ...(compareDirect && { "solui-plain": plainGuide }),
         }).map(async ([stack, text]) =>
           [stack, await tokenizerCount(text)]))),
         note: "Same task, model, verifier and targeted revision. The generation grammar matches each SOLUI guide." } }),
-      ...(constrained && { constraints: {
+      ...(!codex && constrained && { constraints: {
         solui: directoryBounded ? directoryGrammarName : directoryFeedback ? "directory.gbnf plus service feedback properties" :
           directoryGuide ? directoryGrammarName : bookingRecovery ? "booking.gbnf with two required pages" :
             preferencesGrammar ? "booking.gbnf with one required page" : bookingGrammar ? "booking.gbnf" : "required JSON string fields",
@@ -968,7 +981,7 @@ try {
         const record = {
           id: model + "/" + task + "/" + run + "/" + candidateStack, pair: String(run), task, stack: candidateStack, model,
           artifactDirectory: basename(dir),
-          tokenizer: model + " GGUF", protocol, mode: "text",
+          tokenizer: model + (codex ? " reported usage" : " GGUF"), protocol, mode: "text",
           verified: !defects.length && (repairTask || rounds.at(-1).revision), elapsedMs: Math.round(performance.now() - started),
           defects: defects.length, repairIterations: repairs, regressions: regressions.size,
           usageComplete: rounds.every(round => round.tokens !== null), calls, rounds,
@@ -983,5 +996,6 @@ try {
     await Promise.all(targets.map(target => target.browser.close()));
   }
 } finally {
-  server.kill();
+  server?.kill();
+  await codexClient?.close();
 }

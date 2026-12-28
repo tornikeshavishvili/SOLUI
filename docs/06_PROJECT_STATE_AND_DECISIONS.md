@@ -37,6 +37,8 @@ The owner had previously considered an AI-oriented UI development language in th
 | D-019 | Develop and verify locally on Windows. Keep browser output portable and repeat Linux checks when the owner supplies a local Linux environment. Keep the private GitHub repository and use local commands for verification. | Agreed 2026-12-27 |
 | D-020 | Optimize AI comprehension and efficiency across the full cycle without a human-readability requirement. Add browser-free visual reasoning with genuine SVG as a measured static baseline, and preserve browser verification, provider independence and all other product requirements. | Authorized by owner |
 | D-021 | Derive fixes from general language, runtime and browser layout rules. Test unrelated combinations and retain the full application benchmark outcomes. | Required by owner |
+| D-022 | Use the planner to convey layout, hierarchy and likely edit effects to text-only models. Judge estimated layouts by useful relationships and material errors. The developer inspects and verifies the actual UI in the browser. | Required by owner |
+| D-023 | Use an OpenAI model in the existing Codex workflow for new AI comparisons. Keep the local quantized results as historical evidence and preserve model independence in the compiler, runtime and tooling. Use existing access within the included allowance. | Required by owner |
 
 The architecture review log captures the individual choices, evidence and open questions. [Architecture review log](10_ARCHITECTURE_REVIEW.md)
 

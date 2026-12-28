@@ -10,6 +10,29 @@ import { compile, compactSource, compareLayouts, formatLayoutRows, parse, predic
 
 const run = promisify(execFile);
 
+test("app width caps share one compiled and projected value and support edits by app ID", () => {
+  const source = 'app layout version=1 brand=false { page home "Home" { stack content @height=40; } }';
+  const view = { width: 1000, height: 800, textScale: 1.5 };
+  const caps = [[480, "480px", 480], ["24rem", "24rem", 576], ["24em", "24em", 576],
+    ["60%", "60%", 600], ["50vw", "50vw", 500], ["50vh", "50vh", 400]];
+  const initial = compile(source, { spatial: true });
+  assert.doesNotMatch(initial.cssOverrides, /--max-content/);
+  for (const [value, cssValue, width] of caps) {
+    const edit = replaceProperty(source, "app/layout", "maxWidth", null, value);
+    assert.deepEqual(edit.affected, ["home", "content"]);
+    const compiled = compile(edit.source, { spatial: true });
+    assert(compiled.cssOverrides.includes(":root{--max-content:" + cssValue + "}"));
+    const box = predictLayout(compiled, { views: [view] }).results[0].elements[0][3];
+    assert.deepEqual(box.slice(0, 3), [(view.width - width) / 2, 0, width]);
+    const restored = compile(replaceProperty(edit.source, "app/layout", "maxWidth", value, null).source);
+    assert.equal(restored.cssOverrides, initial.cssOverrides);
+    assert.equal(restored.html, initial.html);
+  }
+  for (const invalid of ['"-1rem"', 'true', '"max-content"', '"1px; color:red"']) {
+    assert.throws(() => compile(source.replace("brand=false", "brand=false maxWidth=" + invalid)), /Invalid length for app maxWidth/);
+  }
+});
+
 test("plan previews a guarded batch across modules with the same geometry as a candidate project", async () => {
   const work = await mkdtemp(join(tmpdir(), "solui-preview-edits-"));
   try {

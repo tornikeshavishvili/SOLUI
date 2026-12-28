@@ -1,0 +1,388 @@
+{
+  "experiments": [
+    {
+      "model": "gpt-6.2-sol",
+      "task": "preferences-generation-and-revision",
+      "protocol": "paired-v57-codex",
+      "compilerSha256": "3fea8114ef072f3a974ebac60b9de31ddade4d7c2412b872331f94048bf6f925",
+      "runnerSha256": "87b4f1e10271d4e898e9ac325c414594924f9dafbc85362405e45442d33c0ac6",
+      "accepted": 3
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "task": "preferences-generation-and-revision",
+      "protocol": "paired-v57-codex",
+      "compilerSha256": "3fea8114ef072f3a974ebac60b9de31ddade4d7c2412b872331f94048bf6f925",
+      "runnerSha256": "0d3d127535b9132a9c23e1f6bc0c5fed0b474ae58edf2a47fc9624d4bd1b02af",
+      "accepted": 3
+    }
+  ],
+  "cases": [
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+      "protocol": "paired-v57-codex",
+      "stack": "solui",
+      "pair": "1",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "7963163071864db55295d006c0ff70d5f88caf60cc54e08275d671eaa7ecaa6d",
+        "app.js": "22107917658159669194b2a81b596fcfface8416aa77c9984620c463d8e98ced",
+        "app.css": "32afdced53d7ba8770843946cdfe28a5fa613a59d9381d6b8613004eb0477ac1",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+      "protocol": "paired-v57-codex",
+      "stack": "html-css-js",
+      "pair": "1",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "9616495e4acd5cff0fcac81f95e0933394eba669deecd71c53dc035b31a4b5c8",
+        "app.js": "11ad18421e58134bae885812e30672e34960875509f9b855c3e0a2b2f466c329",
+        "app.css": "69fe1bfa9a2a4610b97d40a43cc0fc65e933d720ae109a4a34cf81fe0f58145c"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "protocol": "paired-v57-codex",
+      "stack": "react-mui",
+      "pair": "1",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "562a084645c0bf316f5290857f4acacbb02c707280cc1535a403a85c0900aaf1",
+        "app.js": "e9fe6c5da886ef40a7e7b16a973edcede3401f564970349a8ad4a547027f7c16"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+      "protocol": "paired-v57-codex",
+      "stack": "solui",
+      "pair": "1",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "e6467448925eea128eb264004066b4fac2a5f6fc094b6b3863017d4e1bd7c810",
+        "app.js": "4bb71e4ff77988b4fdbb7ec8bc17b01d42d7c56651ddbc7068bbb0bc736625e2",
+        "app.css": "32afdced53d7ba8770843946cdfe28a5fa613a59d9381d6b8613004eb0477ac1",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+      "protocol": "paired-v57-codex",
+      "stack": "html-css-js",
+      "pair": "1",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "2f723d670fc255d7f95c02f8c4cb240541ccf1dead7e94164bff25afc9bcd146",
+        "app.js": "7eeafa3bb7f49559c1caec203fe166257afd5cc5088064c5cc863522ce600b58",
+        "app.css": "b6853e6605500c170f4e2ae13c7ac7b60504b2a90a5f10e9347d7d9d41e9cdd8"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "protocol": "paired-v57-codex",
+      "stack": "react-mui",
+      "pair": "1",
+      "expected": "Set the name you want us to use. Saving a new name replaces the previous preference.",
+      "files": {
+        "index.html": "562a084645c0bf316f5290857f4acacbb02c707280cc1535a403a85c0900aaf1",
+        "app.js": "6b4f5cc5b25ce524da8186d466a981aea38f2ab2feec9c0b6c4c745a729fedd5"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "results": [
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": [
+            "color-contrast for #preferred-name"
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": [
+            "color-contrast for #preferred-name"
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": [
+            "color-contrast for #preferred-name"
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": [
+            "color-contrast for #preferred-name"
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "results": [
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": [
+            "color-contrast for #preferred-name"
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": [
+            "color-contrast for #preferred-name"
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": []
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 360,
+            "height": 780
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": [
+            "color-contrast for #preferred-name"
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+          "protocol": "paired-v57-codex",
+          "viewport": {
+            "width": 1200,
+            "height": 800
+          },
+          "defects": [],
+          "errors": [],
+          "manualChecks": [
+            "color-contrast for #preferred-name"
+          ]
+        }
+      ]
+    }
+  ]
+}

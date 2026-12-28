@@ -1,0 +1,197 @@
+[
+  {
+    "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "solui-0vPi4H",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v57-codex",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 22840,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13857,
+        "output": 281,
+        "cachedInput": 0
+      },
+      {
+        "input": 14149,
+        "output": 202,
+        "cachedInput": 0
+      },
+      {
+        "input": 13733,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unknown visual element main at 5:5 A page supplies the browser main landmark. Place the content inside the page."
+        ],
+        "tokens": {
+          "input": 13857,
+          "output": 281,
+          "cachedInput": 0
+        },
+        "elapsedMs": 9562,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 14149,
+          "output": 202,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8328,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 13733,
+          "output": 47,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4950,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "html-css-js-pvYBTL",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v57-codex",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 26781,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13827,
+        "output": 857,
+        "cachedInput": 0
+      },
+      {
+        "input": 13733,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13827,
+          "output": 857,
+          "cachedInput": 0
+        },
+        "elapsedMs": 21561,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 13733,
+          "output": 47,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5220,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "react-mui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "react-mui-zA0ov5",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v57-codex",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 17358,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13839,
+        "output": 378,
+        "cachedInput": 0
+      },
+      {
+        "input": 13733,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13839,
+          "output": 378,
+          "cachedInput": 0
+        },
+        "elapsedMs": 12024,
+        "manualChecks": [
+          "color-contrast for #preferred-name"
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 13733,
+          "output": 47,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5333,
+        "manualChecks": [
+          "color-contrast for #preferred-name"
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  }
+]

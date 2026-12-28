@@ -1,0 +1,177 @@
+[
+  {
+    "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "solui-R9zpFl",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v57-codex",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 12841,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13873,
+        "output": 156,
+        "cachedInput": 0
+      },
+      {
+        "input": 13731,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13873,
+          "output": 156,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7559,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 13731,
+          "output": 47,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5282,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "html-css-js-X7qU60",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v57-codex",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 25962,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13825,
+        "output": 838,
+        "cachedInput": 0
+      },
+      {
+        "input": 13731,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13825,
+          "output": 838,
+          "cachedInput": 0
+        },
+        "elapsedMs": 20878,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 13731,
+          "output": 47,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5084,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "react-mui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "react-mui-TnGlZ1",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v57-codex",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 17993,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13837,
+        "output": 422,
+        "cachedInput": 0
+      },
+      {
+        "input": 13731,
+        "output": 47,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13837,
+          "output": 422,
+          "cachedInput": 0
+        },
+        "elapsedMs": 12693,
+        "manualChecks": [
+          "color-contrast for #preferred-name"
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 13731,
+          "output": 47,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5300,
+        "manualChecks": [
+          "color-contrast for #preferred-name"
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  }
+]

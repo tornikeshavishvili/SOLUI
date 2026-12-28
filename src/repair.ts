@@ -46,6 +46,11 @@ export function locate(sourceMap: Record<string, SourceEntry>, id: string) {
 }
 
 export function sourceEntry(source: string, id: string, sourceMap = compile(source).sourceMap): SourceEntry {
+  if (id.startsWith("app/")) {
+    const root = parse(source);
+    if (root.kind !== "app" || id !== "app/" + root.id) throw new Error("Unknown app " + id);
+    return { kind: root.kind, location: root.location, values: root.values };
+  }
   if (id.startsWith("style/")) {
     const match = /^style\/([A-Za-z_][\w-]*)(?:\/(compact|medium|expanded))?$/.exec(id);
     if (!match) throw new Error("Invalid style address " + id);
@@ -109,7 +114,7 @@ export function replaceProperty(source: string, id: string, key: string, expecte
   const next = source.slice(0, start) + text + source.slice(end);
   compile(next);
   const affected = Object.entries(sourceMap).filter(([, node]) =>
-    node.location.start === entry.location.start || node.writes?.some(write => write.id === id) ||
+    entry.kind === "app" || node.location.start === entry.location.start || node.writes?.some(write => write.id === id) ||
     id.startsWith("style/") && node.style === entry.style).map(([target]) => target);
   if (id.startsWith("action/")) affected.unshift(id);
   return { source: next, affected, edit: { start, end, text } };

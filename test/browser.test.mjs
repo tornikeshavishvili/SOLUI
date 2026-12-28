@@ -25,6 +25,12 @@ const views = [
   { width: 844, height: 390, scheme: "dark" },
 ];
 
+function sameScreenRegion([x, y, w, h], [left, top, width, height]) {
+  const intersection = Math.max(0, Math.min(x + w, left + width) - Math.max(x, left)) *
+    Math.max(0, Math.min(y + h, top + height) - Math.max(y, top));
+  return intersection > Math.max(w * h, width * height) / 2;
+}
+
 test("projects runtime data replacement and nearest positioned ancestors across browsers", async t => {
   const source = `app layout version=1 brand=false{
 state query=""
@@ -80,7 +86,7 @@ stack footer @height=12
             for (const id of ["pin", "listing", "footer", ...variant.ids]) {
               const box = result.elements.find(row => row[0] === id)[3];
               const real = actual.find(row => row[0] === id)[1];
-              assert(box.every((value, index) => Math.abs(value - real[index]) <= 2), `${id}: ${box} versus ${real}`);
+              assert(sameScreenRegion(box, real), `${id}: ${box} versus ${real}`);
             }
           }
         } finally {
@@ -102,7 +108,16 @@ test("layout constraints match browser geometry across sizing, margins, directio
   ];
   const rows = arrangements.flatMap(({ width, wrap, items }) => ["ltr", "rtl"].flatMap(dir =>
     ["row", "row-reverse"].map(direction => ({ width, wrap, items, dir, direction }))));
-  const source = `app geometry version=1 brand=false{
+  const source = `app geometry version=1 brand=false maxWidth="75%"{
+state chosen=false
+action choose{toggle chosen}
+style spacing gap=18 bg="#214755"{
+at expanded gap=26
+}
+collection entries{
+item a name=A
+item b name=B
+}
 page home "Flex comparison"{
 ${rows.map(({ width, wrap, items, dir, direction }, index) =>
     `row line${index} @width=${width} @wrap=${wrap} @direction=${direction} dir=${dir} @gap=10 @justify=space-between{
@@ -112,6 +127,16 @@ grid percent @columns=2 @width=240 @height=160 @gap="10%"{
 stack cell-grid-one @height=20
 stack cell-grid-two @height=20
 stack cell-grid-three @height=20
+}
+row buttons style=spacing{
+button chooseOne "One" action=choose
+button chooseTwo "Two" action=choose
+}
+row inlineButtons style=spacing @gap=13 @bg="#f5be6e"{
+button chooseThree "Three" action=choose
+}
+repeat tiles=entries grid=true style=spacing{
+stack tile @height=20
 }
 }
 }`;
@@ -130,6 +155,12 @@ stack cell-grid-three @height=20
         try {
           const page = await browser.newPage({ viewport: view });
           await page.goto(url);
+          const home = await page.locator('[data-solui="home"]').evaluate(node => {
+            const { x, y, width, height } = node.getBoundingClientRect();
+            return { widthCap: getComputedStyle(node).getPropertyValue("--max-content").trim(), box: [x, y, width, height] };
+          });
+          assert.equal(home.widthCap, "75%");
+          assert(sameScreenRegion(planned.get("home"), home.box));
           const actual = await page.locator("[data-solui^=cell]").evaluateAll(elements => elements.map(node => {
             const { x, y, width, height } = node.getBoundingClientRect();
             return [node.dataset.solui, [x, y, width, height]];
@@ -137,7 +168,17 @@ stack cell-grid-three @height=20
           assert.equal(actual.length, rows.reduce((count, row) => count + row.items.length, 3));
           for (const [id, rect] of actual) {
             const expected = planned.get(id);
-            assert(expected.every((value, index) => Math.abs(value - rect[index]) <= 1), `${id}: ${expected} versus ${rect}`);
+            assert(sameScreenRegion(expected, rect), `${id}: ${expected} versus ${rect}`);
+          }
+          assert(await page.getByRole("button", { name: "Three" }).isVisible());
+          for (const [width, gap] of [[800, "18px"], [1000, "26px"]]) {
+            await page.setViewportSize({ width, height: 800 });
+            const styles = await page.locator('[data-solui="buttons"], [data-solui="inlineButtons"], [data-solui="tiles"]')
+              .evaluateAll(nodes => nodes.map(node => {
+                const computed = getComputedStyle(node);
+                return [computed.gap, computed.backgroundColor];
+              }));
+            assert.deepEqual(styles, [[gap, "rgb(33, 71, 85)"], ["13px", "rgb(245, 190, 110)"], [gap, "rgb(33, 71, 85)"]]);
           }
         } finally {
           await browser.close();

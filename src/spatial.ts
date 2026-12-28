@@ -433,7 +433,7 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
   }
 
   const nav = [...model.values()].filter(node => !node.parent && node.kind === "nav");
-  const mainWidth = Math.max(0, Math.min(70 * rem, vw - 2 * defaultEdge));
+  const mainWidth = Math.max(0, Math.min(length(spatial.maxWidth, vw) ?? 70 * rem, vw - 2 * defaultEdge));
   const brandFont = 1.375 * rem;
   const brandIcon = spatial.brandIcon ? 2.625 * rem : 0;
   const brandHeight = spatial.brand ? Math.max(spatial.brandIcon ? 2 * rem : 0,

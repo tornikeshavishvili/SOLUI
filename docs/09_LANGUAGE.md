@@ -55,7 +55,7 @@ app feedback "Feedback" version=1 theme=auto {
 
 ## Form echo quickstart
 
-Return `{"source":"..."}`. Use the requested text, distinct IDs and the actual input ID in `from`.
+Return `{"source":"..."}`. A SOLUI `page` supplies the main landmark. Put its content directly inside it. Use the requested text, distinct IDs and the actual input ID in `from`.
 
 ~~~solui
 app survey version=1 {
@@ -71,7 +71,7 @@ app survey version=1 {
 
 ## Compact form quickstart
 
-Return SOLUI source. Use the requested copy and distinct rendered IDs. Read a submitted control by its actual input ID. A form button without an action uses native submission.
+Return SOLUI source. A SOLUI `page` supplies the main landmark. Put its content directly inside it. Use the requested copy and distinct rendered IDs. Read a submitted control by its actual input ID. A form button without an action uses native submission.
 
 ~~~solui
 app poll version=1{
@@ -177,13 +177,15 @@ Action values can read "$state.name", "$form.field" and "$item.field". The speci
 
 ## Styles, localization, and edits
 
+Set `maxWidth` on `app` to cap the width of the main area and app bar. For example, `maxWidth="76rem"` makes that constraint available to both the browser and the planner. Numbers use CSS pixels. Patch it through an address such as `app/studio`.
+
 Styles accept `position=relative` and `position=absolute`, logical offsets `x` and `y` in pixels or CSS length units, an integer `layer` for z-order, and `columns` for a grid with equal tracks. An absolute child's offsets use the nearest positioned ancestor. With inherited RTL direction, positive `x` measures from the right. Apply responsive overrides with `at compact`, `at medium` and `at expanded`.
 
 Prefix a style property with `@` to set it directly on a visual element. For example, `stack mark @position=absolute @x=16 @y=8 @width=48 @height=32 @bg=primary` places a filled box in a positioned ancestor. Direct style values override the referenced style, including its breakpoint rules. Use a named style for reusable values or viewport-specific overrides. Use the rendered ID and a property like `@x` to patch a direct style value.
 
 Lookup and patch IDs of the form `style/styleId` and `style/styleId/compact` address the source style or a breakpoint override. A style change reports affected rendered IDs. `solui plan <source> [options.json] [--against <candidate>]` predicts layout and compares an edit by those IDs before browser verification. [Prediction contract](13_AI_NATIVE_LAYOUT.md)
 
-Material colors follow the accent seed. Theme can be light, dark or auto. Style declarations can override colors, typography, spacing, alignment, sizing and layout. A trusted CSS file can define additional styles, fonts and animations. Use the assets build option to package an approved local asset directory. The browser layout uses logical sizing and spacing in right-to-left and left-to-right directions.
+Material colors follow the accent seed. Theme can be light, dark or auto. The default stylesheet sits in the `solui-defaults` cascade layer, so explicitly declared styles take priority for colors, typography, spacing, alignment, sizing and layout. A trusted CSS file can define additional styles, fonts and animations. Use the assets build option to package an approved local asset directory. The browser layout uses logical sizing and spacing in right-to-left and left-to-right directions.
 
 Default navigation underlines the current page. The default theme uses system colors and visible borders for filled buttons, elevated cards and dialogs in forced-colors mode. Set `forcedColors` to `"active"` in a verification view to check these states while preserving the chosen viewport and browser. [Forced-colors behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors)
 

@@ -2,7 +2,7 @@ import { parse, SourceError, type Element, type Location, type Scalar } from "./
 import { browserRuntime, type RuntimeConfig } from "./runtime.js";
 import { collectionRenderer, copyCollectionRows, selectCollectionRows } from "./collections.js";
 import { escape, fail, flag, properties, string } from "./values.js";
-import { icon, palette, styleDeclaration, styleProperty } from "./theme.js";
+import { appMaxWidth, icon, palette, styleDeclaration, styleProperty } from "./theme.js";
 import { renderMedia } from "./assets.js";
 import { installExtensions } from "./extensions.js";
 import { temporalInputFallback } from "./temporal-input.js";
@@ -99,7 +99,7 @@ type RenderContext = {
 export function compile(source: string, options: { spatial?: boolean } = {}) {
   const root = parse(source);
   if (root.kind !== "app") fail(root, "Root must be an app");
-  properties(root, "version title lang dir theme accent icon brand", "version");
+  properties(root, "version title lang dir theme accent icon brand maxWidth", "version");
   if (root.props.version !== 1) fail(root, "Supported language version is 1");
   const direction = directionOf(root, "ltr");
   const theme = string(root, "theme", "light");
@@ -114,7 +114,8 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
   const components = new Map<string, Element>();
   const messages = new Map<string, Map<string, { tag: string; value: string }>>();
   const sourceMap: Record<string, SourceEntry> = Object.create(null);
-  const cssOverrides: string[] = [];
+  const maxWidth = appMaxWidth(root);
+  const cssOverrides = maxWidth === undefined ? [] : [":root{--max-content:" + maxWidth + "}"];
   const hotLabels: Record<string, string> = Object.create(null);
   const hotRegions = new Map<string, { markup: string; children: string; form?: boolean }>();
   const insideHotRegion = new Set<string>();
@@ -855,7 +856,7 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
   const { actions: hotActions, initial: hotState, ...runtimeShape } = config;
   return { html, js, sourceMap, assets: [...assets], hotLabels, compatibleHtml, hotActions, hotState, runtimeShape,
     spatial: spatialNodes && collectionFields && { nodes: spatialNodes, styles, direction, lang, brand: Boolean(brand), brandTitle,
-      brandIcon: Boolean(brand && root.props.icon), collectionFields, theme, accent },
+      brandIcon: Boolean(brand && root.props.icon), collectionFields, theme, accent, maxWidth },
     hotRegions: Object.fromEntries([...hotRegions].map(([id, region]) => [id, { children: region.children, form: region.form }])),
     cssOverrides: [colors, ...cssOverrides].join("\n") };
 }
