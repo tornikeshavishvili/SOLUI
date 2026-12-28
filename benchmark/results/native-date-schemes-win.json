@@ -1,0 +1,606 @@
+{
+  "method": "Fill a date and measure observed ink separately for each painted background.",
+  "date": "2027-02-15",
+  "evidence": [
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "width": 360,
+      "variant": "native HTML",
+      "scheme": "light",
+      "groups": [
+        {
+          "background": "#ffffff",
+          "pixels": 250,
+          "peakObserved": 21,
+          "strongestInk": "#000000"
+        },
+        {
+          "background": "#3367d1",
+          "pixels": 75,
+          "peakObserved": 5.247965756099759,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "width": 360,
+      "variant": "SOLUI Appointment",
+      "scheme": "light",
+      "groups": [
+        {
+          "background": "#3366d1",
+          "pixels": 144,
+          "peakObserved": 5.300353590988163,
+          "strongestInk": "#ffffff"
+        },
+        {
+          "background": "#fdf7ff",
+          "pixels": 426,
+          "peakObserved": 16.200735618286867,
+          "strongestInk": "#1d1b20"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "width": 360,
+      "variant": "native HTML",
+      "scheme": "dark",
+      "groups": [
+        {
+          "background": "#3b3b3b",
+          "pixels": 250,
+          "peakObserved": 11.201788790415135,
+          "strongestInk": "#ffffff"
+        },
+        {
+          "background": "#99c8ff",
+          "pixels": 75,
+          "peakObserved": 12.060171520493613,
+          "strongestInk": "#000000"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "width": 360,
+      "variant": "SOLUI Appointment",
+      "scheme": "dark",
+      "groups": [
+        {
+          "background": "#99c8ff",
+          "pixels": 143,
+          "peakObserved": 12.060171520493613,
+          "strongestInk": "#000000"
+        },
+        {
+          "background": "#141218",
+          "pixels": 437,
+          "peakObserved": 14.346278999304829,
+          "strongestInk": "#e6e0e9"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "width": 1200,
+      "variant": "native HTML",
+      "scheme": "light",
+      "groups": [
+        {
+          "background": "#ffffff",
+          "pixels": 250,
+          "peakObserved": 21,
+          "strongestInk": "#000000"
+        },
+        {
+          "background": "#3367d1",
+          "pixels": 75,
+          "peakObserved": 5.247965756099759,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "width": 1200,
+      "variant": "SOLUI Appointment",
+      "scheme": "light",
+      "groups": [
+        {
+          "background": "#3366d1",
+          "pixels": 144,
+          "peakObserved": 5.300353590988163,
+          "strongestInk": "#ffffff"
+        },
+        {
+          "background": "#fdf7ff",
+          "pixels": 426,
+          "peakObserved": 16.200735618286867,
+          "strongestInk": "#1d1b20"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "width": 1200,
+      "variant": "native HTML",
+      "scheme": "dark",
+      "groups": [
+        {
+          "background": "#3b3b3b",
+          "pixels": 250,
+          "peakObserved": 11.201788790415135,
+          "strongestInk": "#ffffff"
+        },
+        {
+          "background": "#99c8ff",
+          "pixels": 75,
+          "peakObserved": 12.060171520493613,
+          "strongestInk": "#000000"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "width": 1200,
+      "variant": "SOLUI Appointment",
+      "scheme": "dark",
+      "groups": [
+        {
+          "background": "#99c8ff",
+          "pixels": 143,
+          "peakObserved": 12.060171520493613,
+          "strongestInk": "#000000"
+        },
+        {
+          "background": "#141218",
+          "pixels": 437,
+          "peakObserved": 14.346278999304829,
+          "strongestInk": "#e6e0e9"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 360,
+      "variant": "native HTML",
+      "scheme": "light",
+      "groups": [
+        {
+          "background": "#ffffff",
+          "pixels": 301,
+          "peakObserved": 21,
+          "strongestInk": "#000000"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 65,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 360,
+      "variant": "SOLUI Appointment",
+      "scheme": "light",
+      "groups": [
+        {
+          "background": "#fdf7ff",
+          "pixels": 508,
+          "peakObserved": 16.200735618286867,
+          "strongestInk": "#1d1b20"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 109,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 360,
+      "variant": "native HTML",
+      "scheme": "dark",
+      "groups": [
+        {
+          "background": "#2b2a33",
+          "pixels": 300,
+          "peakObserved": 13.721920407282155,
+          "strongestInk": "#fbfbfe"
+        },
+        {
+          "background": "#1d6171",
+          "pixels": 65,
+          "peakObserved": 6.776000767986546,
+          "strongestInk": "#fbfbfe"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 360,
+      "variant": "SOLUI Appointment",
+      "scheme": "dark",
+      "groups": [
+        {
+          "background": "#141218",
+          "pixels": 508,
+          "peakObserved": 14.346278999304829,
+          "strongestInk": "#e6e0e9"
+        },
+        {
+          "background": "#0d505e",
+          "pixels": 109,
+          "peakObserved": 6.965628298809132,
+          "strongestInk": "#e6e0e9"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 360,
+      "variant": "native HTML",
+      "scheme": "light",
+      "override": "appearance",
+      "groups": [
+        {
+          "background": "#ffffff",
+          "pixels": 301,
+          "peakObserved": 21,
+          "strongestInk": "#000000"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 65,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 360,
+      "variant": "SOLUI Appointment",
+      "scheme": "light",
+      "override": "appearance",
+      "groups": [
+        {
+          "background": "#fdf7ff",
+          "pixels": 508,
+          "peakObserved": 16.200735618286867,
+          "strongestInk": "#1d1b20"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 109,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 360,
+      "variant": "native HTML",
+      "scheme": "light",
+      "override": "selection",
+      "groups": [
+        {
+          "background": "#ffffff",
+          "pixels": 301,
+          "peakObserved": 21,
+          "strongestInk": "#000000"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 65,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 360,
+      "variant": "SOLUI Appointment",
+      "scheme": "light",
+      "override": "selection",
+      "groups": [
+        {
+          "background": "#fdf7ff",
+          "pixels": 508,
+          "peakObserved": 16.200735618286867,
+          "strongestInk": "#1d1b20"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 109,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 360,
+      "variant": "native HTML",
+      "scheme": "light",
+      "override": "accent",
+      "groups": [
+        {
+          "background": "#ffffff",
+          "pixels": 301,
+          "peakObserved": 21,
+          "strongestInk": "#000000"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 65,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 360,
+      "variant": "SOLUI Appointment",
+      "scheme": "light",
+      "override": "accent",
+      "groups": [
+        {
+          "background": "#fdf7ff",
+          "pixels": 508,
+          "peakObserved": 16.200735618286867,
+          "strongestInk": "#1d1b20"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 109,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 1200,
+      "variant": "native HTML",
+      "scheme": "light",
+      "groups": [
+        {
+          "background": "#ffffff",
+          "pixels": 301,
+          "peakObserved": 21,
+          "strongestInk": "#000000"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 65,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 1200,
+      "variant": "SOLUI Appointment",
+      "scheme": "light",
+      "groups": [
+        {
+          "background": "#fdf7ff",
+          "pixels": 508,
+          "peakObserved": 16.200735618286867,
+          "strongestInk": "#1d1b20"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 109,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 1200,
+      "variant": "native HTML",
+      "scheme": "dark",
+      "groups": [
+        {
+          "background": "#2b2a33",
+          "pixels": 300,
+          "peakObserved": 13.721920407282155,
+          "strongestInk": "#fbfbfe"
+        },
+        {
+          "background": "#1d6171",
+          "pixels": 65,
+          "peakObserved": 6.776000767986546,
+          "strongestInk": "#fbfbfe"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 1200,
+      "variant": "SOLUI Appointment",
+      "scheme": "dark",
+      "groups": [
+        {
+          "background": "#141218",
+          "pixels": 508,
+          "peakObserved": 14.346278999304829,
+          "strongestInk": "#e6e0e9"
+        },
+        {
+          "background": "#0d505e",
+          "pixels": 109,
+          "peakObserved": 6.965628298809132,
+          "strongestInk": "#e6e0e9"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 1200,
+      "variant": "native HTML",
+      "scheme": "light",
+      "override": "appearance",
+      "groups": [
+        {
+          "background": "#ffffff",
+          "pixels": 301,
+          "peakObserved": 21,
+          "strongestInk": "#000000"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 65,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 1200,
+      "variant": "SOLUI Appointment",
+      "scheme": "light",
+      "override": "appearance",
+      "groups": [
+        {
+          "background": "#fdf7ff",
+          "pixels": 508,
+          "peakObserved": 16.200735618286867,
+          "strongestInk": "#1d1b20"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 109,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 1200,
+      "variant": "native HTML",
+      "scheme": "light",
+      "override": "selection",
+      "groups": [
+        {
+          "background": "#ffffff",
+          "pixels": 301,
+          "peakObserved": 21,
+          "strongestInk": "#000000"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 65,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 1200,
+      "variant": "SOLUI Appointment",
+      "scheme": "light",
+      "override": "selection",
+      "groups": [
+        {
+          "background": "#fdf7ff",
+          "pixels": 508,
+          "peakObserved": 16.200735618286867,
+          "strongestInk": "#1d1b20"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 109,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 1200,
+      "variant": "native HTML",
+      "scheme": "light",
+      "override": "accent",
+      "groups": [
+        {
+          "background": "#ffffff",
+          "pixels": 301,
+          "peakObserved": 21,
+          "strongestInk": "#000000"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 65,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "width": 1200,
+      "variant": "SOLUI Appointment",
+      "scheme": "light",
+      "override": "accent",
+      "groups": [
+        {
+          "background": "#fdf7ff",
+          "pixels": 508,
+          "peakObserved": 16.200735618286867,
+          "strongestInk": "#1d1b20"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 109,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ]
+    }
+  ]
+}
