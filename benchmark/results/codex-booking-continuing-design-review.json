@@ -1,0 +1,270 @@
+{
+  "protocol": "paired-v49-compiler-edit-codex-continuing",
+  "task": "mixed-locale-booking-generation-and-targeted-revision",
+  "model": "gpt-6.2-sol",
+  "browser": "161.0.8219.4",
+  "pair": 1,
+  "views": [
+    {
+      "variant": "A",
+      "width": 360,
+      "height": 780,
+      "bookingFocusPaint": {
+        "clip": {
+          "x": 64,
+          "y": 434,
+          "width": 259,
+          "height": 46
+        },
+        "outline": {
+          "selector": "#booking",
+          "style": "solid",
+          "width": "3px",
+          "offset": "4px"
+        },
+        "noticeInkPixels": 1436,
+        "overlappingPixels": 0
+      },
+      "returnFocusPaint": {
+        "clip": {
+          "x": 64,
+          "y": 434,
+          "width": 259,
+          "height": 46
+        },
+        "outline": {
+          "selector": "#booking",
+          "style": "solid",
+          "width": "3px",
+          "offset": "4px"
+        },
+        "noticeInkPixels": 1436,
+        "overlappingPixels": 0
+      }
+    },
+    {
+      "variant": "A",
+      "width": 1200,
+      "height": 800,
+      "bookingFocusPaint": {
+        "clip": {
+          "x": 487,
+          "y": 418,
+          "width": 356,
+          "height": 22
+        },
+        "outline": {
+          "selector": "#booking",
+          "style": "solid",
+          "width": "3px",
+          "offset": "4px"
+        },
+        "noticeInkPixels": 1434,
+        "overlappingPixels": 0
+      },
+      "returnFocusPaint": {
+        "clip": {
+          "x": 487,
+          "y": 418,
+          "width": 356,
+          "height": 22
+        },
+        "outline": {
+          "selector": "#booking",
+          "style": "solid",
+          "width": "3px",
+          "offset": "4px"
+        },
+        "noticeInkPixels": 1434,
+        "overlappingPixels": 0
+      }
+    },
+    {
+      "variant": "B",
+      "width": 360,
+      "height": 780,
+      "bookingFocusPaint": null,
+      "returnFocusPaint": null
+    },
+    {
+      "variant": "B",
+      "width": 1200,
+      "height": 800,
+      "bookingFocusPaint": null,
+      "returnFocusPaint": null
+    },
+    {
+      "variant": "C",
+      "width": 360,
+      "height": 780,
+      "bookingFocusPaint": {
+        "clip": {
+          "x": 66,
+          "y": 419,
+          "width": 253,
+          "height": 42
+        },
+        "outline": {
+          "selector": "#booking",
+          "style": "solid",
+          "width": "2px",
+          "offset": "4px"
+        },
+        "noticeInkPixels": 1173,
+        "overlappingPixels": 0
+      },
+      "returnFocusPaint": {
+        "clip": {
+          "x": 66,
+          "y": 419,
+          "width": 253,
+          "height": 42
+        },
+        "outline": {
+          "selector": "#booking",
+          "style": "solid",
+          "width": "2px",
+          "offset": "4px"
+        },
+        "noticeInkPixels": 1173,
+        "overlappingPixels": 0
+      }
+    },
+    {
+      "variant": "C",
+      "width": 1200,
+      "height": 800,
+      "bookingFocusPaint": {
+        "clip": {
+          "x": 556,
+          "y": 410,
+          "width": 295,
+          "height": 18
+        },
+        "outline": {
+          "selector": "#booking",
+          "style": "solid",
+          "width": "2px",
+          "offset": "4px"
+        },
+        "noticeInkPixels": 1169,
+        "overlappingPixels": 0
+      },
+      "returnFocusPaint": {
+        "clip": {
+          "x": 556,
+          "y": 410,
+          "width": 295,
+          "height": 18
+        },
+        "outline": {
+          "selector": "#booking",
+          "style": "solid",
+          "width": "2px",
+          "offset": "4px"
+        },
+        "noticeInkPixels": 1169,
+        "overlappingPixels": 0
+      }
+    }
+  ],
+  "captures": [
+    {
+      "name": "A-1200-booking.png",
+      "sha256": "d57e8bbb3485e576c51b192835b8ed6b59b40cbe3f9fe8f393096bee7a2ca36a"
+    },
+    {
+      "name": "A-1200-invalid.png",
+      "sha256": "5f45c578106299db350cc45e41d1aec7598d83c9b4d9987d27e160fd9f6565c3"
+    },
+    {
+      "name": "A-1200-receipt.png",
+      "sha256": "1c4deb82fa307f4d66853ed07a9c7aff0274b9157da7a18400b0753187ed3251"
+    },
+    {
+      "name": "A-1200-return.png",
+      "sha256": "eff09f406e5a27627d9666c2175afe3075e58644a2d186518dfe554ff5a0715b"
+    },
+    {
+      "name": "A-360-booking.png",
+      "sha256": "ded67f462d788f940117d90344178bebc1b3658ed4d116a8be976754ca2d065c"
+    },
+    {
+      "name": "A-360-invalid.png",
+      "sha256": "96ef73beb59d529870440ccce22cd11ceea1d7c82ed78e70fd71719303079223"
+    },
+    {
+      "name": "A-360-receipt.png",
+      "sha256": "901842f0f0076f29d77cc9e20c1cea2875e86d1afb2a781d1ec1a830b039b58b"
+    },
+    {
+      "name": "A-360-return.png",
+      "sha256": "06be08e7471b8829319cd5964032132446483043c65d9305411e17c16f5bb9a4"
+    },
+    {
+      "name": "B-1200-booking.png",
+      "sha256": "885c8c7805cb7e72a352af6e7411027a3d8131162c9e0e1e38ee0c2614efa0ec"
+    },
+    {
+      "name": "B-1200-invalid.png",
+      "sha256": "ebe6eb64f18ef1f9ce8fb16686b74c0cb55e67e847c1d5f66982ddad18c2fdaa"
+    },
+    {
+      "name": "B-1200-receipt.png",
+      "sha256": "2ee2b7d420b4175121aeefa10573c5124e9d2f1099bbd5c80516045277aadf35"
+    },
+    {
+      "name": "B-1200-return.png",
+      "sha256": "0317b2a7c42114c4cee15602ca558e6be63fd1f4c4006d677fda2066b63f54c1"
+    },
+    {
+      "name": "B-360-booking.png",
+      "sha256": "25e85da1830cb909adc059eb5336844567eda13d5f8da62f7e59a873612eded2"
+    },
+    {
+      "name": "B-360-invalid.png",
+      "sha256": "9fa1679064626edc2c3039c51ed0749c8e46d5abce970bc93e469185450136bf"
+    },
+    {
+      "name": "B-360-receipt.png",
+      "sha256": "f2f241cd5feb3db35088d351d2256cd982cd6d275c6b5c3e31df3ac313082953"
+    },
+    {
+      "name": "B-360-return.png",
+      "sha256": "2a0abc8c64a7157053c7e368ce0233bae18be91d910e35972e6ebb6ab5bcfb6d"
+    },
+    {
+      "name": "C-1200-booking.png",
+      "sha256": "fd1bc9ba3ab2b30cd8c3c2f3aa0f7d81d1b44bea6dafc9d7c4ff271885bc4ac4"
+    },
+    {
+      "name": "C-1200-invalid.png",
+      "sha256": "50beb82736caf0ef4453a97ee3cd545730ddd35370dc37960e5b6ddb0c45ce6e"
+    },
+    {
+      "name": "C-1200-receipt.png",
+      "sha256": "017aecf0a6de593b259ae4d5cd2939eb081acc8aedbe435d4e8882c7ff5f7a74"
+    },
+    {
+      "name": "C-1200-return.png",
+      "sha256": "d03e1f7c5f257923e500cb8559621914191afddb1ddbd21e0404cdb26f3b14da"
+    },
+    {
+      "name": "C-360-booking.png",
+      "sha256": "6ae32b22976876ad5107fe39727a396e6661a642acb1990e086d1e0231f68b5a"
+    },
+    {
+      "name": "C-360-invalid.png",
+      "sha256": "c9b4930c0eae6cdcd2780bcde973edbc8f651175131addaa8e4215eb0c882953"
+    },
+    {
+      "name": "C-360-receipt.png",
+      "sha256": "0d5735d8c32561cf784f13f1db11f3653f833dd986fcfc6f0a5e123058bcd657"
+    },
+    {
+      "name": "C-360-return.png",
+      "sha256": "ea335480aec39df38c5be4c4ed21c01ee038b8541d01b78c1d801f383d28b27f"
+    }
+  ],
+  "independentReview": "pending"
+}

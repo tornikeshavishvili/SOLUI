@@ -4,6 +4,17 @@ import { bookingObservation, describeBookingLandmark, describeBookingValidation 
 import { checkBookingLanguages } from "./booking-locale.mjs";
 import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
 
+export function bookingCheckProfile(protocolId) {
+  const protocol = protocolId.replace(/(?:-compiler-edit)?(?:-codex(?:-continuing)?)?$/, "");
+  const focusDiagnostics = ["paired-v48", "paired-v49", "paired-booking-encoding-v1", "paired-booking-encoding-v2"].includes(protocol);
+  const submitDiagnostics = protocol === "paired-v47" || focusDiagnostics;
+  const routeDiagnostics = ["paired-v44", "paired-v45"].includes(protocol) || submitDiagnostics;
+  const twoBrowserProtocol = ["paired-v42", "paired-v43"].includes(protocol) || routeDiagnostics;
+  const focusPaint = protocol === "paired-v41" || twoBrowserProtocol;
+  return { focusDiagnostics, submitDiagnostics, routeDiagnostics, twoBrowserProtocol, focusPaint,
+    formDiagnostics: focusPaint || protocol === "paired-v40" };
+}
+
 export async function probeDateInput(browser) {
   const page = await browser.newPage();
   try {

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { firefox, webkit } from "playwright";
 import { prepareBuild, publish, removeRedundantAssignment } from "../dist/index.js";
 import { previewArtifact } from "./artifact-preview.mjs";
-import { assessBooking, probeDateInput } from "./booking.mjs";
+import { assessBooking, bookingCheckProfile, probeDateInput } from "./booking.mjs";
 import { bookingNotice, revisedBookingNotice } from "./booking-locale.mjs";
 
 const args = process.argv.slice(2);
@@ -88,11 +88,7 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
   try {
     const dateInputType = await probeDateInput(browser);
     for (const item of cases) {
-      const protocol = item.protocol.replace(/(?:-compiler-edit)?(?:-codex(?:-continuing)?)?$/, "");
-      const focusDiagnostics = ["paired-v48", "paired-v49", "paired-booking-encoding-v1", "paired-booking-encoding-v2"].includes(protocol);
-      const submitDiagnostics = protocol === "paired-v47" || focusDiagnostics;
-      const routeDiagnostics = ["paired-v44", "paired-v45"].includes(protocol) || submitDiagnostics;
-      const twoBrowserProtocol = protocol === "paired-v42" || protocol === "paired-v43" || routeDiagnostics;
+      const { twoBrowserProtocol, ...checks } = bookingCheckProfile(item.protocol);
       const replayDateFallback = (allowDateFallback || twoBrowserProtocol) && dateInputType === "text";
       const boundary = await previewArtifact(item.output);
       try {
@@ -114,11 +110,9 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
             await page.goto(boundary.url);
             const manualChecks = new Set();
             const observations = new Set();
-            const focusPaint = item.protocol === "paired-v41" || twoBrowserProtocol;
             const defects = await assessBooking(page, viewport, repairRedundant ? bookingNotice : revisedBookingNotice, manualChecks, observations, {
               mixedLocale: true, routeFocus: true, targetedRepair: true, visualChecks: true,
-              formDiagnostics: focusPaint || item.protocol === "paired-v40", focusPaint,
-              allowDateFallback: replayDateFallback, routeDiagnostics, submitDiagnostics, focusDiagnostics,
+              allowDateFallback: replayDateFallback, ...checks,
             })
               .catch(error => [error.message.split("\n")[0]]);
             const policyViolations = await page.evaluate(() => [...new Set(window.replayPolicyViolations)]);

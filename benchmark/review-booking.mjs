@@ -2,7 +2,7 @@ import { randomInt } from "node:crypto";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
-import { assessBooking } from "./booking.mjs";
+import { assessBooking, bookingCheckProfile } from "./booking.mjs";
 import { previewArtifact } from "./artifact-preview.mjs";
 import { revisedBookingNotice } from "./booking-locale.mjs";
 import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
@@ -52,13 +52,10 @@ try {
           });
           await page.goto(site.url);
           const manualChecks = new Set();
-          const focusDiagnostics = ["paired-v48", "paired-v49"].includes(run.protocol);
-          const submitDiagnostics = run.protocol === "paired-v47" || focusDiagnostics;
-          const routeDiagnostics = ["paired-v44", "paired-v45"].includes(run.protocol) || submitDiagnostics;
-          const focusPaint = ["paired-v41", "paired-v42", "paired-v43"].includes(run.protocol) || routeDiagnostics;
+          const checks = bookingCheckProfile(run.protocol);
           const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, undefined, {
             targetedRepair: true, visualChecks: true, routeFocus: true, mixedLocale: true,
-            formDiagnostics: focusPaint || run.protocol === "paired-v40", focusPaint, routeDiagnostics, submitDiagnostics, focusDiagnostics,
+            ...checks,
           });
           if (defects.length) throw new Error("Replay failed for " + variant + ": " + defects.join(" "));
           const replayBlocked = await page.evaluate(() => window.reviewBlockedAssets);

@@ -92,6 +92,8 @@ The continuing Preferences pilot passed in all three stacks with zero repairs. E
 
 The continuing mixed-language Booking pilot also passed in all three stacks with zero repairs. Estimated project tokens were 2,475 for SOLUI, 5,615 for native HTML/CSS/JS and 5,305 for React + MUI. That is 55.9% below native. Raw work-turn tokens were 29,681, 32,821 and 32,511 respectively. All three artifacts passed 12 Firefox and WebKit replay views. React + MUI retained manual date and email input contrast checks. Each continuing pilot covers one trial per stack. [Continuing results](results/codex-booking-continuing.runs.json) · [Replay results](results/codex-booking-continuing-cross-browser.json)
 
+Use `node benchmark/review-booking.mjs <paired-workspace> 1` to recreate the blind design review. The script replays the cohort's visual and functional checks and captures 24 windows across the three stacks, two widths and four interaction states. The local review index uses letter labels so the owner can score the UI before checking the variant key. [Capture evidence](results/codex-booking-continuing-design-review.json)
+
 ### OpenAI text-only visual reasoning
 
 Run `node benchmark/spatial-codex.mjs <installed-codex.js> gpt-6.2-sol <new-report.json>` with the existing ChatGPT login. This compares genuine SVG, direct SOLUI source and the published relative-coordinate plan on six flat and six nested layouts. It compares responsive source and plans with equivalent HTML/CSS in six grid fixtures that switch between portrait and landscape. Each arm receives identical questions and has an isolated session for each task family. Codex uses supplied text only. The report retains prompts, answers, cumulative usage, setup-adjusted estimates and errors.
