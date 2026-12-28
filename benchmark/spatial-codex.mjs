@@ -4,6 +4,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { compile, formatLayoutRows, predictLayout } from "../dist/index.js";
 import { codexTrial } from "./codex-trial.mjs";
 import { gridCase, nestedCase, spatialCase } from "./spatial-cases.mjs";
+import { contentCase } from "./spatial-content.mjs";
 import { compareStatic } from "./spatial-score.mjs";
 
 const [clientPath, model, output] = process.argv.slice(2);
@@ -14,13 +15,14 @@ if (!clientPath || !model || !output) {
 const firstSeed = Number(process.env.SOLUI_SPATIAL_SEED ?? 6);
 if (!Number.isInteger(firstSeed) || firstSeed < 0 || firstSeed > 26) throw new Error("Invalid spatial seed range");
 const seeds = Array.from({ length: 6 }, (_, index) => firstSeed + index);
+const contentOnly = process.env.SOLUI_SPATIAL_CONTENT_ONLY === "1";
 const guide = "A SOLUI stack is a box. With position=absolute, x and y are offsets from the nearest positioned ancestor. Numeric dimensions are CSS pixels. bg is fill. Inline @ properties style the element. A page supplies a main container.";
 const gridGuide = "Grid columns divide the content width evenly after gaps. At compact applies below 600px. Column one is on the right in RTL. Numeric dimensions are CSS pixels.";
 const rowsGuide = "The box table gives x,y,width,height relative to the named origin. A proposed move relative to a parent changes the corresponding local offset.";
 const system = "Answer each question from the supplied representation only. Do not render, run programs, or access files. Return only JSON with a single answers object keyed by the question identifiers. Rectangles are [x,y,width,height].";
 const desktop = { width: 844, height: 390 };
 const phone = { width: 390, height: 844 };
-const svg = { static: "svg", nested: "svg", "responsive-grid": "html-css" };
+const baselines = { static: "svg", nested: "svg", "responsive-grid": "html-css", "responsive-content": "solui-source" };
 const modelVersion = spawnSync(process.execPath, [clientPath, "--version"], { encoding: "utf8", windowsHide: true });
 if (modelVersion.status !== 0) throw new Error("Could not identify the installed Codex version.");
 
@@ -29,7 +31,8 @@ function plan(source, views) {
   return formatLayoutRows(predictLayout(app, { id: "frame", origin: "frame", views }));
 }
 
-const layouts = {
+const content = contentOnly ? await contentCase([phone, desktop]) : undefined;
+const layouts = content ? { "responsive-content": [content.fixture] } : {
   static: seeds.map(seed => {
     const fixture = spatialCase(seed);
     return { seed, questions: fixture.questions, expected: fixture.answers, bodies: {
@@ -58,21 +61,26 @@ const layouts = {
 
 const hashes = Object.fromEntries(await Promise.all([
   "spatial-codex.mjs", "spatial-cases.mjs", "spatial-score.mjs", "codex-trial.mjs", "../dist/spatial.js",
+  ...(content ? ["spatial-content.mjs"] : []),
 ].map(async file => [file, createHash("sha256").update(await readFile(new URL(file, import.meta.url))).digest("hex")])));
 const report = {
-  protocol: "spatial-codex-v1", started: new Date().toISOString(), model, effort: "medium",
-  inference: modelVersion.stdout.trim(), firstSeed, seeds, views: [phone, desktop], system, hashes,
+  protocol: content ? "spatial-codex-content-v1" : "spatial-codex-v1", started: new Date().toISOString(), model, effort: "medium",
+  inference: modelVersion.stdout.trim(), ...(content ? { content: content.evidence } : { firstSeed, seeds }),
+  views: [phone, desktop], system, hashes,
   batches: [], runs: [], summary: {}, comparisons: [], setup: {},
 };
 await writeFile(output, JSON.stringify(report, null, 2) + "\n", { flag: "wx" });
+if (content?.evidence.browserProof.some(view => !view.agrees)) throw new Error("The browser contradicted the authored content answers.");
 const client = await codexTrial(clientPath, model, { continuing: true });
 const sessions = new Map();
 try {
   for (const [index, [task, fixtures]] of Object.entries(layouts).entries()) {
-    const arms = [svg[task], "solui-source", "solui-rows"];
+    const baseline = baselines[task];
+    const arms = [...new Set([baseline, "solui-source", "solui-rows"])];
+    const responsive = task.startsWith("responsive-");
     for (let offset = 0; offset < arms.length; offset++) {
       const representation = arms[(index + offset) % arms.length];
-      const session = (task === "responsive-grid" ? "responsive/" : "static/") + representation;
+      const session = (responsive ? "responsive/" : "static/") + representation;
       const calls = sessions.get(session) ?? [];
       sessions.set(session, calls);
       const documentation = representation === "solui-rows" ? rowsGuide : representation === "solui-source"
@@ -118,9 +126,9 @@ try {
       await writeFile(output, JSON.stringify(report, null, 2) + "\n");
       console.log(JSON.stringify({ task, representation, correct, questions, elapsedMs: batch.elapsedMs, error: batch.error }));
     }
-    for (const representation of ["solui-source", "solui-rows"]) {
-      const result = compareStatic(report.runs, task, representation, svg[task]);
-      if (task === "responsive-grid") delete result.passed;
+    for (const representation of arms.filter(arm => arm !== baseline)) {
+      const result = compareStatic(report.runs, task, representation, baseline);
+      if (responsive) delete result.passed;
       report.comparisons.push(result);
     }
   }

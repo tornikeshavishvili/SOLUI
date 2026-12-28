@@ -1,0 +1,759 @@
+{
+  "protocol": "spatial-codex-content-v1",
+  "started": "2026-12-28T18:19:22.911Z",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "inference": "codex-cli 0.180.0",
+  "content": {
+    "views": [
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 844,
+        "height": 390
+      }
+    ],
+    "expected": [
+      2,
+      true,
+      true,
+      true,
+      true,
+      "expanded"
+    ],
+    "predicted": [
+      2,
+      true,
+      true,
+      true,
+      true,
+      "expanded"
+    ],
+    "browserProof": [
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "boxes": {
+          "short": [
+            {
+              "frame": [
+                0,
+                0,
+                358,
+                138.796875
+              ],
+              "footer": [
+                0,
+                114.796875,
+                358,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.796875,
+                358,
+                24
+              ],
+              "cards--label--item--second": [
+                0,
+                82.796875,
+                358,
+                24
+              ]
+            },
+            {
+              "frame": [
+                0,
+                0,
+                480,
+                138.796875
+              ],
+              "footer": [
+                0,
+                114.796875,
+                480,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.796875,
+                480,
+                24
+              ],
+              "cards--label--item--second": [
+                0,
+                82.796875,
+                480,
+                24
+              ]
+            }
+          ],
+          "long": [
+            {
+              "frame": [
+                0,
+                0,
+                358,
+                186.796875
+              ],
+              "footer": [
+                0,
+                162.796875,
+                358,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.796875,
+                358,
+                72
+              ],
+              "cards--label--item--second": [
+                0,
+                130.796875,
+                358,
+                24
+              ]
+            },
+            {
+              "frame": [
+                0,
+                0,
+                480,
+                162.796875
+              ],
+              "footer": [
+                0,
+                138.796875,
+                480,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.796875,
+                480,
+                48
+              ],
+              "cards--label--item--second": [
+                0,
+                106.796875,
+                480,
+                24
+              ]
+            }
+          ],
+          "expanded": [
+            {
+              "frame": [
+                0,
+                0,
+                358,
+                224.796875
+              ],
+              "footer": [
+                0,
+                200.796875,
+                358,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.796875,
+                358,
+                72
+              ],
+              "cards--label--item--second": [
+                0,
+                130.796875,
+                358,
+                24
+              ],
+              "cards--label--item--third": [
+                0,
+                168.796875,
+                358,
+                24
+              ]
+            },
+            {
+              "frame": [
+                0,
+                0,
+                480,
+                200.796875
+              ],
+              "footer": [
+                0,
+                176.796875,
+                480,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.796875,
+                480,
+                48
+              ],
+              "cards--label--item--second": [
+                0,
+                106.796875,
+                480,
+                24
+              ],
+              "cards--label--item--third": [
+                0,
+                144.796875,
+                480,
+                24
+              ]
+            }
+          ]
+        },
+        "answers": [
+          2,
+          true,
+          true,
+          true,
+          true,
+          "expanded"
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "boxes": {
+          "short": [
+            {
+              "frame": [
+                0,
+                0,
+                358,
+                138.8000030517578
+              ],
+              "footer": [
+                0,
+                114.80000305175781,
+                358,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.80000305175781,
+                358,
+                24
+              ],
+              "cards--label--item--second": [
+                0,
+                82.80000305175781,
+                358,
+                24
+              ]
+            },
+            {
+              "frame": [
+                0,
+                0,
+                480,
+                138.8000030517578
+              ],
+              "footer": [
+                0,
+                114.80000305175781,
+                480,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.80000305175781,
+                480,
+                24
+              ],
+              "cards--label--item--second": [
+                0,
+                82.80000305175781,
+                480,
+                24
+              ]
+            }
+          ],
+          "long": [
+            {
+              "frame": [
+                0,
+                0,
+                358,
+                186.8000030517578
+              ],
+              "footer": [
+                0,
+                162.8000030517578,
+                358,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.80000305175781,
+                358,
+                72
+              ],
+              "cards--label--item--second": [
+                0,
+                130.8000030517578,
+                358,
+                24
+              ]
+            },
+            {
+              "frame": [
+                0,
+                0,
+                480,
+                162.8000030517578
+              ],
+              "footer": [
+                0,
+                138.8000030517578,
+                480,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.80000305175781,
+                480,
+                48
+              ],
+              "cards--label--item--second": [
+                0,
+                106.80000305175781,
+                480,
+                24
+              ]
+            }
+          ],
+          "expanded": [
+            {
+              "frame": [
+                0,
+                0,
+                358,
+                224.8000030517578
+              ],
+              "footer": [
+                0,
+                200.8000030517578,
+                358,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.80000305175781,
+                358,
+                72
+              ],
+              "cards--label--item--second": [
+                0,
+                130.8000030517578,
+                358,
+                24
+              ],
+              "cards--label--item--third": [
+                0,
+                168.8000030517578,
+                358,
+                24
+              ]
+            },
+            {
+              "frame": [
+                0,
+                0,
+                480,
+                200.8000030517578
+              ],
+              "footer": [
+                0,
+                176.8000030517578,
+                480,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.80000305175781,
+                480,
+                48
+              ],
+              "cards--label--item--second": [
+                0,
+                106.80000305175781,
+                480,
+                24
+              ],
+              "cards--label--item--third": [
+                0,
+                144.8000030517578,
+                480,
+                24
+              ]
+            }
+          ]
+        },
+        "answers": [
+          2,
+          true,
+          true,
+          true,
+          true,
+          "expanded"
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "boxes": {
+          "short": [
+            {
+              "frame": [
+                0,
+                0,
+                358,
+                138.796875
+              ],
+              "footer": [
+                0,
+                114.796875,
+                358,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.796875,
+                358,
+                24
+              ],
+              "cards--label--item--second": [
+                0,
+                82.796875,
+                358,
+                24
+              ]
+            },
+            {
+              "frame": [
+                0,
+                0,
+                480,
+                138.796875
+              ],
+              "footer": [
+                0,
+                114.796875,
+                480,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.796875,
+                480,
+                24
+              ],
+              "cards--label--item--second": [
+                0,
+                82.796875,
+                480,
+                24
+              ]
+            }
+          ],
+          "long": [
+            {
+              "frame": [
+                0,
+                0,
+                358,
+                186.796875
+              ],
+              "footer": [
+                0,
+                162.796875,
+                358,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.796875,
+                358,
+                72
+              ],
+              "cards--label--item--second": [
+                0,
+                130.796875,
+                358,
+                24
+              ]
+            },
+            {
+              "frame": [
+                0,
+                0,
+                480,
+                162.796875
+              ],
+              "footer": [
+                0,
+                138.796875,
+                480,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.796875,
+                480,
+                48
+              ],
+              "cards--label--item--second": [
+                0,
+                106.796875,
+                480,
+                24
+              ]
+            }
+          ],
+          "expanded": [
+            {
+              "frame": [
+                0,
+                0,
+                358,
+                224.796875
+              ],
+              "footer": [
+                0,
+                200.796875,
+                358,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.796875,
+                358,
+                72
+              ],
+              "cards--label--item--second": [
+                0,
+                130.796875,
+                358,
+                24
+              ],
+              "cards--label--item--third": [
+                0,
+                168.796875,
+                358,
+                24
+              ]
+            },
+            {
+              "frame": [
+                0,
+                0,
+                480,
+                200.796875
+              ],
+              "footer": [
+                0,
+                176.796875,
+                480,
+                24
+              ],
+              "cards--label--item--first": [
+                0,
+                44.796875,
+                480,
+                48
+              ],
+              "cards--label--item--second": [
+                0,
+                106.796875,
+                480,
+                24
+              ],
+              "cards--label--item--third": [
+                0,
+                144.796875,
+                480,
+                24
+              ]
+            }
+          ]
+        },
+        "answers": [
+          2,
+          true,
+          true,
+          true,
+          true,
+          "expanded"
+        ],
+        "agrees": true
+      }
+    ]
+  },
+  "views": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 844,
+      "height": 390
+    }
+  ],
+  "system": "Answer each question from the supplied representation only. Do not render, run programs, or access files. Return only JSON with a single answers object keyed by the question identifiers. Rectangles are [x,y,width,height].",
+  "hashes": {
+    "spatial-codex.mjs": "33e254b2d4d1f970f213e756ad70a701fca11707c83cdb5615f6c36b8416cc38",
+    "spatial-cases.mjs": "eee008b31dea0d83e2181f3878e2d14004a70e876068b4f7597a304d71405db9",
+    "spatial-score.mjs": "1330b273ab321e79810ecb997ffd04beab71c27f112e7df6ac3509496796273c",
+    "codex-trial.mjs": "c26b566bc4c1b2290d65efe386718491b4c08bc32ed288a8347ed60e7b8165f3",
+    "../dist/spatial.js": "77c1b93d53451842541477fc7e17748b7b9bbf71c24cd961f0173eea01c4b9e7",
+    "spatial-content.mjs": "08beba03ddb1d984b4e4857b57ec17a08568c5f345fd93c60a699a77aa243fc1"
+  },
+  "batches": [
+    {
+      "task": "responsive-content",
+      "representation": "solui-source",
+      "prompt": "A SOLUI stack is a box. With position=absolute, x and y are offsets from the nearest positioned ancestor. Numeric dimensions are CSS pixels. bg is fill. Inline @ properties style the element. A page supplies a main container.\n\nLayout 0\napp roster version=1 brand=false{\ncollection entries{\nitem first name=\"Enrollment\"\nitem second name=\"Registration\"\n}\nstyle list width=\"100%\" maxWidth=480 gap=8\npage home \"Course schedule\"{\nstack frame style=list{\nheading title \"Course schedule\"\nrepeat cards=entries{\ntext label field=name\n}\ntext footer \"End of schedule\"\n}\n}\n}\nPortrait is 390x844 and landscape is 844x390. Replace entries with the named collection contents in each scenario.\nshort [\"Enrollment\",\"Registration\"]\nlong [\"Enrollment appointments are available after your registration documents and schedule preferences have been reviewed.\",\"Registration\"]\nexpanded [\"Enrollment appointments are available after your registration documents and schedule preferences have been reviewed.\",\"Registration\",\"Orientation\"]\ns0q1 How many schedule rows are visible in the short state?\ns0q2 Does the first row get taller from short to long in portrait?\ns0q3 Does the footer move down from short to long in portrait?\ns0q4 Does the third row appear below the second row in expanded landscape?\ns0q5 Does the footer move down from long to expanded in landscape?\ns0q6 Which state has three rows?",
+      "answer": "{\n  \"answers\": {\n    \"s0q1\": 2,\n    \"s0q2\": true,\n    \"s0q3\": true,\n    \"s0q4\": true,\n    \"s0q5\": true,\n    \"s0q6\": \"expanded\"\n  }\n}",
+      "usage": {
+        "input": 14080,
+        "output": 75,
+        "cachedInput": 13728,
+        "promptBytes": 1613,
+        "workInput": 483,
+        "codexUsage": {
+          "input": 27677,
+          "output": 80,
+          "cachedInput": 27040
+        }
+      },
+      "elapsedMs": 9429
+    },
+    {
+      "task": "responsive-content",
+      "representation": "solui-rows",
+      "prompt": "The box table gives x,y,width,height relative to the named origin. A proposed move relative to a parent changes the corresponding local offset.\n\nLayout 0\nPortrait is 390x844 and landscape is 844x390. Replace entries with the named collection contents in each scenario.\nshort\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 390 844 light 1\ncaveats text-metrics,collection-rows,dynamic-content,template,estimated-origin\nbox frame home stack 0 0 358 138.8 grid/1 1,2,3,4,5 style=\"list\"\nbox title frame heading 0 0 358 36.8 block 1,5\nbox cards frame repeat 0 44.8 358 62 grid/1 1,2,3,4,5\nbox cards--label--item--first cards text 0 44.8 358 24 block 1,2,3,4,5\nbox cards--label--item--second cards text 0 82.8 358 24 block 1,2,3,4,5\nbox footer frame text 0 114.8 358 24 block 1,2,3,4,5\nview 844 390 light 1\ncaveats text-metrics,collection-rows,dynamic-content,template,estimated-origin\nbox frame home stack 0 0 480 138.8 grid/1 1,2,3,4,5 style=\"list\"\nbox title frame heading 0 0 480 36.8 block 1,5\nbox cards frame repeat 0 44.8 480 62 grid/1 1,2,3,4,5\nbox cards--label--item--first cards text 0 44.8 480 24 block 1,2,3,4,5\nbox cards--label--item--second cards text 0 82.8 480 24 block 1,2,3,4,5\nbox footer frame text 0 114.8 480 24 block 1,2,3,4,5\nlong\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 390 844 light 1\ncaveats text-metrics,collection-rows,dynamic-content,template,estimated-origin\nbox frame home stack 0 0 358 186.8 grid/1 1,2,3,4,5 style=\"list\"\nbox title frame heading 0 0 358 36.8 block 1,5\nbox cards frame repeat 0 44.8 358 110 grid/1 1,2,3,4,5\nbox cards--label--item--first cards text 0 44.8 358 72 block 1,2,3,4,5\nbox cards--label--item--second cards text 0 130.8 358 24 block 1,2,3,4,5\nbox footer frame text 0 162.8 358 24 block 1,2,3,4,5\nview 844 390 light 1\ncaveats text-metrics,collection-rows,dynamic-content,template,estimated-origin\nbox frame home stack 0 0 480 162.8 grid/1 1,2,3,4,5 style=\"list\"\nbox title frame heading 0 0 480 36.8 block 1,5\nbox cards frame repeat 0 44.8 480 86 grid/1 1,2,3,4,5\nbox cards--label--item--first cards text 0 44.8 480 48 block 1,2,3,4,5\nbox cards--label--item--second cards text 0 106.8 480 24 block 1,2,3,4,5\nbox footer frame text 0 138.8 480 24 block 1,2,3,4,5\nexpanded\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 390 844 light 1\ncaveats text-metrics,collection-rows,dynamic-content,template,estimated-origin\nbox frame home stack 0 0 358 224.8 grid/1 1,2,3,4,5 style=\"list\"\nbox title frame heading 0 0 358 36.8 block 1,5\nbox cards frame repeat 0 44.8 358 148 grid/1 1,2,3,4,5\nbox cards--label--item--first cards text 0 44.8 358 72 block 1,2,3,4,5\nbox cards--label--item--second cards text 0 130.8 358 24 block 1,2,3,4,5\nbox cards--label--item--third cards text 0 168.8 358 24 block 1,2,3,4,5\nbox footer frame text 0 200.8 358 24 block 1,2,3,4,5\nview 844 390 light 1\ncaveats text-metrics,collection-rows,dynamic-content,template,estimated-origin\nbox frame home stack 0 0 480 200.8 grid/1 1,2,3,4,5 style=\"list\"\nbox title frame heading 0 0 480 36.8 block 1,5\nbox cards frame repeat 0 44.8 480 124 grid/1 1,2,3,4,5\nbox cards--label--item--first cards text 0 44.8 480 48 block 1,2,3,4,5\nbox cards--label--item--second cards text 0 106.8 480 24 block 1,2,3,4,5\nbox cards--label--item--third cards text 0 144.8 480 24 block 1,2,3,4,5\nbox footer frame text 0 176.8 480 24 block 1,2,3,4,5\ns0q1 How many schedule rows are visible in the short state?\ns0q2 Does the first row get taller from short to long in portrait?\ns0q3 Does the footer move down from short to long in portrait?\ns0q4 Does the third row appear below the second row in expanded landscape?\ns0q5 Does the footer move down from long to expanded in landscape?\ns0q6 Which state has three rows?",
+      "answer": "{\n  \"answers\": {\n    \"s0q1\": 2,\n    \"s0q2\": true,\n    \"s0q3\": true,\n    \"s0q4\": true,\n    \"s0q5\": true,\n    \"s0q6\": \"expanded\"\n  }\n}",
+      "usage": {
+        "input": 15359,
+        "output": 75,
+        "cachedInput": 13728,
+        "promptBytes": 4537,
+        "workInput": 1762,
+        "codexUsage": {
+          "input": 28956,
+          "output": 80,
+          "cachedInput": 22944
+        }
+      },
+      "elapsedMs": 8848
+    }
+  ],
+  "runs": [
+    {
+      "seed": 0,
+      "task": "responsive-content",
+      "representation": "solui-source",
+      "expected": [
+        2,
+        true,
+        true,
+        true,
+        true,
+        "expanded"
+      ],
+      "actual": [
+        2,
+        true,
+        true,
+        true,
+        true,
+        "expanded"
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 0,
+      "task": "responsive-content",
+      "representation": "solui-rows",
+      "expected": [
+        2,
+        true,
+        true,
+        true,
+        true,
+        "expanded"
+      ],
+      "actual": [
+        2,
+        true,
+        true,
+        true,
+        true,
+        "expanded"
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "summary": {
+    "responsive-content:solui-source": {
+      "correct": 6,
+      "questions": 6
+    },
+    "responsive-content:solui-rows": {
+      "correct": 6,
+      "questions": 6
+    }
+  },
+  "comparisons": [
+    {
+      "task": "responsive-content",
+      "candidate": "solui-rows",
+      "baseline": "solui-source",
+      "seeds": 1,
+      "questions": 6,
+      "observed": 6,
+      "baselineCorrect": 6,
+      "lower95": 0.05000000000000012
+    }
+  ],
+  "setup": {
+    "responsive/solui-source": {
+      "input": 13597,
+      "output": 5,
+      "cachedInput": 13312,
+      "promptBytes": 95
+    },
+    "responsive/solui-rows": {
+      "input": 13597,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  }
+}
