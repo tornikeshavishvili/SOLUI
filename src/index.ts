@@ -8,7 +8,7 @@ export type { SourceEntry } from "./compiler.js";
 export { compactSource, parse, SourceError } from "./language.js";
 export type { DiagnosticEdit, Element, Location, Scalar } from "./language.js";
 export { applyDiagnosticEdit, locate, removeRedundantAssignment, replaceDeclaration, replaceProperty, sourceEntry } from "./repair.js";
-export { guardedRepair, guardedProjectRepair } from "./guarded-repair.js";
+export { applyProjectChanges, guardedRepair, guardedProjectRepair, parseChanges } from "./guarded-repair.js";
 export { serve } from "./serve.js";
 export type { ApiHandler } from "./serve.js";
 export { verify, parseScenarios, parseSuite, summarizeVerification } from "./verify.js";

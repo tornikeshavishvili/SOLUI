@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { buildFile } from "./build.js";
-import { guardedProjectRepair, guardedRepair, parseChange } from "./guarded-repair.js";
+import { applyProjectChanges, guardedProjectRepair, guardedRepair, parseChange, parseChanges } from "./guarded-repair.js";
 import { exportSite } from "./export.js";
 import { languageGuide } from "./guide.js";
 import { loadProject } from "./project.js";
@@ -69,21 +69,26 @@ async function main() {
     for (let index = 0; !rows && index < args.length; index += 2) {
       const flag = args[index]!;
       const path = args[index + 1];
-      if (!["--against", "--after"].includes(flag) || !path || comparison.has(flag)) {
-        throw new Error("Expected --rows, --against <candidate.solui> or --after <options.json>");
+      if (!["--against", "--changes", "--after"].includes(flag) || !path || comparison.has(flag)) {
+        throw new Error("Expected --rows, --against <candidate.solui>, --changes <changes.json> or --after <options.json>");
       }
       comparison.set(flag, path);
     }
-    const project = await loadProject(input, undefined, { spatial: true });
+    const candidateFile = comparison.get("--against");
+    const changeFile = comparison.get("--changes");
+    if (candidateFile && changeFile) throw new Error("Choose --against or --changes");
+    const compileOptions = { spatial: true };
+    const project = await loadProject(input, undefined, compileOptions);
     const before = predictLayout(project.app, options);
     if (comparison.size) {
-      const candidateFile = comparison.get("--against");
       const afterFile = comparison.get("--after");
-      const candidate = candidateFile ? await loadProject(candidateFile, undefined, { spatial: true }) : project;
-      const after = predictLayout(candidate.app, afterFile ? { ...options, ...await readSpatialOptions(afterFile) } : options);
+      const edits = changeFile ? await applyProjectChanges(input, project,
+        parseChanges(JSON.parse(await readFile(changeFile, "utf8"))), compileOptions) : undefined;
+      const candidate = candidateFile ? await loadProject(candidateFile, undefined, compileOptions) : edits?.project ?? project;
+      const after = predictLayout(candidate.app, afterFile ? { ...options, ...await readSpatialOptions(afterFile) } : options, options.id);
       console.log(JSON.stringify({ authority: before.authority, page: before.page, schema: before.schema.slice(1),
         findingSchema: before.findingSchema, relationSchema: before.relationSchema, origin: before.origin,
-        unverified: before.unverified, comparison: compareLayouts(before, after) }));
+        ...(edits && { editedFiles: edits.files }), unverified: before.unverified, comparison: compareLayouts(before, after) }));
     } else if (rows) {
       console.log(formatLayoutRows(before));
     } else {
@@ -173,7 +178,7 @@ async function main() {
       "  solui serve <output-directory> [port] [--api <trusted.mjs>]",
       "  solui dev <source.solui> <output-directory> [port] [build options] [--api <trusted.mjs>]",
       "  solui inspect <output-directory> [element-id] [page-id] [--offset n] [--limit n] [--after scenarios.json] [--aria]",
-      "  solui plan <source.solui> [options.json] [--rows | [--against <candidate.solui>] [--after <options.json>]]",
+      "  solui plan <source.solui> [options.json] [--rows | [--against <candidate.solui> | --changes <changes.json>] [--after <options.json>]]",
       "  solui verify <output-directory> [scenarios.json] [--summary] [--report report.json] [--api <trusted.mjs>]",
       "  solui source <source.solui> <element-id>",
       "  solui compact <source.solui> <new-source.solui>",

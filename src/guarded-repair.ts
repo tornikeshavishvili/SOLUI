@@ -36,15 +36,20 @@ function parseGuardedChange(value: unknown): Change | DeclarationChange {
   return parseChange(value);
 }
 
-function repairDefinition(definition: unknown) {
-  if (!definition || typeof definition !== "object") throw new Error("Expected changes and a verification suite");
+export function parseChanges(definition: unknown) {
+  if (!definition || typeof definition !== "object") throw new Error("Expected a change set");
   const config = definition as Record<string, unknown>;
   if (!Array.isArray(config.changes) || !config.changes.length) throw new Error("Expected at least one change");
-  const { views, scenarios, exceptions } = parseSuite(config.verify);
+  return config.changes.map(parseGuardedChange);
+}
+
+function repairDefinition(definition: unknown) {
+  const changes = parseChanges(definition);
+  const { views, scenarios, exceptions } = parseSuite((definition as Record<string, unknown>).verify);
   if (!scenarios.length) throw new Error("At least one interaction scenario is required for guarded repair");
   const preservationChecks = scenarios.reduce((total, scenario) =>
     total + scenario.steps.filter(step => step.op === "preserve").length, 0) * views.length;
-  return { changes: config.changes.map(parseGuardedChange), suite: { views, scenarios, exceptions }, preservationChecks };
+  return { changes, suite: { views, scenarios, exceptions }, preservationChecks };
 }
 
 function apply(source: string, change: Change | DeclarationChange) {
@@ -70,21 +75,31 @@ export async function guardedRepair(input: string, output: string, definition: u
   return { saved: report.passed, affected: [...affected], report };
 }
 
-export async function guardedProjectRepair(input: string, output: string, definition: unknown, options: BuildOptions = {}, api?: ApiHandler) {
-  const { changes, suite, preservationChecks } = repairDefinition(definition);
-  const rewritten = new Map<string, string>();
+export async function applyProjectChanges(input: string, original: Awaited<ReturnType<typeof loadProject>>,
+  changes: ReturnType<typeof parseChanges>, options?: Parameters<typeof loadProject>[2]) {
+  const sources = new Map([...original.documents].map(([file, document]) => [file, document.source]));
+  const files = new Set<string>();
   const affected = new Set<string>();
-  const original = await loadProject(input);
   let project = original;
   for (const change of changes) {
     const next = apply(project.source, change);
     const origin = project.origin({ ...next.edit, line: 0, column: 0 });
     if (!origin) throw new Error("Edit spans multiple source documents");
     const old = project.documents.get(origin.file)!.source;
-    rewritten.set(origin.file, old.slice(0, origin.location.start) + next.edit.text + old.slice(origin.location.end));
-    project = await loadProject(input, rewritten);
+    sources.set(origin.file, old.slice(0, origin.location.start) + next.edit.text + old.slice(origin.location.end));
+    files.add(origin.file);
+    project = await loadProject(input, sources, options);
+    if (project.documents.size !== original.documents.size || [...project.documents].some(([name, document]) =>
+      original.documents.get(name)?.filename !== document.filename)) throw new Error("Project files changed since inspection");
     for (const id of next.affected) affected.add(id);
   }
+  return { project, affected: [...affected], files: [...files] };
+}
+
+export async function guardedProjectRepair(input: string, output: string, definition: unknown, options: BuildOptions = {}, api?: ApiHandler) {
+  const { changes, suite, preservationChecks } = repairDefinition(definition);
+  const original = await loadProject(input);
+  const { project, affected, files } = await applyProjectChanges(input, original, changes);
   const build = await prepareBuild(project.source, options, project.app);
   const preservation = preservationChecks
     ? await capturePreservation(await prepareBuild(original.source, options, original.app), suite, preservationChecks, api) : undefined;
@@ -92,19 +107,19 @@ export async function guardedProjectRepair(input: string, output: string, defini
   const directory = resolve(output);
   if (report.passed) {
     await mkdir(directory);
-    const files = new Map([...project.documents].map(([name, document]) => [name, document.source]));
+    const sources = new Map([...project.documents].map(([name, document]) => [name, document.source]));
     try {
-      for (const [name, source] of files) {
+      for (const [name, source] of sources) {
         const path = join(directory, name);
         await mkdir(dirname(path), { recursive: true });
         await writeFile(path, source, { flag: "wx" });
       }
     } catch (error) {
-      await removeWrittenFiles(directory, files.keys());
+      await removeWrittenFiles(directory, sources.keys());
       throw error;
     }
   }
-  return { saved: report.passed, affected: [...affected], files: [...rewritten.keys()], report };
+  return { saved: report.passed, affected, files, report };
 }
 
 type PreparedBuild = Awaited<ReturnType<typeof prepareBuild>>;

@@ -14,6 +14,9 @@ const engines = ["chromium", "firefox", "webkit"];
 const playwright = createRequire(import.meta.url)("playwright/package.json").version;
 const equivalentGrid = process.env.SOLUI_SPATIAL_GRID === "1";
 const equivalentNested = process.env.SOLUI_SPATIAL_NESTED === "1";
+const firstSeed = Number(process.env.SOLUI_SPATIAL_SEED ?? 0);
+if (!Number.isInteger(firstSeed) || firstSeed < 0 || firstSeed > 26) throw new Error("Invalid spatial seed range");
+const seeds = Array.from({ length: 6 }, (_, index) => firstSeed + index);
 const layouts = [{ width: 390, height: 844 }, { width: 1280, height: 800 }, { width: 844, height: 390 },
   { width: 320, height: 800, textScale: 2 }];
 const views = engines.flatMap(engine => layouts.map(view => ({ ...view, engine })));
@@ -107,7 +110,7 @@ async function verifyNative(fixtures) {
 }
 
 try {
-  for (let seed = 0; seed < 3; seed++) {
+  for (const seed of firstSeed ? seeds : seeds.slice(0, 3)) {
     const fixture = spatialCase(seed);
     await execute("geometry-" + seed, fixture.source, {}, view => view.width < 600 ? fixture.phone : fixture.base, false);
     await execute("revision-" + seed, fixture.revisedSource, {}, view => ({
@@ -120,13 +123,14 @@ try {
     await execute(rtl ? "grid-rtl" : "grid-ltr", fixture.source, {}, view => view.width < 600 ? fixture.phone : fixture.wide, false);
   }
   if (equivalentGrid) {
-    for (let seed = 0; seed < 6; seed++) {
+    for (const seed of seeds) {
       const fixture = gridCase(seed % 2 === 1, seed);
       await execute("matched-grid-" + seed, fixture.source, {}, view => view.width < 600 ? fixture.phone : fixture.wide, false);
     }
   }
-  const nested = equivalentNested ? Array.from({ length: 6 }, (_, seed) => nestedCase(seed)) : [];
-  for (const [seed, fixture] of nested.entries()) {
+  const nested = equivalentNested ? seeds.map(seed => ({ seed, ...nestedCase(seed) })) : [];
+  for (const fixture of nested) {
+    const { seed } = fixture;
     await execute("nested-" + seed, fixture.source, {}, () => fixture.boxes);
   }
   const fixture = spatialCase();
@@ -159,14 +163,14 @@ try {
       .flatMap(result => Object.values(result.byId).filter(box => !box.caveats.length)));
     return { engine, boxes: boxes.length, within2px: boxes.filter(box => box.maxError <= 2).length };
   });
-  const nativeGrid = equivalentGrid ? await verifyNative(Array.from({ length: 6 }, (_, seed) => {
+  const nativeGrid = equivalentGrid ? await verifyNative(seeds.map(seed => {
     const { html, phone, wide } = gridCase(seed % 2 === 1, seed);
     return { seed, markup: html, oracleFor: width => width < 600 ? phone : wide };
   })) : [];
-  const nativeSvg = equivalentNested ? await verifyNative(nested.map(({ svg, boxes }, seed) =>
+  const nativeSvg = equivalentNested ? await verifyNative(nested.map(({ seed, svg, boxes }) =>
     ({ seed, markup: svg, oracleFor: () => boxes }))) : [];
   const result = { protocol: equivalentNested ? "spatial-browser-v5" : "spatial-browser-v4",
-    node: process.version, platform: process.platform, playwright, layouts, engines,
+    node: process.version, platform: process.platform, playwright, firstSeed, layouts, engines,
     modeledByEngine, summary, cases,
     ...(nativeGrid.length && { nativeGrid }), ...(nativeSvg.length && { nativeSvg }) };
   await writeFile(output, JSON.stringify(result, null, 2) + "\n", { flag: "wx" });

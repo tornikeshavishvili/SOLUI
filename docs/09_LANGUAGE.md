@@ -105,7 +105,7 @@ stack tile @position=absolute @x=16 @y=24 @width=48 @height=32 @bg=primary
 }
 ~~~
 
-Use `solui plan <source> [options.json] --rows` for a scoped report before the browser. Use `--against <candidate>` to compare two revisions. For a selected pair, pass `relations` with `from` and `to` IDs to get gaps and intersection. Browser verification checks the predicted outcome after compilation.
+Use `solui plan <source> [options.json] --rows` for a scoped report before the browser. Use `--against <candidate>` to compare two revisions. Use `--changes <changes.json>` to preview a batch of exact property or declaration edits on the current project. The file contains the same `changes` array accepted by `repair-project`. For a selected pair, pass `relations` with `from` and `to` IDs to get gaps and intersection. Browser verification checks the predicted outcome after compilation.
 
 ## Application declarations
 

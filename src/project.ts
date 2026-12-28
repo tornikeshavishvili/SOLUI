@@ -129,9 +129,12 @@ export async function loadProject(input: string, changes: ReadonlyMap<string, st
   function origin(location: Location) {
     let offset = 0;
     let high = segments.length;
+    // Property insertions follow their preceding token, including at a module's end.
+    const insertion = location.start === location.end;
     while (offset < high) {
       const middle = Math.floor((offset + high) / 2);
-      if (segments[middle]!.end <= location.start) offset = middle + 1;
+      const end = segments[middle]!.end;
+      if (end < location.start || end === location.start && !insertion) offset = middle + 1;
       else high = middle;
     }
     const segment = segments[offset];

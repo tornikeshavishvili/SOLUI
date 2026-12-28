@@ -6,6 +6,8 @@ import { createServer } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
 import { compile, compactSource, formatLayoutRows, parse, predictLayout, replaceProperty } from "../dist/index.js";
 import { gridCase, nestedCase, spatialCase } from "./spatial-cases.mjs";
+import { layoutTable } from "./spatial-tables.mjs";
+import { layoutRecords } from "./spatial-records.mjs";
 
 const [binary, modelFile, model, output, n = "3"] = process.argv.slice(2);
 const repeats = Number(n);
@@ -20,7 +22,12 @@ const device = process.env.SOLUI_BENCH_DEVICE ?? "Vulkan1";
 const withRelations = process.env.SOLUI_SPATIAL_RELATIONS === "1";
 const withGrid = process.env.SOLUI_SPATIAL_GRID === "1";
 const withNested = process.env.SOLUI_SPATIAL_NESTED === "1";
-const protocol = withNested ? "spatial-model-v6" : withGrid ? "spatial-model-v5" : withRelations ? "spatial-model-v4" : "spatial-model-v3";
+const withTables = process.env.SOLUI_SPATIAL_TABLE === "1";
+const withRecords = process.env.SOLUI_SPATIAL_RECORDS === "1";
+const firstSeed = Number(process.env.SOLUI_SPATIAL_SEED ?? 0);
+if (!Number.isInteger(firstSeed) || firstSeed < 0 || firstSeed + repeats > 32) throw new Error("Invalid spatial seed range");
+const protocol = withRecords ? "spatial-model-v8" : withTables ? "spatial-model-v7" : withNested ? "spatial-model-v6" : withGrid ? "spatial-model-v5" :
+  withRelations ? "spatial-model-v4" : "spatial-model-v3";
 const inlineGuide = "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.";
 const started = new Date().toISOString();
 const port = await new Promise((resolve, reject) => {
@@ -103,6 +110,17 @@ function viewText(source, width) {
       [id, x, y, w, h, paint.bg].join(" ")).join("\n");
 }
 
+function tableCases(source, widths) {
+  const projection = predictLayout(compile(source, { spatial: true }), {
+    id: "frame", origin: "frame", views: widths.map(width => ({ width, height: 800 })),
+  });
+  const guide = "Rectangle coordinates are relative to the origin. Moves relative to a parent change its local offset.";
+  return [
+    ...(withTables ? [["solui-table", layoutTable(projection), guide], ["solui-geometry", layoutTable(projection, true), guide]] : []),
+    ...(withRecords ? [["solui-records", layoutRecords(projection), guide + " Each v-label names a viewport."]] : []),
+  ];
+}
+
 function relationsForSolui(source, targetX) {
   const opts = { id: "frame", views: [{ width: 800, height: 800 }], relations: [{ from: "amber", to: "teal" }] };
   const report = predictLayout(compile(source, { spatial: true }), opts);
@@ -156,7 +174,7 @@ function compareStatic(runs, task, candidate, baseline = "svg") {
   });
   const questions = pairs.reduce((sum, pair) => sum + pair[2], 0);
   const observed = pairs.reduce((sum, pair) => sum + pair[0], 0);
-  const svg = pairs.reduce((sum, pair) => sum + pair[1], 0);
+  const baselineCorrect = pairs.reduce((sum, pair) => sum + pair[1], 0);
   let sample = 1;
   const draws = Array.from({ length: 10000 }, () => {
     let difference = 0;
@@ -170,8 +188,9 @@ function compareStatic(runs, task, candidate, baseline = "svg") {
     return difference / denominator;
   }).sort((a, b) => a - b);
   const lower95 = draws[Math.floor(draws.length * .025)];
-  return { task, candidate, baseline, seeds: pairs.length, questions, observed, svg, lower95,
-    passed: questions >= 30 && svg > 0 && observed >= svg && lower95 >= 0 };
+  return { task, candidate, baseline, seeds: pairs.length, questions, observed,
+    ...(baseline === "svg" ? { svg: baselineCorrect } : { baselineCorrect }), lower95,
+    passed: questions >= 30 && baselineCorrect > 0 && observed >= baselineCorrect && lower95 >= 0 };
 }
 
 try {
@@ -182,7 +201,9 @@ try {
     const tree = parse(source);
     const variants = { original: source, compact: compactSource(source), positionalTuples: JSON.stringify(tuple(tree)) };
     const projection = predictLayout(compile(source, { spatial: true }));
-    const planFormats = { json: JSON.stringify(projection), rows: formatLayoutRows(projection) };
+    const planFormats = { json: JSON.stringify(projection), rows: formatLayoutRows(projection),
+      ...(withTables && { table: layoutTable(projection), geometry: layoutTable(projection, true) }),
+      ...(withRecords && { records: layoutRecords(projection) }) };
     tokenCounts.push({ path, variants: Object.fromEntries(await Promise.all(Object.entries(variants).map(async ([id, value]) =>
       [id, { characters: value.length, tokens: await count(value) }]))),
       plans: Object.fromEntries(await Promise.all(Object.entries(planFormats).map(async ([id, value]) =>
@@ -190,7 +211,8 @@ try {
     });
   }
   const runs = [];
-  for (let seed = 0; seed < repeats; seed++) {
+  const reportCases = withTables || withRecords;
+  for (let seed = firstSeed; seed < firstSeed + repeats; seed++) {
     const fixture = spatialCase(seed);
     const staticCases = [
       ["svg", fixture.svg, ""],
@@ -198,6 +220,7 @@ try {
       ["solui-plan", fixture.source + "\n" + viewText(fixture.source, 800), guide],
       ["plan", viewText(fixture.source, 800), ""],
       ["solui-inline", fixture.inline, inlineGuide],
+      ...(reportCases ? tableCases(fixture.inline, [800]) : []),
     ];
     if (withRelations) {
       const svg = fixture.svg + "\n" + relationsForSvg(fixture.svg, fixture.revisedSvg);
@@ -217,6 +240,7 @@ try {
         ["svg", nested.svg, ""],
         ["solui-inline", nested.source, inlineGuide],
         ["solui-rows", projected, "The box table gives each rectangle relative to the named origin. Moves relative to a parent change its local offset."],
+        ...(reportCases ? tableCases(nested.source, [800]) : []),
       ];
       for (let i = 0; i < variants.length; i++) {
         const [name, body, doc] = variants[(i + seed) % variants.length];
@@ -230,12 +254,13 @@ try {
     ];
     const expected = [fixture.phone.coral, fixture.base.coral, fixture.phone.frame[2]];
     const responsive = [
-      ["solui", fixture.source],
-      ["solui-plan", fixture.source + "\n390px: " + viewText(fixture.source, 390) + "\n800px: " + viewText(fixture.source, 800)],
+      ["solui", fixture.source, guide],
+      ["solui-plan", fixture.source + "\n390px: " + viewText(fixture.source, 390) + "\n800px: " + viewText(fixture.source, 800), guide],
+      ...(reportCases ? tableCases(fixture.source, [390, 800]) : []),
     ];
     for (let i = 0; i < responsive.length; i++) {
-      const [name, body] = responsive[(i + seed) % responsive.length];
-      runs.push(await ask(seed, "responsive", name, body, questions, expected, guide));
+      const [name, body, doc] = responsive[(i + seed) % responsive.length];
+      runs.push(await ask(seed, "responsive", name, body, questions, expected, doc));
     }
     if (withGrid) {
       const fixture = gridCase(seed % 2 === 1, seed);
@@ -250,6 +275,7 @@ try {
         ["html-css", fixture.html, ""],
         ["solui", fixture.source, gridGuide],
         ["solui-plan", fixture.source + "\n390px: " + viewText(fixture.source, 390) + "\n800px: " + viewText(fixture.source, 800), gridGuide],
+        ...(reportCases ? tableCases(fixture.source, [390, 800]) : []),
       ];
       for (let i = 0; i < variants.length; i++) {
         const [name, body, doc] = variants[(i + seed) % variants.length];
@@ -270,14 +296,20 @@ try {
     record.output += run.usage?.output ?? 0;
     if (!run.usage) record.missingUsage++;
   }
-  const result = { protocol, started, model, device, repeats, maxTokens, system: systems, tokenizer: "GGUF /tokenize",
+  const result = { protocol, started, model, device, firstSeed, repeats, maxTokens, system: systems, tokenizer: "GGUF /tokenize",
     serverVersion: spawnSync(binary, ["--version"], { encoding: "utf8", windowsHide: true }).stderr?.trim(),
     modelSha256: await digest(modelFile), benchmarkSha256: await digest(new URL(import.meta.url)),
     fixturesSha256: await digest(new URL("./spatial-cases.mjs", import.meta.url)),
     plannerSha256: await digest(new URL("../dist/spatial.js", import.meta.url)), tokenCounts, summary,
+    ...(withTables && { tableSha256: await digest(new URL("./spatial-tables.mjs", import.meta.url)) }),
+    ...(withRecords && { recordsSha256: await digest(new URL("./spatial-records.mjs", import.meta.url)) }),
     staticComparisons: [
       ...["solui-inline", "solui-plan", "plan"].map(arm => compareStatic(runs, "static", arm)),
       ...(withNested ? ["solui-inline", "solui-rows"].map(arm => compareStatic(runs, "nested", arm)) : []),
+      ...[...(withTables ? ["solui-table", "solui-geometry"] : []), ...(withRecords ? ["solui-records"] : [])].flatMap(arm => [
+        compareStatic(runs, "static", arm),
+        ...(withNested ? [compareStatic(runs, "nested", arm), compareStatic(runs, "nested", arm, "solui-rows")] : []),
+      ]),
     ],
     runs };
   await writeFile(output, JSON.stringify(result, null, 2) + "\n", { flag: "wx" });

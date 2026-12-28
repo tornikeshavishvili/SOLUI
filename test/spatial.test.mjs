@@ -10,6 +10,62 @@ import { compile, compactSource, compareLayouts, formatLayoutRows, parse, predic
 
 const run = promisify(execFile);
 
+test("plan previews a guarded batch across modules with the same geometry as a candidate project", async () => {
+  const work = await mkdtemp(join(tmpdir(), "solui-preview-edits-"));
+  try {
+    const entry = join(work, "app.solui");
+    const layout = join(work, "layout.solui");
+    const styles = join(work, "styles.solui");
+    const changes = join(work, "changes.json");
+    const options = join(work, "options.json");
+    const entrySource = 'app preview version=1 brand=false{\ninclude layout="layout.solui"\ninclude styles="styles.solui"\n}';
+    const layoutSource = 'module layout version=1{\npage home "Home"{\nstack frame style=surface{\n' +
+      'stack marker @position=absolute @x=24 @y=32 @width=18 @height=24\n}\n}\n}';
+    const styleSource = "module styles version=1{\nstyle surface position=relative width=200 height=80\n}";
+    const edits = [
+      { id: "marker", property: "@x", expected: 24, value: 40 },
+      { id: "style/surface", property: "width", expected: 200, value: 240 },
+      { id: "style/surface", property: "bg", expected: null, value: "#305570" },
+    ];
+    await Promise.all([
+      writeFile(entry, entrySource), writeFile(layout, layoutSource), writeFile(styles, styleSource),
+      writeFile(changes, JSON.stringify({ changes: edits })),
+      writeFile(options, JSON.stringify({ id: "frame", origin: "frame", views: [{ width: 430, height: 800 }] })),
+    ]);
+    const cli = ["dist/cli.js", "plan", entry, options];
+    const output = JSON.parse((await run(process.execPath, [...cli, "--changes", changes])).stdout);
+    assert.equal(output.authority, "pre-render");
+    assert.deepEqual(output.editedFiles, ["layout.solui", "styles.solui"]);
+    const byId = new Map(output.comparison[0].changes.map(change => [change.id, change]));
+    assert.deepEqual(byId.get("marker").before[2], [24, 32, 18, 24]);
+    assert.deepEqual(byId.get("marker").after[2], [40, 32, 18, 24]);
+    assert.deepEqual(byId.get("frame").after[2], [0, 0, 240, 80]);
+    assert.equal(byId.get("frame").after[5].bg, "#305570");
+    assert.deepEqual(await Promise.all([entry, layout, styles].map(path => readFile(path, "utf8"))),
+      [entrySource, layoutSource, styleSource]);
+
+    const candidate = join(work, "candidate.solui");
+    await Promise.all([
+      writeFile(candidate, entrySource.replace('"layout.solui"', '"candidate-layout.solui"').replace('"styles.solui"', '"candidate-styles.solui"')),
+      writeFile(join(work, "candidate-layout.solui"), layoutSource.replace("@x=24", "@x=40")),
+      writeFile(join(work, "candidate-styles.solui"), styleSource.replace("width=200 height=80", 'width=240 height=80 bg="#305570"')),
+    ]);
+    const reference = JSON.parse((await run(process.execPath, [...cli, "--against", candidate])).stdout);
+    assert.deepEqual(reference.comparison, output.comparison);
+    await assert.rejects(run(process.execPath, [...cli, "--changes", changes, "--against", candidate]), /Choose --against or --changes/);
+    await writeFile(changes, JSON.stringify({ changes: [{ ...edits[0], expected: 25 }] }));
+    await assert.rejects(run(process.execPath, [...cli, "--changes", changes]), /changed since inspection/);
+    await writeFile(options, JSON.stringify({ id: "marker", origin: "frame", views: [{ width: 430, height: 800 }] }));
+    await writeFile(changes, JSON.stringify({ changes: [{ id: "marker", op: "declaration",
+      expected: "stack marker @position=absolute @x=24 @y=32 @width=18 @height=24", value: null }] }));
+    const removed = JSON.parse((await run(process.execPath, [...cli, "--changes", changes])).stdout);
+    assert.equal(removed.comparison[0].changes[0].id, "marker");
+    assert.equal(removed.comparison[0].changes[0].after, null);
+  } finally {
+    await rm(work, { recursive: true, force: true });
+  }
+});
+
 test("projects nested geometry relative to a public origin across viewports and pagination", () => {
   const views = [{ width: 360, height: 800 }, { width: 1200, height: 600 }];
   for (const seed of [0, 1, 3, 5]) {

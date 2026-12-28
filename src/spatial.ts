@@ -65,7 +65,7 @@ const paintKeys = ["bg", "color", "border", "radius", "opacity", "elevation", "f
 const clamp = (min: number, preferred: number, max: number) => Math.max(min, Math.min(preferred, max));
 const round = (n: number) => Math.round(n * 10) / 10;
 
-export function predictLayout(app: App, options: SpatialOptions = {}) {
+export function predictLayout(app: App, options: SpatialOptions = {}, baselineScope?: string) {
   const spatial = app.spatial;
   if (!spatial) throw new Error("Compile with spatial analysis enabled");
   const views = options.views ?? typicalViews;
@@ -85,7 +85,9 @@ export function predictLayout(app: App, options: SpatialOptions = {}) {
   const page = options.page ?? app.runtimeShape.pages[0]!;
   if (!app.runtimeShape.pages.includes(page)) throw new Error("Unknown spatial page " + page);
   if (options.id !== undefined && (typeof options.id !== "string" ||
-    !spatial.nodes.has(options.id.split("--item--")[0]!))) throw new Error("Unknown spatial ID " + options.id);
+    (options.id !== baselineScope && !spatial.nodes.has(options.id.split("--item--")[0]!)))) {
+    throw new Error("Unknown spatial ID " + options.id);
+  }
   if (options.origin !== undefined && (typeof options.origin !== "string" || !options.origin)) {
     throw new Error("Expected a spatial origin ID");
   }

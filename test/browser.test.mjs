@@ -1266,7 +1266,7 @@ test("long localized navigation labels retain keyboard order and reflow at 200% 
   }
 });
 
-test("checks and saves cross-module repairs without editing the original project", async () => {
+test("checks and saves cross-module repairs without editing the original project", async t => {
   await mkdir(".solui", { recursive: true });
   const work = await mkdtemp(join(".solui", "project-repair-"));
   const entry = join(work, "app.solui");
@@ -1284,17 +1284,27 @@ test("checks and saves cross-module repairs without editing the original project
       { id: "description", property: "clip", expected: true, value: false },
       { id: "heading", op: "declaration", expected: 'heading heading "Old label";', value: 'heading heading "Saved";' },
     ],
-    verify: { views: [views[0], { ...views[1], engine: "firefox" }], scenarios: [
+    verify: { views: ["chromium", "firefox", "webkit"].map(engine => ({ ...views[0], engine })), scenarios: [
       { name: "Home still loads", steps: [
         { op: "visible", id: "title", value: true },
         { op: "preserve", id: "title", properties: ["text", "style:font-size"] },
       ] },
     ] },
   }));
+  const preview = JSON.parse((await exec(process.execPath, ["dist/cli.js", "plan", entry, "--changes", recipe])).stdout);
+  assert.deepEqual(preview.editedFiles, ["intro.solui", "status.solui"]);
+  for (const view of preview.comparison) {
+    const clips = ([code, id]) => code === "text-clipping" && id === "description";
+    assert(view.beforeFindings.some(clips));
+    assert(!view.afterFindings.some(clips));
+  }
   const result = await exec(process.execPath, ["dist/cli.js", "repair-project", entry, recipe, target]);
   const repaired = JSON.parse(result.stdout);
   assert.deepEqual(repaired.files, ["intro.solui", "status.solui"]);
-  assert.deepEqual(repaired.report.results.map(view => view.preserved), [1, 1]);
+  assert.deepEqual(repaired.report.results.map(view => view.preserved), [1, 1, 1]);
+  for (const view of repaired.report.results) {
+    assert(!view.diagnostics.some(entry => entry.id === "description" && /clipping/.test(entry.code)));
+  }
   assert.equal(await readFile(join(target, "intro.solui"), "utf8"), intro.replace("clip=true", "clip=false"));
   assert.equal(await readFile(join(target, "status.solui"), "utf8"), status.replace("Old label", "Saved"));
   assert.equal(await readFile(one, "utf8"), intro);
@@ -1303,6 +1313,8 @@ test("checks and saves cross-module repairs without editing the original project
   const entryDetail = JSON.parse(detail.stdout);
   assert.equal(entryDetail.file, "status.solui");
   assert.equal(entryDetail.source, 'heading heading "Saved";');
+  t.diagnostic(JSON.stringify({ files: repaired.files, projectedViews: preview.comparison.length,
+    renderedViews: repaired.report.results.map(({ view, preserved }) => ({ engine: view.engine, preserved })) }));
 });
 
 test("reports measured sibling intersections and confirms unintended overlap with an authored check", async () => {

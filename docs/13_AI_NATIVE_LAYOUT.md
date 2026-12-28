@@ -19,6 +19,7 @@ The owner authorized optimizing the complete AI development cycle and removed hu
 | A-121 | Canonicalize positional metadata while preserving the relative order of other properties. Offer a deterministic syntax repair for redundant assignments. | Compiler tests compare emitted HTML, CSS and JavaScript. The repair identifies equivalent scalar assignments in different spellings. Conflicts and assignments spanning an intervening source comment require a targeted edit. |
 | A-122 | Return guarded, typed token edits for compiler errors with a known set of replacements. | Page, action, state and form-field references have exact source ranges, including across modules. A form action shared by several forms offers fields named by every attached form. The caller selects the replacement. Compilation and browser scenarios verify the intended behavior after the edit. This supports LANG-08, AI-02, AI-07, AI-09 and VAL-08. |
 | A-123 | Let a public rendered element define the origin of a browser-free report. | Coordinates use the element's top-left corner across viewport sizes, outside the returned pagination window when needed. Findings still use the viewport and layout containers. A hidden, private or removed origin leaves the geometry unavailable. This supports AI-05, AI-06, VAL-02 and VAL-03. |
+| A-124 | Use the same change set for prospective layout comparison and guarded project repair. | Both workflows apply exact source edits across modules from an in-memory project snapshot. The plan reports changed files and geometry. Guarded repair verifies rendered behavior and preservation checks before writing a new project. This supports LANG-08, AI-02, AI-03 and VAL-09. |
 
 SVG's explicit shapes and coordinates provide a static comparator. CSS flex and grid offer viewport-dependent flow and sizing that generally require more input than fixed rectangles. The layout projection shares the compiler's semantics and models common constraints without implementing the full CSS cascade, text shaping or native widget layout. VGBench motivated objective geometry questions, and structured decoding separates response-schema compliance from answer accuracy. The token results support a small positional syntax over the tested JSON tuple form. Numeric aliases and opaque compression would add a dictionary or encoder to the workflow and are still unverified as improvements. [SVG coordinates](https://www.w3.org/TR/SVG2/coords.html) · [CSS Flexbox](https://www.w3.org/TR/css-flexbox-1/) · [CSS Grid](https://www.w3.org/TR/css-grid-2/) · [VGBench](https://arxiv.org/abs/2407.10972) · [XGrammar](https://arxiv.org/abs/2411.15100)
 
@@ -31,6 +32,7 @@ node dist/cli.js compact examples/appointment.solui .solui/appointment.compact.s
 node dist/cli.js plan examples/appointment.solui --rows
 node dist/cli.js plan examples/workboard.solui plan-options.json
 node dist/cli.js plan examples/appointment.solui plan-options.json --against .solui/candidate.solui
+node dist/cli.js plan examples/appointment.solui plan-options.json --changes changes.json
 node dist/cli.js source examples/workboard.solui style/statusLine
 ~~~
 
@@ -44,7 +46,9 @@ Use `--rows` for a line-based report with the same boxes, findings and scope lim
 
 Request `relations` with an array of `{"from":"amber","to":"teal"}` pairs to compute offsets, gaps, and intersection without passing a full layout to the model. The signed `gapX` is the target's left edge minus the source's right edge, and `gapY` uses the corresponding bottom and top edges. Relations reflect the initial viewport and are evaluated independently of box pagination. A pair with hidden or private geometry is unavailable. Comparisons include relations before and after the edit.
 
-Use `--after <options.json>` to compare alternate state or text at the same view sizes. Options from that file replace matching fields in the candidate's options. Supply `--against` as well to change the source and the candidate inputs together.
+Use `--after <options.json>` to compare alternate state or text at the same view sizes. Options from that file replace matching fields in the candidate's options. Combine it with `--against` or `--changes` to change the source and the candidate inputs together.
+
+Use `--changes <changes.json>` to apply an exact batch for planning. The planner checks the expected values or declaration text, compiles the candidate in memory and compares the two projections. A removed scoped element appears as a deletion. The same batch can be given to `repair-project` with a browser verification suite.
 
 Add `collections` to either options file to project replacement rows along with scalar state. A snapshot such as `{"collections":{"contacts":[{"key":"new","fields":{"name":"Design 2","team":"Design"}}]}}` uses the same shape as `window.solui.replace`. Supply each collection's full set of visible fields, including sort fields. A paginated comparison uses `"unobserved"` when an element lies outside the compared window. A missing value in a complete comparison is `null`.
 
@@ -59,6 +63,8 @@ Add `collections` to either options file to project replacement rows along with 
 The benchmark uses coordinate, size, appearance, spacing and prospective intersection questions with known answers. Across four complete applications, 443 of 924 projected boxes now match the browser within 2 CSS pixels, up from 87. All 720 boxes in the explicitly modeled subset match within tolerance, with 240 per engine. The full-app projections still carry caveats. A trial font-width coefficient derived from one Arabic fixture was discarded. Broader visual reasoning and generation remain open. [Browser measurements](../benchmark/results/spatial-browser-general-layout.json)
 
 The nested suite adds 360 modeled boxes within tolerance and checks the equivalent SVG geometry in 72 views. The local-coordinate rows improved observed accuracy over SVG for both models on this suite. Qwen cleared the paired statistical gate and Gemma's lower bound fell short. Both models used more tokens for the rows than for SVG. Direct SOLUI and the earlier plain layouts leave the broader SVG reasoning gate open. [Nested browser evidence](../benchmark/results/spatial-browser-nested-v5.json) · [Qwen results](../benchmark/results/spatial-qwen-nested-v6.json) · [Gemma results](../benchmark/results/spatial-gemma-nested-v6.json)
+
+The holdout suite matched 660 modeled boxes per engine within 2 CSS pixels. Grouping measurements by element reduced token counts for the four release-app reports. Gemma's accuracy declined on the grouped nested and responsive tasks, so the format stays in the benchmark. [Holdout browser evidence](../benchmark/results/spatial-browser-holdout.json) · [Format protocol and results](../benchmark/README.md)
 
 ## Reproduce locally
 
