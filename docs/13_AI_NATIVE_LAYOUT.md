@@ -73,7 +73,7 @@ The nested suite adds 360 modeled boxes within tolerance and checks the equivale
 
 The holdout suite matched 660 modeled boxes per engine within 2 CSS pixels. Grouping measurements by element reduced token counts for the four release-app reports. Gemma's accuracy declined on the grouped nested and responsive tasks, so the format stays in the benchmark. [Holdout browser evidence](../benchmark/results/spatial-browser-holdout.json) · [Format protocol and results](../benchmark/README.md)
 
-GPT‑6.2 Sol reached SVG parity on the 60 held-out flat and nested questions, with all answers correct for SVG, direct SOLUI and the published plan. It also answered all 24 responsive questions correctly with HTML/CSS, direct SOLUI and the plan. The layout planner is available for tasks that benefit from it. It increased token use on this suite without improving accuracy. The tested layouts use solid boxes and responsive grids. Broader visual hierarchy and appearance evidence remains open. [OpenAI benchmark](../benchmark/README.md#openai-text-only-visual-reasoning)
+GPT‑6.2 Sol reached SVG parity on the 60 flat and nested questions, with all answers correct for SVG, direct SOLUI and the published plan. It also answered all 24 responsive questions correctly with HTML/CSS, direct SOLUI and the plan. These runs used seeds 6–11 from the earlier format comparison. The layout planner is available for tasks that benefit from it. It increased token use on this suite without improving accuracy. The tested layouts use solid boxes and responsive grids. Broader visual hierarchy and appearance evidence remains open. [OpenAI benchmark](../benchmark/README.md#openai-text-only-visual-reasoning)
 
 ## Reproduce locally
 

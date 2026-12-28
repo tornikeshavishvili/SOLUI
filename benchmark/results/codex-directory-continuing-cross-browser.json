@@ -1,0 +1,330 @@
+{
+  "preview": "Same artifact server and content security policy as the paired benchmark",
+  "experiments": [
+    {
+      "model": "gpt-6.2-sol",
+      "protocol": "paired-v46-compiler-edit-codex-continuing",
+      "compilerSha256": "3fea8114ef072f3a974ebac60b9de31ddade4d7c2412b872331f94048bf6f925",
+      "runnerSha256": "ec4ab683b2b000329cff397b9cc9ce82c00688ab6614901747528297b7166f2c",
+      "accepted": 3
+    }
+  ],
+  "comparedRevision": "اكتب اسم أحد الزملاء أو اسم الفريق للعثور على جهات الاتصال المطابقة في الدليل.",
+  "cases": [
+    {
+      "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/solui",
+      "model": "gpt-6.2-sol",
+      "stack": "solui",
+      "pair": "1",
+      "artifact": "solui-0fPtlx",
+      "files": {
+        "index.html": "b9fed5e2311c778e90087319ba58f936e424b1a2e579310a883eda5a829a1e1d",
+        "app.js": "8ca088e6a2e56387e18655bde998ee360e6457f1811311a9ee1e7ffe1ca85da2",
+        "app.css": "32afdced53d7ba8770843946cdfe28a5fa613a59d9381d6b8613004eb0477ac1",
+        "host.js": "bb49b0f3032984a1fda602c184bb0bec8c987aa3d5a0c8a2eaf32c14a69d48f4",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+      "model": "gpt-6.2-sol",
+      "stack": "html-css-js",
+      "pair": "1",
+      "artifact": "html-css-js-yG8qkx",
+      "files": {
+        "index.html": "de1b25fab86ebfde8a8ef6284dac409c6be1b3d269559aa3e3b3d69859407124",
+        "app.js": "0447db00b4a1a7a9a727d183d3eb9b98b60209296245c430832c95183c296635",
+        "app.css": "2caf46b2592e55ba4fb9665b3febd9f0d2fb6597017ea671435274dcd6c924bc"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/react-mui",
+      "model": "gpt-6.2-sol",
+      "stack": "react-mui",
+      "pair": "1",
+      "artifact": "react-mui-bPzqgt",
+      "files": {
+        "index.html": "e3a099d96b2f62fe53bd391955d961c14e3599a517ff0653c9af205a61b42c79",
+        "app.js": "ee70e1ba3983f81cf9d6d91aa2bb2265c9bc1b6b40ef6c27f6e57e80855de9c0"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "results": [
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.71263325479921
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.71263325479921
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.71263325479921
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.71263325479921
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/react-mui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #directory-query",
+            "results at 360px: color-contrast for #directory-query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.268480224545662
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.268480224545662
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/react-mui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #directory-query",
+            "results at 1200px: color-contrast for #directory-query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.268480224545662
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.268480224545662
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "results": [
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.71263325479921
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.71263325479921
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.71263325479921
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.71263325479921
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/react-mui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #directory-query",
+            "results at 360px: color-contrast for #directory-query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.268480224545662
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.268480224545662
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/react-mui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #directory-query",
+            "results at 1200px: color-contrast for #directory-query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.268480224545662
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.268480224545662
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
