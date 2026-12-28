@@ -55,6 +55,14 @@ The comparison's measured text-field contrast passed in the original light schem
 
 Listen to the five Orca excerpts per session and record whether each expected phrase is complete, intelligible and spoken with appropriate Arabic pronunciation. Use the locally archived clips when available. [Earlier clip manifest](../benchmark/results/orca-arabic-playback-clips.json)
 
+| Clip | Expected Arabic |
+| --- | --- |
+| Native grouped date label | تاريخ الموعد |
+| Native localized status | تتوفر ثلاثة مواعيد. |
+| SOLUI date label | تاريخ الاستشارة |
+| SOLUI out-of-range status | التاريخ خارج نطاق الحجز. اختر يومًا آخر. |
+| SOLUI success status | يتوفر موعد واحد. |
+
 For Windows, use NVDA in an audio-capable desktop session. Record the browser, NVDA version, synthesizer and voice. Enable automatic language switching and use a synthesizer with Arabic support. Start the four review apps from the repository root.
 
 ~~~sh
