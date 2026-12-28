@@ -1,0 +1,7 @@
+{
+  "search": [
+    { "when": { "query": "offline" }, "status": 503 },
+    { "when": { "query": "notebook" }, "value": { "products": [{ "id": "notebook", "title": "Grid notebook" }] } },
+    { "value": { "products": [] } }
+  ]
+}

@@ -40,6 +40,7 @@ The owner had previously considered an AI-oriented UI development language in th
 | D-022 | Use the planner to convey layout, hierarchy and likely edit effects to text-only models. Judge estimated layouts by useful relationships and material errors. The developer inspects and verifies the actual UI in the browser. | Required by owner |
 | D-023 | Use an OpenAI model in the existing Codex workflow for new AI comparisons. Keep the local quantized results as historical evidence and preserve model independence in the compiler, runtime and tooling. Use existing access within the included allowance. | Required by owner |
 | D-024 | Measure ordinary project work in a continuing model session. Report common setup separately from the task, guide, generation, diagnostics, repairs and revisions. Keep exact work-turn usage alongside the estimate that excludes common Codex context. | Required by owner |
+| D-025 | Use the existing Node.js CLI to scaffold projects and run named server-side REST operations. Keep the operation contract editable by AI and store credential values outside browser builds and source files. | Authorized by owner |
 
 The architecture review log captures the individual choices, evidence and open questions. [Architecture review log](10_ARCHITECTURE_REVIEW.md)
 

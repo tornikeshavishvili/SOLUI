@@ -9,6 +9,9 @@ import { languageGuide } from "./guide.js";
 import { loadProject } from "./project.js";
 import { compactSource, SourceError } from "./language.js";
 import { watchApp } from "./live.js";
+import { initProject } from "./init.js";
+import { loadRestProxy, proxyRoute } from "./proxy.js";
+import { parseProxyConfig } from "./proxy-config.js";
 import { compareRuns, summarizeRuns } from "./metrics.js";
 import { applyDiagnosticEdit, removeRedundantAssignment, replaceProperty, sourceEntry } from "./repair.js";
 import { serve, type ApiHandler } from "./serve.js";
@@ -17,14 +20,26 @@ import { defaultViews, parseScenarios, parseSuite, summarizeVerification, verify
 
 async function main() {
   const [command, input, ...args] = process.argv.slice(2);
-  const acceptsApi = command === "serve" || command === "verify" || command === "repair" || command === "repair-project" || command === "dev";
-  let api: ApiHandler | undefined;
-  if (acceptsApi && args.at(-2) === "--api") {
-    const { default: handler } = await import(pathToFileURL(resolve(args.at(-1)!)).href);
-    if (typeof handler !== "function") throw new Error("The API module must export a default request handler");
-    api = handler as ApiHandler;
-    args.splice(-2);
+  if (command === "init") {
+    if (!input || input.startsWith("-") || args.length) throw new Error("Usage: solui init <new-directory>");
+    console.log(JSON.stringify(await initProject(input), null, 2));
+    return;
   }
+  if (command === "proxy") {
+    const operation = args[0] && !args[0].startsWith("--") ? args.shift() : undefined;
+    if (!input || args.length && (args.length !== 2 || args[0] !== "--proxy-fixtures")) {
+      throw new Error("Usage: solui proxy <proxy.json> [operation] [--proxy-fixtures <fixtures.json>]");
+    }
+    await loadRestProxy(input, { fixturesFile: args[1] });
+    const config = parseProxyConfig(JSON.parse(await readFile(input, "utf8")));
+    if (operation && !Object.hasOwn(config.operations, operation)) throw new Error("Unknown proxy operation.");
+    const operations = operation ? { [operation]: config.operations[operation] } : config.operations;
+    console.log(JSON.stringify({ version: 1, routePrefix: proxyRoute, operations }, null, 2));
+    return;
+  }
+  const acceptsApi = ["serve", "verify", "repair", "repair-project", "dev", "inspect"].includes(command ?? "");
+  let api: ApiHandler | undefined;
+  if (acceptsApi) api = await apiOptions(args);
   if (command === "verify" && input) {
     const suitePath = args[0]?.startsWith("--") ? undefined : args.shift();
     let reportPath: string | undefined;
@@ -138,7 +153,7 @@ async function main() {
     console.log(JSON.stringify(await verify(input, [defaultViews[0]!], [], {
       id, route, offset: Number(options.get("--offset") ?? 0), limit: limit === undefined ? undefined : Number(limit),
       scenario, accessibility: options.has("--aria"),
-    }), null, 2));
+    }, api), null, 2));
     return;
   }
   if (command === "source" && input && output && flags.length === 0) {
@@ -174,6 +189,8 @@ async function main() {
   if (command !== "build" || !input || !output) {
     throw new Error([
       "Usage:",
+      "  solui init <new-directory>",
+      "  solui proxy <proxy.json> [operation] [--proxy-fixtures <fixtures.json>]",
       "  solui build <source.solui> <output-directory> [--css <trusted.css>] [--host <trusted.js>] [--assets <directory>]",
       "  solui serve <output-directory> [port] [--api <trusted.mjs>]",
       "  solui dev <source.solui> <output-directory> [port] [build options] [--api <trusted.mjs>]",
@@ -190,9 +207,36 @@ async function main() {
       "  solui metrics <runs.json> [--paired [candidate-stack]]",
       "  solui export <build-directory> <new-public-directory> [--proof report.json]",
       "  solui guide [topic]",
+      "Server commands also accept --proxy <proxy.json> [--proxy-env <.env>] [--proxy-fixtures <fixtures.json>].",
     ].join("\n"));
   }
   console.log(JSON.stringify(await buildFile(input, output, buildOptions(flags))));
+}
+
+async function apiOptions(args: string[]): Promise<ApiHandler | undefined> {
+  const options = new Map<string, string>();
+  for (let index = 0; index < args.length; index++) {
+    const flag = args[index]!;
+    if (!["--api", "--proxy", "--proxy-env", "--proxy-fixtures"].includes(flag)) continue;
+    const path = args[index + 1];
+    if (!path || path.startsWith("--") || options.has(flag)) throw new Error("Invalid server option " + flag);
+    options.set(flag, path);
+    args.splice(index--, 2);
+  }
+  const proxyPath = options.get("--proxy");
+  if (!proxyPath && (options.has("--proxy-env") || options.has("--proxy-fixtures"))) {
+    throw new Error("Proxy environment and fixtures options require --proxy.");
+  }
+  const apiPath = options.get("--api");
+  let api: ApiHandler | undefined;
+  if (apiPath) {
+    const { default: handler } = await import(pathToFileURL(resolve(apiPath)).href);
+    if (typeof handler !== "function") throw new Error("The API module must export a default request handler");
+    api = handler as ApiHandler;
+  }
+  if (!proxyPath) return api;
+  const proxy = await loadRestProxy(proxyPath, { envFile: options.get("--proxy-env"), fixturesFile: options.get("--proxy-fixtures") });
+  return (req, res) => req.url?.startsWith(proxyRoute) ? proxy(req, res) : api?.(req, res);
 }
 
 async function readSpatialOptions(path: string): Promise<SpatialOptions> {

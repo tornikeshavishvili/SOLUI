@@ -1,0 +1,28 @@
+app catalog "Catalog" version=1 theme=auto {
+  state status value=idle;
+  state busy value=false;
+  state feedback value="";
+  collection products {}
+  service search status=status result=products busy=busy feedback=feedback loadingMessage="Searching…" emptyMessage="No products found." failure="Search is temporarily unavailable. Try again.";
+
+  action lookup {
+    request search query="$form.query";
+  }
+
+  page home "Catalog" {
+    heading title "Find a product";
+    text intro "Search the catalog by product name.";
+    form searchForm action=lookup {
+      input query "Product name" type=search required=true maxLength=80;
+      button submit "Search" submit=true disabledWhen=busy focusableWhenDisabled=true;
+    }
+    text searchStatus bind=feedback live=true;
+    when resultsState state=status equals=success {
+      repeat results collection=products grid=true {
+        card product {
+          heading productName level=2 field=name;
+        }
+      }
+    }
+  }
+}

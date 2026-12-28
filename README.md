@@ -17,6 +17,18 @@ The research hypothesis is that integrating language, design defaults, inspectio
 
 Use Node.js 24 or newer.
 
+With the SOLUI CLI installed, start a project with:
+
+~~~sh
+solui init my-app
+cd my-app
+npm run dev
+~~~
+
+The starter opens a local catalog app with a working search and retry flow. Edit the named operation in `proxy.json`, set the credential in the server environment, and run `npm run dev:connected` to use a real API. [Starter and REST proxy](docs/15_STARTER_AND_REST_PROXY.md)
+
+For development in this repository:
+
 ~~~sh
 npm ci
 npx playwright install chromium firefox webkit

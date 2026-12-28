@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createServer } from "node:http";
 import { promisify } from "node:util";
 import test from "node:test";
 
@@ -61,5 +62,50 @@ test("a fresh tarball installation builds, verifies and exports the appointment 
   const files = await readdir(join(consumer, "public"));
   for (const name of ["index.html", "app.css", "app.js", "solui-assets.json"]) assert.ok(files.includes(name), name);
   for (const name of ["solui-build.json", "solui-map.json"]) assert.ok(!files.includes(name), name);
+  await run(process.execPath, [cli, "init", "catalog"], options);
+  await assert.rejects(run(process.execPath, [cli, "init", "catalog"], options), /destination already exists/);
+  const starter = join(consumer, "catalog");
+  const starterOptions = { ...options, cwd: starter };
+  const generated = await readdir(starter);
+  for (const name of [".gitignore", ".env.example", "app.solui", "host.js", "proxy.json", "fixtures.json", "scenarios.json"]) {
+    assert.ok(generated.includes(name), name);
+  }
+  assert.ok(!generated.includes(".env"));
+  assert.match(await readFile(join(starter, ".gitignore"), "utf8"), /^\.env$/m);
+  const { stdout: operation } = await run(process.execPath, [cli, "proxy", "proxy.json", "search", "--proxy-fixtures", "fixtures.json"], starterOptions);
+  assert.deepEqual(Object.keys(JSON.parse(operation).operations), ["search"]);
+  const npmVerify = await run(process.execPath, [npm, "run", "--silent", "verify"], starterOptions);
+  assert.equal(JSON.parse(npmVerify.stdout.trim().split(/\r?\n/).at(-1)).passed, true);
+
+  const received = [];
+  const upstream = createServer((request, response) => {
+    const url = new URL(request.url, "http://127.0.0.1");
+    const term = url.searchParams.get("q");
+    received.push({ path: url.pathname, term, auth: request.headers.authorization });
+    const products = term === "notebook" ? [{ id: "notebook", title: "Grid notebook", internal: "starter-token-for-testing" }] : [];
+    response.writeHead(term === "offline" ? 503 : 200, { "content-type": "application/json" }).end(JSON.stringify({ products }));
+  });
+  await new Promise(resolve => upstream.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise(resolve => upstream.close(resolve)));
+  const proxy = JSON.parse(await readFile(join(starter, "proxy.json"), "utf8"));
+  proxy.upstreams.catalog.origin = "http://127.0.0.1:" + upstream.address().port;
+  proxy.upstreams.catalog.loopback = true;
+  await writeFile(join(starter, "proxy.json"), JSON.stringify(proxy));
+  await writeFile(join(starter, ".env"), "CATALOG_TOKEN=starter-token-for-testing\n");
+  const connectedScenarios = JSON.parse(await readFile(join(starter, "scenarios.json"), "utf8"));
+  await writeFile(join(starter, "connected.json"), JSON.stringify({ ...connectedScenarios, views: ["chromium", "firefox", "webkit"].map(engine => ({
+    engine, width: 390, height: 844,
+  })) }));
+  const connectedEnv = { ...process.env };
+  delete connectedEnv.CATALOG_TOKEN;
+  const connected = await run(process.execPath, [
+    cli, "verify", ".solui/site", "connected.json", "--proxy", "proxy.json", "--proxy-env", ".env", "--summary",
+  ], { ...starterOptions, env: connectedEnv });
+  assert.equal(JSON.parse(connected.stdout).passed, true);
+  assert.deepEqual(new Set(received.map(request => request.term)), new Set(["offline", "notebook", "unmatched"]));
+  assert.ok(received.every(request => request.path === "/products" && request.auth === "Bearer starter-token-for-testing"));
+  for (const name of ["index.html", "app.js", "host.js"]) {
+    assert.doesNotMatch(await readFile(join(starter, ".solui", "site", name), "utf8"), /starter-token-for-testing/);
+  }
   t.diagnostic(JSON.stringify({ package: tarball.filename, bytes: tarball.size, views, scenarios: scenarios.length, files }));
 });

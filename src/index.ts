@@ -11,6 +11,8 @@ export { applyDiagnosticEdit, locate, removeRedundantAssignment, replaceDeclarat
 export { applyProjectChanges, guardedRepair, guardedProjectRepair, parseChanges } from "./guarded-repair.js";
 export { serve } from "./serve.js";
 export type { ApiHandler } from "./serve.js";
+export { createRestProxy, loadRestProxy } from "./proxy.js";
+export type { ProxyConfig } from "./proxy-config.js";
 export { verify, parseScenarios, parseSuite, summarizeVerification } from "./verify.js";
 export type { Exception, InspectOptions, Scenario, Step, View } from "./verify.js";
 export type { Component, ComponentContext, Provider } from "./extensions.js";

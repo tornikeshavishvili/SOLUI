@@ -1,0 +1,12 @@
+{
+  "name": "solui-app",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "solui dev app.solui .solui/site --host host.js --proxy proxy.json --proxy-fixtures fixtures.json",
+    "dev:connected": "solui dev app.solui .solui/site --host host.js --proxy proxy.json --proxy-env .env",
+    "build": "solui build app.solui .solui/site --host host.js",
+    "verify": "npm run build && solui verify .solui/site scenarios.json --proxy proxy.json --proxy-fixtures fixtures.json --summary",
+    "check:proxy": "solui proxy proxy.json --proxy-fixtures fixtures.json"
+  }
+}
