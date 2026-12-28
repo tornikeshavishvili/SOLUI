@@ -49,6 +49,8 @@ For the continuing OpenAI Preferences cohort, run `node benchmark/review-prefere
 
 For each app or blinded variant, mark hierarchy, legibility, focus cues and feedback as **Pass**, **Minor issue**, **Blocking issue** or **Unverified**. A blocking issue obscures a required control, label or status, or prevents the reviewer from completing the task. Record issues with the screenshot filename and visible effect. Use **Unverified** where the capture lacks the necessary state, such as a browser validation popup. Keep the variant letters in the first set of results so they can be matched to the capture manifest after review.
 
+The comparison's measured text-field contrast passed in the original light scheme. Check the date segments in the live Chromium and Firefox Booking screens, including the empty and populated field with keyboard focus. The contrast runner leaves native segment colors open. Use the same checks on each blinded variant before opening its identity key. [Contrast evidence](../benchmark/results/codex-input-contrast-review.json)
+
 ## Screen-reader review
 
 Listen to the five Orca excerpts per session and record whether each expected phrase is complete, intelligible and spoken with appropriate Arabic pronunciation. Use the locally archived clips when available. [Earlier clip manifest](../benchmark/results/orca-arabic-playback-clips.json)
