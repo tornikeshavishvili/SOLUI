@@ -420,6 +420,8 @@ Gemma used 8,094 tokens and 10.583 seconds for one verified SOLUI completion aft
 
 The v6 diagnostic gave measured widths and computed overflow rules. Qwen kept changing the SOLUI width while preserving the property that prevented wrapping. In v7 the runner explains the controlling property in each stack. All 18 repairs passed. Across the six repairs per stack, SOLUI and native HTML/CSS/JS each used 1,518 tokens. React + MUI used 2,721. Native HTML/CSS/JS was faster than SOLUI in both local cohorts. This task establishes verified repair parity on tokens with native tools and an observed token advantage over the React baseline.
 
+With continuing GPT‑6.2 Sol sessions, all three stacks fixed the clipping defect on the first attempt. Estimated work tokens were 224 for SOLUI, 215 for native HTML/CSS/JS and 240 for React + MUI. Including the recurring Codex context, the totals were 13,825, 13,816 and 13,841. The Firefox and WebKit replays passed. [Clipping runs](results/codex-clipping-repair.runs.json) · [Initial repair replays](results/codex-repair-initial-cross-browser.json)
+
 ## Seeded form repair
 
 | Model and protocol | SOLUI completed / tokens | Native completed / tokens | React + MUI completed / tokens |
@@ -432,3 +434,5 @@ The v6 diagnostic gave measured widths and computed overflow rules. Qwen kept ch
 | Gemma4-E2B local GGUF, v9 | 3/3 / 681 | 3/3 / 747 | 3/3 / 720 |
 
 The v8 prompt distinguishes between assigning a literal and reading a form field. Neither model used SOLUI's field reference successfully. All 18 v9 runs passed with concrete proposals. SOLUI derived its proposal from the failed echo assertion and action trace, while the baseline fixtures supplied equivalent localized proposals. This verifies the proposal-assisted workflow. SOLUI used slightly fewer tokens and took longer than the native baseline for both models in this trial.
+
+In the first continuing GPT‑6.2 Sol comparison, the SOLUI edit matched once in the declared excerpt and was rejected because the same substring also occurred elsewhere in the artifact. All three stacks passed the original trial, with SOLUI taking two attempts and 779 estimated work tokens. The corrected runner verifies the match within the selected excerpt and anchors that excerpt uniquely in the full artifact. It still rejects duplicate or stale excerpts. All three stacks passed on the first attempt after the correction and passed 12 Firefox and WebKit replays. Estimated work tokens were 473 for SOLUI, 250 for native HTML/CSS/JS and 222 for React + MUI. Raw totals were 14,070, 13,847 and 13,819. [Original runs](results/codex-form-repair-initial.runs.json) · [Corrected runs](results/codex-form-repair-scoped.runs.json) · [Corrected replays](results/codex-scoped-form-repair-cross-browser.json)

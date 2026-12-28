@@ -1,0 +1,170 @@
+[
+  {
+    "id": "gpt-6.2-sol/seeded-mobile-clipping-repair/1/solui",
+    "pair": "1",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "solui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "solui-hVu86k",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v7-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 8955,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13810,
+        "output": 15,
+        "cachedInput": 13598,
+        "promptBytes": 915,
+        "workInput": 209,
+        "codexUsage": {
+          "input": 27411,
+          "output": 20,
+          "cachedInput": 26910
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13810,
+          "output": 15,
+          "cachedInput": 13598,
+          "promptBytes": 915,
+          "workInput": 209,
+          "codexUsage": {
+            "input": 27411,
+            "output": 20,
+            "cachedInput": 26910
+          }
+        },
+        "elapsedMs": 8332
+      }
+    ],
+    "setup": {
+      "input": 13601,
+      "output": 5,
+      "cachedInput": 13312,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/seeded-mobile-clipping-repair/1/html-css-js",
+    "pair": "1",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "html-css-js",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "html-css-js-7opICz",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v7-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 8380,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13803,
+        "output": 13,
+        "cachedInput": 13598,
+        "promptBytes": 876,
+        "workInput": 202,
+        "codexUsage": {
+          "input": 27404,
+          "output": 18,
+          "cachedInput": 22814
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13803,
+          "output": 13,
+          "cachedInput": 13598,
+          "promptBytes": 876,
+          "workInput": 202,
+          "codexUsage": {
+            "input": 27404,
+            "output": 18,
+            "cachedInput": 22814
+          }
+        },
+        "elapsedMs": 7798
+      }
+    ],
+    "setup": {
+      "input": 13601,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/seeded-mobile-clipping-repair/1/react-mui",
+    "pair": "1",
+    "task": "seeded-mobile-clipping-repair",
+    "stack": "react-mui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "react-mui-oCS8kH",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v7-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 10211,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13820,
+        "output": 21,
+        "cachedInput": 13598,
+        "promptBytes": 944,
+        "workInput": 219,
+        "codexUsage": {
+          "input": 27421,
+          "output": 26,
+          "cachedInput": 22814
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13820,
+          "output": 21,
+          "cachedInput": 13598,
+          "promptBytes": 944,
+          "workInput": 219,
+          "codexUsage": {
+            "input": 27421,
+            "output": 26,
+            "cachedInput": 22814
+          }
+        },
+        "elapsedMs": 9367
+      }
+    ],
+    "setup": {
+      "input": 13601,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  }
+]

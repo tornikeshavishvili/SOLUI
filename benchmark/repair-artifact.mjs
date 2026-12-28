@@ -50,6 +50,16 @@ export function applyArtifactEdits(artifact, proposal, requireChange = false) {
   return updated;
 }
 
+export function applyExcerptEdit(artifact, field, excerpt, proposal) {
+  const changed = applyArtifactEdits({ [field]: excerpt }, {
+    edits: [{ field, find: proposal?.find, replace: proposal?.replace }],
+  })[field];
+  return {
+    excerpt: changed,
+    artifact: applyArtifactEdits(artifact, { edits: [{ field, find: excerpt, replace: changed }] }),
+  };
+}
+
 export function rejectedEditFeedback(error, previous) {
   const diagnostic = "Rejected edit. " + error.message + (error.hint ? " " + error.hint : "");
   return [...previous.filter(defect => !defect.startsWith("Rejected edit. ")), diagnostic];

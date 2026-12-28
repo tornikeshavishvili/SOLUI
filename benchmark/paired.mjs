@@ -16,7 +16,7 @@ import { bookingReferences, references } from "./references.mjs";
 import { assessBooking, probeDateInput } from "./booking.mjs";
 import { bookingObservation } from "./booking-observation.mjs";
 import { bookingDescription, bookingNotice, revisedBookingNotice, localizedParagraph } from "./booking-locale.mjs";
-import { applyArtifactEdits, ArtifactEditError, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, editsSchema,
+import { applyArtifactEdits, applyExcerptEdit, ArtifactEditError, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, editsSchema,
   rejectedEditFeedback } from "./repair-artifact.mjs";
 import { browserExamples, calendarValidationExample, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
 import { assessBrand, brandGuidance, brandSeed, brandStyleExcerpt, brandValueSchema } from "./booking-brand.mjs";
@@ -137,7 +137,7 @@ const baseProtocol = encodingBooking ? "paired-booking-encoding-v2" : compareDir
   preferencesFormGuide ? "paired-v57" : preferencesFieldScope ? "paired-v55" : preferencesAdaptExample ? "paired-v54" :
   preferencesIdExample ? "paired-v53" : preferencesExample ? "paired-v52" : compactPreferences ? "paired-v51" :
   preferencesGrammar ? "paired-v50" : requestedTask === "functional" ? "paired-v9" : "paired-v7";
-const protocol = baseProtocol + (diagnosticEdits ? "-compiler-edit" : "") + (codex ? "-codex" : "") +
+const protocol = baseProtocol + (repairTask ? "-scoped-excerpt" : "") + (diagnosticEdits ? "-compiler-edit" : "") + (codex ? "-codex" : "") +
   (continuing ? "-continuing" : "");
 const original = directoryTask ? directoryCopy.description : mixedLocale ? bookingNotice : bookingTask ? bookingDescription :
   preferencesCopy.original;
@@ -868,12 +868,9 @@ try {
             if (repairFeedback && !revising && candidate && typeof candidate === "object") repairTarget = candidate;
             if (seeded) {
               if (scopedBrand) candidate = { find: excerpt, replace: brandStyleExcerpt(stack, candidate) };
-              if (typeof candidate.find !== "string" || !candidate.find || typeof candidate.replace !== "string" ||
-                excerpt.split(candidate.find).length !== 2 || working[seeded.field].split(candidate.find).length !== 2) {
-                throw new Error("Patch must match one exact substring in the current excerpt.");
-              }
-              excerpt = excerpt.replace(candidate.find, () => candidate.replace);
-              working = { ...working, [seeded.field]: working[seeded.field].replace(candidate.find, () => candidate.replace) };
+              const edited = applyExcerptEdit(working, seeded.field, excerpt, candidate);
+              excerpt = edited.excerpt;
+              working = edited.artifact;
               candidate = working;
             }
             if (exactRevision && expected === revision) candidate = replaceDescription(working, candidate);

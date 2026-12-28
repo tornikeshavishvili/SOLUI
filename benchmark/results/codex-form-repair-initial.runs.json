@@ -1,0 +1,201 @@
+[
+  {
+    "id": "gpt-6.2-sol/seeded-form-state-repair/1/solui",
+    "pair": "1",
+    "task": "seeded-form-state-repair",
+    "stack": "solui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "solui-EQSa9k",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v9-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 18638,
+    "defects": 0,
+    "repairIterations": 2,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13790,
+        "output": 166,
+        "cachedInput": 13594,
+        "promptBytes": 899,
+        "workInput": 193,
+        "codexUsage": {
+          "input": 27387,
+          "output": 171,
+          "cachedInput": 26906
+        }
+      },
+      {
+        "input": 13995,
+        "output": 22,
+        "cachedInput": 13787,
+        "promptBytes": 156,
+        "workInput": 398,
+        "codexUsage": {
+          "input": 41382,
+          "output": 193,
+          "cachedInput": 40693
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Patch must match one exact substring in the current excerpt."
+        ],
+        "tokens": {
+          "input": 13790,
+          "output": 166,
+          "cachedInput": 13594,
+          "promptBytes": 899,
+          "workInput": 193,
+          "codexUsage": {
+            "input": 27387,
+            "output": 171,
+            "cachedInput": 26906
+          }
+        },
+        "elapsedMs": 11179
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13995,
+          "output": 22,
+          "cachedInput": 13787,
+          "promptBytes": 156,
+          "workInput": 398,
+          "codexUsage": {
+            "input": 41382,
+            "output": 193,
+            "cachedInput": 40693
+          }
+        },
+        "elapsedMs": 6347
+      }
+    ],
+    "setup": {
+      "input": 13597,
+      "output": 5,
+      "cachedInput": 13312,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/seeded-form-state-repair/1/html-css-js",
+    "pair": "1",
+    "task": "seeded-form-state-repair",
+    "stack": "html-css-js",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "html-css-js-PuSf66",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v9-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 8565,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13813,
+        "output": 22,
+        "cachedInput": 13594,
+        "promptBytes": 1002,
+        "workInput": 216,
+        "codexUsage": {
+          "input": 27410,
+          "output": 27,
+          "cachedInput": 22810
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13813,
+          "output": 22,
+          "cachedInput": 13594,
+          "promptBytes": 1002,
+          "workInput": 216,
+          "codexUsage": {
+            "input": 27410,
+            "output": 27,
+            "cachedInput": 22810
+          }
+        },
+        "elapsedMs": 8021
+      }
+    ],
+    "setup": {
+      "input": 13597,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/seeded-form-state-repair/1/react-mui",
+    "pair": "1",
+    "task": "seeded-form-state-repair",
+    "stack": "react-mui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "react-mui-kHGnBc",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v9-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 10343,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13789,
+        "output": 30,
+        "cachedInput": 13594,
+        "promptBytes": 884,
+        "workInput": 192,
+        "codexUsage": {
+          "input": 27386,
+          "output": 35,
+          "cachedInput": 22810
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13789,
+          "output": 30,
+          "cachedInput": 13594,
+          "promptBytes": 884,
+          "workInput": 192,
+          "codexUsage": {
+            "input": 27386,
+            "output": 35,
+            "cachedInput": 22810
+          }
+        },
+        "elapsedMs": 9521
+      }
+    ],
+    "setup": {
+      "input": 13597,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  }
+]

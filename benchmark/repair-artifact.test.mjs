@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { compile } from "../dist/index.js";
-import { applyArtifactEdits, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, rejectedEditFeedback } from "./repair-artifact.mjs";
+import { applyArtifactEdits, applyExcerptEdit, artifactEditSchema, directoryDescriptionRepair, directoryPlaceholderRepair, rejectedEditFeedback } from "./repair-artifact.mjs";
 import { directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
 import { directoryReferences } from "./directory-references.mjs";
 import { directoryCopy } from "./directory-case.mjs";
@@ -46,6 +46,19 @@ test("a rejected exact edit retains the last browser defect and leaves the draft
     field: "css", find: "main{outline-offset:0}", replace: "main{outline-offset:3px}",
   }] }, true);
   assert.equal(repaired.css, "main{outline-offset:3px}input{outline-offset:0}");
+});
+
+test("excerpt edits accept a unique local match and protect identical text outside it", () => {
+  const excerpt = 'set saved value="";';
+  const original = { source: 'state saved value=""; action save { ' + excerpt + ' }', css: "" };
+  const patch = { find: 'value=""', replace: "from=name" };
+  const edited = applyExcerptEdit(original, "source", excerpt, patch);
+  assert.deepEqual(edited, {
+    artifact: { ...original, source: 'state saved value=""; action save { set saved from=name; }' },
+    excerpt: "set saved from=name;",
+  });
+  assert.throws(() => applyExcerptEdit(original, "source", edited.excerpt, { find: "from=name", replace: "from=email" }), /exactly once/);
+  assert.throws(() => applyExcerptEdit({ source: original.source + excerpt }, "source", excerpt, patch), /exactly once/);
 });
 
 test("repairs only the action operand identified by the compiler's form-field diagnostic", () => {

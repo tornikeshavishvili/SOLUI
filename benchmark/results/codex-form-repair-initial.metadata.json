@@ -1,0 +1,40 @@
+{
+  "protocol": "paired-v9-codex-continuing",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "transport": "Codex CLI",
+  "seedControl": "fixed task and settings",
+  "session": "continuing with common setup measured separately",
+  "tokenAccounting": "Successive Codex session totals give turn usage. Subtract setup input from each work turn to estimate project input.",
+  "compilerSha256": "3fea8114ef072f3a974ebac60b9de31ddade4d7c2412b872331f94048bf6f925",
+  "runnerSha256": "fb6b03208815c6a5d77737518a13516aaa90973330c36902f28226a05c222db2",
+  "browser": "161.0.8219.4",
+  "node": "v24.21.0",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX"
+  },
+  "inference": "codex-cli 0.180.0",
+  "repeats": 1,
+  "task": "seeded-form-state-repair",
+  "stackVersions": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 780
+    },
+    {
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "maxCalls": 5
+}
