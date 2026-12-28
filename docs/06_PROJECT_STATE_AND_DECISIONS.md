@@ -104,6 +104,7 @@ The answers should emerge from architecture discussion and evidence, not be infe
 
 ### Implementation backlog
 
+- [ ] **TOON configuration.** Use TOON (Token-Oriented Object Notation) for SOLUI-owned configuration and structured inputs edited by AI, starting with proxy manifests, fixtures and verification scenarios. Parse TOON into the existing validated data model and emit JSON during build or export where a runtime or downstream tool requires it. Keep existing JSON projects readable and preserve JSON files required by external tooling, such as `package.json`. Verify that TOON and JSON produce equivalent behavior, and measure token use on representative project files.
 - [ ] **Declarative service-result triggers.** Let a SOLUI service run a named action when a request completes with a matching outcome. In the catalog starter, an empty result should open the Product not found dialog using SOLUI's `open` action. Verify that it opens once for each completed empty search, opens again on a later empty search after dismissal, and stays closed for successful, failed or superseded requests. This should work entirely in `.solui` with the existing API provider.
 
 ## 6. Next proposed workflow in Codex
