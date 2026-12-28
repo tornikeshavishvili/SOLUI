@@ -12,6 +12,7 @@ export type SpatialOptions = {
   views?: View[];
   page?: string;
   id?: string;
+  origin?: string;
   offset?: number;
   limit?: number;
   state?: Record<string, Scalar>;
@@ -85,6 +86,9 @@ export function predictLayout(app: App, options: SpatialOptions = {}) {
   if (!app.runtimeShape.pages.includes(page)) throw new Error("Unknown spatial page " + page);
   if (options.id !== undefined && (typeof options.id !== "string" ||
     !spatial.nodes.has(options.id.split("--item--")[0]!))) throw new Error("Unknown spatial ID " + options.id);
+  if (options.origin !== undefined && (typeof options.origin !== "string" || !options.origin)) {
+    throw new Error("Expected a spatial origin ID");
+  }
   const state = new Map(Object.entries(app.hotState));
   for (const [name, value] of Object.entries(options.state ?? {})) {
     if (!state.has(name) || typeof state.get(name) !== typeof value || (typeof value === "number" && !Number.isFinite(value))) {
@@ -107,6 +111,7 @@ export function predictLayout(app: App, options: SpatialOptions = {}) {
   return {
     authority: "pre-render",
     page,
+    ...(options.origin !== undefined && { origin: options.origin }),
     accent: spatial.accent,
     schema: ["id", "kind", "parent", "xywh", "layout", "caveats", "appearance"],
     findingSchema: ["code", "id", "relativeTo", "evidence"],
@@ -455,6 +460,7 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
   for (const root of roots) placePositioned(root, 0, 0, [0, 0, vw, vh]);
   const elements: Item[] = [];
   const relationIds = new Set(options.relations?.flatMap(({ from, to }) => [from, to]));
+  if (options.origin !== undefined) relationIds.add(options.origin);
   const relationBoxes = new Map<string, { rect: Rect; estimated: boolean }>();
   function emit(box: Box, originX: number, originY: number, inherited: ReadonlySet<string>, selected: boolean) {
     const [x, y, w, h] = box.rect;
@@ -470,7 +476,7 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     if (node.props.level && !node.caveats.includes("private-content")) appearance.level = node.props.level;
     for (const key of paintKeys) if (node.style[key] !== undefined) appearance[key] = node.style[key]!;
     if (scope && !internal && !node.caveats.includes("private-content")) {
-      elements.push([node.id, node.kind, node.parent ?? null, [round(originX + x), round(originY + y), round(w), round(h)],
+      elements.push([node.id, node.kind, node.parent ?? null, [originX + x, originY + y, w, h],
         box.layout, [...boundsCaveats], appearance]);
     }
     if (relationIds.has(node.id) && !internal && !node.caveats.includes("private-content")) {
@@ -517,9 +523,17 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     return [from, to, round(bx - x), round(by - y), round(bx - x - w), round(by - y - h), overlap,
       a.estimated || b.estimated ? "estimated" : "modeled"];
   });
+  const origin = options.origin === undefined ? undefined : relationBoxes.get(options.origin);
+  const originAvailable = options.origin === undefined || Boolean(origin);
+  const [ox, oy] = origin?.rect ?? [0, 0];
+  const boxes = originAvailable ? elements.slice(offset, offset + limit).map(
+    ([id, kind, parent, [x, y, w, h], layout, caveats, appearance]): Item =>
+      [id, kind, parent, [round(x - ox), round(y - oy), round(w), round(h)],
+        layout, origin?.estimated ? [...caveats, "estimated-origin"] : caveats, appearance]) : [];
   return {
     view, scheme: spatial.theme === "auto" ? view.scheme ?? "light" : spatial.theme,
-    elements: elements.slice(offset, offset + limit), total: elements.length,
+    elements: boxes, total: elements.length,
+    ...(options.origin !== undefined && { originAvailable }),
     scopeVisible: options.id === undefined || elements.length > 0 && attached.has(options.id),
     ...(sampled && { sampled }),
     findings: scopedIds ? findings.filter(([, id, other]) => scopedIds.has(id) || scopedIds.has(other)) : findings,
@@ -529,23 +543,27 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
 }
 
 export function compareLayouts(before: ReturnType<typeof predictLayout>, after: ReturnType<typeof predictLayout>) {
-  if (before.page !== after.page || before.results.length !== after.results.length ||
+  if (before.page !== after.page || before.origin !== after.origin || before.results.length !== after.results.length ||
     before.results.some(({ view }, i) => {
       const other = after.results[i]!.view;
       return view.width !== other.width || view.height !== other.height || (view.textScale ?? 1) !== (other.textScale ?? 1) ||
         (view.scheme ?? "light") !== (other.scheme ?? "light");
     })) {
-    throw new Error("Layout comparison requires matching pages and views");
+    throw new Error("Layout comparison requires matching pages, views, and coordinate origins");
   }
   return before.results.map((result, index) => {
     const next = after.results[index]!;
     const beforeItems = new Map(result.elements.map(item => [item[0], item]));
     const afterItems = new Map(next.elements.map(item => [item[0], item]));
-    const partialBefore = Boolean(result.sampled) || result.total > result.elements.length;
-    const partialAfter = Boolean(next.sampled) || next.total > next.elements.length;
+    const partialBefore = result.originAvailable === false || Boolean(result.sampled) || result.total > result.elements.length;
+    const partialAfter = next.originAvailable === false || Boolean(next.sampled) || next.total > next.elements.length;
     return {
       view: result.view,
       truncated: partialBefore || partialAfter,
+      ...(before.origin !== undefined && {
+        beforeOriginAvailable: result.originAvailable,
+        afterOriginAvailable: next.originAvailable,
+      }),
       changes: [...new Set([...beforeItems.keys(), ...afterItems.keys()])].flatMap(id => {
         const old = beforeItems.get(id);
         const updated = afterItems.get(id);
@@ -570,10 +588,12 @@ export function formatLayoutRows(report: ReturnType<typeof predictLayout>) {
     "finding code id relativeTo evidence",
     "unverified " + report.unverified.join(","),
   ];
+  if (report.origin !== undefined) lines.push("origin " + report.origin);
   if (report.relationSchema) lines.push("relation " + report.relationSchema.join(" "));
   for (const result of report.results) {
     const { width, height, textScale } = result.view;
     lines.push("view " + [width, height, result.scheme, textScale ?? 1].join(" "));
+    if (result.originAvailable === false) lines.push("origin unavailable");
     const names = [...new Set(result.elements.flatMap(item => item[5]))];
     if (names.length) lines.push("caveats " + names.join(","));
     for (const [id, kind, parent, rect, layout, caveats, appearance] of result.elements) {

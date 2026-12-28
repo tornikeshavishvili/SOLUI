@@ -1,4 +1,32 @@
-import { parse } from "../dist/index.js";
+import { applyDiagnosticEdit, parse } from "../dist/index.js";
+
+export function compilerRepair(artifact, error, intent) {
+  const edit = error.detail?.edit;
+  if (!edit || typeof artifact?.source !== "string") return;
+  const { source } = artifact;
+  const { start, end } = edit.location;
+  if (source.slice(start, end) !== edit.expected) return;
+  return {
+    kind: "compiler-" + edit.kind,
+    request: {
+      json_schema: {
+        type: "object",
+        required: ["choice"],
+        additionalProperties: false,
+        properties: { choice: { enum: edit.choices } },
+      },
+    },
+    messages: [
+      { role: "system", content: 'Choose a replacement for the indicated token. Return {"choice":"replacement"}. Preserve the requested behavior.' },
+      { role: "user", content: [intent, error.message + ". " + error.detail.hint,
+        "Nearby source " + JSON.stringify(source.slice(Math.max(0, start - 90), end + 50)),
+        "Replace " + JSON.stringify(edit.expected) + " with a choice from " + JSON.stringify(edit.choices)].join("\n") },
+    ],
+    apply(proposal) {
+      return { ...artifact, source: applyDiagnosticEdit(source, edit, proposal?.choice).source };
+    },
+  };
+}
 
 export function fieldRepair(artifact, error, intent = "This booking action must display the submitted email address on the receipt.") {
   const reference = error.detail?.formReference;

@@ -42,6 +42,10 @@ const textPropertyHints = new Map([
   ["value", 'Use bind=stateId to display state or label="literal text" to display fixed text.'],
 ]);
 
+function matchesReferenceToken(spelling: string, value: string) {
+  return spelling === value || (spelling.startsWith('"') && JSON.parse(spelling) === value);
+}
+
 function nestedId(parent: string, child: string): string {
   const joined = parent + "--" + child;
   // A normal source ID such as "item" can form a reserved row separator when nested.
@@ -201,11 +205,13 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
     hint: 'Add a top-level page declaration such as page home "Home" { heading title "Home"; }. Put visible controls in a page.',
     related: [{ location: root.identifier }],
   });
-  const unknownReference = (kind: "action" | "page" | "state", target: string, location: Location): never => {
+  const unknownReference = (kind: "action" | "page" | "state", target: string, location: Location,
+    spelling: "identifier" | "value" = "value", prefix?: "$state."): never => {
     const declarations = root.children.filter(child => child.kind === kind);
     const choices = declarations.slice(0, 8);
     const names = choices.map(choice => choice.id);
     const expected = source.slice(location.start, location.end);
+    const token = (prefix ?? "") + target;
     const hint = names.length
       ? "Reference a declared " + kind + ". Available names " + JSON.stringify(names) +
         (declarations.length > choices.length ? " and " + (declarations.length - choices.length) + " more." : ".")
@@ -214,6 +220,9 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
       hint, related: choices.map(choice => ({ location: choice.identifier })),
       ...(names.length && declarations.length === choices.length && (expected === target || expected === JSON.stringify(target)) &&
         { reference: { kind, names, expected } }),
+      ...(names.length && matchesReferenceToken(expected, token) && {
+        edit: { location, expected, kind: spelling, choices: declarations.map(choice => choice.id), prefix },
+      }),
     });
   };
   const stateExists = (node: Element, target: string, property?: string) => {
@@ -285,13 +294,13 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
       switch (step.kind) {
         case "set":
           properties(step, "value from");
-          stateExists(step, step.id);
+          if (!Object.hasOwn(config.initial, step.id)) unknownReference("state", step.id, step.identifier, "identifier");
           if (Object.hasOwn(step.props, "value") === Object.hasOwn(step.props, "from")) fail(step, "Set requires exactly one of value or from");
           if (step.props.from !== undefined) string(step, "from");
           break;
         case "go":
           properties(step, "");
-          if (!config.pages.includes(step.id)) unknownReference("page", step.id, step.identifier);
+          if (!config.pages.includes(step.id)) unknownReference("page", step.id, step.identifier, "identifier");
           break;
         case "request":
           if (!Object.hasOwn(config.services, step.id)) fail(step, "Unknown service " + step.id);
@@ -306,7 +315,7 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
         case "add":
         case "toggle":
           properties(step, step.kind === "add" ? "by" : "");
-          stateExists(step, step.id);
+          if (!Object.hasOwn(config.initial, step.id)) unknownReference("state", step.id, step.identifier, "identifier");
           if (step.kind === "add" && (typeof config.initial[step.id] !== "number" || typeof (step.props.by ?? 1) !== "number")) fail(step, "Add requires numeric state and amount");
           if (step.kind === "toggle" && typeof config.initial[step.id] !== "boolean") fail(step, "Toggle requires boolean state");
           break;
@@ -520,6 +529,7 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
         cssOverrides.push(visualSelector + "{" + rules.join(";") + "}");
       }
     }
+    const unavailableField = repeatId === undefined ? "field" : undefined;
     switch (node.kind) {
       case "page":
         properties(node, "title", "title");
@@ -636,7 +646,7 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
           "><template><tr>" + cells.join("") + "</tr></template>" + fallback + "</tbody></table></div>";
       }
       case "heading": {
-        properties(node, "label message field level");
+        properties(node, "label message field level", "", undefined, unavailableField);
         if (node.props.field === undefined) requireLabel();
         const level = node.props.level ?? 1;
         if (typeof level !== "number" || !Number.isInteger(level) || level < 1 || level > 6) fail(node, "Heading level must be 1–6");
@@ -645,7 +655,7 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
       }
       case "badge":
       case "text": {
-        properties(node, "label message bind field live role variant" + layoutProps, "", textPropertyHints);
+        properties(node, "label message bind field live role variant" + layoutProps, "", textPropertyHints, unavailableField);
         const badge = node.kind === "badge";
         const variant = string(node, "variant", "default");
         const variants = badge ? ["default", "primary", "tertiary", "error"] : ["default", "display", "supporting", "label"];
@@ -787,22 +797,32 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
         ? [["from", "$form." + step.props.from] as const] : Object.entries(step.props);
       for (const [property, raw] of values) {
         if (typeof raw !== "string") continue;
-        if (raw.startsWith("$state.")) stateExists(step, raw.slice(7));
+        if (raw.startsWith("$state.") && !Object.hasOwn(config.initial, raw.slice(7))) {
+          unknownReference("state", raw.slice(7), step.values[property] ?? step.location, "value", "$state.");
+        }
         for (const handler of references) {
           if (raw.startsWith("$form.")) {
             const name = raw.slice(6);
             const fields = handler.form ? formInputs.get(handler.form) : undefined;
             if (!fields?.has(name)) {
               const choices = [...(fields ?? [])];
+              const sharedChoices = choices.filter(field => references.every(item => item.form && formInputs.get(item.form)?.has(field)));
+              const prefix = property === "from" ? "" : "$form.";
+              const location = step.values[property] ?? step.location;
+              const expected = source.slice(location.start, location.end);
+              const token = prefix + name;
               const hint = choices.length
                 ? "Read a field from the attached form. Available names " + JSON.stringify(choices.slice(0, 8)) +
                   (choices.length > 8 ? " and " + (choices.length - 8) + " more." : ".")
                 : "This event has no form field to read. Attach the action to a form with a named input or use a state reference.";
               throw new SourceError("Action " + action.id + " requires form input " + name,
-                step.values[property] ?? step.location, undefined, {
+                location, undefined, {
                   hint, related: [{ location: handler.node.location }],
                   ...(choices.length > 0 && choices.length <= 8 && {
-                    formReference: { names: choices, prefix: property === "from" ? "" : "$form." },
+                    formReference: { names: choices, prefix },
+                  }),
+                  ...(sharedChoices.length && matchesReferenceToken(expected, token) && {
+                    edit: { location, expected, kind: "value", choices: sharedChoices, prefix: prefix || undefined },
                   }),
                 });
             }

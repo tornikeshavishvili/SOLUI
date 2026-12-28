@@ -1,0 +1,195 @@
+{
+  "command": "npm run test:verify",
+  "platform": "win32",
+  "results": [
+    {
+      "tests": 44,
+      "pass": 44,
+      "fail": 0
+    },
+    {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "tests": 78,
+      "pass": 78,
+      "fail": 0
+    }
+  ],
+  "https": {
+    "protocol": "directory-https-soak-v6",
+    "gateway": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+    "transportChecks": [
+      "authorization required for application and API",
+      "the deployment check validates TLS and rejects stale export bytes",
+      "production startup leaves an empty directory unseeded",
+      "HTTPS certificate validated by the Node client and security headers present",
+      "deployment paths exclude source and SQLite data",
+      "upstream requires gateway credentials",
+      "write requires the site origin",
+      "same browser recovers after the separate service restarts",
+      "a lost create response is recovered through a service restart",
+      "four browsers recover writes across one service restart",
+      "an online SQLite snapshot restores read and write access behind the same HTTPS gateway"
+    ],
+    "browserCertificateMode": "Isolated browser accepts the local test issuer. The Node client verifies TLS and the server name using the generated root.",
+    "node": "v24.21.0",
+    "chromium": "161.0.8219.4",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX",
+    "buildManifestSha256": "f50f25f25603a40badb36cb5b17178dc7d45e358bdbe979e5aec4520b20da262",
+    "clients": 4,
+    "cyclesPerClient": 3,
+    "fixtureCount": 16,
+    "elapsedMs": 997,
+    "persistedContactCount": 28,
+    "recovery": {
+      "pages": 6,
+      "contacts": 33,
+      "backupMs": 68,
+      "keptExistingSnapshot": true,
+      "restoreMs": 162,
+      "recoveredWorkloadContacts": 28
+    },
+    "writeRecovery": {
+      "firstCommitStatus": 201,
+      "retryStatus": 201,
+      "conflictingRetryStatus": 409,
+      "persistedMatches": 1,
+      "msThroughRestart": 130,
+      "snapshotRetryStatus": 201
+    },
+    "concurrentWriteRecovery": {
+      "clientCount": 4,
+      "committedBeforeRestart": 2,
+      "persistedAfterRetry": 4,
+      "msThroughRestart": 103,
+      "requests": [
+        {
+          "name": "Restart fixture contact 1",
+          "commitBeforeRestart": true,
+          "firstStatus": 201,
+          "retryStatus": 201,
+          "reusedKey": true,
+          "retryMs": 60
+        },
+        {
+          "name": "Restart fixture contact 2",
+          "commitBeforeRestart": false,
+          "firstStatus": 502,
+          "retryStatus": 201,
+          "reusedKey": true,
+          "retryMs": 57
+        },
+        {
+          "name": "Restart fixture contact 3",
+          "commitBeforeRestart": true,
+          "firstStatus": 201,
+          "retryStatus": 201,
+          "reusedKey": true,
+          "retryMs": 47
+        },
+        {
+          "name": "Restart fixture contact 4",
+          "commitBeforeRestart": false,
+          "firstStatus": 502,
+          "retryStatus": 201,
+          "reusedKey": true,
+          "retryMs": 58
+        }
+      ],
+      "restoredCount": 4
+    },
+    "browserErrors": 0,
+    "navigation": {
+      "samples": 4,
+      "p50Ms": 50.54,
+      "p95Ms": 54.59,
+      "maxMs": 54.59
+    },
+    "measurements": {
+      "create": {
+        "samples": 12,
+        "p50Ms": 61.43,
+        "p95Ms": 68.41,
+        "maxMs": 68.41
+      },
+      "search-exact": {
+        "samples": 12,
+        "p50Ms": 62.19,
+        "p95Ms": 67.96,
+        "maxMs": 67.96
+      },
+      "search-empty": {
+        "samples": 12,
+        "p50Ms": 56.95,
+        "p95Ms": 69,
+        "maxMs": 69
+      },
+      "search-invalid": {
+        "samples": 12,
+        "p50Ms": 59.22,
+        "p95Ms": 69.98,
+        "maxMs": 69.98
+      },
+      "search-full": {
+        "samples": 4,
+        "p50Ms": 72.79,
+        "p95Ms": 82.39,
+        "maxMs": 82.39
+      }
+    },
+    "checkpoints": [
+      {
+        "client": 0,
+        "cycle": 3,
+        "browserNodes": 37,
+        "nodeRssBytes": 142909440,
+        "serviceRssBytes": 64774144
+      },
+      {
+        "client": 1,
+        "cycle": 3,
+        "browserNodes": 37,
+        "nodeRssBytes": 143241216,
+        "serviceRssBytes": 64831488
+      },
+      {
+        "client": 2,
+        "cycle": 3,
+        "browserNodes": 37,
+        "nodeRssBytes": 143257600,
+        "serviceRssBytes": 64831488
+      },
+      {
+        "client": 3,
+        "cycle": 3,
+        "browserNodes": 37,
+        "nodeRssBytes": 143192064,
+        "serviceRssBytes": 64831488
+      }
+    ]
+  },
+  "finalTargetedRecheck": {
+    "command": "npm test",
+    "tests": 45,
+    "pass": 45,
+    "fail": 0,
+    "scope": "Final compiler choices apply collection fields only within repeats"
+  },
+  "finalPackageRecheck": {
+    "command": "npm run test:package",
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "views": 6,
+    "scenarios": 2,
+    "tarballBytes": 90546
+  }
+}

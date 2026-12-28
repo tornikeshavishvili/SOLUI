@@ -10,7 +10,7 @@ import { loadProject } from "./project.js";
 import { compactSource, SourceError } from "./language.js";
 import { watchApp } from "./live.js";
 import { compareRuns, summarizeRuns } from "./metrics.js";
-import { removeRedundantAssignment, replaceProperty, sourceEntry } from "./repair.js";
+import { applyDiagnosticEdit, removeRedundantAssignment, replaceProperty, sourceEntry } from "./repair.js";
 import { serve, type ApiHandler } from "./serve.js";
 import { compareLayouts, formatLayoutRows, predictLayout, type SpatialOptions } from "./spatial.js";
 import { defaultViews, parseScenarios, parseSuite, summarizeVerification, verify } from "./verify.js";
@@ -54,6 +54,13 @@ async function main() {
     console.log(JSON.stringify({ removed: fix.removed.location }));
     return;
   }
+  if (command === "apply-diagnostic" && input && output && flags.length === 1) {
+    const { edit, choice } = JSON.parse(await readFile(output, "utf8"));
+    const fixed = applyDiagnosticEdit(await readFile(input, "utf8"), edit, choice);
+    await writeFile(flags[0]!, fixed.source, { flag: "wx" });
+    console.log(JSON.stringify({ status: "patched", location: fixed.location }));
+    return;
+  }
   if (command === "plan" && input) {
     const optionsFile = args[0]?.startsWith("--") ? undefined : args.shift();
     const options = optionsFile ? await readSpatialOptions(optionsFile) : {};
@@ -75,7 +82,7 @@ async function main() {
       const candidate = candidateFile ? await loadProject(candidateFile, undefined, { spatial: true }) : project;
       const after = predictLayout(candidate.app, afterFile ? { ...options, ...await readSpatialOptions(afterFile) } : options);
       console.log(JSON.stringify({ authority: before.authority, page: before.page, schema: before.schema.slice(1),
-        findingSchema: before.findingSchema, relationSchema: before.relationSchema,
+        findingSchema: before.findingSchema, relationSchema: before.relationSchema, origin: before.origin,
         unverified: before.unverified, comparison: compareLayouts(before, after) }));
     } else if (rows) {
       console.log(formatLayoutRows(before));
@@ -171,6 +178,7 @@ async function main() {
       "  solui source <source.solui> <element-id>",
       "  solui compact <source.solui> <new-source.solui>",
       "  solui fix-syntax <source.solui> <new-source.solui>",
+      "  solui apply-diagnostic <source.solui> <choice.json> <new-source.solui>",
       "  solui patch <source.solui> <change.json> <new-source.solui>",
       "  solui repair <source.solui> <repair.json> <new-source.solui> [build options] [--api <trusted.mjs>]",
       "  solui repair-project <entry.solui> <repair.json> <new-source-directory> [build options] [--api <trusted.mjs>]",

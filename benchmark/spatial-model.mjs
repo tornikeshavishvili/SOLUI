@@ -5,7 +5,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
 import { compile, compactSource, formatLayoutRows, parse, predictLayout, replaceProperty } from "../dist/index.js";
-import { gridCase, spatialCase } from "./spatial-cases.mjs";
+import { gridCase, nestedCase, spatialCase } from "./spatial-cases.mjs";
 
 const [binary, modelFile, model, output, n = "3"] = process.argv.slice(2);
 const repeats = Number(n);
@@ -19,7 +19,8 @@ const maxTokens = 300;
 const device = process.env.SOLUI_BENCH_DEVICE ?? "Vulkan1";
 const withRelations = process.env.SOLUI_SPATIAL_RELATIONS === "1";
 const withGrid = process.env.SOLUI_SPATIAL_GRID === "1";
-const protocol = withGrid ? "spatial-model-v5" : withRelations ? "spatial-model-v4" : "spatial-model-v3";
+const withNested = process.env.SOLUI_SPATIAL_NESTED === "1";
+const protocol = withNested ? "spatial-model-v6" : withGrid ? "spatial-model-v5" : withRelations ? "spatial-model-v4" : "spatial-model-v3";
 const inlineGuide = "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.";
 const started = new Date().toISOString();
 const port = await new Promise((resolve, reject) => {
@@ -96,11 +97,10 @@ async function ask(seed, task, representation, source, questions, expected, docu
 
 function viewText(source, width) {
   const app = compile(source, { spatial: true });
-  const report = predictLayout(app, { id: "frame", views: [{ width, height: 800 }] });
-  const frame = report.results[0].elements[0][3];
+  const report = predictLayout(app, { id: "frame", origin: "frame", views: [{ width, height: 800 }] });
   return "Boxes relative to frame (id x y width height fill):\n" +
     report.results[0].elements.map(([id, , , [x, y, w, h], , , paint]) =>
-      [id, Number((x - frame[0]).toFixed(1)), Number((y - frame[1]).toFixed(1)), w, h, paint.bg].join(" ")).join("\n");
+      [id, x, y, w, h, paint.bg].join(" ")).join("\n");
 }
 
 function relationsForSolui(source, targetX) {
@@ -144,6 +144,36 @@ async function digest(file) {
   return sha.digest("hex");
 }
 
+function compareStatic(runs, task, candidate, baseline = "svg") {
+  const reference = new Map(runs.filter(run => run.task === task && run.representation === baseline)
+    .map(run => [run.seed, run]));
+  const pairs = runs.filter(run => run.task === task && run.representation === candidate).map(run => {
+    const other = reference.get(run.seed);
+    if (!other || JSON.stringify(other.expected) !== JSON.stringify(run.expected)) {
+      throw new Error("Unmatched spatial questions for " + run.seed);
+    }
+    return [run.correct.filter(Boolean).length, other.correct.filter(Boolean).length, run.expected.length];
+  });
+  const questions = pairs.reduce((sum, pair) => sum + pair[2], 0);
+  const observed = pairs.reduce((sum, pair) => sum + pair[0], 0);
+  const svg = pairs.reduce((sum, pair) => sum + pair[1], 0);
+  let sample = 1;
+  const draws = Array.from({ length: 10000 }, () => {
+    let difference = 0;
+    let denominator = 0;
+    for (let draw = 0; draw < pairs.length; draw++) {
+      sample = (Math.imul(1664525, sample) + 1013904223) >>> 0;
+      const [soluiCorrect, svgCorrect, count] = pairs[Math.floor(sample * pairs.length / 2 ** 32)];
+      difference += soluiCorrect - .95 * svgCorrect;
+      denominator += count;
+    }
+    return difference / denominator;
+  }).sort((a, b) => a - b);
+  const lower95 = draws[Math.floor(draws.length * .025)];
+  return { task, candidate, baseline, seeds: pairs.length, questions, observed, svg, lower95,
+    passed: questions >= 30 && svg > 0 && observed >= svg && lower95 >= 0 };
+}
+
 try {
   await ready();
   const tokenCounts = [];
@@ -177,6 +207,21 @@ try {
     for (let i = 0; i < staticCases.length; i++) {
       const [name, body, doc] = staticCases[(i + seed) % staticCases.length];
       runs.push(await ask(seed, "static", name, body, fixture.questions, fixture.answers, doc));
+    }
+    if (withNested) {
+      const nested = nestedCase(seed);
+      const projected = formatLayoutRows(predictLayout(compile(nested.source, { spatial: true }), {
+        id: "frame", origin: "frame", views: [{ width: 800, height: 800 }],
+      }));
+      const variants = [
+        ["svg", nested.svg, ""],
+        ["solui-inline", nested.source, inlineGuide],
+        ["solui-rows", projected, "The box table gives each rectangle relative to the named origin. Moves relative to a parent change its local offset."],
+      ];
+      for (let i = 0; i < variants.length; i++) {
+        const [name, body, doc] = variants[(i + seed) % variants.length];
+        runs.push(await ask(seed, "nested", name, body, nested.questions, nested.answers, doc));
+      }
     }
     const questions = [
       "At 390px viewport width, what is the x,y,width,height of coral relative to frame?",
@@ -227,7 +272,14 @@ try {
   }
   const result = { protocol, started, model, device, repeats, maxTokens, system: systems, tokenizer: "GGUF /tokenize",
     serverVersion: spawnSync(binary, ["--version"], { encoding: "utf8", windowsHide: true }).stderr?.trim(),
-    modelSha256: await digest(modelFile), benchmarkSha256: await digest(new URL(import.meta.url)), tokenCounts, summary, runs };
+    modelSha256: await digest(modelFile), benchmarkSha256: await digest(new URL(import.meta.url)),
+    fixturesSha256: await digest(new URL("./spatial-cases.mjs", import.meta.url)),
+    plannerSha256: await digest(new URL("../dist/spatial.js", import.meta.url)), tokenCounts, summary,
+    staticComparisons: [
+      ...["solui-inline", "solui-plan", "plan"].map(arm => compareStatic(runs, "static", arm)),
+      ...(withNested ? ["solui-inline", "solui-rows"].map(arm => compareStatic(runs, "nested", arm)) : []),
+    ],
+    runs };
   await writeFile(output, JSON.stringify(result, null, 2) + "\n", { flag: "wx" });
   console.log(JSON.stringify({ model, tokenCounts, summary }));
 } finally {

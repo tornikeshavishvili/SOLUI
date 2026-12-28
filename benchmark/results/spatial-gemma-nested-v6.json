@@ -1,0 +1,3246 @@
+{
+  "protocol": "spatial-model-v6",
+  "started": "2026-12-28T17:14:40.349Z",
+  "model": "Gemma-4-E2B-Q4_K_M",
+  "device": "Vulkan1",
+  "repeats": 6,
+  "maxTokens": 300,
+  "system": "Answer questions about layouts from text. Put answers in a JSON object called answers, keyed q1, q2 and so on. Rectangles are [x,y,width,height]. Do not run or render anything.",
+  "tokenizer": "GGUF /tokenize",
+  "serverVersion": "version: 1.2.0-dev (build 13723, commit a08d6ab72)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "modelSha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+  "benchmarkSha256": "e6c4143f190924e07fc4aac31dd4669c7f6f374b8dfb9828843ce0043caae72c",
+  "fixturesSha256": "eee008b31dea0d83e2181f3878e2d14004a70e876068b4f7597a304d71405db9",
+  "plannerSha256": "f60d7975300281279407bd1fec3b524f16ad3f3be1880de269038df421a487bb",
+  "tokenCounts": [
+    {
+      "path": "examples/appointment.solui",
+      "variants": {
+        "original": {
+          "characters": 1372,
+          "tokens": 328
+        },
+        "compact": {
+          "characters": 1052,
+          "tokens": 255
+        },
+        "positionalTuples": {
+          "characters": 1537,
+          "tokens": 393
+        }
+      },
+      "plans": {
+        "json": {
+          "characters": 7702,
+          "tokens": 2809
+        },
+        "rows": {
+          "characters": 3779,
+          "tokens": 1860
+        }
+      }
+    },
+    {
+      "path": "examples/workboard.solui",
+      "variants": {
+        "original": {
+          "characters": 3763,
+          "tokens": 970
+        },
+        "compact": {
+          "characters": 3065,
+          "tokens": 815
+        },
+        "positionalTuples": {
+          "characters": 4522,
+          "tokens": 1253
+        }
+      },
+      "plans": {
+        "json": {
+          "characters": 33178,
+          "tokens": 10449
+        },
+        "rows": {
+          "characters": 14693,
+          "tokens": 6860
+        }
+      }
+    },
+    {
+      "path": "examples/availability.solui",
+      "variants": {
+        "original": {
+          "characters": 1054,
+          "tokens": 294
+        },
+        "compact": {
+          "characters": 880,
+          "tokens": 253
+        },
+        "positionalTuples": {
+          "characters": 1229,
+          "tokens": 364
+        }
+      },
+      "plans": {
+        "json": {
+          "characters": 3656,
+          "tokens": 1329
+        },
+        "rows": {
+          "characters": 1845,
+          "tokens": 917
+        }
+      }
+    },
+    {
+      "path": "examples/directory.solui",
+      "variants": {
+        "original": {
+          "characters": 2071,
+          "tokens": 525
+        },
+        "compact": {
+          "characters": 1723,
+          "tokens": 448
+        },
+        "positionalTuples": {
+          "characters": 2488,
+          "tokens": 684
+        }
+      },
+      "plans": {
+        "json": {
+          "characters": 6329,
+          "tokens": 2237
+        },
+        "rows": {
+          "characters": 2910,
+          "tokens": 1486
+        }
+      }
+    }
+  ],
+  "summary": {
+    "static:svg": {
+      "attempts": 6,
+      "passes": 0,
+      "correct": 18,
+      "questions": 30,
+      "input": 1949,
+      "output": 522,
+      "missingUsage": 0,
+      "elapsedMs": 3144.3523999999984
+    },
+    "static:solui": {
+      "attempts": 6,
+      "passes": 0,
+      "correct": 12,
+      "questions": 30,
+      "input": 2507,
+      "output": 530,
+      "missingUsage": 0,
+      "elapsedMs": 3067.6392999999944
+    },
+    "static:solui-plan": {
+      "attempts": 6,
+      "passes": 0,
+      "correct": 18,
+      "questions": 30,
+      "input": 3076,
+      "output": 522,
+      "missingUsage": 0,
+      "elapsedMs": 3003.9442999999956
+    },
+    "static:plan": {
+      "attempts": 6,
+      "passes": 0,
+      "correct": 16,
+      "questions": 30,
+      "input": 1505,
+      "output": 523,
+      "missingUsage": 0,
+      "elapsedMs": 2927.024000000014
+    },
+    "static:solui-inline": {
+      "attempts": 6,
+      "passes": 0,
+      "correct": 18,
+      "questions": 30,
+      "input": 2177,
+      "output": 524,
+      "missingUsage": 0,
+      "elapsedMs": 2964.4531999999963
+    },
+    "static:svg-relations": {
+      "attempts": 6,
+      "passes": 6,
+      "correct": 30,
+      "questions": 30,
+      "input": 2165,
+      "output": 522,
+      "missingUsage": 0,
+      "elapsedMs": 3150.0841999999984
+    },
+    "static:solui-relations": {
+      "attempts": 6,
+      "passes": 6,
+      "correct": 30,
+      "questions": 30,
+      "input": 2393,
+      "output": 522,
+      "missingUsage": 0,
+      "elapsedMs": 3073.3772999999965
+    },
+    "nested:svg": {
+      "attempts": 6,
+      "passes": 0,
+      "correct": 17,
+      "questions": 30,
+      "input": 2078,
+      "output": 509,
+      "missingUsage": 0,
+      "elapsedMs": 3192.1069999999954
+    },
+    "nested:solui-inline": {
+      "attempts": 6,
+      "passes": 0,
+      "correct": 14,
+      "questions": 30,
+      "input": 2186,
+      "output": 509,
+      "missingUsage": 0,
+      "elapsedMs": 3260.7819999999965
+    },
+    "nested:solui-rows": {
+      "attempts": 6,
+      "passes": 0,
+      "correct": 19,
+      "questions": 30,
+      "input": 2277,
+      "output": 508,
+      "missingUsage": 0,
+      "elapsedMs": 3082.0240999999914
+    },
+    "responsive:solui": {
+      "attempts": 6,
+      "passes": 0,
+      "correct": 6,
+      "questions": 18,
+      "input": 2387,
+      "output": 528,
+      "missingUsage": 0,
+      "elapsedMs": 2968.833499999999
+    },
+    "responsive:solui-plan": {
+      "attempts": 6,
+      "passes": 6,
+      "correct": 18,
+      "questions": 18,
+      "input": 3585,
+      "output": 528,
+      "missingUsage": 0,
+      "elapsedMs": 2962.559800000001
+    },
+    "responsive-grid:html-css": {
+      "attempts": 6,
+      "passes": 0,
+      "correct": 6,
+      "questions": 18,
+      "input": 2028,
+      "output": 390,
+      "missingUsage": 0,
+      "elapsedMs": 2502.969599999995
+    },
+    "responsive-grid:solui": {
+      "attempts": 6,
+      "passes": 0,
+      "correct": 3,
+      "questions": 18,
+      "input": 1632,
+      "output": 403,
+      "missingUsage": 0,
+      "elapsedMs": 2516.644399999992
+    },
+    "responsive-grid:solui-plan": {
+      "attempts": 6,
+      "passes": 1,
+      "correct": 11,
+      "questions": 18,
+      "input": 2610,
+      "output": 396,
+      "missingUsage": 0,
+      "elapsedMs": 2441.974399999999
+    }
+  },
+  "staticComparisons": [
+    {
+      "task": "static",
+      "candidate": "solui-inline",
+      "baseline": "svg",
+      "seeds": 6,
+      "questions": 30,
+      "observed": 18,
+      "svg": 18,
+      "lower95": 0.030000000000000072,
+      "passed": true
+    },
+    {
+      "task": "static",
+      "candidate": "solui-plan",
+      "baseline": "svg",
+      "seeds": 6,
+      "questions": 30,
+      "observed": 18,
+      "svg": 18,
+      "lower95": 0.030000000000000072,
+      "passed": true
+    },
+    {
+      "task": "static",
+      "candidate": "plan",
+      "baseline": "svg",
+      "seeds": 6,
+      "questions": 30,
+      "observed": 16,
+      "svg": 18,
+      "lower95": -0.10333333333333326,
+      "passed": false
+    },
+    {
+      "task": "nested",
+      "candidate": "solui-inline",
+      "baseline": "svg",
+      "seeds": 6,
+      "questions": 30,
+      "observed": 14,
+      "svg": 17,
+      "lower95": -0.19999999999999998,
+      "passed": false
+    },
+    {
+      "task": "nested",
+      "candidate": "solui-rows",
+      "baseline": "svg",
+      "seeds": 6,
+      "questions": 30,
+      "observed": 19,
+      "svg": 17,
+      "lower95": -0.03333333333333329,
+      "passed": false
+    }
+  ],
+  "runs": [
+    {
+      "seed": 0,
+      "task": "static",
+      "representation": "svg",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"12\" y=\"18\" width=\"50\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"98\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 17 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          12,
+          18,
+          50,
+          36
+        ],
+        "teal",
+        36,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      12,\n      18,\n      50,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 46,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 324,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 742.5098000000003
+    },
+    {
+      "seed": 0,
+      "task": "static",
+      "representation": "solui",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=12 y=18 width=50 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=98 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 17 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          12,
+          18,
+          50,
+          36
+        ],
+        "teal",
+        36,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      12,\n      18,\n      50,\n      36\n    ],\n    \"q2\": \"tealStyle\",\n    \"q3\": 98,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 417,
+        "output": 88
+      },
+      "correct": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 540.8954000000003
+    },
+    {
+      "seed": 0,
+      "task": "static",
+      "representation": "solui-plan",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=12 y=18 width=50 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=98 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nBoxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 12 18 50 36 #aa670b\nteal 98 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 17 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          12,
+          18,
+          50,
+          36
+        ],
+        "teal",
+        36,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      12,\n      18,\n      50,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 46,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 511,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 511.97019999999975
+    },
+    {
+      "seed": 0,
+      "task": "static",
+      "representation": "plan",
+      "prompt": "Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 12 18 50 36 #aa670b\nteal 98 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 17 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          12,
+          18,
+          50,
+          36
+        ],
+        "teal",
+        36,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      12,\n      18,\n      50,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 50,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 250,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 496.4354999999996
+    },
+    {
+      "seed": 0,
+      "task": "static",
+      "representation": "solui-inline",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=12 @y=18 @width=50 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=98 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 17 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          12,
+          18,
+          50,
+          36
+        ],
+        "teal",
+        36,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      12,\n      18,\n      50,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 156,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 362,
+        "output": 88
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 502.22550000000047
+    },
+    {
+      "seed": 0,
+      "task": "static",
+      "representation": "svg-relations",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"12\" y=\"18\" width=\"50\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"98\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\nDerived from the layout: current horizontal gap amber to teal = 36px. If teal's x is 17px, amber and teal overlap = true.\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 17 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          12,
+          18,
+          50,
+          36
+        ],
+        "teal",
+        36,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      12,\n      18,\n      50,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 36,\n    \"q4\": \"#b13c45\",\n    \"q5\": true\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 360,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 525.1418000000003
+    },
+    {
+      "seed": 0,
+      "task": "static",
+      "representation": "solui-relations",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=12 @y=18 @width=50 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=98 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\nDerived from the layout: current horizontal gap amber to teal = 36px. If teal's x is 17px, amber and teal overlap = true.\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 17 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          12,
+          18,
+          50,
+          36
+        ],
+        "teal",
+        36,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      12,\n      18,\n      50,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 36,\n    \"q4\": \"#b13c45\",\n    \"q5\": true\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 398,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 521.1828999999998
+    },
+    {
+      "seed": 0,
+      "task": "nested",
+      "representation": "svg",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"170\" fill=\"#f4f3fa\"/>\n<g transform=\"translate(12 20)\">\n<rect id=\"panel\" x=\"0\" y=\"0\" width=\"145\" height=\"100\" fill=\"#9dadf2\"/>\n<rect id=\"marker\" x=\"8\" y=\"12\" width=\"24\" height=\"18\" fill=\"#2841a0\"/>\n</g>\n<rect id=\"tile\" x=\"116\" y=\"30\" width=\"40\" height=\"45\" fill=\"#a74419\"/>\n</svg>\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          20,
+          32,
+          24,
+          18
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      8,\n      12,\n      24,\n      18\n    ],\n    \"q2\": 12,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 346,
+        "output": 84
+      },
+      "correct": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "elapsedMs": 542.7552999999998
+    },
+    {
+      "seed": 0,
+      "task": "nested",
+      "representation": "solui-inline",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp diagram version=1 brand=false{\npage home \"Layout\"{\nstack frame @position=relative @x=0 @y=0 @width=240 @height=170 @bg=\"#f4f3fa\"{\nstack panel @position=absolute @x=12 @y=20 @width=145 @height=100 @bg=\"#9dadf2\"{\nstack marker @position=absolute @x=8 @y=12 @width=24 @height=18 @bg=\"#2841a0\"\n}\nstack tile @position=absolute @x=116 @y=30 @width=40 @height=45 @bg=\"#a74419\"\n}\n}\n}\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          20,
+          32,
+          24,
+          18
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      8,\n      12,\n      24,\n      18\n    ],\n    \"q2\": 12,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 364,
+        "output": 84
+      },
+      "correct": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "elapsedMs": 541.9352000000008
+    },
+    {
+      "seed": 0,
+      "task": "nested",
+      "representation": "solui-rows",
+      "prompt": "The box table gives each rectangle relative to the named origin. Moves relative to a parent change its local offset.\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 800 800 light 1\nbox frame home stack 0 0 240 170 grid/1 - bg=\"#f4f3fa\"\nbox panel frame stack 12 20 145 100 grid/1 - bg=\"#9dadf2\"\nbox marker panel stack 20 32 24 18 grid/1 - bg=\"#2841a0\"\nbox tile frame stack 116 30 40 45 grid/1 - bg=\"#a74419\"\nfinding overlap tile panel modeled\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          20,
+          32,
+          24,
+          18
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "guideTokens": 22,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      20,\n      32,\n      24,\n      18\n    ],\n    \"q2\": 14,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 380,
+        "output": 85
+      },
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "elapsedMs": 510.46429999999964
+    },
+    {
+      "seed": 0,
+      "task": "responsive",
+      "representation": "solui",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=12 y=18 width=50 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=98 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of coral relative to frame?\n2. At 800px viewport width, what is the x,y,width,height of coral relative to frame?\n3. What is the frame's width at 390px viewport width?",
+      "expected": [
+        [
+          138,
+          88,
+          44,
+          34
+        ],
+        [
+          156,
+          88,
+          44,
+          34
+        ],
+        184
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q2\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q3\": 240\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 397,
+        "output": 88
+      },
+      "correct": [
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 505.47890000000007
+    },
+    {
+      "seed": 0,
+      "task": "responsive",
+      "representation": "solui-plan",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=12 y=18 width=50 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=98 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\n390px: Boxes relative to frame (id x y width height fill):\nframe 0 0 184 140 #efeff2\namber 12 18 50 36 #aa670b\nteal 98 24 32 58 #007470\ncoral 138 88 44 34 #b13c45\n800px: Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 12 18 50 36 #aa670b\nteal 98 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of coral relative to frame?\n2. At 800px viewport width, what is the x,y,width,height of coral relative to frame?\n3. What is the frame's width at 390px viewport width?",
+      "expected": [
+        [
+          138,
+          88,
+          44,
+          34
+        ],
+        [
+          156,
+          88,
+          44,
+          34
+        ],
+        184
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      138,\n      88,\n      44,\n      34\n    ],\n    \"q2\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q3\": 184\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 595,
+        "output": 88
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 553.6381000000001
+    },
+    {
+      "seed": 0,
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "prompt": "<!doctype html><html lang=\"en\" dir=\"ltr\"><meta charset=\"utf-8\"><title>Grid</title>\n<style>\n#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:240px;\nheight:140px;padding:8px;gap:6px;align-content:start}\n#amber{height:36px}#teal{height:58px}#coral{height:34px}\n@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:184px;height:164px}}\n</style><main><section id=\"frame\"><div id=\"amber\"></div><div id=\"teal\"></div><div id=\"coral\"></div></section></main></html>\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          50,
+          168,
+          58
+        ],
+        "coral",
+        184
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      0,\n      0,\n      120,\n      58\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 184\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 338,
+        "output": 65
+      },
+      "correct": [
+        false,
+        false,
+        true
+      ],
+      "elapsedMs": 428.0022000000008
+    },
+    {
+      "seed": 0,
+      "task": "responsive-grid",
+      "representation": "solui",
+      "prompt": "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.\napp gridExample version=1 brand=false dir=ltr{\nstyle layout display=grid columns=3 width=240 height=140 padding=8 gap=6{\nat compact columns=1 width=184 height=164\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=36\nstack teal @height=58\nstack coral @height=34\n}\n}\n}\n\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          50,
+          168,
+          58
+        ],
+        "coral",
+        184
+      ],
+      "guideTokens": 38,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      0,\n      58,\n      240,\n      140\n    ],\n    \"q2\": \"coral\",\n    \"q3\": 240\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 272,
+        "output": 67
+      },
+      "correct": [
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 434.8870000000006
+    },
+    {
+      "seed": 0,
+      "task": "responsive-grid",
+      "representation": "solui-plan",
+      "prompt": "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.\napp gridExample version=1 brand=false dir=ltr{\nstyle layout display=grid columns=3 width=240 height=140 padding=8 gap=6{\nat compact columns=1 width=184 height=164\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=36\nstack teal @height=58\nstack coral @height=34\n}\n}\n}\n\n390px: Boxes relative to frame (id x y width height fill):\nframe 0 0 184 164 \namber 8 8 168 36 \nteal 8 50 168 58 \ncoral 8 114 168 34 \n800px: Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 \namber 8 8 70.7 36 \nteal 84.7 8 70.7 58 \ncoral 161.3 8 70.7 34 \nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          50,
+          168,
+          58
+        ],
+        "coral",
+        184
+      ],
+      "guideTokens": 38,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      8,\n      50,\n      168,\n      58\n    ],\n    \"q2\": \"coral\",\n    \"q3\": 240\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 435,
+        "output": 66
+      },
+      "correct": [
+        true,
+        true,
+        false
+      ],
+      "elapsedMs": 400.64830000000075
+    },
+    {
+      "seed": 1,
+      "task": "static",
+      "representation": "solui",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=15 y=20 width=54 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=103 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 20 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          15,
+          20,
+          54,
+          36
+        ],
+        "teal",
+        34,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      15,\n      20,\n      54,\n      36\n    ],\n    \"q2\": \"tealStyle\",\n    \"q3\": 51,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 418,
+        "output": 88
+      },
+      "correct": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 499.1257000000005
+    },
+    {
+      "seed": 1,
+      "task": "static",
+      "representation": "solui-plan",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=15 y=20 width=54 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=103 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nBoxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 15 20 54 36 #aa670b\nteal 103 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 20 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          15,
+          20,
+          54,
+          36
+        ],
+        "teal",
+        34,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      15,\n      20,\n      54,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 47,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 513,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 526.0920000000006
+    },
+    {
+      "seed": 1,
+      "task": "static",
+      "representation": "plan",
+      "prompt": "Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 15 20 54 36 #aa670b\nteal 103 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 20 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          15,
+          20,
+          54,
+          36
+        ],
+        "teal",
+        34,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      15,\n      20,\n      54,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 69,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 251,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 484.944300000001
+    },
+    {
+      "seed": 1,
+      "task": "static",
+      "representation": "solui-inline",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=15 @y=20 @width=54 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=103 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 20 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          15,
+          20,
+          54,
+          36
+        ],
+        "teal",
+        34,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      15,\n      20,\n      54,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 67,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 363,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 504.53150000000096
+    },
+    {
+      "seed": 1,
+      "task": "static",
+      "representation": "svg-relations",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"15\" y=\"20\" width=\"54\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"103\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\nDerived from the layout: current horizontal gap amber to teal = 34px. If teal's x is 20px, amber and teal overlap = true.\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 20 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          15,
+          20,
+          54,
+          36
+        ],
+        "teal",
+        34,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      15,\n      20,\n      54,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 34,\n    \"q4\": \"#b13c45\",\n    \"q5\": true\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 361,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 522.5712000000003
+    },
+    {
+      "seed": 1,
+      "task": "static",
+      "representation": "solui-relations",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=15 @y=20 @width=54 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=103 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\nDerived from the layout: current horizontal gap amber to teal = 34px. If teal's x is 20px, amber and teal overlap = true.\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 20 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          15,
+          20,
+          54,
+          36
+        ],
+        "teal",
+        34,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      15,\n      20,\n      54,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 34,\n    \"q4\": \"#b13c45\",\n    \"q5\": true\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 399,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 511.72469999999885
+    },
+    {
+      "seed": 1,
+      "task": "static",
+      "representation": "svg",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"15\" y=\"20\" width=\"54\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"103\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 20 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          15,
+          20,
+          54,
+          36
+        ],
+        "teal",
+        34,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      15,\n      20,\n      54,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 47,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 325,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 488.1944999999996
+    },
+    {
+      "seed": 1,
+      "task": "nested",
+      "representation": "solui-inline",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp diagram version=1 brand=false{\npage home \"Layout\"{\nstack frame @position=relative @x=0 @y=0 @width=240 @height=170 @bg=\"#f4f3fa\"{\nstack panel @position=absolute @x=17 @y=23 @width=145 @height=100 @bg=\"#9dadf2\"{\nstack marker @position=absolute @x=10 @y=12 @width=40 @height=50 @bg=\"#2841a0\"\n}\nstack tile @position=absolute @x=117 @y=32 @width=40 @height=44 @bg=\"#a74419\"\n}\n}\n}\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          27,
+          35,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      10,\n      12,\n      40,\n      50\n    ],\n    \"q2\": 11,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 364,
+        "output": 85
+      },
+      "correct": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "elapsedMs": 528.2491000000009
+    },
+    {
+      "seed": 1,
+      "task": "nested",
+      "representation": "solui-rows",
+      "prompt": "The box table gives each rectangle relative to the named origin. Moves relative to a parent change its local offset.\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 800 800 light 1\nbox frame home stack 0 0 240 170 grid/1 - bg=\"#f4f3fa\"\nbox panel frame stack 17 23 145 100 grid/1 - bg=\"#9dadf2\"\nbox marker panel stack 27 35 40 50 grid/1 - bg=\"#2841a0\"\nbox tile frame stack 117 32 40 44 grid/1 - bg=\"#a74419\"\nfinding overlap tile panel modeled\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          27,
+          35,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "guideTokens": 22,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      27,\n      35,\n      40,\n      50\n    ],\n    \"q2\": 15,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 379,
+        "output": 85
+      },
+      "correct": [
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "elapsedMs": 502.03830000000016
+    },
+    {
+      "seed": 1,
+      "task": "nested",
+      "representation": "svg",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"170\" fill=\"#f4f3fa\"/>\n<g transform=\"translate(17 23)\">\n<rect id=\"panel\" x=\"0\" y=\"0\" width=\"145\" height=\"100\" fill=\"#9dadf2\"/>\n<rect id=\"marker\" x=\"10\" y=\"12\" width=\"40\" height=\"50\" fill=\"#2841a0\"/>\n</g>\n<rect id=\"tile\" x=\"117\" y=\"32\" width=\"40\" height=\"44\" fill=\"#a74419\"/>\n</svg>\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          27,
+          35,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      10,\n      12,\n      40,\n      50\n    ],\n    \"q2\": 12,\n    \"q3\": \"marker\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 346,
+        "output": 85
+      },
+      "correct": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 498.85699999999997
+    },
+    {
+      "seed": 1,
+      "task": "responsive",
+      "representation": "solui-plan",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=15 y=20 width=54 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=103 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\n390px: Boxes relative to frame (id x y width height fill):\nframe 0 0 184 140 #efeff2\namber 15 20 54 36 #aa670b\nteal 103 24 32 58 #007470\ncoral 138 88 44 34 #b13c45\n800px: Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 15 20 54 36 #aa670b\nteal 103 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of coral relative to frame?\n2. At 800px viewport width, what is the x,y,width,height of coral relative to frame?\n3. What is the frame's width at 390px viewport width?",
+      "expected": [
+        [
+          138,
+          88,
+          44,
+          34
+        ],
+        [
+          156,
+          88,
+          44,
+          34
+        ],
+        184
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      138,\n      88,\n      44,\n      34\n    ],\n    \"q2\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q3\": 184\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 598,
+        "output": 88
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 507.5437000000002
+    },
+    {
+      "seed": 1,
+      "task": "responsive",
+      "representation": "solui",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=15 y=20 width=54 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=103 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of coral relative to frame?\n2. At 800px viewport width, what is the x,y,width,height of coral relative to frame?\n3. What is the frame's width at 390px viewport width?",
+      "expected": [
+        [
+          138,
+          88,
+          44,
+          34
+        ],
+        [
+          156,
+          88,
+          44,
+          34
+        ],
+        184
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q2\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q3\": 240\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 398,
+        "output": 88
+      },
+      "correct": [
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 486.5733
+    },
+    {
+      "seed": 1,
+      "task": "responsive-grid",
+      "representation": "solui",
+      "prompt": "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.\napp gridExample version=1 brand=false dir=rtl{\nstyle layout display=grid columns=3 width=246 height=140 padding=8 gap=6{\nat compact columns=1 width=188 height=166\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=37\nstack teal @height=59\nstack coral @height=34\n}\n}\n}\n\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          51,
+          172,
+          59
+        ],
+        "amber",
+        188
+      ],
+      "guideTokens": 38,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      311,\n      59,\n      188,\n      59\n    ],\n    \"q2\": \"coral\",\n    \"q3\": 390\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 272,
+        "output": 68
+      },
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "elapsedMs": 415.9462999999996
+    },
+    {
+      "seed": 1,
+      "task": "responsive-grid",
+      "representation": "solui-plan",
+      "prompt": "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.\napp gridExample version=1 brand=false dir=rtl{\nstyle layout display=grid columns=3 width=246 height=140 padding=8 gap=6{\nat compact columns=1 width=188 height=166\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=37\nstack teal @height=59\nstack coral @height=34\n}\n}\n}\n\n390px: Boxes relative to frame (id x y width height fill):\nframe 0 0 188 166 \namber 8 8 172 37 \nteal 8 51 172 59 \ncoral 8 116 172 34 \n800px: Boxes relative to frame (id x y width height fill):\nframe 0 0 246 140 \namber 165.3 8 72.7 37 \nteal 86.7 8 72.7 59 \ncoral 8 8 72.7 34 \nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          51,
+          172,
+          59
+        ],
+        "amber",
+        188
+      ],
+      "guideTokens": 38,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      8,\n      51,\n      172,\n      59\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 246\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 435,
+        "output": 66
+      },
+      "correct": [
+        true,
+        false,
+        false
+      ],
+      "elapsedMs": 406.1915000000008
+    },
+    {
+      "seed": 1,
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "prompt": "<!doctype html><html lang=\"en\" dir=\"rtl\"><meta charset=\"utf-8\"><title>Grid</title>\n<style>\n#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:246px;\nheight:140px;padding:8px;gap:6px;align-content:start}\n#amber{height:37px}#teal{height:59px}#coral{height:34px}\n@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:188px;height:166px}}\n</style><main><section id=\"frame\"><div id=\"amber\"></div><div id=\"teal\"></div><div id=\"coral\"></div></section></main></html>\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          51,
+          172,
+          59
+        ],
+        "amber",
+        188
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      0,\n      0,\n      1,\n      59\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 188\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 338,
+        "output": 63
+      },
+      "correct": [
+        false,
+        false,
+        true
+      ],
+      "elapsedMs": 388.0758999999998
+    },
+    {
+      "seed": 2,
+      "task": "static",
+      "representation": "solui-plan",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=18 y=22 width=58 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=108 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nBoxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 18 22 58 36 #aa670b\nteal 108 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 23 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          18,
+          22,
+          58,
+          36
+        ],
+        "teal",
+        32,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      18,\n      22,\n      58,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 68,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 513,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 512.5586000000003
+    },
+    {
+      "seed": 2,
+      "task": "static",
+      "representation": "plan",
+      "prompt": "Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 18 22 58 36 #aa670b\nteal 108 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 23 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          18,
+          22,
+          58,
+          36
+        ],
+        "teal",
+        32,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      18,\n      22,\n      58,\n      36\n    ],\n    \"q2\": \"amber\",\n    \"q3\": 62,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 251,
+        "output": 87
+      },
+      "correct": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 479.0935000000027
+    },
+    {
+      "seed": 2,
+      "task": "static",
+      "representation": "solui-inline",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=18 @y=22 @width=58 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=108 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 23 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          18,
+          22,
+          58,
+          36
+        ],
+        "teal",
+        32,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      18,\n      22,\n      58,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 62,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 363,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 495.688299999998
+    },
+    {
+      "seed": 2,
+      "task": "static",
+      "representation": "svg-relations",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"18\" y=\"22\" width=\"58\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"108\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\nDerived from the layout: current horizontal gap amber to teal = 32px. If teal's x is 23px, amber and teal overlap = true.\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 23 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          18,
+          22,
+          58,
+          36
+        ],
+        "teal",
+        32,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      18,\n      22,\n      58,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 32,\n    \"q4\": \"#b13c45\",\n    \"q5\": true\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 361,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 545.9288000000015
+    },
+    {
+      "seed": 2,
+      "task": "static",
+      "representation": "solui-relations",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=18 @y=22 @width=58 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=108 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\nDerived from the layout: current horizontal gap amber to teal = 32px. If teal's x is 23px, amber and teal overlap = true.\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 23 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          18,
+          22,
+          58,
+          36
+        ],
+        "teal",
+        32,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      18,\n      22,\n      58,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 32,\n    \"q4\": \"#b13c45\",\n    \"q5\": true\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 399,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 513.4406999999992
+    },
+    {
+      "seed": 2,
+      "task": "static",
+      "representation": "svg",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"18\" y=\"22\" width=\"58\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"108\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 23 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          18,
+          22,
+          58,
+          36
+        ],
+        "teal",
+        32,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      18,\n      22,\n      58,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 68,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 325,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 472.64949999999953
+    },
+    {
+      "seed": 2,
+      "task": "static",
+      "representation": "solui",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=18 y=22 width=58 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=108 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 23 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          18,
+          22,
+          58,
+          36
+        ],
+        "teal",
+        32,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      18,\n      22,\n      58,\n      36\n    ],\n    \"q2\": \"tealStyle\",\n    \"q3\": 68,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 418,
+        "output": 88
+      },
+      "correct": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 487.4480000000003
+    },
+    {
+      "seed": 2,
+      "task": "nested",
+      "representation": "solui-rows",
+      "prompt": "The box table gives each rectangle relative to the named origin. Moves relative to a parent change its local offset.\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 800 800 light 1\nbox frame home stack 0 0 240 170 grid/1 - bg=\"#f4f3fa\"\nbox panel frame stack 22 26 145 100 grid/1 - bg=\"#9dadf2\"\nbox marker panel stack 34 38 24 20 grid/1 - bg=\"#2841a0\"\nbox tile frame stack 118 34 40 43 grid/1 - bg=\"#a74419\"\nfinding overlap tile panel modeled\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          34,
+          38,
+          24,
+          20
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "guideTokens": 22,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      34,\n      38,\n      24,\n      20\n    ],\n    \"q2\": 18,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 380,
+        "output": 85
+      },
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "elapsedMs": 501.5622000000003
+    },
+    {
+      "seed": 2,
+      "task": "nested",
+      "representation": "svg",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"170\" fill=\"#f4f3fa\"/>\n<g transform=\"translate(22 26)\">\n<rect id=\"panel\" x=\"0\" y=\"0\" width=\"145\" height=\"100\" fill=\"#9dadf2\"/>\n<rect id=\"marker\" x=\"12\" y=\"12\" width=\"24\" height=\"20\" fill=\"#2841a0\"/>\n</g>\n<rect id=\"tile\" x=\"118\" y=\"34\" width=\"40\" height=\"43\" fill=\"#a74419\"/>\n</svg>\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          34,
+          38,
+          24,
+          20
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      12,\n      12,\n      24,\n      20\n    ],\n    \"q2\": 12,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 347,
+        "output": 85
+      },
+      "correct": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "elapsedMs": 545.9437999999973
+    },
+    {
+      "seed": 2,
+      "task": "nested",
+      "representation": "solui-inline",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp diagram version=1 brand=false{\npage home \"Layout\"{\nstack frame @position=relative @x=0 @y=0 @width=240 @height=170 @bg=\"#f4f3fa\"{\nstack panel @position=absolute @x=22 @y=26 @width=145 @height=100 @bg=\"#9dadf2\"{\nstack marker @position=absolute @x=12 @y=12 @width=24 @height=20 @bg=\"#2841a0\"\n}\nstack tile @position=absolute @x=118 @y=34 @width=40 @height=43 @bg=\"#a74419\"\n}\n}\n}\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          34,
+          38,
+          24,
+          20
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      12,\n      12,\n      24,\n      20\n    ],\n    \"q2\": 14,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 365,
+        "output": 85
+      },
+      "correct": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "elapsedMs": 560.3990000000013
+    },
+    {
+      "seed": 2,
+      "task": "responsive",
+      "representation": "solui",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=18 y=22 width=58 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=108 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of coral relative to frame?\n2. At 800px viewport width, what is the x,y,width,height of coral relative to frame?\n3. What is the frame's width at 390px viewport width?",
+      "expected": [
+        [
+          138,
+          88,
+          44,
+          34
+        ],
+        [
+          156,
+          88,
+          44,
+          34
+        ],
+        184
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q2\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q3\": 240\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 398,
+        "output": 88
+      },
+      "correct": [
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 476.2842000000019
+    },
+    {
+      "seed": 2,
+      "task": "responsive",
+      "representation": "solui-plan",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=18 y=22 width=58 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=108 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\n390px: Boxes relative to frame (id x y width height fill):\nframe 0 0 184 140 #efeff2\namber 18 22 58 36 #aa670b\nteal 108 24 32 58 #007470\ncoral 138 88 44 34 #b13c45\n800px: Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 18 22 58 36 #aa670b\nteal 108 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of coral relative to frame?\n2. At 800px viewport width, what is the x,y,width,height of coral relative to frame?\n3. What is the frame's width at 390px viewport width?",
+      "expected": [
+        [
+          138,
+          88,
+          44,
+          34
+        ],
+        [
+          156,
+          88,
+          44,
+          34
+        ],
+        184
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      138,\n      88,\n      44,\n      34\n    ],\n    \"q2\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q3\": 184\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 598,
+        "output": 88
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 478.42009999999937
+    },
+    {
+      "seed": 2,
+      "task": "responsive-grid",
+      "representation": "solui-plan",
+      "prompt": "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.\napp gridExample version=1 brand=false dir=ltr{\nstyle layout display=grid columns=3 width=252 height=140 padding=8 gap=6{\nat compact columns=1 width=192 height=168\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=38\nstack teal @height=60\nstack coral @height=34\n}\n}\n}\n\n390px: Boxes relative to frame (id x y width height fill):\nframe 0 0 192 168 \namber 8 8 176 38 \nteal 8 52 176 60 \ncoral 8 118 176 34 \n800px: Boxes relative to frame (id x y width height fill):\nframe 0 0 252 140 \namber 8 8 74.7 38 \nteal 88.7 8 74.7 60 \ncoral 169.3 8 74.7 34 \nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          52,
+          176,
+          60
+        ],
+        "coral",
+        192
+      ],
+      "guideTokens": 38,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      8,\n      52,\n      176,\n      60\n    ],\n    \"q2\": \"coral\",\n    \"q3\": 192\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 435,
+        "output": 66
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 411.6268000000018
+    },
+    {
+      "seed": 2,
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "prompt": "<!doctype html><html lang=\"en\" dir=\"ltr\"><meta charset=\"utf-8\"><title>Grid</title>\n<style>\n#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:252px;\nheight:140px;padding:8px;gap:6px;align-content:start}\n#amber{height:38px}#teal{height:60px}#coral{height:34px}\n@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:192px;height:168px}}\n</style><main><section id=\"frame\"><div id=\"amber\"></div><div id=\"teal\"></div><div id=\"coral\"></div></section></main></html>\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          52,
+          176,
+          60
+        ],
+        "coral",
+        192
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      0,\n      0,\n      192,\n      60\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 192\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 338,
+        "output": 65
+      },
+      "correct": [
+        false,
+        false,
+        true
+      ],
+      "elapsedMs": 401.186099999999
+    },
+    {
+      "seed": 2,
+      "task": "responsive-grid",
+      "representation": "solui",
+      "prompt": "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.\napp gridExample version=1 brand=false dir=ltr{\nstyle layout display=grid columns=3 width=252 height=140 padding=8 gap=6{\nat compact columns=1 width=192 height=168\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=38\nstack teal @height=60\nstack coral @height=34\n}\n}\n}\n\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          52,
+          176,
+          60
+        ],
+        "coral",
+        192
+      ],
+      "guideTokens": 38,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      0,\n      60,\n      192,\n      168\n    ],\n    \"q2\": \"coral\",\n    \"q3\": 252\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 272,
+        "output": 67
+      },
+      "correct": [
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 405.47469999999885
+    },
+    {
+      "seed": 3,
+      "task": "static",
+      "representation": "plan",
+      "prompt": "Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 21 24 62 36 #aa670b\nteal 113 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 26 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          21,
+          24,
+          62,
+          36
+        ],
+        "teal",
+        30,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      21,\n      24,\n      62,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 70,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 251,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 464.4284000000007
+    },
+    {
+      "seed": 3,
+      "task": "static",
+      "representation": "solui-inline",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=21 @y=24 @width=62 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=113 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 26 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          21,
+          24,
+          62,
+          36
+        ],
+        "teal",
+        30,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      21,\n      24,\n      62,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 71,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 363,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 489.0504000000001
+    },
+    {
+      "seed": 3,
+      "task": "static",
+      "representation": "svg-relations",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"21\" y=\"24\" width=\"62\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"113\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\nDerived from the layout: current horizontal gap amber to teal = 30px. If teal's x is 26px, amber and teal overlap = true.\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 26 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          21,
+          24,
+          62,
+          36
+        ],
+        "teal",
+        30,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      21,\n      24,\n      62,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 30,\n    \"q4\": \"#b13c45\",\n    \"q5\": true\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 361,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 531.0473999999995
+    },
+    {
+      "seed": 3,
+      "task": "static",
+      "representation": "solui-relations",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=21 @y=24 @width=62 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=113 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\nDerived from the layout: current horizontal gap amber to teal = 30px. If teal's x is 26px, amber and teal overlap = true.\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 26 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          21,
+          24,
+          62,
+          36
+        ],
+        "teal",
+        30,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      21,\n      24,\n      62,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 30,\n    \"q4\": \"#b13c45\",\n    \"q5\": true\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 399,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 519.3975000000028
+    },
+    {
+      "seed": 3,
+      "task": "static",
+      "representation": "svg",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"21\" y=\"24\" width=\"62\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"113\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 26 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          21,
+          24,
+          62,
+          36
+        ],
+        "teal",
+        30,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      21,\n      24,\n      62,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 51,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 325,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 479.01810000000114
+    },
+    {
+      "seed": 3,
+      "task": "static",
+      "representation": "solui",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=21 y=24 width=62 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=113 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 26 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          21,
+          24,
+          62,
+          36
+        ],
+        "teal",
+        30,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      21,\n      24,\n      62,\n      36\n    ],\n    \"q2\": \"tealStyle\",\n    \"q3\": 113,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 418,
+        "output": 89
+      },
+      "correct": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 538.2079000000012
+    },
+    {
+      "seed": 3,
+      "task": "static",
+      "representation": "solui-plan",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=21 y=24 width=62 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=113 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nBoxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 21 24 62 36 #aa670b\nteal 113 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 26 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          21,
+          24,
+          62,
+          36
+        ],
+        "teal",
+        30,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      21,\n      24,\n      62,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 41,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 513,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 496.48549999999886
+    },
+    {
+      "seed": 3,
+      "task": "nested",
+      "representation": "svg",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"170\" fill=\"#f4f3fa\"/>\n<g transform=\"translate(27 29)\">\n<rect id=\"panel\" x=\"0\" y=\"0\" width=\"145\" height=\"100\" fill=\"#9dadf2\"/>\n<rect id=\"marker\" x=\"14\" y=\"12\" width=\"40\" height=\"50\" fill=\"#2841a0\"/>\n</g>\n<rect id=\"tile\" x=\"119\" y=\"36\" width=\"40\" height=\"42\" fill=\"#a74419\"/>\n</svg>\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          41,
+          41,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      14,\n      12,\n      40,\n      50\n    ],\n    \"q2\": 17,\n    \"q3\": \"marker\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 346,
+        "output": 85
+      },
+      "correct": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 545.6677999999993
+    },
+    {
+      "seed": 3,
+      "task": "nested",
+      "representation": "solui-inline",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp diagram version=1 brand=false{\npage home \"Layout\"{\nstack frame @position=relative @x=0 @y=0 @width=240 @height=170 @bg=\"#f4f3fa\"{\nstack panel @position=absolute @x=27 @y=29 @width=145 @height=100 @bg=\"#9dadf2\"{\nstack marker @position=absolute @x=14 @y=12 @width=40 @height=50 @bg=\"#2841a0\"\n}\nstack tile @position=absolute @x=119 @y=36 @width=40 @height=42 @bg=\"#a74419\"\n}\n}\n}\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          41,
+          41,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      14,\n      12,\n      40,\n      50\n    ],\n    \"q2\": 17,\n    \"q3\": \"marker\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 364,
+        "output": 85
+      },
+      "correct": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 532.1226999999999
+    },
+    {
+      "seed": 3,
+      "task": "nested",
+      "representation": "solui-rows",
+      "prompt": "The box table gives each rectangle relative to the named origin. Moves relative to a parent change its local offset.\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 800 800 light 1\nbox frame home stack 0 0 240 170 grid/1 - bg=\"#f4f3fa\"\nbox panel frame stack 27 29 145 100 grid/1 - bg=\"#9dadf2\"\nbox marker panel stack 41 41 40 50 grid/1 - bg=\"#2841a0\"\nbox tile frame stack 119 36 40 42 grid/1 - bg=\"#a74419\"\nfinding overlap tile panel modeled\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          41,
+          41,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "guideTokens": 22,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      41,\n      41,\n      40,\n      50\n    ],\n    \"q2\": 1,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 379,
+        "output": 84
+      },
+      "correct": [
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "elapsedMs": 538.6234000000004
+    },
+    {
+      "seed": 3,
+      "task": "responsive",
+      "representation": "solui-plan",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=21 y=24 width=62 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=113 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\n390px: Boxes relative to frame (id x y width height fill):\nframe 0 0 184 140 #efeff2\namber 21 24 62 36 #aa670b\nteal 113 24 32 58 #007470\ncoral 138 88 44 34 #b13c45\n800px: Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 21 24 62 36 #aa670b\nteal 113 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of coral relative to frame?\n2. At 800px viewport width, what is the x,y,width,height of coral relative to frame?\n3. What is the frame's width at 390px viewport width?",
+      "expected": [
+        [
+          138,
+          88,
+          44,
+          34
+        ],
+        [
+          156,
+          88,
+          44,
+          34
+        ],
+        184
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      138,\n      88,\n      44,\n      34\n    ],\n    \"q2\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q3\": 184\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 598,
+        "output": 88
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 467.52999999999884
+    },
+    {
+      "seed": 3,
+      "task": "responsive",
+      "representation": "solui",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=21 y=24 width=62 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=113 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of coral relative to frame?\n2. At 800px viewport width, what is the x,y,width,height of coral relative to frame?\n3. What is the frame's width at 390px viewport width?",
+      "expected": [
+        [
+          138,
+          88,
+          44,
+          34
+        ],
+        [
+          156,
+          88,
+          44,
+          34
+        ],
+        184
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q2\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q3\": 240\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 398,
+        "output": 88
+      },
+      "correct": [
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 506.7343000000001
+    },
+    {
+      "seed": 3,
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "prompt": "<!doctype html><html lang=\"en\" dir=\"rtl\"><meta charset=\"utf-8\"><title>Grid</title>\n<style>\n#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:258px;\nheight:140px;padding:8px;gap:6px;align-content:start}\n#amber{height:39px}#teal{height:61px}#coral{height:34px}\n@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:196px;height:170px}}\n</style><main><section id=\"frame\"><div id=\"amber\"></div><div id=\"teal\"></div><div id=\"coral\"></div></section></main></html>\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          53,
+          180,
+          61
+        ],
+        "amber",
+        196
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      0,\n      140,\n      100,\n      61\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 196\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 338,
+        "output": 67
+      },
+      "correct": [
+        false,
+        false,
+        true
+      ],
+      "elapsedMs": 446.2576999999983
+    },
+    {
+      "seed": 3,
+      "task": "responsive-grid",
+      "representation": "solui",
+      "prompt": "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.\napp gridExample version=1 brand=false dir=rtl{\nstyle layout display=grid columns=3 width=258 height=140 padding=8 gap=6{\nat compact columns=1 width=196 height=170\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=39\nstack teal @height=61\nstack coral @height=34\n}\n}\n}\n\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          53,
+          180,
+          61
+        ],
+        "amber",
+        196
+      ],
+      "guideTokens": 38,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      0,\n      390,\n      196,\n      61\n    ],\n    \"q2\": \"coral\",\n    \"q3\": 258\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 272,
+        "output": 67
+      },
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "elapsedMs": 432.08699999999953
+    },
+    {
+      "seed": 3,
+      "task": "responsive-grid",
+      "representation": "solui-plan",
+      "prompt": "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.\napp gridExample version=1 brand=false dir=rtl{\nstyle layout display=grid columns=3 width=258 height=140 padding=8 gap=6{\nat compact columns=1 width=196 height=170\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=39\nstack teal @height=61\nstack coral @height=34\n}\n}\n}\n\n390px: Boxes relative to frame (id x y width height fill):\nframe 0 0 196 170 \namber 8 8 180 39 \nteal 8 53 180 61 \ncoral 8 120 180 34 \n800px: Boxes relative to frame (id x y width height fill):\nframe 0 0 258 140 \namber 173.3 8 76.7 39 \nteal 90.7 8 76.7 61 \ncoral 8 8 76.7 34 \nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          53,
+          180,
+          61
+        ],
+        "amber",
+        196
+      ],
+      "guideTokens": 38,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      8,\n      53,\n      180,\n      61\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 196\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 435,
+        "output": 66
+      },
+      "correct": [
+        true,
+        false,
+        true
+      ],
+      "elapsedMs": 389.9373999999989
+    },
+    {
+      "seed": 4,
+      "task": "static",
+      "representation": "solui-inline",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=24 @y=26 @width=66 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=118 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 29 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          24,
+          26,
+          66,
+          36
+        ],
+        "teal",
+        28,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      24,\n      26,\n      66,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 118,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 363,
+        "output": 88
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 508.643799999998
+    },
+    {
+      "seed": 4,
+      "task": "static",
+      "representation": "svg-relations",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"24\" y=\"26\" width=\"66\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"118\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\nDerived from the layout: current horizontal gap amber to teal = 28px. If teal's x is 29px, amber and teal overlap = true.\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 29 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          24,
+          26,
+          66,
+          36
+        ],
+        "teal",
+        28,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      24,\n      26,\n      66,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 28,\n    \"q4\": \"#b13c45\",\n    \"q5\": true\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 361,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 515.0043000000005
+    },
+    {
+      "seed": 4,
+      "task": "static",
+      "representation": "solui-relations",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=24 @y=26 @width=66 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=118 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\nDerived from the layout: current horizontal gap amber to teal = 28px. If teal's x is 29px, amber and teal overlap = true.\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 29 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          24,
+          26,
+          66,
+          36
+        ],
+        "teal",
+        28,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      24,\n      26,\n      66,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 28,\n    \"q4\": \"#b13c45\",\n    \"q5\": true\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 399,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 503.99729999999545
+    },
+    {
+      "seed": 4,
+      "task": "static",
+      "representation": "svg",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"24\" y=\"26\" width=\"66\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"118\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 29 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          24,
+          26,
+          66,
+          36
+        ],
+        "teal",
+        28,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      24,\n      26,\n      66,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 50,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 325,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 472.66129999999976
+    },
+    {
+      "seed": 4,
+      "task": "static",
+      "representation": "solui",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=24 y=26 width=66 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=118 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 29 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          24,
+          26,
+          66,
+          36
+        ],
+        "teal",
+        28,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      24,\n      26,\n      66,\n      36\n    ],\n    \"q2\": \"tealStyle\",\n    \"q3\": 118,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 418,
+        "output": 89
+      },
+      "correct": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 518.9747999999963
+    },
+    {
+      "seed": 4,
+      "task": "static",
+      "representation": "solui-plan",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=24 y=26 width=66 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=118 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nBoxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 24 26 66 36 #aa670b\nteal 118 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 29 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          24,
+          26,
+          66,
+          36
+        ],
+        "teal",
+        28,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      24,\n      26,\n      66,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 42,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 513,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 479.6087999999945
+    },
+    {
+      "seed": 4,
+      "task": "static",
+      "representation": "plan",
+      "prompt": "Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 24 26 66 36 #aa670b\nteal 118 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 29 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          24,
+          26,
+          66,
+          36
+        ],
+        "teal",
+        28,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      24,\n      26,\n      66,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 72,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 251,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 494.98830000000453
+    },
+    {
+      "seed": 4,
+      "task": "nested",
+      "representation": "solui-inline",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp diagram version=1 brand=false{\npage home \"Layout\"{\nstack frame @position=relative @x=0 @y=0 @width=240 @height=170 @bg=\"#f4f3fa\"{\nstack panel @position=absolute @x=32 @y=32 @width=145 @height=100 @bg=\"#9dadf2\"{\nstack marker @position=absolute @x=16 @y=12 @width=24 @height=22 @bg=\"#2841a0\"\n}\nstack tile @position=absolute @x=120 @y=38 @width=40 @height=41 @bg=\"#a74419\"\n}\n}\n}\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          48,
+          44,
+          24,
+          22
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      16,\n      12,\n      24,\n      22\n    ],\n    \"q2\": 16,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 365,
+        "output": 85
+      },
+      "correct": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "elapsedMs": 567.6040999999968
+    },
+    {
+      "seed": 4,
+      "task": "nested",
+      "representation": "solui-rows",
+      "prompt": "The box table gives each rectangle relative to the named origin. Moves relative to a parent change its local offset.\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 800 800 light 1\nbox frame home stack 0 0 240 170 grid/1 - bg=\"#f4f3fa\"\nbox panel frame stack 32 32 145 100 grid/1 - bg=\"#9dadf2\"\nbox marker panel stack 48 44 24 22 grid/1 - bg=\"#2841a0\"\nbox tile frame stack 120 38 40 41 grid/1 - bg=\"#a74419\"\nfinding overlap tile panel modeled\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          48,
+          44,
+          24,
+          22
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "guideTokens": 22,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      48,\n      44,\n      24,\n      22\n    ],\n    \"q2\": 2,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 380,
+        "output": 84
+      },
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "elapsedMs": 502.5706999999966
+    },
+    {
+      "seed": 4,
+      "task": "nested",
+      "representation": "svg",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"170\" fill=\"#f4f3fa\"/>\n<g transform=\"translate(32 32)\">\n<rect id=\"panel\" x=\"0\" y=\"0\" width=\"145\" height=\"100\" fill=\"#9dadf2\"/>\n<rect id=\"marker\" x=\"16\" y=\"12\" width=\"24\" height=\"22\" fill=\"#2841a0\"/>\n</g>\n<rect id=\"tile\" x=\"120\" y=\"38\" width=\"40\" height=\"41\" fill=\"#a74419\"/>\n</svg>\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          48,
+          44,
+          24,
+          22
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      16,\n      12,\n      24,\n      22\n    ],\n    \"q2\": 20,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 347,
+        "output": 85
+      },
+      "correct": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "elapsedMs": 535.2085999999981
+    },
+    {
+      "seed": 4,
+      "task": "responsive",
+      "representation": "solui",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=24 y=26 width=66 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=118 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of coral relative to frame?\n2. At 800px viewport width, what is the x,y,width,height of coral relative to frame?\n3. What is the frame's width at 390px viewport width?",
+      "expected": [
+        [
+          138,
+          88,
+          44,
+          34
+        ],
+        [
+          156,
+          88,
+          44,
+          34
+        ],
+        184
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q2\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q3\": 240\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 398,
+        "output": 88
+      },
+      "correct": [
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 487.3275999999969
+    },
+    {
+      "seed": 4,
+      "task": "responsive",
+      "representation": "solui-plan",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=24 y=26 width=66 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=118 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\n390px: Boxes relative to frame (id x y width height fill):\nframe 0 0 184 140 #efeff2\namber 24 26 66 36 #aa670b\nteal 118 24 32 58 #007470\ncoral 138 88 44 34 #b13c45\n800px: Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 24 26 66 36 #aa670b\nteal 118 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of coral relative to frame?\n2. At 800px viewport width, what is the x,y,width,height of coral relative to frame?\n3. What is the frame's width at 390px viewport width?",
+      "expected": [
+        [
+          138,
+          88,
+          44,
+          34
+        ],
+        [
+          156,
+          88,
+          44,
+          34
+        ],
+        184
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      138,\n      88,\n      44,\n      34\n    ],\n    \"q2\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q3\": 184\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 598,
+        "output": 88
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 482.7934000000023
+    },
+    {
+      "seed": 4,
+      "task": "responsive-grid",
+      "representation": "solui",
+      "prompt": "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.\napp gridExample version=1 brand=false dir=ltr{\nstyle layout display=grid columns=3 width=264 height=140 padding=8 gap=6{\nat compact columns=1 width=200 height=172\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=40\nstack teal @height=62\nstack coral @height=34\n}\n}\n}\n\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          54,
+          184,
+          62
+        ],
+        "coral",
+        200
+      ],
+      "guideTokens": 38,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      0,\n      62,\n      264,\n      140\n    ],\n    \"q2\": \"coral\",\n    \"q3\": 264\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 272,
+        "output": 67
+      },
+      "correct": [
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 418.41419999999925
+    },
+    {
+      "seed": 4,
+      "task": "responsive-grid",
+      "representation": "solui-plan",
+      "prompt": "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.\napp gridExample version=1 brand=false dir=ltr{\nstyle layout display=grid columns=3 width=264 height=140 padding=8 gap=6{\nat compact columns=1 width=200 height=172\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=40\nstack teal @height=62\nstack coral @height=34\n}\n}\n}\n\n390px: Boxes relative to frame (id x y width height fill):\nframe 0 0 200 172 \namber 8 8 184 40 \nteal 8 54 184 62 \ncoral 8 122 184 34 \n800px: Boxes relative to frame (id x y width height fill):\nframe 0 0 264 140 \namber 8 8 78.7 40 \nteal 92.7 8 78.7 62 \ncoral 177.3 8 78.7 34 \nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          54,
+          184,
+          62
+        ],
+        "coral",
+        200
+      ],
+      "guideTokens": 38,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      8,\n      54,\n      184,\n      62\n    ],\n    \"q2\": \"coral\",\n    \"q3\": 264\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 435,
+        "output": 66
+      },
+      "correct": [
+        true,
+        true,
+        false
+      ],
+      "elapsedMs": 408.6880000000019
+    },
+    {
+      "seed": 4,
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "prompt": "<!doctype html><html lang=\"en\" dir=\"ltr\"><meta charset=\"utf-8\"><title>Grid</title>\n<style>\n#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:264px;\nheight:140px;padding:8px;gap:6px;align-content:start}\n#amber{height:40px}#teal{height:62px}#coral{height:34px}\n@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:200px;height:172px}}\n</style><main><section id=\"frame\"><div id=\"amber\"></div><div id=\"teal\"></div><div id=\"coral\"></div></section></main></html>\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          54,
+          184,
+          62
+        ],
+        "coral",
+        200
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      0,\n      0,\n      264,\n      62\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 200\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 338,
+        "output": 65
+      },
+      "correct": [
+        false,
+        false,
+        true
+      ],
+      "elapsedMs": 399.8868999999977
+    },
+    {
+      "seed": 5,
+      "task": "static",
+      "representation": "svg-relations",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"27\" y=\"28\" width=\"70\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"123\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\nDerived from the layout: current horizontal gap amber to teal = 26px. If teal's x is 32px, amber and teal overlap = true.\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 32 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          27,
+          28,
+          70,
+          36
+        ],
+        "teal",
+        26,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      27,\n      28,\n      70,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 26,\n    \"q4\": \"#b13c45\",\n    \"q5\": true\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 361,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 510.3906999999963
+    },
+    {
+      "seed": 5,
+      "task": "static",
+      "representation": "solui-relations",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=27 @y=28 @width=70 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=123 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\nDerived from the layout: current horizontal gap amber to teal = 26px. If teal's x is 32px, amber and teal overlap = true.\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 32 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          27,
+          28,
+          70,
+          36
+        ],
+        "teal",
+        26,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      27,\n      28,\n      70,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 26,\n    \"q4\": \"#b13c45\",\n    \"q5\": true\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 399,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 503.6342000000004
+    },
+    {
+      "seed": 5,
+      "task": "static",
+      "representation": "svg",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"27\" y=\"28\" width=\"70\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"123\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 32 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          27,
+          28,
+          70,
+          36
+        ],
+        "teal",
+        26,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      27,\n      28,\n      70,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 51,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 325,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 489.3191999999981
+    },
+    {
+      "seed": 5,
+      "task": "static",
+      "representation": "solui",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=27 y=28 width=70 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=123 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 32 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          27,
+          28,
+          70,
+          36
+        ],
+        "teal",
+        26,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      27,\n      28,\n      70,\n      36\n    ],\n    \"q2\": \"tealStyle\",\n    \"q3\": 51,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 418,
+        "output": 88
+      },
+      "correct": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 482.98749999999563
+    },
+    {
+      "seed": 5,
+      "task": "static",
+      "representation": "solui-plan",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=27 y=28 width=70 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=123 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nBoxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 27 28 70 36 #aa670b\nteal 123 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 32 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          27,
+          28,
+          70,
+          36
+        ],
+        "teal",
+        26,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      27,\n      28,\n      70,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 23,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 513,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 477.2292000000016
+    },
+    {
+      "seed": 5,
+      "task": "static",
+      "representation": "plan",
+      "prompt": "Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 27 28 70 36 #aa670b\nteal 123 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 32 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          27,
+          28,
+          70,
+          36
+        ],
+        "teal",
+        26,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      27,\n      28,\n      70,\n      36\n    ],\n    \"q2\": \"amber\",\n    \"q3\": 123,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 251,
+        "output": 88
+      },
+      "correct": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 507.13400000000547
+    },
+    {
+      "seed": 5,
+      "task": "static",
+      "representation": "solui-inline",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=27 @y=28 @width=70 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=123 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\nQuestions:\n1. What is the x,y,width,height of amber relative to frame?\n2. Which of amber, teal and coral is tallest?\n3. What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\n4. What is the six-digit hex fill of coral?\n5. After moving teal's left edge to 32 pixels relative to frame, does its rectangle overlap amber?",
+      "expected": [
+        [
+          27,
+          28,
+          70,
+          36
+        ],
+        "teal",
+        26,
+        "#b13c45",
+        true
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      27,\n      28,\n      70,\n      36\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 51,\n    \"q4\": \"#b13c45\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 363,
+        "output": 87
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 464.3136999999988
+    },
+    {
+      "seed": 5,
+      "task": "nested",
+      "representation": "solui-rows",
+      "prompt": "The box table gives each rectangle relative to the named origin. Moves relative to a parent change its local offset.\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 800 800 light 1\nbox frame home stack 0 0 240 170 grid/1 - bg=\"#f4f3fa\"\nbox panel frame stack 37 35 145 100 grid/1 - bg=\"#9dadf2\"\nbox marker panel stack 55 47 40 50 grid/1 - bg=\"#2841a0\"\nbox tile frame stack 121 40 40 40 grid/1 - bg=\"#a74419\"\nfinding overlap tile panel modeled\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          55,
+          47,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "guideTokens": 22,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      55,\n      47,\n      40,\n      50\n    ],\n    \"q2\": 12,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 379,
+        "output": 85
+      },
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "elapsedMs": 526.7651999999944
+    },
+    {
+      "seed": 5,
+      "task": "nested",
+      "representation": "svg",
+      "prompt": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"170\" fill=\"#f4f3fa\"/>\n<g transform=\"translate(37 35)\">\n<rect id=\"panel\" x=\"0\" y=\"0\" width=\"145\" height=\"100\" fill=\"#9dadf2\"/>\n<rect id=\"marker\" x=\"18\" y=\"12\" width=\"40\" height=\"50\" fill=\"#2841a0\"/>\n</g>\n<rect id=\"tile\" x=\"121\" y=\"40\" width=\"40\" height=\"40\" fill=\"#a74419\"/>\n</svg>\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          55,
+          47,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      18,\n      12,\n      40,\n      50\n    ],\n    \"q2\": 23,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 346,
+        "output": 85
+      },
+      "correct": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "elapsedMs": 523.674500000001
+    },
+    {
+      "seed": 5,
+      "task": "nested",
+      "representation": "solui-inline",
+      "prompt": "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.\napp diagram version=1 brand=false{\npage home \"Layout\"{\nstack frame @position=relative @x=0 @y=0 @width=240 @height=170 @bg=\"#f4f3fa\"{\nstack panel @position=absolute @x=37 @y=35 @width=145 @height=100 @bg=\"#9dadf2\"{\nstack marker @position=absolute @x=18 @y=12 @width=40 @height=50 @bg=\"#2841a0\"\n}\nstack tile @position=absolute @x=121 @y=40 @width=40 @height=40 @bg=\"#a74419\"\n}\n}\n}\nQuestions:\n1. What is the x,y,width,height of marker relative to frame?\n2. How many pixels is marker's top edge below panel's top edge?\n3. Which of marker and tile has the larger area?\n4. What is the six-digit hex fill of panel?\n5. Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?",
+      "expected": [
+        [
+          55,
+          47,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "guideTokens": 41,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      18,\n      12,\n      40,\n      50\n    ],\n    \"q2\": 23,\n    \"q3\": \"tile\",\n    \"q4\": \"#9dadf2\",\n    \"q5\": false\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 364,
+        "output": 85
+      },
+      "correct": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "elapsedMs": 530.4718999999968
+    },
+    {
+      "seed": 5,
+      "task": "responsive",
+      "representation": "solui-plan",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=27 y=28 width=70 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=123 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\n390px: Boxes relative to frame (id x y width height fill):\nframe 0 0 184 140 #efeff2\namber 27 28 70 36 #aa670b\nteal 123 24 32 58 #007470\ncoral 138 88 44 34 #b13c45\n800px: Boxes relative to frame (id x y width height fill):\nframe 0 0 240 140 #efeff2\namber 27 28 70 36 #aa670b\nteal 123 24 32 58 #007470\ncoral 156 88 44 34 #b13c45\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of coral relative to frame?\n2. At 800px viewport width, what is the x,y,width,height of coral relative to frame?\n3. What is the frame's width at 390px viewport width?",
+      "expected": [
+        [
+          138,
+          88,
+          44,
+          34
+        ],
+        [
+          156,
+          88,
+          44,
+          34
+        ],
+        184
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      138,\n      88,\n      44,\n      34\n    ],\n    \"q2\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q3\": 184\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 598,
+        "output": 88
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "elapsedMs": 472.6345000000001
+    },
+    {
+      "seed": 5,
+      "task": "responsive",
+      "representation": "solui",
+      "prompt": "SOLUI stack elements are boxes. style assigns declarations to an element ID. A style's x and y locate a child with position=absolute in its nearest positioned ancestor; width and height are CSS pixels when numeric. bg is fill. At compact applies below 600px. Other declarations keep their values.\napp geometry brand=false version=1 {\nstyle frameStyle position=relative width=240 height=140 bg=\"#efeff2\" overflow=hidden {\n  at compact width=184\n}\nstyle amberStyle position=absolute x=27 y=28 width=70 height=36 bg=\"#aa670b\"\nstyle tealStyle position=absolute x=123 y=24 width=32 height=58 bg=\"#007470\"\nstyle coralStyle position=absolute x=156 y=88 width=44 height=34 bg=\"#b13c45\"{\nat compact x=138\n}\npage index \"Geometry\" {\nstack frame style=frameStyle {\nstack amber style=amberStyle\nstack teal style=tealStyle\nstack coral style=coralStyle\n}\n}\n}\n\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of coral relative to frame?\n2. At 800px viewport width, what is the x,y,width,height of coral relative to frame?\n3. What is the frame's width at 390px viewport width?",
+      "expected": [
+        [
+          138,
+          88,
+          44,
+          34
+        ],
+        [
+          156,
+          88,
+          44,
+          34
+        ],
+        184
+      ],
+      "guideTokens": 64,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q2\": [\n      156,\n      88,\n      44,\n      34\n    ],\n    \"q3\": 240\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 398,
+        "output": 88
+      },
+      "correct": [
+        false,
+        true,
+        false
+      ],
+      "elapsedMs": 506.4351999999999
+    },
+    {
+      "seed": 5,
+      "task": "responsive-grid",
+      "representation": "solui-plan",
+      "prompt": "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.\napp gridExample version=1 brand=false dir=rtl{\nstyle layout display=grid columns=3 width=270 height=140 padding=8 gap=6{\nat compact columns=1 width=204 height=174\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=41\nstack teal @height=63\nstack coral @height=34\n}\n}\n}\n\n390px: Boxes relative to frame (id x y width height fill):\nframe 0 0 204 174 \namber 8 8 188 41 \nteal 8 55 188 63 \ncoral 8 124 188 34 \n800px: Boxes relative to frame (id x y width height fill):\nframe 0 0 270 140 \namber 181.3 8 80.7 41 \nteal 94.7 8 80.7 63 \ncoral 8 8 80.7 34 \nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          55,
+          188,
+          63
+        ],
+        "amber",
+        204
+      ],
+      "guideTokens": 38,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      8,\n      55,\n      188,\n      63\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 270\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 435,
+        "output": 66
+      },
+      "correct": [
+        true,
+        false,
+        false
+      ],
+      "elapsedMs": 424.88239999999496
+    },
+    {
+      "seed": 5,
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "prompt": "<!doctype html><html lang=\"en\" dir=\"rtl\"><meta charset=\"utf-8\"><title>Grid</title>\n<style>\n#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:270px;\nheight:140px;padding:8px;gap:6px;align-content:start}\n#amber{height:41px}#teal{height:63px}#coral{height:34px}\n@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:204px;height:174px}}\n</style><main><section id=\"frame\"><div id=\"amber\"></div><div id=\"teal\"></div><div id=\"coral\"></div></section></main></html>\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          55,
+          188,
+          63
+        ],
+        "amber",
+        204
+      ],
+      "guideTokens": 0,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      0,\n      0,\n      100,\n      63\n    ],\n    \"q2\": \"teal\",\n    \"q3\": 204\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 338,
+        "output": 65
+      },
+      "correct": [
+        false,
+        false,
+        true
+      ],
+      "elapsedMs": 439.5607999999993
+    },
+    {
+      "seed": 5,
+      "task": "responsive-grid",
+      "representation": "solui",
+      "prompt": "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.\napp gridExample version=1 brand=false dir=rtl{\nstyle layout display=grid columns=3 width=270 height=140 padding=8 gap=6{\nat compact columns=1 width=204 height=174\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=41\nstack teal @height=63\nstack coral @height=34\n}\n}\n}\n\nQuestions:\n1. At 390px viewport width, what is the x,y,width,height of teal relative to frame?\n2. At 800px viewport width, which of amber, teal and coral is farthest to the right?\n3. What is the viewport-dependent frame width at 390px?",
+      "expected": [
+        [
+          8,
+          55,
+          188,
+          63
+        ],
+        "amber",
+        204
+      ],
+      "guideTokens": 38,
+      "answer": "{\n  \"answers\": {\n    \"q1\": [\n      0,\n      63,\n      270,\n      140\n    ],\n    \"q2\": \"coral\",\n    \"q3\": 270\n  }\n}",
+      "finish": "stop",
+      "usage": {
+        "input": 272,
+        "output": 67
+      },
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "elapsedMs": 409.8351999999941
+    }
+  ]
+}

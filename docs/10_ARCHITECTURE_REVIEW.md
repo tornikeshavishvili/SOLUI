@@ -131,7 +131,7 @@ These choices were made during implementation under the delegated scope. They de
 
 ## Record new decisions
 
-Decisions A-111 through A-121 document the AI-native optimization and the browser-free layout projection. [AI-native syntax and layout architecture](13_AI_NATIVE_LAYOUT.md)
+Decisions A-111 through A-123 document the AI-native optimization and the browser-free layout projection. [AI-native syntax and layout architecture](13_AI_NATIVE_LAYOUT.md)
 
 When a decision changes the language, runtime, defaults, trust boundary, verification criteria or distribution, record it here before treating it as settled. Include the decision ID, affected requirement IDs, implementation and rationale, relevant alternatives, evidence from code or tests, and open issues. Add the owner's disposition during the review. Use a separate decision file when the trade-offs need more detail.
 

@@ -20,7 +20,7 @@ import { applyArtifactEdits, ArtifactEditError, artifactEditSchema, directoryDes
   rejectedEditFeedback } from "./repair-artifact.mjs";
 import { browserExamples, calendarValidationExample, explicitDocumentExample, separateLabelExample } from "./booking-examples.mjs";
 import { assessBrand, brandGuidance, brandSeed, brandStyleExcerpt, brandValueSchema } from "./booking-brand.mjs";
-import { directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
+import { compilerRepair, directoryReferenceRepair, fieldRepair } from "./repair-field.mjs";
 import { assessDirectory, directoryCopy, directoryPrompt, directorySoluiGuide } from "./directory-case.mjs";
 import { catalogueExamples, directoryReferences } from "./directory-references.mjs";
 import { previewArtifact } from "./artifact-preview.mjs";
@@ -36,6 +36,7 @@ const views = [{ width: 360, height: 780 }, { width: 1200, height: 800 }];
 const device = process.env.SOLUI_BENCH_DEVICE ?? "Vulkan1";
 const requestedTask = process.env.SOLUI_BENCH_TASK;
 const encodingMode = process.env.SOLUI_BENCH_ENCODING;
+const diagnosticEdits = process.env.SOLUI_BENCH_DIAGNOSTIC_EDIT === "1";
 const compareDirect = encodingMode === "direct";
 const compareCompact = encodingMode === "compare" || encodingMode === "syntax" || compareDirect;
 const encodingBooking = compareCompact && requestedTask === "booking" && process.env.SOLUI_BENCH_GUIDE === "keep-draft";
@@ -127,12 +128,13 @@ const directoryProtocol = directoryDescribeState ? "paired-v46" : directoryResol
   directoryActionDiagnostics ? "paired-v30" :
   directoryBounded ? "paired-v29" : directoryFeedback ? "paired-v28" :
   directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24";
-const protocol = encodingBooking ? "paired-booking-encoding-v2" : compareDirect ? "paired-encoding-v4" : compareCompact ? "paired-encoding-v3" :
+const baseProtocol = encodingBooking ? "paired-booking-encoding-v2" : compareDirect ? "paired-encoding-v4" : compareCompact ? "paired-encoding-v3" :
   directoryTask ? directoryProtocol : brandTask ? scopedBrand ? "paired-v37" : typedBrand ? "paired-v20" : "paired-v18" :
   bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   preferencesFormGuide ? "paired-v57" : preferencesFieldScope ? "paired-v55" : preferencesAdaptExample ? "paired-v54" :
   preferencesIdExample ? "paired-v53" : preferencesExample ? "paired-v52" : compactPreferences ? "paired-v51" :
   preferencesGrammar ? "paired-v50" : requestedTask === "functional" ? "paired-v9" : "paired-v7";
+const protocol = baseProtocol + (diagnosticEdits ? "-compiler-edit" : "");
 const original = directoryTask ? directoryCopy.description : mixedLocale ? bookingNotice : bookingTask ? bookingDescription :
   preferencesCopy.original;
 const revision = directoryTask ? directoryCopy.revision : mixedLocale ? revisedBookingNotice :
@@ -621,6 +623,7 @@ try {
         browserStacks: "required JSON string fields", revision: "required JSON string fields",
       } }),
       ...(repairFeedback && { retries: "Exact artifact edits with compact observations from the rendered page." }),
+      ...(diagnosticEdits && { compilerEdits: "Eligible SOLUI compiler errors offer a guarded token edit and a scoped choice prompt." }),
       ...(preferencesGrammar && {
         preferencesGrammar: "Constrain one page in SOLUI and require an exact description edit after the keyboard, validation, layout and accessibility checks pass. All stacks retain the previous draft for a targeted repair.",
       }),
@@ -872,8 +875,9 @@ try {
           } catch (error) {
             rejectedEdit = error instanceof ArtifactEditError;
             if (stack === "solui" && !revising) {
-              if (directoryReferenceScoped) pendingFieldRepair = directoryReferenceRepair(repairTarget, error);
-              else if (scopedFields || preferencesFieldScope) {
+              if (diagnosticEdits) pendingFieldRepair = compilerRepair(repairTarget, error, prompt);
+              if (!pendingFieldRepair && directoryReferenceScoped) pendingFieldRepair = directoryReferenceRepair(repairTarget, error);
+              else if (!pendingFieldRepair && (scopedFields || preferencesFieldScope)) {
                 pendingFieldRepair = fieldRepair(repairTarget, error,
                   preferencesFieldScope ? "Saving must display the submitted Name verbatim in the status." : undefined);
               }

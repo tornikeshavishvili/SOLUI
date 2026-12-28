@@ -4,7 +4,7 @@ import test from "node:test";
 import { compile } from "../dist/compiler.js";
 import { SourceError } from "../dist/language.js";
 import { compareRuns, summarizeRuns } from "../dist/metrics.js";
-import { replaceDeclaration, replaceProperty } from "../dist/repair.js";
+import { applyDiagnosticEdit, replaceDeclaration, replaceProperty } from "../dist/repair.js";
 import { languageGuide } from "../dist/guide.js";
 
 const example = await readFile(new URL("../examples/appointment.solui", import.meta.url), "utf8");
@@ -206,6 +206,8 @@ test("points at an unsupported text property and explains the binding syntax", (
     assert.match(error.detail.hint, /bind=stateId.*label=/);
     assert.equal(error.detail.property.name, "value");
     assert.ok(error.detail.property.choices.includes("bind"));
+    assert(error.detail.edit.choices.includes("bind"));
+    assert(!error.detail.edit.choices.includes("field"));
     return true;
   });
 });
@@ -224,6 +226,72 @@ test("points at unknown navigation targets in both actions and links", () => {
       return true;
     });
   }
+});
+
+test("compiler edits repair only the chosen token for declarations, values and property names", () => {
+  const reference = compile(example);
+  const cases = [
+    ["go receipt", "go missing", "receipt", "identifier"],
+    ["set confirmation", "set missing", "confirmation", "identifier"],
+    ["to=receipt", 'to="missing"', "receipt", "value"],
+    ["to=receipt", 'to="\\u006dissing"', "receipt", "value"],
+    ["action=book", "action=missing", "book", "value"],
+    ["from=email", "from=missing", "email", "value"],
+    ["bind=confirmation", "bind=missing", "confirmation", "value"],
+    ["bind=confirmation", "output=confirmation", "bind", "property"],
+  ];
+  for (const [from, to, choice, kind] of cases) {
+    const broken = example.replace(from, to);
+    assert.notEqual(broken, example);
+    assert.throws(() => compile(broken), error => {
+      const edit = error.detail.edit;
+      assert.equal(edit.kind, kind);
+      const { start, end } = edit.location;
+      assert.equal(broken.slice(start, end), edit.expected);
+      assert.throws(() => applyDiagnosticEdit(broken, edit, "undeclared-choice"), /one of the options/);
+      assert.throws(() => applyDiagnosticEdit(" " + broken, edit, choice), /location changed/);
+      const fixed = applyDiagnosticEdit(broken, edit, choice).source;
+      assert.equal(fixed.slice(0, start), broken.slice(0, start));
+      assert(fixed.endsWith(broken.slice(end)));
+      const app = compile(fixed);
+      assert.equal(app.html, reference.html);
+      assert.equal(app.js, reference.js);
+      return true;
+    });
+  }
+});
+
+test("compiler edit choices for shared actions are available in every attached form", () => {
+  const source = `app shared version=1 {
+state status="";
+action save { set status from=missing; }
+page home "Profile" {
+  form first=save { input firstShared "Full name" name="full name"; input firstOnly "Department"; }
+  form second=save { input secondShared "Full name" name="full name"; input secondOnly "Office"; }
+}
+}`;
+  assert.throws(() => compile(source), error => {
+    const edit = error.detail.edit;
+    assert.deepEqual(edit.choices, ["full name"]);
+    const fixed = applyDiagnosticEdit(source, edit, "full name").source;
+    assert.doesNotThrow(() => compile(fixed));
+    assert.match(fixed, /from="full name"/);
+    return true;
+  });
+  const unshared = source.replace('name="full name"; input secondOnly', 'name=disjoint; input secondOnly');
+  assert.throws(() => compile(unshared), error => error.detail.edit === undefined && /requires form input/.test(error.message));
+});
+
+test("a collection field rename remains available in repeat templates", () => {
+  const source = 'app catalogue version=1 { collection entries { item first name="Item"; } ' +
+    'page home "Home" { repeat results=entries { text result output=name; } } }';
+  assert.throws(() => compile(source), error => {
+    const edit = error.detail.edit;
+    assert(edit.choices.includes("field"));
+    const fixed = applyDiagnosticEdit(source, edit, "field");
+    assert.match(compile(fixed.source).html, /data-field="name"/);
+    return true;
+  });
 });
 
 test("validates opt-in service deadlines", async () => {

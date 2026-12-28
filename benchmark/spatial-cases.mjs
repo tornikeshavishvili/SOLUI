@@ -92,3 +92,47 @@ height:140px;padding:8px;gap:6px;align-content:start}
 </style><main><section id="frame"><div id="amber"></div><div id="teal"></div><div id="coral"></div></section></main></html>`;
   return { source, wide, phone, html };
 }
+
+export function nestedCase(seed) {
+  const group = [12 + seed * 5, 20 + seed * 3, 145, 100];
+  const marker = [8 + seed * 2, 12, seed % 2 ? 40 : 24, seed % 2 ? 50 : 18 + seed];
+  const tile = [116 + seed, 30 + seed * 2, 40, 45 - seed];
+  const frame = [0, 0, 240, 170];
+  const colors = { frame: "#f4f3fa", panel: "#9dadf2", marker: "#2841a0", tile: "#a74419" };
+  const local = [group[0] + marker[0], group[1] + marker[1], marker[2], marker[3]];
+  const move = seed % 2 ? 22 : 110;
+  const movedX = group[0] + move;
+  const overlap = movedX < tile[0] + tile[2] && movedX + marker[2] > tile[0] &&
+    local[1] < tile[1] + tile[3] && local[1] + marker[3] > tile[1];
+  const svgRect = (id, [x, y, w, h]) =>
+    `<rect id="${id}" x="${x}" y="${y}" width="${w}" height="${h}" fill="${colors[id]}"/>`;
+  const soluiRect = (id, [x, y, w, h], position = "absolute") =>
+    `stack ${id} @position=${position} @x=${x} @y=${y} @width=${w} @height=${h} @bg="${colors[id]}"`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="170">
+${svgRect("frame", frame)}
+<g transform="translate(${group[0]} ${group[1]})">
+${svgRect("panel", [0, 0, group[2], group[3]])}
+${svgRect("marker", marker)}
+</g>
+${svgRect("tile", tile)}
+</svg>`;
+  const source = `app diagram version=1 brand=false{
+page home "Layout"{
+${soluiRect("frame", frame, "relative")}{
+${soluiRect("panel", group)}{
+${soluiRect("marker", marker)}
+}
+${soluiRect("tile", tile)}
+}
+}
+}`;
+  const questions = [
+    "What is the x,y,width,height of marker relative to frame?",
+    "How many pixels is marker's top edge below panel's top edge?",
+    "Which of marker and tile has the larger area?",
+    "What is the six-digit hex fill of panel?",
+    "Set marker's x offset relative to panel to " + move + "px. Does its rectangle intersect tile?",
+  ];
+  return { svg, source, boxes: { frame, panel: group, marker: local, tile }, questions,
+    answers: [local, marker[1], marker[2] * marker[3] > tile[2] * tile[3] ? "marker" : "tile", colors.panel, overlap] };
+}

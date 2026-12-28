@@ -34,6 +34,8 @@ The named forms are equivalent. For example, `form f=save { … }` and `form f a
 
 `solui fix-syntax <source> <new-source>` copies the source with one redundant assignment removed when the earlier assignment has the same value. This applies to named properties, inline styles, and properties supplied first in positional form. Preserve a conflicting assignment until the intended value is selected. Use `solui build` to verify the resulting program.
 
+A build error can contain an `edit` with the original token, its exact source range and compiler-derived choices. Use the app requirements to choose. Save the edit and the selected string as `{"edit":{...},"choice":"home"}` and run `solui apply-diagnostic <source> <choice.json> <new-source>`. Use the source file named by the diagnostic for an included module. The command checks the original token and writes a new file. Build again and run the affected browser scenarios to check the choice. Applications can use `applyDiagnosticEdit` directly to prepare the same edit before verification.
+
 A button inside a form defaults to submitting that form when it declares neither an action nor a submit value. An explicit action still creates an action button, and an explicit `submit` value still controls its original behavior.
 
 ~~~solui

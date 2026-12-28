@@ -5,10 +5,37 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { test } from "node:test";
-import { spatialCase } from "../benchmark/spatial-cases.mjs";
-import { compile, compactSource, compareLayouts, parse, predictLayout, removeRedundantAssignment, replaceProperty, loadProject } from "../dist/index.js";
+import { nestedCase, spatialCase } from "../benchmark/spatial-cases.mjs";
+import { compile, compactSource, compareLayouts, formatLayoutRows, parse, predictLayout, removeRedundantAssignment, replaceProperty, loadProject } from "../dist/index.js";
 
 const run = promisify(execFile);
+
+test("projects nested geometry relative to a public origin across viewports and pagination", () => {
+  const views = [{ width: 360, height: 800 }, { width: 1200, height: 600 }];
+  for (const seed of [0, 1, 3, 5]) {
+    const { source, boxes } = nestedCase(seed);
+    const app = compile(source, { spatial: true });
+    const frame = predictLayout(app, { id: "frame", origin: "frame", views });
+    assert.match(formatLayoutRows(frame), /^origin frame$/m);
+    for (const view of frame.results) {
+      assert(view.originAvailable);
+      assert.deepEqual(Object.fromEntries(view.elements.map(([id, , , xywh]) => [id, xywh])), boxes);
+    }
+    const offset = predictLayout(app, { id: "frame", origin: "panel", views, offset: 2, limit: 1 });
+    assert.equal(offset.results[0].elements[0][0], "marker");
+    assert.deepEqual(offset.results[0].elements[0][3], [
+      boxes.marker[0] - boxes.panel[0], boxes.marker[1] - boxes.panel[1], ...boxes.marker.slice(2),
+    ]);
+    assert.throws(() => compareLayouts(frame, offset), /coordinate origins/);
+    const hidden = compile(source.replace("stack panel ", "stack panel @display=none "), { spatial: true });
+    const after = predictLayout(hidden, { id: "frame", origin: "panel", views, offset: 2, limit: 1 });
+    assert.match(formatLayoutRows(after), /^origin unavailable$/m);
+    assert.deepEqual(after.results.map(result => result.elements), [[], []]);
+    assert.equal(compareLayouts(offset, after)[0].changes[0].after, "unobserved");
+    const absent = predictLayout(app, { origin: "removed", views });
+    assert(absent.results.every(result => !result.originAvailable && result.elements.length === 0));
+  }
+});
 
 test("compact conversion preserves all released HTML, CSS, JS and edit addresses", async () => {
   for (const file of await readdir("examples")) {

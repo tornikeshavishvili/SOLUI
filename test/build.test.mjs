@@ -1,8 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
 import { get } from "node:http";
 import { mkdir, mkdtemp, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { promisify } from "node:util";
 import { compile } from "../dist/compiler.js";
 import { buildFile, readPublishedFiles } from "../dist/build.js";
 import { loadProject } from "../dist/project.js";
@@ -11,6 +13,35 @@ import { serve } from "../dist/serve.js";
 import { verify } from "../dist/verify.js";
 
 const example = 'app media "Gallery" version=1 { page home "Home" { heading title "Gallery"; image photo alt="Tile" src="tile.png"; } }';
+const exec = promisify(execFile);
+
+test("the CLI applies compiler edit coordinates from the original module and preserves the source", async () => {
+  await mkdir(".solui", { recursive: true });
+  const dir = await mkdtemp(join(".solui", "compiler-edit-"));
+  const input = join(dir, "layout.solui");
+  const detail = join(dir, "detail.solui");
+  const request = join(dir, "choice.json");
+  const output = join(dir, "fixed.solui");
+  const source = 'module detail version=1{\r\npage settings "Settings"{\r\nlink homeLink=missing "Home"\r\n}\r\n}';
+  await writeFile(input, 'app layout version=1{\npage home "Home"{ heading welcome "Welcome"; }\ninclude detail="detail.solui"\n}');
+  await writeFile(detail, source);
+  let diagnostic;
+  await assert.rejects(exec(process.execPath, ["dist/cli.js", "build", input, join(dir, "out")]), error => {
+    diagnostic = JSON.parse(error.stderr);
+    assert.equal(diagnostic.file, "detail.solui");
+    assert.equal(diagnostic.edit.location.line, 3);
+    assert.equal(source.slice(diagnostic.edit.location.start, diagnostic.edit.location.end), "missing");
+    return true;
+  });
+  await writeFile(request, JSON.stringify({ edit: diagnostic.edit, choice: "home" }));
+  await exec(process.execPath, ["dist/cli.js", "apply-diagnostic", detail, request, output]);
+  const corrected = await readFile(output, "utf8");
+  assert.equal(corrected, source.replace("=missing", '="home"'));
+  assert.equal(await readFile(detail, "utf8"), source);
+  const correctedProject = await loadProject(input, new Map([["detail.solui", corrected]]));
+  assert.match(correctedProject.app.html, /data-solui="homeLink"[^>]*href="#home"/);
+  await assert.rejects(exec(process.execPath, ["dist/cli.js", "apply-diagnostic", detail, request, output]), /EEXIST/);
+});
 
 test("a build publishes declared assets, bundled type and licenses and skips identical outputs", async t => {
   await mkdir(".solui", { recursive: true });

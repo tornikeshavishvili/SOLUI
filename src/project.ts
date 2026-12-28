@@ -160,6 +160,7 @@ export async function loadProject(input: string, changes: ReadonlyMap<string, st
         if (base) throw new SourceError(error.message, base.location, base.file, error.detail && {
           ...error.detail,
           related: error.detail.related.map(item => origin(item.location) ?? item),
+          ...(error.detail.edit && { edit: { ...error.detail.edit, location: base.location } }),
         });
       }
       throw error;

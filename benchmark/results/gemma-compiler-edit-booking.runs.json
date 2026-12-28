@@ -1,0 +1,2223 @@
+[
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-yAgRet",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 8261,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 899,
+        "output": 214,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 53,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 899,
+          "output": 214,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4819,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3439,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-GfqPx1",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 31419,
+    "defects": 7,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1212,
+        "output": 1698,
+        "cachedInput": 0
+      },
+      {
+        "input": 3344,
+        "output": 326,
+        "cachedInput": 0
+      },
+      {
+        "input": 3416,
+        "output": 279,
+        "cachedInput": 0
+      },
+      {
+        "input": 3309,
+        "output": 1064,
+        "cachedInput": 0
+      },
+      {
+        "input": 3310,
+        "output": 527,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark on Appointment receipt.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "Expected one visible main landmark on Book an appointment.",
+          "WebKit date fallback. Expected one visible main landmark on Appointment receipt.",
+          "WebKit date fallback. Expected one visible main landmark on Book an appointment.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Complete keyboard submission, show the Receipt status and return with the Back to booking link."
+        ],
+        "tokens": {
+          "input": 1212,
+          "output": 1698,
+          "cachedInput": 0
+        },
+        "elapsedMs": 11077,
+        "diagnosticTokens": 388,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ],
+            "status": "Email booked: avery+desk@example.test"
+          },
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark on Appointment receipt.",
+          "Expected one visible main landmark on Book an appointment.",
+          "The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"date\",\"causes\":[\"customError\"],\"message\":\"Invalid date format. Please use YYYY-MM-DD.\"}].",
+          "WebKit date fallback. Expected one visible main landmark on Appointment receipt.",
+          "WebKit date fallback. Expected one visible main landmark on Book an appointment.",
+          "WebKit date fallback. The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"text\",\"causes\":[\"customError\"],\"message\":\"Invalid date format. Please use YYYY-MM-DD.\"}]."
+        ],
+        "tokens": {
+          "input": 3344,
+          "output": 326,
+          "cachedInput": 0
+        },
+        "elapsedMs": 10118,
+        "diagnosticTokens": 305,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark on Appointment receipt.",
+          "Expected one visible main landmark on Book an appointment.",
+          "The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"date\",\"causes\":[\"customError\"],\"message\":\"Invalid date format. Please use YYYY-MM-DD.\"}].",
+          "WebKit date fallback. Expected one visible main landmark on Appointment receipt.",
+          "WebKit date fallback. Expected one visible main landmark on Book an appointment.",
+          "WebKit date fallback. The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"text\",\"causes\":[\"customError\"],\"message\":\"Invalid date format. Please use YYYY-MM-DD.\"}].",
+          "Rejected edit. Find text must match exactly once in field js. Include nearby source text so the match identifies one location."
+        ],
+        "tokens": {
+          "input": 3416,
+          "output": 279,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1964,
+        "diagnosticTokens": 184,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark on Appointment receipt.",
+          "Expected one visible main landmark on Book an appointment.",
+          "The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"date\",\"causes\":[\"customError\"],\"message\":\"Invalid date format. Please use YYYY-MM-DD.\"}].",
+          "WebKit date fallback. Expected one visible main landmark on Appointment receipt.",
+          "WebKit date fallback. Expected one visible main landmark on Book an appointment.",
+          "WebKit date fallback. The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"text\",\"causes\":[\"customError\"],\"message\":\"Invalid date format. Please use YYYY-MM-DD.\"}].",
+          "Rejected edit. An edit must change the source text. Replace text in html with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 3309,
+          "output": 1064,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5447,
+        "diagnosticTokens": 185,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark on Appointment receipt.",
+          "Expected one visible main landmark on Book an appointment.",
+          "The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"date\",\"causes\":[\"customError\"],\"message\":\"Invalid date format. Please use YYYY-MM-DD.\"}].",
+          "WebKit date fallback. Expected one visible main landmark on Appointment receipt.",
+          "WebKit date fallback. Expected one visible main landmark on Book an appointment.",
+          "WebKit date fallback. The form still blocks valid sample values. Invalid controls [{\"field\":\"Appointment date\",\"type\":\"text\",\"causes\":[\"customError\"],\"message\":\"Invalid date format. Please use YYYY-MM-DD.\"}].",
+          "Rejected edit. An edit must change the source text. Replace text in html with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 3310,
+          "output": 527,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2803,
+        "diagnosticTokens": 185,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-EkSTG9",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 13738,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1382,
+        "output": 2227,
+        "cachedInput": 0
+      },
+      {
+        "input": 3749,
+        "output": 78,
+        "cachedInput": 0
+      },
+      {
+        "input": 3774,
+        "output": 78,
+        "cachedInput": 0
+      },
+      {
+        "input": 3774,
+        "output": 78,
+        "cachedInput": 0
+      },
+      {
+        "input": 3774,
+        "output": 78,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"\\\"يظهر عنوان بريدك الإلكتروني على إيصال الموعد.\\\"\" at 141:13\nSource line \"            \\\"يظهر عنوان بريدك الإلكتروني على إيصال الموعد.\\\"\""
+        ],
+        "tokens": {
+          "input": 1382,
+          "output": 2227,
+          "cachedInput": 0
+        },
+        "elapsedMs": 10984,
+        "diagnosticTokens": 67,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"\\\"يظهر عنوان بريدك الإلكتروني على إيصال الموعد.\\\"\" at 141:13\nSource line \"            \\\"يظهر عنوان بريدك الإلكتروني على إيصال الموعد.\\\"\"",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 3749,
+          "output": 78,
+          "cachedInput": 0
+        },
+        "elapsedMs": 725,
+        "diagnosticTokens": 93,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"\\\"يظهر عنوان بريدك الإلكتروني على إيصال الموعد.\\\"\" at 141:13\nSource line \"            \\\"يظهر عنوان بريدك الإلكتروني على إيصال الموعد.\\\"\"",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 3774,
+          "output": 78,
+          "cachedInput": 0
+        },
+        "elapsedMs": 700,
+        "diagnosticTokens": 93,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"\\\"يظهر عنوان بريدك الإلكتروني على إيصال الموعد.\\\"\" at 141:13\nSource line \"            \\\"يظهر عنوان بريدك الإلكتروني على إيصال الموعد.\\\"\"",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 3774,
+          "output": 78,
+          "cachedInput": 0
+        },
+        "elapsedMs": 661,
+        "diagnosticTokens": 93,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"\\\"يظهر عنوان بريدك الإلكتروني على إيصال الموعد.\\\"\" at 141:13\nSource line \"            \\\"يظهر عنوان بريدك الإلكتروني على إيصال الموعد.\\\"\"",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 3774,
+          "output": 78,
+          "cachedInput": 0
+        },
+        "elapsedMs": 662,
+        "diagnosticTokens": 93,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui-compact",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui-compact",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-compact-za0Mgo",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 13899,
+    "defects": 3,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 754,
+        "output": 246,
+        "cachedInput": 0
+      },
+      {
+        "input": 340,
+        "output": 17,
+        "cachedInput": 0
+      },
+      {
+        "input": 1298,
+        "output": 1673,
+        "cachedInput": 0
+      },
+      {
+        "input": 1143,
+        "output": 45,
+        "cachedInput": 0
+      },
+      {
+        "input": 1143,
+        "output": 45,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unknown property text on text at 17:36 Recognized properties include label, message, bind, field, live, role, variant, gap, maxWidth, clip."
+        ],
+        "tokens": {
+          "input": 754,
+          "output": 246,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1522,
+        "diagnosticTokens": 43,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status."
+        ],
+        "tokens": {
+          "input": 340,
+          "output": 17,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3212,
+        "diagnosticTokens": 249,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ],
+        "referenceScoped": "compiler-property"
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Rejected edit. An edit must change the source text. Replace text in source with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1298,
+          "output": 1673,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8400,
+        "diagnosticTokens": 65,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Rejected edit. An edit must change the source text. Replace text in source with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1143,
+          "output": 45,
+          "cachedInput": 0
+        },
+        "elapsedMs": 411,
+        "diagnosticTokens": 65,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Rejected edit. An edit must change the source text. Replace text in source with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1143,
+          "output": 45,
+          "cachedInput": 0
+        },
+        "elapsedMs": 347,
+        "diagnosticTokens": 65,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui-plain",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui-plain",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-plain-eZLk2i",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 7375,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 747,
+        "output": 212,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 53,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 747,
+          "output": 212,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4097,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3275,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/html-css-js",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-0jEzzV",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 24196,
+    "defects": 3,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1212,
+        "output": 1711,
+        "cachedInput": 0
+      },
+      {
+        "input": 3345,
+        "output": 885,
+        "cachedInput": 0
+      },
+      {
+        "input": 3958,
+        "output": 58,
+        "cachedInput": 0
+      },
+      {
+        "input": 3922,
+        "output": 58,
+        "cachedInput": 0
+      },
+      {
+        "input": 3922,
+        "output": 58,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark on Appointment receipt.",
+          "Expected one visible main landmark on Book an appointment.",
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "WebKit date fallback. Expected one visible main landmark on Appointment receipt.",
+          "WebKit date fallback. Expected one visible main landmark on Book an appointment.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Complete keyboard submission, show the Receipt status and return with the Back to booking link."
+        ],
+        "tokens": {
+          "input": 1212,
+          "output": 1711,
+          "cachedInput": 0
+        },
+        "elapsedMs": 10631,
+        "diagnosticTokens": 377,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ],
+            "status": ""
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              },
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment",
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The \"Appointment receipt\" page is hidden because receipt uses the hidden attribute. Show the active main and hide the inactive main.",
+          "WebKit date fallback. The \"Appointment receipt\" page is hidden because receipt uses the hidden attribute. Show the active main and hide the inactive main."
+        ],
+        "tokens": {
+          "input": 3345,
+          "output": 885,
+          "cachedInput": 0
+        },
+        "elapsedMs": 11950,
+        "diagnosticTokens": 133,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "#receipt",
+            "landmarks": [
+              {
+                "id": "booking",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Book an appointment"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [
+              {
+                "id": "bookingForm",
+                "nativeValidation": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The \"Appointment receipt\" page is hidden because receipt uses the hidden attribute. Show the active main and hide the inactive main.",
+          "WebKit date fallback. The \"Appointment receipt\" page is hidden because receipt uses the hidden attribute. Show the active main and hide the inactive main.",
+          "Rejected edit. Find text must match exactly once in field html. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 3958,
+          "output": 58,
+          "cachedInput": 0
+        },
+        "elapsedMs": 559,
+        "diagnosticTokens": 88,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The \"Appointment receipt\" page is hidden because receipt uses the hidden attribute. Show the active main and hide the inactive main.",
+          "WebKit date fallback. The \"Appointment receipt\" page is hidden because receipt uses the hidden attribute. Show the active main and hide the inactive main.",
+          "Rejected edit. Find text must match exactly once in field html. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 3922,
+          "output": 58,
+          "cachedInput": 0
+        },
+        "elapsedMs": 546,
+        "diagnosticTokens": 88,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The \"Appointment receipt\" page is hidden because receipt uses the hidden attribute. Show the active main and hide the inactive main.",
+          "WebKit date fallback. The \"Appointment receipt\" page is hidden because receipt uses the hidden attribute. Show the active main and hide the inactive main.",
+          "Rejected edit. Find text must match exactly once in field html. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 3922,
+          "output": 58,
+          "cachedInput": 0
+        },
+        "elapsedMs": 502,
+        "diagnosticTokens": 88,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/react-mui",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-UjwU1a",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 13365,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1382,
+        "output": 2033,
+        "cachedInput": 0
+      },
+      {
+        "input": 3568,
+        "output": 113,
+        "cachedInput": 0
+      },
+      {
+        "input": 3592,
+        "output": 113,
+        "cachedInput": 0
+      },
+      {
+        "input": 3592,
+        "output": 113,
+        "cachedInput": 0
+      },
+      {
+        "input": 3592,
+        "output": 113,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"\\\">Booking</Link>\\n        <Link href=\\\"\" at 179:101\nSource line \"        <Link href=\\\"#booking\\\" style={{fontWeight: location.hash === '#booking' ? 'bold' : 'normal'}}\\\">Booking</Link>\""
+        ],
+        "tokens": {
+          "input": 1382,
+          "output": 2033,
+          "cachedInput": 0
+        },
+        "elapsedMs": 10128,
+        "diagnosticTokens": 81,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"\\\">Booking</Link>\\n        <Link href=\\\"\" at 179:101\nSource line \"        <Link href=\\\"#booking\\\" style={{fontWeight: location.hash === '#booking' ? 'bold' : 'normal'}}\\\">Booking</Link>\"",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 3568,
+          "output": 113,
+          "cachedInput": 0
+        },
+        "elapsedMs": 813,
+        "diagnosticTokens": 106,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"\\\">Booking</Link>\\n        <Link href=\\\"\" at 179:101\nSource line \"        <Link href=\\\"#booking\\\" style={{fontWeight: location.hash === '#booking' ? 'bold' : 'normal'}}\\\">Booking</Link>\"",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 3592,
+          "output": 113,
+          "cachedInput": 0
+        },
+        "elapsedMs": 820,
+        "diagnosticTokens": 106,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"\\\">Booking</Link>\\n        <Link href=\\\"\" at 179:101\nSource line \"        <Link href=\\\"#booking\\\" style={{fontWeight: location.hash === '#booking' ? 'bold' : 'normal'}}\\\">Booking</Link>\"",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 3592,
+          "output": 113,
+          "cachedInput": 0
+        },
+        "elapsedMs": 810,
+        "diagnosticTokens": 106,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"\\\">Booking</Link>\\n        <Link href=\\\"\" at 179:101\nSource line \"        <Link href=\\\"#booking\\\" style={{fontWeight: location.hash === '#booking' ? 'bold' : 'normal'}}\\\">Booking</Link>\"",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 3592,
+          "output": 113,
+          "cachedInput": 0
+        },
+        "elapsedMs": 788,
+        "diagnosticTokens": 106,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui-compact",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui-compact",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-compact-f7GJ6O",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 8153,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 754,
+        "output": 255,
+        "cachedInput": 0
+      },
+      {
+        "input": 340,
+        "output": 17,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 53,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unknown property text on text at 18:36 Recognized properties include label, message, bind, field, live, role, variant, gap, maxWidth, clip."
+        ],
+        "tokens": {
+          "input": 754,
+          "output": 255,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1574,
+        "diagnosticTokens": 43,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 340,
+          "output": 17,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3221,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ],
+        "referenceScoped": "compiler-property"
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3354,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui-plain",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui-plain",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-plain-dgpTXO",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 7620,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 747,
+        "output": 212,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 53,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 747,
+          "output": 212,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4301,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3316,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+    "pair": "2",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-9QV95R",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 7810,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 899,
+        "output": 214,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 53,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 899,
+          "output": 214,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4387,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3420,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/react-mui",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-iIvS7W",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 30711,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1382,
+        "output": 2142,
+        "cachedInput": 0
+      },
+      {
+        "input": 3665,
+        "output": 98,
+        "cachedInput": 0
+      },
+      {
+        "input": 1455,
+        "output": 2058,
+        "cachedInput": 0
+      },
+      {
+        "input": 3629,
+        "output": 130,
+        "cachedInput": 0
+      },
+      {
+        "input": 3724,
+        "output": 147,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The benchmark entry cannot import react-router-dom at 4:27\nSource line \"import {useLocation} from \\\"react-router-dom\\\"; // Assuming you might use react-router-dom for better routing, but we'll stick to hash for this example.\""
+        ],
+        "tokens": {
+          "input": 1382,
+          "output": 2142,
+          "cachedInput": 0
+        },
+        "elapsedMs": 10878,
+        "diagnosticTokens": 70,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript error: useLocation is not defined",
+          "Start on Booking with one visible main and a level-one heading Book an appointment.",
+          "WebKit Browser JavaScript error: Can't find variable: useLocation",
+          "WebKit date fallback. Start on Booking with one visible main and a level-one heading Book an appointment."
+        ],
+        "tokens": {
+          "input": 3665,
+          "output": 98,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7376,
+        "diagnosticTokens": 90,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "fragment": "",
+            "landmarks": [],
+            "headings": [],
+            "links": [],
+            "forms": []
+          }
+        ],
+        "regenerateNext": true
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \".\" at 78:93\nSource line \"          يظهر عنوان بريدك الإلكتروني على إيصال الموعد.\""
+        ],
+        "tokens": {
+          "input": 1455,
+          "output": 2058,
+          "cachedInput": 0
+        },
+        "elapsedMs": 10566,
+        "diagnosticTokens": 46,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"<\" at 78:11\nSource line \"          <p lang=\\\"ar\\\" dir=\\\"rtl\\\" style={{textAlign: 'right', marginBottom: 2, border: '1px solid #eee', padding: '10px', backgroundColor: '#f9f9f9'}}\""
+        ],
+        "tokens": {
+          "input": 3629,
+          "output": 130,
+          "cachedInput": 0
+        },
+        "elapsedMs": 891,
+        "diagnosticTokens": 84,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected \">\" but found \"<\" at 78:11\nSource line \"          <p lang=\\\"ar\\\" dir=\\\"rtl\\\" style={{textAlign: 'right', marginBottom: 2, border: '1px solid #eee', padding: '10px', backgroundColor: '#f9f9f9'}}\"",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 3724,
+          "output": 147,
+          "cachedInput": 0
+        },
+        "elapsedMs": 995,
+        "diagnosticTokens": 109,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui-compact",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui-compact",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-compact-jHbfmu",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 7999,
+    "defects": 0,
+    "repairIterations": 1,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 754,
+        "output": 255,
+        "cachedInput": 0
+      },
+      {
+        "input": 340,
+        "output": 17,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 53,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unknown property text on text at 18:36 Recognized properties include label, message, bind, field, live, role, variant, gap, maxWidth, clip."
+        ],
+        "tokens": {
+          "input": 754,
+          "output": 255,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1543,
+        "diagnosticTokens": 43,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 340,
+          "output": 17,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3170,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ],
+        "referenceScoped": "compiler-property"
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3282,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui-plain",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui-plain",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-plain-bOJ67R",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 7615,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 747,
+        "output": 212,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 53,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 747,
+          "output": 212,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4158,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3455,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-31OaHn",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 7534,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 899,
+        "output": 214,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 53,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 899,
+          "output": 214,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4289,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 53,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3242,
+        "diagnosticTokens": 83,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/html-css-js",
+    "pair": "3",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-G7r6Z8",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-booking-encoding-v2-compiler-edit",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 21898,
+    "defects": 5,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 1212,
+        "output": 1574,
+        "cachedInput": 0
+      },
+      {
+        "input": 3126,
+        "output": 192,
+        "cachedInput": 0
+      },
+      {
+        "input": 2971,
+        "output": 115,
+        "cachedInput": 0
+      },
+      {
+        "input": 2970,
+        "output": 195,
+        "cachedInput": 0
+      },
+      {
+        "input": 2970,
+        "output": 195,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Complete keyboard submission, show the Receipt status and return with the Back to booking link."
+        ],
+        "tokens": {
+          "input": 1212,
+          "output": 1574,
+          "cachedInput": 0
+        },
+        "elapsedMs": 17318,
+        "diagnosticTokens": 288,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": [],
+            "status": "Email booked: avery+desk@example.test"
+          },
+          {
+            "fragment": "#booking",
+            "landmarks": [
+              {
+                "id": "receipt",
+                "tag": "main"
+              }
+            ],
+            "headings": [
+              "Appointment receipt"
+            ],
+            "links": [
+              {
+                "text": "Booking",
+                "fragment": "#booking"
+              },
+              {
+                "text": "Receipt",
+                "fragment": "#receipt"
+              }
+            ],
+            "forms": []
+          },
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "Rejected edit. An edit must change the source text. Replace text in js with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 3126,
+          "output": 192,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1407,
+        "diagnosticTokens": 105,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "Rejected edit. Find text must match exactly once in field js. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 2971,
+          "output": 115,
+          "cachedInput": 0
+        },
+        "elapsedMs": 780,
+        "diagnosticTokens": 104,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "Rejected edit. Find text must match exactly once in field js. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 2970,
+          "output": 195,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1192,
+        "diagnosticTokens": 104,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard submission must display the exact submitted email in the Receipt status.",
+          "Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "WebKit date fallback. Keyboard submission must display the exact submitted email in the Receipt status.",
+          "WebKit date fallback. Complete keyboard submission, show the Receipt status and return with the Back to booking link.",
+          "Rejected edit. Find text must match exactly once in field js. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 2970,
+          "output": 195,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1196,
+        "diagnosticTokens": 104,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  }
+]

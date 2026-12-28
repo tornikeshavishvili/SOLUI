@@ -1,5 +1,28 @@
 import { compile, type SourceEntry } from "./compiler.js";
-import { parse, SourceError, type Scalar } from "./language.js";
+import { parse, SourceError, type DiagnosticEdit, type Scalar } from "./language.js";
+
+export function applyDiagnosticEdit(source: string, edit: DiagnosticEdit, choice: string) {
+  if (!edit || !edit.location || typeof edit.expected !== "string" || !edit.expected ||
+      typeof choice !== "string" || !choice || !Array.isArray(edit.choices) || !edit.choices.includes(choice)) {
+    throw new Error("Choose one of the options in the compiler edit");
+  }
+  const { start, end } = edit.location;
+  if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) ||
+      start < 0 || end <= start || end > source.length || source.slice(start, end) !== edit.expected) {
+    throw new Error("Diagnostic location changed since compilation");
+  }
+  let text: string;
+  if (edit.kind === "value" && (edit.prefix === undefined || edit.prefix === "$form." || edit.prefix === "$state.")) {
+    text = JSON.stringify((edit.prefix ?? "") + choice);
+  } else if ((edit.kind === "identifier" && /^[a-zA-Z_][\w-]*$/.test(choice)) ||
+             (edit.kind === "property" && /^@?[a-zA-Z_][\w-]*$/.test(choice))) {
+    text = choice;
+  } else {
+    throw new Error("Invalid compiler edit spelling");
+  }
+  if (text === edit.expected) throw new Error("Diagnostic edit must change the source");
+  return { source: source.slice(0, start) + text + source.slice(end), location: edit.location };
+}
 
 export function removeRedundantAssignment(source: string) {
   try {
