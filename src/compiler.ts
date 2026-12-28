@@ -2,7 +2,7 @@ import { parse, SourceError, type Element, type Location, type Scalar } from "./
 import { browserRuntime, type RuntimeConfig } from "./runtime.js";
 import { collectionRenderer } from "./collections.js";
 import { escape, fail, flag, properties, string } from "./values.js";
-import { icon, palette, styleDeclaration } from "./theme.js";
+import { icon, palette, styleDeclaration, styleProperty } from "./theme.js";
 import { renderMedia } from "./assets.js";
 import { installExtensions } from "./extensions.js";
 import { temporalInputFallback } from "./temporal-input.js";
@@ -17,9 +17,19 @@ export type SourceEntry = {
   repeat?: string;
   parent?: string;
   requirement?: string;
+  style?: string;
   binding?: string;
   writes?: { id: string; location: Location; file?: string; formField?: string; emptyAssignment?: string; state: string }[];
   explicitClip?: true;
+};
+
+type SpatialNode = {
+  props: Record<string, Scalar>;
+  style: string;
+  visual: Record<string, Scalar>;
+  dir?: string;
+  private: boolean;
+  label?: string;
 };
 
 const containers = new Set(["page", "nav", "stack", "row", "card", "grid", "form", "when", "repeat", "select", "table", "menu", "dialog", "slot"]);
@@ -82,7 +92,7 @@ type RenderContext = {
   locale?: string;
 };
 
-export function compile(source: string) {
+export function compile(source: string, options: { spatial?: boolean } = {}) {
   const root = parse(source);
   if (root.kind !== "app") fail(root, "Root must be an app");
   properties(root, "version title lang dir theme accent icon brand", "version");
@@ -106,6 +116,7 @@ export function compile(source: string) {
   const insideHotRegion = new Set<string>();
   const privateNodes = new Set<string>();
   const styles = new Map<string, Element>();
+  const spatialNodes = options.spatial ? new Map<string, SpatialNode>() : undefined;
   const assets = new Set<string>();
   const formInputs = new Map<string, Set<string>>();
   const handlers = new Map<string, { node: Element; form?: string; repeat?: string }[]>();
@@ -384,6 +395,7 @@ export function compile(source: string) {
     }
     const requirement = string(node, "requirement");
     const style = string(node, "style");
+    const visualValues = Object.entries(node.props).filter(([key]) => key.startsWith("@"));
     const privateContent = flag(node, "private");
     if (privateContent || (parent && privateNodes.has(parent))) privateNodes.add(id);
     const withinRegion = !!parent && insideHotRegion.has(parent);
@@ -392,18 +404,30 @@ export function compile(source: string) {
     const formRegion = canEdit && node.kind === "form" && isEditableForm(node);
     if (withinRegion || region || formRegion) insideHotRegion.add(id);
     if (style && !styles.has(style)) fail(node, "Unknown style " + style);
-    if (style || requirement || node.props.private !== undefined) {
+    if (style || requirement || node.props.private !== undefined || visualValues.length) {
       const rest = Object.assign(Object.create(null), node.props);
       delete rest.requirement;
       delete rest.style;
       delete rest.private;
+      for (const [key] of visualValues) delete rest[key];
       node = { ...node, props: rest };
     }
     const binding = typeof node.props.bind === "string" ? node.props.bind : undefined;
-    sourceMap[id] = { kind: node.kind, location: node.location, values: node.values, instance, repeat: repeatId, parent,
+    sourceMap[id] = { kind: node.kind, location: node.location, values: node.values, instance, repeat: repeatId, parent, style: style || undefined,
       requirement: requirement || undefined, binding, writes: binding ? writes.get(binding) : undefined,
       explicitClip: explicitClip || undefined };
+    const spatialNode: SpatialNode | undefined = spatialNodes && {
+      props: node.props, style, visual: Object.fromEntries(visualValues.map(([key, value]) => [key.slice(1), value])),
+      dir: typeof node.props.dir === "string" ? node.props.dir : undefined, private: privateNodes.has(id),
+    };
+    if (spatialNode) spatialNodes?.set(id, spatialNode);
     const baseAttrs = ' data-solui="' + id + '"' + (style ? ' data-style="' + style + '"' : "") + (privateContent ? " data-private" : "");
+    const visualSelector = '[data-solui="' + id + '"]' + (repeatId ? ',[data-solui-origin="' + id + '"]' : "");
+    if (visualValues.length) {
+      const rules = visualValues.map(([key, value]) =>
+        styleProperty({ ...node, location: node.values[key] ?? node.location }, key.slice(1), value));
+      cssOverrides.push(visualSelector + "{" + rules.join(";") + "}");
+    }
     if (node.kind === "use") {
       if (node.children.length) fail(node, "Component instances cannot contain children");
       const name = string(node, "component");
@@ -451,7 +475,11 @@ export function compile(source: string) {
       render(child, path.length || repeatId || node.kind === "repeat" ? nestedId(id, child.id) : child.id,
         { path, instance, parent: id, formId: node.kind === "form" ? id : formId,
           repeatId: node.kind === "repeat" ? id : repeatId, params, locale })).join("\n");
-    const labelValue = () => translatedLabel(node, locale);
+    const labelValue = () => {
+      const value = translatedLabel(node, locale);
+      if (spatialNode && !spatialNode.private) spatialNode.label = value;
+      return value;
+    };
     const label = () => escape(labelValue());
     const hotLabel = (allow = true) => {
       if (allow && !repeatId && !privateNodes.has(id) && !insideHotRegion.has(id)) hotLabels[id] = labelValue();
@@ -489,8 +517,7 @@ export function compile(source: string) {
       }
       if (flag(node, "clip")) rules.push("white-space:nowrap", "overflow:hidden");
       if (rules.length) {
-        const selector = '[data-solui="' + id + '"]' + (repeatId ? ',[data-solui-origin="' + id + '"]' : "");
-        cssOverrides.push(selector + "{" + rules.join(";") + "}");
+        cssOverrides.push(visualSelector + "{" + rules.join(";") + "}");
       }
     }
     switch (node.kind) {
@@ -597,6 +624,9 @@ export function compile(source: string) {
           const cell = nestedId(id, column.id);
           if (Object.hasOwn(sourceMap, cell)) fail(column, "Duplicate rendered cell ID " + cell);
           sourceMap[cell] = { kind: "column", location: column.location, values: column.values, parent: id, repeat: id };
+          if (spatialNodes) spatialNodes.set(cell, { props: { field: column.id }, style: "", visual: {},
+            dir: typeof column.props.dir === "string" ? column.props.dir : undefined,
+            private: privateNodes.has(id) || flag(column, "private") });
           return '<td data-solui="' + cell + '" data-field="' + column.id + '"' + localization(column).attrs +
             (flag(column, "private") ? " data-private" : "") + "></td>";
         });
@@ -704,7 +734,7 @@ export function compile(source: string) {
       case "button": {
         properties(node, "label message action submit disabled disabledWhen focusableWhenDisabled variant icon iconOnly");
         requireLabel();
-        const submit = flag(node, "submit");
+        const submit = node.props.submit === undefined ? Boolean(formId && node.props.action === undefined) : flag(node, "submit");
         if (submit && (!formId || node.props.action !== undefined)) fail(node, "Submit buttons use their containing form action");
         const variant = string(node, "variant", "filled");
         if (!["filled", "outlined", "text", "tonal"].includes(variant)) fail(node, "Unknown button variant");
@@ -798,6 +828,7 @@ export function compile(source: string) {
   }
   const { actions: hotActions, initial: hotState, ...runtimeShape } = config;
   return { html, js, sourceMap, assets: [...assets], hotLabels, compatibleHtml, hotActions, hotState, runtimeShape,
+    spatial: spatialNodes && { nodes: spatialNodes, styles, direction, lang, brand: Boolean(brand), theme, accent },
     hotRegions: Object.fromEntries([...hotRegions].map(([id, region]) => [id, { children: region.children, form: region.form }])),
     cssOverrides: [colors, ...cssOverrides].join("\n") };
 }

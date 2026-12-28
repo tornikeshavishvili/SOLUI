@@ -56,6 +56,7 @@ const dimension = new Map(Object.entries({
   margin: "margin", radius: "border-radius", width: "inline-size", height: "block-size",
   minWidth: "min-inline-size", minHeight: "min-block-size", maxWidth: "max-inline-size", maxHeight: "max-block-size",
   size: "font-size", lineHeight: "line-height", spacing: "letter-spacing", basis: "flex-basis",
+  x: "inset-inline-start", y: "inset-block-start",
 }));
 const colorProps = new Map(Object.entries({ bg: "background-color", color: "color", border: "border-color" }));
 const enumerations = new Map<string, [string, string[]]>([
@@ -67,12 +68,15 @@ const enumerations = new Map<string, [string, string[]]>([
   ["fit", ["object-fit", ["cover", "contain", "fill", "scale-down"]]],
   ["display", ["display", ["block", "inline", "flex", "grid", "inline-flex", "none"]]],
   ["overflow", ["overflow", ["auto", "hidden", "clip", "visible", "scroll"]]],
+  ["position", ["position", ["static", "relative", "absolute"]]],
 ]);
 
-function property(node: Element, name: string, value: Scalar): string {
+export function styleProperty(node: Element, name: string, value: Scalar): string {
   if (dimension.has(name)) {
     const token = typeof value === "number" ? value + "px" : String(value);
-    if (!/^(?:\d{1,4}(?:\.\d+)?(?:px|em|rem|vw|vh|%)|auto|fit-content|max-content|min-content)$/.test(token)) {
+    const length = /^(?:\d{1,4}(?:\.\d+)?(?:px|em|rem|vw|vh|%)|auto|fit-content|max-content|min-content)$/;
+    const offset = /^(?:-?\d{1,4}(?:\.\d+)?(?:px|em|rem|vw|vh|%)|auto)$/;
+    if (!(name === "x" || name === "y" ? offset : length).test(token)) {
       fail(node, "Invalid length for " + name);
     }
     return dimension.get(name) + ":" + token;
@@ -90,17 +94,27 @@ function property(node: Element, name: string, value: Scalar): string {
   if (name === "weight" && typeof value === "number" && value >= 1 && value <= 1000) return "font-weight:" + value;
   if (name === "opacity" && typeof value === "number" && value >= 0 && value <= 1) return "opacity:" + value;
   if (name === "grow" && typeof value === "number" && value >= 0 && value <= 100) return "flex-grow:" + value;
+  if (name === "columns" && typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 24) {
+    return "grid-template-columns:repeat(" + value + ",minmax(0,1fr))";
+  }
+  if (name === "layer" && typeof value === "number" && Number.isInteger(value) && Math.abs(value) <= 10000) return "z-index:" + value;
   if (name === "elevation" && Number.isInteger(value) && Number(value) >= 0 && Number(value) <= 3) return "box-shadow:var(--elevation-" + value + ")";
   return fail(node, "Unknown style property or invalid value for " + name);
+}
+
+const media = new Map([["compact", "(max-width:599px)"], ["medium", "(min-width:600px) and (max-width:839px)"], ["expanded", "(min-width:840px)"]]);
+
+export function styleValues(node: Element, width: number) {
+  const mode = width < 600 ? "compact" : width < 840 ? "medium" : "expanded";
+  return Object.assign(Object.create(null) as Record<string, Scalar>, node.props, node.children.find(variant => variant.id === mode)?.props);
 }
 
 export function styleDeclaration(node: Element) {
   const selector = '[data-style="' + node.id + '"]';
   function rules(block: Element) {
-    const declarations = Object.entries(block.props).map(([key, value]) => property(block, key, value));
+    const declarations = Object.entries(block.props).map(([key, value]) => styleProperty(block, key, value));
     return selector + "{" + declarations.join(";") + "}";
   }
-  const media = new Map([["compact", "(max-width:599px)"], ["medium", "(min-width:600px) and (max-width:839px)"], ["expanded", "(min-width:840px)"]]);
   const used = new Set<string>();
   const variants = node.children.map(variant => {
     if (variant.kind !== "at" || !media.has(variant.id) || used.has(variant.id) || variant.children.length) {

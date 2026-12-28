@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { guardedRepair, parseScenarios } from "../dist/index.js";
+import { spatialCase } from "../benchmark/spatial-cases.mjs";
 import availability from "../examples/availability.api.mjs";
 import { openDirectory } from "../examples/directory-store.mjs";
 
@@ -16,6 +17,25 @@ const preserve = (id, ...properties) => ({ op: "preserve", id, properties });
 const fill = (id, value) => ({ op: "fill", id, value });
 const click = id => ({ op: "click", id });
 const show = id => ({ op: "visible", id, value: true });
+
+test("a guarded style repair clears the pre-render overlap and preserves the other box in three browsers", async () => {
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "spatial-repair-"));
+  const source = join(work, "overlap.solui");
+  const output = join(work, "corrected.solui");
+  const fixture = spatialCase(1);
+  const withHeading = value => value.replace('page index "Geometry" {', 'page index "Geometry" {\nheading geometryTitle "Geometry"');
+  await writeFile(source, withHeading(fixture.revisedSource));
+  const repair = await guardedRepair(source, output, {
+    changes: [{ id: "style/tealStyle", property: "x", expected: fixture.revised.teal[0], value: fixture.base.teal[0] }],
+    verify: { views, scenarios: [{ name: "teal clears amber", steps: [
+      preserve("amber", "width", "height", "style:background-color"), { op: "noOverlap", id: "amber", value: "teal" },
+    ] }] },
+  });
+  assert.equal(repair.saved, true, JSON.stringify(repair.report));
+  assert.deepEqual(repair.affected, ["teal"]);
+  assert.equal(await readFile(output, "utf8"), withHeading(fixture.source));
+});
 
 test("localized release repairs preserve four apps' rendered properties and behavior", async t => {
   await mkdir(".solui", { recursive: true });

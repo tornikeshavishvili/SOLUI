@@ -59,7 +59,7 @@ function request(agent, url, options) {
 }
 
 export async function launchDirectoryDeployment({ caddy, site, database, workspace }) {
-  caddy = resolve(caddy);
+  if (caddy.includes("/") || caddy.includes("\\")) caddy = resolve(caddy);
   const origin = "https://127.0.0.1:" + await availablePort();
   const token = randomBytes(36).toString("base64url");
   const username = "directory-review";

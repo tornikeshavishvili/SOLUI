@@ -1,0 +1,181 @@
+{
+  "protocol": "spatial-browser-v1",
+  "node": "v24.21.0",
+  "layouts": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "width": 844,
+      "height": 390
+    },
+    {
+      "width": 320,
+      "height": 800,
+      "textScale": 2
+    }
+  ],
+  "engines": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "summary": [
+    {
+      "name": "geometry-0",
+      "predictionMs": 7.839400000000012,
+      "browserMs": 6094.2803,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oraclePassed": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "missingInPlan": 0,
+      "missingInBrowser": 0
+    },
+    {
+      "name": "revision-0",
+      "predictionMs": 0.7229000000006636,
+      "browserMs": 2901.2855,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oraclePassed": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0
+    },
+    {
+      "name": "geometry-1",
+      "predictionMs": 0.6293000000005122,
+      "browserMs": 3070.7252000000008,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oraclePassed": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "missingInPlan": 0,
+      "missingInBrowser": 0
+    },
+    {
+      "name": "revision-1",
+      "predictionMs": 0.930000000000291,
+      "browserMs": 2874.7329999999984,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oraclePassed": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0
+    },
+    {
+      "name": "geometry-2",
+      "predictionMs": 0.6028000000005704,
+      "browserMs": 2848.3690000000006,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oraclePassed": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "missingInPlan": 0,
+      "missingInBrowser": 0
+    },
+    {
+      "name": "revision-2",
+      "predictionMs": 0.4812999999994645,
+      "browserMs": 2828.3742999999995,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oraclePassed": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0
+    },
+    {
+      "name": "appointment",
+      "predictionMs": 1.7059000000008382,
+      "browserMs": 4648.197,
+      "matched": 192,
+      "within2px": 13,
+      "modeled": 0,
+      "modeledWithin2px": 0,
+      "oracleBoxes": 0,
+      "oraclePassed": 0,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0
+    },
+    {
+      "name": "workboard",
+      "predictionMs": 7.93210000000181,
+      "browserMs": 4569.958500000001,
+      "matched": 480,
+      "within2px": 18,
+      "modeled": 0,
+      "modeledWithin2px": 0,
+      "oracleBoxes": 0,
+      "oraclePassed": 0,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0
+    },
+    {
+      "name": "availability",
+      "predictionMs": 1.4474000000009255,
+      "browserMs": 3058.4843,
+      "matched": 96,
+      "within2px": 6,
+      "modeled": 0,
+      "modeledWithin2px": 0,
+      "oracleBoxes": 0,
+      "oraclePassed": 0,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0
+    },
+    {
+      "name": "directory",
+      "predictionMs": 2.1942999999955646,
+      "browserMs": 3010.0178000000014,
+      "matched": 156,
+      "within2px": 9,
+      "modeled": 0,
+      "modeledWithin2px": 0,
+      "oracleBoxes": 0,
+      "oraclePassed": 0,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0
+    }
+  ],
+  "notes": "The initial overlap oracle used the verifier's automatic sibling heuristic, which intentionally limits its element types. This made all three overlap revisions fail the oracle. The next protocol used intersections computed directly from the verifier's browser bounding boxes. Full-app box errors remain in the summary."
+}

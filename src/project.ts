@@ -53,7 +53,7 @@ function sourceLocation(document: Document, start: number, end: number): Locatio
   return { start, end, line: low + 1, column: start - document.lines[low]! + 1 };
 }
 
-export async function loadProject(input: string, changes: ReadonlyMap<string, string> = new Map()) {
+export async function loadProject(input: string, changes: ReadonlyMap<string, string> = new Map(), options?: Parameters<typeof compile>[1]) {
   const entry = await realpath(input);
   const root = dirname(entry);
   const documents = new Map<string, Document>();
@@ -153,7 +153,7 @@ export async function loadProject(input: string, changes: ReadonlyMap<string, st
 
   const app = (() => {
     try {
-      return compile(source);
+      return compile(source, options);
     } catch (error) {
       if (error instanceof SourceError) {
         const base = origin(error.location);

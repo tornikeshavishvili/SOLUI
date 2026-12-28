@@ -36,14 +36,14 @@ The system should reduce the need for AI to directly reason about visual space, 
 - **LANG-02 — Compactness:** Minimize extraneous syntax, repetitive descriptions and the need to state default parameters explicitly.
 - **LANG-03 — Unambiguous semantics:** An interface description must have an unambiguous interpretation under defined conditions.
 - **LANG-04 — AI-friendly syntax:** Make descriptions easy for AI to generate, understand, modify and repair when syntax errors occur.
-- **LANG-05 — Human readability:** People must also be able to understand and edit descriptions.
+- **LANG-05 — Pre-render visual reasoning:** Give text-only models enough geometry, hierarchy, appearance, layout constraints and responsive relationships to reason about an interface before rendering. Match or exceed genuine SVG on equivalent static visual tasks, and measure responsive reasoning separately. Browser verification remains authoritative.
 - **LANG-06 — Composability:** Make independent components easy to combine into one interface.
 - **LANG-07 — Reuse:** Support reusable components, properties and behaviors.
 - **LANG-08 — Partial editing:** Allow small changes without regenerating the complete description.
 - **LANG-09 — Identifiability:** Allow elements to be referenced, inspected and edited unambiguously.
 - **LANG-10 — Expressiveness:** Support both standard and nonstandard interfaces.
 - **LANG-11 — Versioning:** Clearly define language-version changes and maintain compatibility or controlled migration.
-- **LANG-12 — Documentation:** Document the rules, meanings, defaults and behavior for both AI and human readers.
+- **LANG-12 — Documentation:** Provide task-scoped guidance for AI about rules, semantics, layout defaults, behavior and uncertainty. Human readability of SOLUI source is outside the optimization objective.
 
 ## 4. Visual design requirements (DES)
 

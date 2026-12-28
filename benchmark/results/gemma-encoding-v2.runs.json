@@ -1,0 +1,1356 @@
+[
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/1/solui",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-79ikVO",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2751,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 256,
+        "output": 91,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 256,
+          "output": 91,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1668,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1084,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/1/html-css-js",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-TXjhsz",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 20869,
+    "defects": 3,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 197,
+        "output": 1438,
+        "cachedInput": 0
+      },
+      {
+        "input": 1752,
+        "output": 589,
+        "cachedInput": 0
+      },
+      {
+        "input": 1794,
+        "output": 136,
+        "cachedInput": 0
+      },
+      {
+        "input": 1820,
+        "output": 178,
+        "cachedInput": 0
+      },
+      {
+        "input": 1820,
+        "output": 134,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 197,
+          "output": 1438,
+          "cachedInput": 0
+        },
+        "elapsedMs": 11177,
+        "diagnosticTokens": 45,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1752,
+          "output": 589,
+          "cachedInput": 0
+        },
+        "elapsedMs": 6878,
+        "diagnosticTokens": 31,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. An edit must change the source text. Replace text in html with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1794,
+          "output": 136,
+          "cachedInput": 0
+        },
+        "elapsedMs": 874,
+        "diagnosticTokens": 57,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. An edit must change the source text. Replace text in html with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1820,
+          "output": 178,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1100,
+        "diagnosticTokens": 57,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. An edit must change the source text. Replace text in html with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1820,
+          "output": 134,
+          "cachedInput": 0
+        },
+        "elapsedMs": 831,
+        "diagnosticTokens": 57,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/1/react-mui",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "react-mui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-31OqYd",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 11079,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 228,
+        "output": 1104,
+        "cachedInput": 0
+      },
+      {
+        "input": 1422,
+        "output": 75,
+        "cachedInput": 0
+      },
+      {
+        "input": 1448,
+        "output": 75,
+        "cachedInput": 0
+      },
+      {
+        "input": 1448,
+        "output": 75,
+        "cachedInput": 0
+      },
+      {
+        "input": 1448,
+        "output": 75,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark for the Preferences screen."
+        ],
+        "tokens": {
+          "input": 228,
+          "output": 1104,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8910,
+        "diagnosticTokens": 18,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark for the Preferences screen.",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1422,
+          "output": 75,
+          "cachedInput": 0
+        },
+        "elapsedMs": 567,
+        "diagnosticTokens": 44,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark for the Preferences screen.",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1448,
+          "output": 75,
+          "cachedInput": 0
+        },
+        "elapsedMs": 565,
+        "diagnosticTokens": 44,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark for the Preferences screen.",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1448,
+          "output": 75,
+          "cachedInput": 0
+        },
+        "elapsedMs": 512,
+        "diagnosticTokens": 44,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark for the Preferences screen.",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1448,
+          "output": 75,
+          "cachedInput": 0
+        },
+        "elapsedMs": 517,
+        "diagnosticTokens": 44,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/1/solui-compact",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-compact",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-compact-KDikAy",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 2553,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 248,
+        "output": 103,
+        "cachedInput": 0
+      },
+      {
+        "input": 462,
+        "output": 36,
+        "cachedInput": 0
+      },
+      {
+        "input": 461,
+        "output": 95,
+        "cachedInput": 0
+      },
+      {
+        "input": 525,
+        "output": 95,
+        "cachedInput": 0
+      },
+      {
+        "input": 589,
+        "output": 31,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unknown action  at 11:1 Reference a declared action. Available names [\"save\"]."
+        ],
+        "tokens": {
+          "input": 248,
+          "output": 103,
+          "cachedInput": 0
+        },
+        "elapsedMs": 661,
+        "diagnosticTokens": 29,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element type at 6:1"
+        ],
+        "tokens": {
+          "input": 462,
+          "output": 36,
+          "cachedInput": 0
+        },
+        "elapsedMs": 305,
+        "diagnosticTokens": 17,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element type at 6:1"
+        ],
+        "tokens": {
+          "input": 461,
+          "output": 95,
+          "cachedInput": 0
+        },
+        "elapsedMs": 577,
+        "diagnosticTokens": 17,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element type at 6:1"
+        ],
+        "tokens": {
+          "input": 525,
+          "output": 95,
+          "cachedInput": 0
+        },
+        "elapsedMs": 682,
+        "diagnosticTokens": 17,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected an element type at 6:1",
+          "Rejected edit. Find text must match exactly once in field source. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 589,
+          "output": 31,
+          "cachedInput": 0
+        },
+        "elapsedMs": 322,
+        "diagnosticTokens": 42,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/2/html-css-js",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-qEOZ14",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 18687,
+    "defects": 3,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 197,
+        "output": 1439,
+        "cachedInput": 0
+      },
+      {
+        "input": 1739,
+        "output": 298,
+        "cachedInput": 0
+      },
+      {
+        "input": 1775,
+        "output": 134,
+        "cachedInput": 0
+      },
+      {
+        "input": 1801,
+        "output": 134,
+        "cachedInput": 0
+      },
+      {
+        "input": 1801,
+        "output": 134,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 197,
+          "output": 1439,
+          "cachedInput": 0
+        },
+        "elapsedMs": 10893,
+        "diagnosticTokens": 31,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1739,
+          "output": 298,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5276,
+        "diagnosticTokens": 31,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. An edit must change the source text. Replace text in html with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1775,
+          "output": 134,
+          "cachedInput": 0
+        },
+        "elapsedMs": 812,
+        "diagnosticTokens": 57,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. An edit must change the source text. Replace text in html with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1801,
+          "output": 134,
+          "cachedInput": 0
+        },
+        "elapsedMs": 849,
+        "diagnosticTokens": 57,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. An edit must change the source text. Replace text in html with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1801,
+          "output": 134,
+          "cachedInput": 0
+        },
+        "elapsedMs": 850,
+        "diagnosticTokens": 57,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/2/react-mui",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "react-mui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-EMOIV8",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 14486,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 228,
+        "output": 875,
+        "cachedInput": 0
+      },
+      {
+        "input": 1193,
+        "output": 60,
+        "cachedInput": 0
+      },
+      {
+        "input": 1219,
+        "output": 58,
+        "cachedInput": 0
+      },
+      {
+        "input": 1218,
+        "output": 553,
+        "cachedInput": 0
+      },
+      {
+        "input": 1218,
+        "output": 553,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark for the Preferences screen."
+        ],
+        "tokens": {
+          "input": 228,
+          "output": 875,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7728,
+        "diagnosticTokens": 18,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark for the Preferences screen.",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1193,
+          "output": 60,
+          "cachedInput": 0
+        },
+        "elapsedMs": 432,
+        "diagnosticTokens": 44,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark for the Preferences screen.",
+          "Rejected edit. Find text must match exactly once in field jsx. Include nearby source text so the match identifies one location."
+        ],
+        "tokens": {
+          "input": 1219,
+          "output": 58,
+          "cachedInput": 0
+        },
+        "elapsedMs": 438,
+        "diagnosticTokens": 43,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark for the Preferences screen.",
+          "Rejected edit. Find text must match exactly once in field jsx. Include nearby source text so the match identifies one location."
+        ],
+        "tokens": {
+          "input": 1218,
+          "output": 553,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2916,
+        "diagnosticTokens": 43,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one visible main landmark for the Preferences screen.",
+          "Rejected edit. Find text must match exactly once in field jsx. Include nearby source text so the match identifies one location."
+        ],
+        "tokens": {
+          "input": 1218,
+          "output": 553,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2966,
+        "diagnosticTokens": 43,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/2/solui-compact",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-compact",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-compact-mweJSV",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3321,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 248,
+        "output": 103,
+        "cachedInput": 0
+      },
+      {
+        "input": 462,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 459,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 461,
+        "output": 134,
+        "cachedInput": 0
+      },
+      {
+        "input": 563,
+        "output": 236,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unknown action  at 11:1 Reference a declared action. Available names [\"save\"]."
+        ],
+        "tokens": {
+          "input": 248,
+          "output": 103,
+          "cachedInput": 0
+        },
+        "elapsedMs": 625,
+        "diagnosticTokens": 29,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected end of file at 8:1"
+        ],
+        "tokens": {
+          "input": 462,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 274,
+        "diagnosticTokens": 17,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected end of file at 9:1"
+        ],
+        "tokens": {
+          "input": 459,
+          "output": 34,
+          "cachedInput": 0
+        },
+        "elapsedMs": 278,
+        "diagnosticTokens": 17,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected end of file at 9:1"
+        ],
+        "tokens": {
+          "input": 461,
+          "output": 134,
+          "cachedInput": 0
+        },
+        "elapsedMs": 755,
+        "diagnosticTokens": 17,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected end of file at 9:1"
+        ],
+        "tokens": {
+          "input": 563,
+          "output": 236,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1384,
+        "diagnosticTokens": 17,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/2/solui",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-jrKIjZ",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2323,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 256,
+        "output": 91,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 256,
+          "output": 91,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1291,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1032,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/3/react-mui",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "react-mui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "react-mui-cnjwi2",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 6388,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 228,
+        "output": 873,
+        "cachedInput": 0
+      },
+      {
+        "input": 1200,
+        "output": 117,
+        "cachedInput": 0
+      },
+      {
+        "input": 1225,
+        "output": 49,
+        "cachedInput": 0
+      },
+      {
+        "input": 1225,
+        "output": 49,
+        "cachedInput": 0
+      },
+      {
+        "input": 1225,
+        "output": 49,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unexpected \">\" at 75:14\nSource line \"            />\""
+        ],
+        "tokens": {
+          "input": 228,
+          "output": 873,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4355,
+        "diagnosticTokens": 27,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unexpected \">\" at 75:14\nSource line \"            />\"",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1200,
+          "output": 117,
+          "cachedInput": 0
+        },
+        "elapsedMs": 732,
+        "diagnosticTokens": 53,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unexpected \">\" at 75:14\nSource line \"            />\"",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1225,
+          "output": 49,
+          "cachedInput": 0
+        },
+        "elapsedMs": 466,
+        "diagnosticTokens": 53,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unexpected \">\" at 75:14\nSource line \"            />\"",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1225,
+          "output": 49,
+          "cachedInput": 0
+        },
+        "elapsedMs": 409,
+        "diagnosticTokens": 53,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Unexpected \">\" at 75:14\nSource line \"            />\"",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1225,
+          "output": 49,
+          "cachedInput": 0
+        },
+        "elapsedMs": 422,
+        "diagnosticTokens": 53,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/3/solui-compact",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-compact",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-compact-0lzcQf",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 3255,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 248,
+        "output": 103,
+        "cachedInput": 0
+      },
+      {
+        "input": 462,
+        "output": 35,
+        "cachedInput": 0
+      },
+      {
+        "input": 459,
+        "output": 34,
+        "cachedInput": 0
+      },
+      {
+        "input": 461,
+        "output": 134,
+        "cachedInput": 0
+      },
+      {
+        "input": 563,
+        "output": 236,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Unknown action  at 11:1 Reference a declared action. Available names [\"save\"]."
+        ],
+        "tokens": {
+          "input": 248,
+          "output": 103,
+          "cachedInput": 0
+        },
+        "elapsedMs": 635,
+        "diagnosticTokens": 29,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected end of file at 8:1"
+        ],
+        "tokens": {
+          "input": 462,
+          "output": 35,
+          "cachedInput": 0
+        },
+        "elapsedMs": 274,
+        "diagnosticTokens": 17,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected end of file at 9:1"
+        ],
+        "tokens": {
+          "input": 459,
+          "output": 34,
+          "cachedInput": 0
+        },
+        "elapsedMs": 267,
+        "diagnosticTokens": 17,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected end of file at 9:1"
+        ],
+        "tokens": {
+          "input": 461,
+          "output": 134,
+          "cachedInput": 0
+        },
+        "elapsedMs": 744,
+        "diagnosticTokens": 17,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected end of file at 9:1"
+        ],
+        "tokens": {
+          "input": 563,
+          "output": 236,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1329,
+        "diagnosticTokens": 17,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/3/solui",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-rr0bzN",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2242,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 256,
+        "output": 91,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 256,
+          "output": 91,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1245,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 997,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/3/html-css-js",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "html-css-js-0srdzb",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 20886,
+    "defects": 4,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 197,
+        "output": 1390,
+        "cachedInput": 0
+      },
+      {
+        "input": 1706,
+        "output": 583,
+        "cachedInput": 0
+      },
+      {
+        "input": 1732,
+        "output": 323,
+        "cachedInput": 0
+      },
+      {
+        "input": 1729,
+        "output": 146,
+        "cachedInput": 0
+      },
+      {
+        "input": 1755,
+        "output": 174,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 197,
+          "output": 1390,
+          "cachedInput": 0
+        },
+        "elapsedMs": 10509,
+        "diagnosticTokens": 45,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. An edit must change the source text. Replace text in html with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1706,
+          "output": 583,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3047,
+        "diagnosticTokens": 71,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1732,
+          "output": 323,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5411,
+        "diagnosticTokens": 45,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. An edit must change the source text. Replace text in html with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1729,
+          "output": 146,
+          "cachedInput": 0
+        },
+        "elapsedMs": 880,
+        "diagnosticTokens": 71,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The Name field must be an accessible and required text box.",
+          "Accessibility color-contrast: Elements must meet minimum color contrast ratio thresholds",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. An edit must change the source text. Replace text in html with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1755,
+          "output": 174,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1032,
+        "diagnosticTokens": 71,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  }
+]

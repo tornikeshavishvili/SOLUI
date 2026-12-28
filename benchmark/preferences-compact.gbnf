@@ -1,0 +1,22 @@
+# The same form task as the restricted booking grammar, encoded in compact SOLUI.
+root ::= "{" ws "\"source\"" ws ":" ws "\"" app "\"" ws "}" ws
+app ::= "app" gap id label? gap "version=1" properties ws "{" nl (setup nl)* page nl (setup nl)* "}"
+setup ::= state | action
+state ::= "state" gap id "=" scalar
+action ::= "action" gap id ws "{" nl (step nl)+ "}"
+step ::= "set" gap id ("=" scalar | gap "from" ws "=" ws scalar) | "go" gap id
+page ::= "page" gap id label properties ws "{" nl (view nl)+ "}"
+view ::= link | leaf | container | form
+link ::= "link" gap id "=" scalar label? properties
+leaf ::= ("heading" | "text" | "input" | "button") gap id label? properties
+container ::= ("stack" | "card" | "row" | "grid") gap id properties ws "{" nl (view nl)+ "}"
+form ::= "form" gap id "=" scalar properties ws "{" nl (view nl)+ "}"
+label ::= gap string
+properties ::= (gap id ws "=" ws scalar)*
+scalar ::= string | id | number
+string ::= "\\\"" [^"\\\x00-\x1f]* "\\\""
+id ::= [a-zA-Z_] [a-zA-Z0-9_-]*
+number ::= "-"? ("0" | [1-9] [0-9]*) ("." [0-9]+)? ([eE] [+-]? [0-9]+)?
+gap ::= [ ]+
+ws ::= [ ]*
+nl ::= "\\n" ws

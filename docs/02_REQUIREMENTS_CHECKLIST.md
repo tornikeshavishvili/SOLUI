@@ -10,7 +10,7 @@ The following is the simple, consolidated checklist used in the competitive matr
 | 1 | A UI language specifically optimized for AI. | G-01–02, LANG-01–04 |
 | 2 | An execution environment for the language itself. | RUN, AI-04 |
 | 3 | Maximum practical reduction in token consumption. | G-01, LANG-02, AI-01–02, MET-01–02 |
-| 4 | Simple, compact, unambiguous syntax. | LANG-02–05 |
+| 4 | Compact, unambiguous AI-facing syntax that supports pre-render visual reasoning. | LANG-02–05 |
 | 5 | Material Design principles by default. | DES-01 |
 | 6 | Modern, high-quality design without extra styling. | DES-02–04, DES-08 |
 | 7 | Full visual and functional customization. | G-08, G-10, DES-10, CUS, FUN |

@@ -7,11 +7,12 @@ import { guardedProjectRepair, guardedRepair, parseChange } from "./guarded-repa
 import { exportSite } from "./export.js";
 import { languageGuide } from "./guide.js";
 import { loadProject } from "./project.js";
-import { SourceError } from "./language.js";
+import { compactSource, SourceError } from "./language.js";
 import { watchApp } from "./live.js";
 import { compareRuns, summarizeRuns } from "./metrics.js";
 import { replaceProperty, sourceEntry } from "./repair.js";
 import { serve, type ApiHandler } from "./serve.js";
+import { compareLayouts, formatLayoutRows, predictLayout, type SpatialOptions } from "./spatial.js";
 import { defaultViews, parseScenarios, parseSuite, summarizeVerification, verify } from "./verify.js";
 
 async function main() {
@@ -42,13 +43,47 @@ async function main() {
     return;
   }
   const [output, ...flags] = args;
+  if (command === "compact" && input && output && !flags.length) {
+    await writeFile(output, compactSource(await readFile(input, "utf8")), { flag: "wx" });
+    return;
+  }
+  if (command === "plan" && input) {
+    const optionsFile = args[0]?.startsWith("--") ? undefined : args.shift();
+    const options = optionsFile ? await readSpatialOptions(optionsFile) : {};
+    const rows = args[0] === "--rows" && args.length === 1;
+    const comparison = new Map<string, string>();
+    for (let index = 0; !rows && index < args.length; index += 2) {
+      const flag = args[index]!;
+      const path = args[index + 1];
+      if (!["--against", "--after"].includes(flag) || !path || comparison.has(flag)) {
+        throw new Error("Expected --rows, --against <candidate.solui> or --after <options.json>");
+      }
+      comparison.set(flag, path);
+    }
+    const project = await loadProject(input, undefined, { spatial: true });
+    const before = predictLayout(project.app, options);
+    if (comparison.size) {
+      const candidateFile = comparison.get("--against");
+      const afterFile = comparison.get("--after");
+      const candidate = candidateFile ? await loadProject(candidateFile, undefined, { spatial: true }) : project;
+      const after = predictLayout(candidate.app, afterFile ? { ...options, ...await readSpatialOptions(afterFile) } : options);
+      console.log(JSON.stringify({ authority: before.authority, page: before.page, schema: before.schema.slice(1),
+        findingSchema: before.findingSchema, relationSchema: before.relationSchema,
+        unverified: before.unverified, comparison: compareLayouts(before, after) }));
+    } else if (rows) {
+      console.log(formatLayoutRows(before));
+    } else {
+      console.log(JSON.stringify(before));
+    }
+    return;
+  }
   if (command === "guide" && !output) {
     console.log(JSON.stringify(await languageGuide(input), null, 2));
     return;
   }
-  if (command === "metrics" && input && (!output || output === "--paired" && !flags.length)) {
+  if (command === "metrics" && input && (!output || output === "--paired" && flags.length <= 1)) {
     const runs = JSON.parse(await readFile(input, "utf8"));
-    console.log(JSON.stringify(output === "--paired" ? compareRuns(runs) : summarizeRuns(runs), null, 2));
+    console.log(JSON.stringify(output === "--paired" ? compareRuns(runs, flags[0]) : summarizeRuns(runs), null, 2));
     return;
   }
   if (command === "export" && input && output && (!flags.length || flags.length === 2 && flags[0] === "--proof")) {
@@ -124,17 +159,25 @@ async function main() {
       "  solui serve <output-directory> [port] [--api <trusted.mjs>]",
       "  solui dev <source.solui> <output-directory> [port] [build options] [--api <trusted.mjs>]",
       "  solui inspect <output-directory> [element-id] [page-id] [--offset n] [--limit n] [--after scenarios.json] [--aria]",
+      "  solui plan <source.solui> [options.json] [--rows | [--against <candidate.solui>] [--after <options.json>]]",
       "  solui verify <output-directory> [scenarios.json] [--summary] [--report report.json] [--api <trusted.mjs>]",
       "  solui source <source.solui> <element-id>",
+      "  solui compact <source.solui> <new-source.solui>",
       "  solui patch <source.solui> <change.json> <new-source.solui>",
       "  solui repair <source.solui> <repair.json> <new-source.solui> [build options] [--api <trusted.mjs>]",
       "  solui repair-project <entry.solui> <repair.json> <new-source-directory> [build options] [--api <trusted.mjs>]",
-      "  solui metrics <runs.json> [--paired]",
+      "  solui metrics <runs.json> [--paired [candidate-stack]]",
       "  solui export <build-directory> <new-public-directory> [--proof report.json]",
       "  solui guide [topic]",
     ].join("\n"));
   }
   console.log(JSON.stringify(await buildFile(input, output, buildOptions(flags))));
+}
+
+async function readSpatialOptions(path: string): Promise<SpatialOptions> {
+  const options = JSON.parse(await readFile(path, "utf8"));
+  if (!options || typeof options !== "object" || Array.isArray(options)) throw new Error("Expected a spatial options object");
+  return options;
 }
 
 function buildOptions(flags: string[]) {

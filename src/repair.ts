@@ -11,6 +11,14 @@ export function locate(sourceMap: Record<string, SourceEntry>, id: string) {
 }
 
 export function sourceEntry(source: string, id: string, sourceMap = compile(source).sourceMap): SourceEntry {
+  if (id.startsWith("style/")) {
+    const match = /^style\/([A-Za-z_][\w-]*)(?:\/(compact|medium|expanded))?$/.exec(id);
+    if (!match) throw new Error("Invalid style address " + id);
+    const style = parse(source).children.find(node => node.kind === "style" && node.id === match[1]);
+    const node = match[2] ? style?.children.find(variant => variant.id === match[2]) : style;
+    if (!node) throw new Error("Unknown style " + id);
+    return { kind: node.kind, location: node.location, values: node.values, style: style!.id };
+  }
   if (!id.startsWith("action/")) return locate(sourceMap, id);
   const match = /^action\/([A-Za-z_][\w-]*)\/(0|[1-9]\d*)$/.exec(id);
   if (!match) throw new Error("Invalid action step address " + id);
@@ -31,6 +39,9 @@ export function replaceDeclaration(source: string, id: string, expected: string,
   compile(next);
   const affected = Object.entries(sourceMap).filter(([, node]) => node.location.start >= start && node.location.end <= end).map(([target]) => target);
   if (id.startsWith("action/")) affected.unshift(id);
+  if (id.startsWith("style/")) {
+    for (const [target, node] of Object.entries(sourceMap)) if (node.style === entry.style) affected.push(target);
+  }
   return { source: next, affected, edit: { start, end, text: replacement ?? "" } };
 }
 
@@ -39,7 +50,7 @@ export function replaceProperty(source: string, id: string, key: string, expecte
   const entry = sourceEntry(source, id, sourceMap);
   const location = entry.values[key];
   const declaration = parse(source.slice(entry.location.start, entry.location.end));
-  if (!/^[a-zA-Z_][\w-]*$/.test(key)) throw new Error("Invalid property name");
+  if (!/^@?[a-zA-Z_][\w-]*$/.test(key)) throw new Error("Invalid property name");
   if (!Object.is(declaration.props[key] ?? null, expected)) throw new Error("Property value changed since inspection");
   if (replacement === null && expected === null) throw new Error("Patch cannot remove an absent property");
   if (typeof replacement === "number" && !Number.isFinite(replacement)) throw new Error("Expected a finite number");
@@ -63,7 +74,8 @@ export function replaceProperty(source: string, id: string, key: string, expecte
   const next = source.slice(0, start) + text + source.slice(end);
   compile(next);
   const affected = Object.entries(sourceMap).filter(([, node]) =>
-    node.location.start === entry.location.start || node.writes?.some(write => write.id === id)).map(([target]) => target);
+    node.location.start === entry.location.start || node.writes?.some(write => write.id === id) ||
+    id.startsWith("style/") && node.style === entry.style).map(([target]) => target);
   if (id.startsWith("action/")) affected.unshift(id);
   return { source: next, affected, edit: { start, end, text } };
 }

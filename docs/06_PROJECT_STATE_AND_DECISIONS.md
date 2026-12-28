@@ -35,6 +35,7 @@ The owner had previously considered an AI-oriented UI development language in th
 | D-017 | Implement all 25 project requirements end to end, integrate them, resolve regressions and maintain a verification matrix with evidence. Use real implementations and report open requirements and blockers. | Authorized 2026-12-27 |
 | D-018 | Record architecture and related implementation decisions during manifestation. Review those decisions with the owner after manifestation. | Requested |
 | D-019 | Develop and verify locally on Windows. Keep browser output portable and repeat Linux checks when the owner supplies a local Linux environment. Keep the private GitHub repository and use local commands for verification. | Agreed 2026-12-27 |
+| D-020 | Optimize AI comprehension and efficiency across the full cycle without a human-readability requirement. Add browser-free visual reasoning with genuine SVG as a measured static baseline, and preserve browser verification, provider independence and all other product requirements. | Authorized by owner |
 
 The architecture review log captures the individual choices, evidence and open questions. [Architecture review log](10_ARCHITECTURE_REVIEW.md)
 
@@ -82,7 +83,7 @@ D-015 established the web compiler outputs. D-016 authorized the first implement
 The questions below are discussion prompts, not decisions:
 
 1. What is the smallest useful domain and task set for an initial proof of concept while preserving the full long-term requirements?
-2. Which language constructs and abstraction level give AI the best total-cost/accuracy trade-off without sacrificing human readability or flexibility?
+2. Which language constructs and abstraction level give AI the best total-cost and accuracy trade-off while preserving flexibility?
 3. How will actual rendered state, constraints and user intent be made inspectable and traceable, including when components have custom behavior?
 4. Which visual and functional rules are deterministic and objectively checkable? How should intentional exceptions, subjective judgments and ambiguous intent be handled?
 5. Which portion of design knowledge should be supplied by default, and how can users and AI override it without compromising predictability?

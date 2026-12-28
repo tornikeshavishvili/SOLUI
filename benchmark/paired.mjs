@@ -9,6 +9,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { chromium, webkit } from "playwright";
 import { prepareBuild, publish } from "../dist/build.js";
 import { languageGuide } from "../dist/guide.js";
+import { compactSource } from "../dist/language.js";
 import { summarizeRuns } from "../dist/metrics.js";
 import { verify } from "../dist/verify.js";
 import { bookingReferences, references } from "./references.mjs";
@@ -34,9 +35,12 @@ if (!binary || !modelPath || !model || !Number.isInteger(repeats) || repeats < 1
 const views = [{ width: 360, height: 780 }, { width: 1200, height: 800 }];
 const device = process.env.SOLUI_BENCH_DEVICE ?? "Vulkan1";
 const requestedTask = process.env.SOLUI_BENCH_TASK;
+const encodingMode = process.env.SOLUI_BENCH_ENCODING;
+const compareCompact = encodingMode === "compare" || encodingMode === "syntax";
 if (requestedTask !== undefined && !["repair", "functional", "booking", "booking-brand", "directory"].includes(requestedTask)) {
   throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking, booking-brand or directory when set");
 }
+if (compareCompact && requestedTask !== undefined) throw new Error("Encoding comparison uses the Preferences task");
 const directoryTask = requestedTask === "directory";
 const directoryDescribeState = directoryTask && process.env.SOLUI_BENCH_GUIDE === "directory-observations";
 const directoryResolvedIds = directoryDescribeState || directoryTask && process.env.SOLUI_BENCH_GUIDE === "resolved-ids";
@@ -56,7 +60,7 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const compactPreferences = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-compact";
 const preferencesIdExample = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-id-example";
-const preferencesFormGuide = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-form-guide";
+const preferencesFormGuide = compareCompact || requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-form-guide";
 const preferencesFieldScope = preferencesFormGuide ||
   requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-field-scope";
 const preferencesAdaptExample = preferencesFieldScope ||
@@ -118,7 +122,7 @@ const directoryProtocol = directoryDescribeState ? "paired-v46" : directoryResol
   directoryActionDiagnostics ? "paired-v30" :
   directoryBounded ? "paired-v29" : directoryFeedback ? "paired-v28" :
   directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24";
-const protocol = directoryTask ? directoryProtocol : brandTask ? scopedBrand ? "paired-v37" : typedBrand ? "paired-v20" : "paired-v18" :
+const protocol = compareCompact ? "paired-encoding-v3" : directoryTask ? directoryProtocol : brandTask ? scopedBrand ? "paired-v37" : typedBrand ? "paired-v20" : "paired-v18" :
   bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   preferencesFormGuide ? "paired-v57" : preferencesFieldScope ? "paired-v55" : preferencesAdaptExample ? "paired-v54" :
   preferencesIdExample ? "paired-v53" : preferencesExample ? "paired-v52" : compactPreferences ? "paired-v51" :
@@ -131,6 +135,7 @@ const revision = directoryTask ? directoryCopy.revision : mixedLocale ? revisedB
 const maxOutputTokens = preferencesGrammar ? 2000 : constrained ? 5000 : bookingTask ? 3000 : 2000;
 const baseBookingGrammar = constrained && (bookingTask || preferencesGrammar)
   ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
+const compactGrammar = compareCompact ? await readFile(new URL("./preferences-compact.gbnf", import.meta.url), "utf8") : undefined;
 const bookingSetup = "((state | action | navigation) ws)*";
 const bookingGrammar = bookingRecovery ? baseBookingGrammar.replace("(declaration ws)+",
   [bookingSetup, "page ws", bookingSetup, "page ws", bookingSetup].join(" ")) :
@@ -235,6 +240,8 @@ const stacks = {
   "html-css-js": webSyntax,
   "react-mui": reactSyntax,
 };
+const compactGuide = compareCompact ? soluiSyntax.replace(/(~~~solui\r?\n)([\s\S]*?)(~~~)/, (_, start, source, end) =>
+  start + compactSource(source) + end) : "";
 if (directoryTask) {
   const advice = "\nUse an async native submit handler to clear the old results, fetch the endpoint with URLSearchParams, and check response.ok before decoding rows. Keep status, matches and busy state separate.";
   stacks["html-css-js"] += advice + " Put the links to app.css in head and app.js at the end of body. Use DOM textContent for the response fields.";
@@ -342,10 +349,11 @@ async function ready() {
   throw new Error("The inference server did not become ready.");
 }
 
-function responseConstraint(stack, revising, repairTarget) {
+function responseConstraint(stack, revising, repairTarget, compact) {
   if (scopedBrand) return { json_schema: brandValueSchema };
   if (!constrained && !brandTask) return { response_format: { type: "json_object" } };
   if (repairTarget) return { json_schema: targetedRepair ? artifactEditSchema(Object.keys(repairTarget)) : editsSchema };
+  if (!revising && compact) return { grammar: compactGrammar };
   if (!revising && stack === "solui" && (bookingGrammar || directoryGrammar)) return { grammar: bookingGrammar ?? directoryGrammar };
   const fields = revising || brandTask ? ["find", "replace"] : stack === "react-mui" ? ["jsx"] :
     stack === "solui" ? ["source", "host"] : ["html", "css", "js"];
@@ -379,6 +387,17 @@ async function ask(messages, calls, seed, constraint) {
   });
   const choice = body.choices[0];
   return { answer: choice.message.content, finish: choice.finish_reason };
+}
+
+async function tokenizerCount(content) {
+  const response = await fetch(origin + "/tokenize", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ content, add_special: false }), signal: AbortSignal.timeout(10000),
+  });
+  if (!response.ok) throw new Error("Local tokenizer returned " + response.status);
+  const { tokens } = await response.json();
+  if (!Array.isArray(tokens)) throw new Error("Local tokenizer omitted token evidence");
+  return tokens.length;
 }
 
 async function build(dir, stack, artifact) {
@@ -536,6 +555,7 @@ try {
     if (!bookingTask && !directoryTask) runner.update(await readFile(new URL("preferences.mjs", import.meta.url)));
     if (mixedLocale) runner.update(await readFile(new URL("booking-locale.mjs", import.meta.url)));
     if (bookingGrammar) runner.update(bookingGrammar);
+    if (compactGrammar) runner.update(compactGrammar);
     if (directoryGrammar) runner.update(directoryGrammar);
     if (preferencesFormGuide) runner.update(soluiSyntax);
     if (repairFeedback) {
@@ -562,6 +582,10 @@ try {
       inference: [version.stdout.trim(), version.stderr.trim()].filter(Boolean).join("\n"),
       repeats, task, stackVersions: JSON.parse(await readFile(new URL("./package.json", import.meta.url), "utf8")).dependencies,
       views, maxCalls: 5, temperature: 0.15, maxOutputTokens,
+      ...(compareCompact && { encodingComparison: { baseline: stacks.solui, compact: compactGuide, guideTokens:
+        Object.fromEntries(await Promise.all(Object.entries({ ...stacks, "solui-compact": compactGuide }).map(async ([stack, text]) =>
+          [stack, await tokenizerCount(text)]))),
+        note: "Same task, model, verifier and JSON response shape. Each SOLUI guide has a matching generation grammar." } }),
       ...(constrained && { constraints: {
         solui: directoryBounded ? directoryGrammarName : directoryFeedback ? "directory.gbnf plus service feedback properties" :
           directoryGuide ? directoryGrammarName : bookingRecovery ? "booking.gbnf with two required pages" :
@@ -692,11 +716,13 @@ try {
     }, null, 2) + "\n");
     const runs = [];
     for (let run = 1; run <= repeats; run++) {
-      const candidates = Object.keys(stacks);
+      const candidates = encodingMode === "syntax" ? ["solui", "solui-compact"] :
+        [...Object.keys(stacks), ...(compareCompact ? ["solui-compact"] : [])];
       const pivot = (run - 1) % candidates.length;
       const order = [...candidates.slice(pivot), ...candidates.slice(0, pivot)];
-      for (const stack of order) {
-        const dir = await mkdtemp(join(work, stack + "-"));
+      for (const candidateStack of order) {
+        const stack = candidateStack === "solui-compact" ? "solui" : candidateStack;
+        const dir = await mkdtemp(join(work, candidateStack + "-"));
         const seeded = repairTask ? seededArtifact(stack, originals[stack]) : undefined;
         let working = seeded?.artifact;
         let excerpt = seeded?.excerpt;
@@ -712,7 +738,7 @@ try {
             : "A Preferences screen clips its description. Let the full description wrap on narrow screens while retaining its exact wording. The source excerpt is ") +
               (scopedBrand ? "" : (brandTask ? " The source excerpt is " : "") + seeded.excerpt) },
         ] : [
-          { role: "system", content: stacks[stack] +
+          { role: "system", content: (candidateStack === "solui-compact" ? compactGuide : stacks[stack]) +
             (repairFeedback && !bookingRecovery && !compactPreferences && !preferencesExample ? "\n" + patchInstructions : "") },
           { role: "user", content: prompt + bookingConstraints },
         ];
@@ -779,7 +805,8 @@ try {
           let parsed = false;
           try {
             const seed = preciseFeedback && attempt ? run * 100 + attempt : run;
-            const constraint = fieldScope?.request ?? responseConstraint(stack, revising, repairing ? repairTarget : undefined);
+            const constraint = fieldScope?.request ?? responseConstraint(stack, revising, repairing ? repairTarget : undefined,
+              candidateStack === "solui-compact");
             ({ answer, finish } = await ask(fieldScope?.messages ?? messages, calls, seed, constraint));
           } catch (error) {
             defects = ["Inference transport failed: " + error.message];
@@ -836,6 +863,8 @@ try {
           await writeFile(join(dir, "answer-" + attempt + ".txt"), answer ?? "");
           rounds.push({
             revision: revising, defects, tokens: calls.at(-1), elapsedMs: Math.round(performance.now() - roundStarted),
+            ...(compareCompact && { diagnosticTokens: defects.length || observations?.size
+              ? await tokenizerCount(JSON.stringify({ defects, observations: [...(observations ?? [])] })) : 0 }),
             ...(exactRevision ? { manualChecks: [...manualChecks] } : {}),
             ...(inputChecks && { inputContrast: inputChecks }),
             ...(observations && { repairing, observations: [...observations].map(value => JSON.parse(value)) }),
@@ -906,7 +935,7 @@ try {
           }
         }
         const record = {
-          id: model + "/" + task + "/" + run + "/" + stack, pair: String(run), task, stack, model,
+          id: model + "/" + task + "/" + run + "/" + candidateStack, pair: String(run), task, stack: candidateStack, model,
           artifactDirectory: basename(dir),
           tokenizer: model + " GGUF", protocol, mode: "text",
           verified: !defects.length && (repairTask || rounds.at(-1).revision), elapsedMs: Math.round(performance.now() - started),

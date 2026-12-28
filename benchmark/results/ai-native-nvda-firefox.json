@@ -1,0 +1,356 @@
+{
+  "platform": "win32",
+  "engine": "firefox",
+  "browser": "162.0.1",
+  "screenReader": "NVDA 2026.3.3",
+  "probes": [
+    {
+      "check": "Native Arabic heading in browse mode",
+      "expected": "تفتح\\s+المكتبة\\s+صباح",
+      "attemptedAt": "2026-12-28T16:10:28.661Z",
+      "announced": true,
+      "latencyMs": 309,
+      "heard": [
+        "[LangChangeCommand ('ar'), 'تفتح المكتبة صباحًا.', LangChangeCommand ('en_GB'), 'heading', 'level 2']"
+      ],
+      "browserEvidence": "- heading \"تفتح المكتبة صباحًا.\" [level=2]"
+    },
+    {
+      "check": "Native localized status",
+      "expected": "تتوفر\\x20ثلاثة\\x20مواعيد",
+      "attemptedAt": "2026-12-28T16:10:37.026Z",
+      "announced": true,
+      "latencyMs": 423,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'تتوفر ثلاثة مواعيد. ']"
+      ],
+      "browserEvidence": "- text: تتوفر ثلاثة مواعيد."
+    },
+    {
+      "check": "Compiled Arabic heading in browse mode",
+      "expected": "تفتح\\s+المكتبة\\s+صباح",
+      "attemptedAt": "2026-12-28T16:10:38.802Z",
+      "announced": true,
+      "latencyMs": 310,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Compiled language reference', 'main landmark', LangChangeCommand ('ar'), 'تفتح المكتبة صباحًا.', LangChangeCommand ('en_GB'), 'heading', 'level 2']"
+      ],
+      "browserEvidence": "- heading \"تفتح المكتبة صباحًا.\" [level=2]"
+    }
+  ],
+  "controls": [
+    {
+      "check": "Grouped native date label",
+      "expected": "تاريخ الموعد",
+      "attemptedAt": "2026-12-28T16:10:29.847Z",
+      "announced": true,
+      "latencyMs": 127,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'main landmark', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_GB'), 'تاريخ الموعد', 'grouping', 'invalid entry', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_GB'), 'تاريخ الموعد', 'date edit', 'required', 'invalid entry', 'multi line', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_GB'), 'Month', 'spin button', CancellableSpeech (still valid)]"
+      ],
+      "browserEvidence": "- textbox \"تاريخ الموعد\" [required]"
+    },
+    {
+      "check": "Native inline status",
+      "expected": "\\x69nline\\x20control\\x20updated",
+      "attemptedAt": "2026-12-28T16:10:31.065Z",
+      "announced": true,
+      "latencyMs": 407,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'inline control updated. ']"
+      ],
+      "browserEvidence": "- text: inline control updated."
+    }
+  ],
+  "references": [
+    {
+      "check": "Native implicit status",
+      "expected": "\\x69mplicit\\x20control\\x20updated",
+      "attemptedAt": "2026-12-28T16:10:32.889Z",
+      "announced": true,
+      "latencyMs": 408,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'implicit control updated. ']"
+      ],
+      "browserEvidence": "- status: implicit control updated."
+    },
+    {
+      "check": "Native explicit status",
+      "expected": "\\x65xplicit\\x20control\\x20updated",
+      "attemptedAt": "2026-12-28T16:10:34.066Z",
+      "announced": true,
+      "latencyMs": 435,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'explicit control updated. ']"
+      ],
+      "browserEvidence": "- status: explicit control updated."
+    },
+    {
+      "check": "Native Arabic date label",
+      "expected": "تاريخ الزيارة",
+      "attemptedAt": "2026-12-28T16:10:35.810Z",
+      "announced": true,
+      "latencyMs": 125,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'تاريخ الزيارة', 'date edit', 'required', 'invalid entry', 'multi line', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_GB'), 'Month', 'spin button', CancellableSpeech (still valid)]"
+      ],
+      "browserEvidence": "- textbox \"تاريخ الزيارة\" [required]"
+    }
+  ],
+  "findings": [
+    {
+      "check": "Booking email label",
+      "expected": "email address",
+      "attemptedAt": "2026-12-28T16:10:40.659Z",
+      "announced": true,
+      "latencyMs": 125,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Book an appointment', 'main landmark', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_GB'), 'Email address', 'edit', 'required', 'invalid entry', 'has auto complete', CancellableSpeech (still valid), 'blank']"
+      ]
+    },
+    {
+      "check": "Booking route focus",
+      "expected": "confirmation",
+      "attemptedAt": "2026-12-28T16:10:41.873Z",
+      "announced": true,
+      "latencyMs": 438,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Confirmation', 'main landmark', 'Appointment confirmation', 'heading', 'level 1', 'Email address', 'Back to booking']"
+      ]
+    },
+    {
+      "check": "Workboard dialog opening",
+      "expected": "new project|project name",
+      "attemptedAt": "2026-12-28T16:10:43.619Z",
+      "announced": true,
+      "latencyMs": 424,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'New project', 'dialog', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_GB'), 'New project', 'dialog', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_GB'), 'Project name', 'edit', 'required', 'invalid entry', 'has auto complete', CancellableSpeech (still valid), 'blank']"
+      ]
+    },
+    {
+      "check": "Workboard restored trigger focus",
+      "expected": "add project",
+      "attemptedAt": "2026-12-28T16:10:44.805Z",
+      "announced": true,
+      "latencyMs": 438,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Cancel', 'button']",
+        "[LangChangeCommand ('en_GB'), 'banner landmark', 'Workspace', 'navigation landmark', 'same page', 'link', 'current page', 'Board']",
+        "[LangChangeCommand ('en_GB'), 'Project board', 'main landmark', 'Add project', 'button']"
+      ]
+    },
+    {
+      "check": "Workboard save status",
+      "expected": "project added",
+      "attemptedAt": "2026-12-28T16:10:46.612Z",
+      "announced": true,
+      "latencyMs": 508,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'banner landmark', 'Workspace', 'navigation landmark', 'same page', 'link', 'current page', 'Board']",
+        "[LangChangeCommand ('en_GB'), 'Project board', 'main landmark', 'Add project', 'button']",
+        "[LangChangeCommand ('en_GB'), 'Project added ']"
+      ],
+      "browserEvidence": "- status: Project added"
+    },
+    {
+      "check": "Arabic date label",
+      "expected": "تاريخ الاستشارة",
+      "attemptedAt": "2026-12-28T16:10:49.626Z",
+      "announced": true,
+      "latencyMs": 124,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'المواعيد المتاحة', 'main landmark', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_GB'), 'تاريخ الاستشارة', 'grouping', 'invalid entry', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_GB'), 'تاريخ الاستشارة', 'date edit', 'required', 'invalid entry', 'multi line', CancellableSpeech (still valid)]",
+        "[LangChangeCommand ('en_GB'), 'Month', 'spin button', CancellableSpeech (still valid)]"
+      ],
+      "browserEvidence": "- textbox \"تاريخ الاستشارة\" [required]"
+    },
+    {
+      "check": "Arabic out-of-range status",
+      "expected": "التاريخ خارج نطاق الحجز",
+      "attemptedAt": "2026-12-28T16:10:50.858Z",
+      "announced": true,
+      "latencyMs": 420,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'unavailable']",
+        "[LangChangeCommand ('en_GB'), 'التاريخ خارج نطاق الحجز. اختر يومًا آخر. ']"
+      ],
+      "browserEvidence": "- status: التاريخ خارج نطاق الحجز. اختر يومًا آخر."
+    },
+    {
+      "check": "Arabic success status",
+      "expected": "يتوفر موعد واحد",
+      "attemptedAt": "2026-12-28T16:10:52.063Z",
+      "announced": true,
+      "latencyMs": 318,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'يتوفر موعد واحد. ']"
+      ],
+      "browserEvidence": "- status: يتوفر موعد واحد."
+    },
+    {
+      "check": "Directory Tab to query",
+      "expected": "name or team",
+      "attemptedAt": "2026-12-28T16:10:53.807Z",
+      "announced": true,
+      "latencyMs": 407,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Name or team', 'edit', 'required', 'invalid entry', CancellableSpeech (still valid), 'blank']"
+      ],
+      "browserEvidence": "- searchbox \"Name or team\" [required]"
+    },
+    {
+      "check": "Directory Tab to submit",
+      "expected": "\\bsearch\\b",
+      "attemptedAt": "2026-12-28T16:10:55.082Z",
+      "announced": true,
+      "latencyMs": 405,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Search', 'button']"
+      ],
+      "browserEvidence": "- button \"Search\""
+    },
+    {
+      "check": "Directory Tab to contactName",
+      "expected": "full name",
+      "attemptedAt": "2026-12-28T16:10:56.795Z",
+      "announced": true,
+      "latencyMs": 420,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Full name', 'edit', 'required', 'invalid entry', 'has auto complete', CancellableSpeech (still valid), 'blank']"
+      ],
+      "browserEvidence": "- textbox \"Full name\" [required]"
+    },
+    {
+      "check": "Directory Tab to contactTeam",
+      "expected": "\\bteam\\b",
+      "attemptedAt": "2026-12-28T16:10:58.081Z",
+      "announced": true,
+      "latencyMs": 405,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Team', 'edit', 'required', 'invalid entry', 'has auto complete', CancellableSpeech (still valid), 'blank']"
+      ],
+      "browserEvidence": "- textbox \"Team\" [required]"
+    },
+    {
+      "check": "Directory Tab to add",
+      "expected": "add teammate",
+      "attemptedAt": "2026-12-28T16:10:59.906Z",
+      "announced": true,
+      "latencyMs": 407,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Add teammate', 'button']"
+      ],
+      "browserEvidence": "- button \"Add teammate\""
+    },
+    {
+      "check": "Directory Shift+Tab to contactTeam",
+      "expected": "\\bteam\\b",
+      "attemptedAt": "2026-12-28T16:11:01.077Z",
+      "announced": true,
+      "latencyMs": 415,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Team', 'edit', 'required', 'invalid entry', 'has auto complete', CancellableSpeech (still valid), 'blank']"
+      ],
+      "browserEvidence": "- textbox \"Team\" [required]"
+    },
+    {
+      "check": "Directory Shift+Tab to contactName",
+      "expected": "full name",
+      "attemptedAt": "2026-12-28T16:11:02.908Z",
+      "announced": true,
+      "latencyMs": 423,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Full name', 'edit', 'required', 'invalid entry', 'has auto complete', CancellableSpeech (still valid), 'blank']"
+      ],
+      "browserEvidence": "- textbox \"Full name\" [required]"
+    },
+    {
+      "check": "Directory Shift+Tab to submit",
+      "expected": "\\bsearch\\b",
+      "attemptedAt": "2026-12-28T16:11:04.093Z",
+      "announced": true,
+      "latencyMs": 407,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Search', 'button']"
+      ],
+      "browserEvidence": "- button \"Search\""
+    },
+    {
+      "check": "Directory Shift+Tab to query",
+      "expected": "name or team",
+      "attemptedAt": "2026-12-28T16:11:05.801Z",
+      "announced": true,
+      "latencyMs": 436,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Name or team', 'edit', 'required', 'invalid entry', CancellableSpeech (still valid), 'blank']"
+      ],
+      "browserEvidence": "- searchbox \"Name or team\" [required]"
+    },
+    {
+      "check": "Directory invalid search status",
+      "expected": "enter at least two letters",
+      "attemptedAt": "2026-12-28T16:11:07.016Z",
+      "announced": true,
+      "latencyMs": 318,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Enter at least two letters and try again. ']"
+      ],
+      "browserEvidence": "- status: Enter at least two letters and try again."
+    },
+    {
+      "check": "Directory empty search status",
+      "expected": "no teammates found",
+      "attemptedAt": "2026-12-28T16:11:08.883Z",
+      "announced": true,
+      "latencyMs": 331,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'No teammates found. ']"
+      ],
+      "browserEvidence": "- status: No teammates found."
+    },
+    {
+      "check": "Directory first heading",
+      "expected": "\\x46ind\\x20a\\x20teammate",
+      "attemptedAt": "2026-12-28T16:11:10.081Z",
+      "announced": true,
+      "latencyMs": 304,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Team directory', 'main landmark', 'Find a teammate', 'heading', 'level 1']"
+      ],
+      "browserEvidence": "- heading \"Find a teammate\" [level=1]"
+    },
+    {
+      "check": "Directory next heading",
+      "expected": "\\x41dd\\x20a\\x20teammate",
+      "attemptedAt": "2026-12-28T16:11:11.917Z",
+      "announced": true,
+      "latencyMs": 302,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Add a teammate', 'heading', 'level 2']"
+      ],
+      "browserEvidence": "- heading \"Add a teammate\" [level=2]"
+    },
+    {
+      "check": "Directory previous heading",
+      "expected": "\\x46ind\\x20a\\x20teammate",
+      "attemptedAt": "2026-12-28T16:11:13.087Z",
+      "announced": true,
+      "latencyMs": 424,
+      "heard": [
+        "[LangChangeCommand ('en_GB'), 'Find a teammate', 'heading', 'level 1']"
+      ],
+      "browserEvidence": "- heading \"Find a teammate\" [level=1]"
+    }
+  ],
+  "failures": []
+}

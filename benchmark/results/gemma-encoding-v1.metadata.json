@@ -1,0 +1,60 @@
+{
+  "protocol": "paired-encoding-v1",
+  "model": "Gemma-4-E2B-Q4_K_M",
+  "device": "Vulkan1",
+  "modelSha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+  "compilerSha256": "74f569855b7f0f0a86894f34cdc5bff15a336b60e59cdd5bd2b7bfd55e85fa18",
+  "runnerSha256": "d947e7c90bcc1ce0371796a4b078c2d8af84f22edd24b4a59dd5036ead7ea946",
+  "browser": "161.0.8219.4",
+  "node": "v24.21.0",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX"
+  },
+  "inference": "version: 1.2.0-dev (build 13723, commit a08d6ab72)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "repeats": 3,
+  "task": "preferences-generation-and-revision",
+  "stackVersions": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 780
+    },
+    {
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "maxCalls": 5,
+  "temperature": 0.15,
+  "maxOutputTokens": 2000,
+  "encodingComparison": {
+    "baseline": "Return `{\"source\":\"...\"}`. Use the requested text, distinct IDs and the actual input ID in `from`.\n\n~~~solui\napp survey version=1 {\n  state r value=\"\";\n  action save { set r from=n; }\n  page home \"Survey\" {\n    heading h \"Survey\"; text d \"Leave a comment.\";\n    form f action=save { input n \"Comment\" required=true; button b \"Send\" submit=true; }\n    text s bind=r live=true;\n  }\n}\n~~~",
+    "compact": "Return `{\"source\":\"...\"}`. Use the requested text, distinct IDs and the actual input ID in `from`.\n\n~~~solui\napp survey version=1{\nstate r=\"\"\naction save{\nset r from=n\n}\npage home \"Survey\"{\nheading h \"Survey\"\ntext d \"Leave a comment.\"\nform f=save{\ninput n \"Comment\" required=true\nbutton b \"Send\" submit=true\n}\ntext s bind=r live=true\n}\n}\n~~~\nNewlines terminate leaf declarations. state ID=value and form ID=action are positional forms. Match the syntax of the example.",
+    "note": "Same task, model, verifier and JSON response contract. Only the SOLUI authoring guide differs."
+  },
+  "constraints": {
+    "solui": "booking.gbnf with one required page",
+    "browserStacks": "required JSON string fields",
+    "revision": "required JSON string fields"
+  },
+  "retries": "Exact artifact edits with compact observations from the rendered page.",
+  "preferencesGrammar": "Constrain one page in SOLUI and require an exact description edit after the keyboard, validation, layout and accessibility checks pass. All stacks retain the previous draft for a targeted repair.",
+  "initialPrompt": "SOLUI receives the packaged form echo quickstart. The task, baseline prompts, grammar, repair and browser checks match v55.",
+  "fieldRepair": "SOLUI can repair a form reference through the compiler's scoped field choices.",
+  "referenceManualChecks": {
+    "solui": [],
+    "html-css-js": [],
+    "react-mui": [
+      "color-contrast for #_r_0_"
+    ]
+  }
+}

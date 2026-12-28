@@ -6,9 +6,9 @@ SOLUI v1 describes web interfaces, state, and actions. The compiler emits HTML, 
 
 ~~~ebnf
 source      = declaration ;
-declaration = identifier identifier [ string ] { property }
-              ( ";" | "{" { declaration } "}" ) ;
-property    = identifier "=" value ;
+declaration = identifier identifier [ "=" value ] [ string ] { property }
+              ( ";" | leaf_end | "{" { declaration } "}" ) ;
+property    = [ "@" ] identifier "=" value ;
 value       = string | number | boolean | identifier ;
 boolean     = "true" | "false" ;
 identifier  = ( letter | "_" ) { letter | digit | "_" | "-" } ;
@@ -16,7 +16,23 @@ identifier  = ( letter | "_" ) { letter | digit | "_" | "-" } ;
 
 Identifiers use ASCII letters. Strings use JSON quoting and escapes. Put Unicode content inside strings. Numbers are finite decimal literals and can use fractions or exponents. Bare identifiers denote text except for the two booleans. A hash begins a line comment outside strings. Source locations count lines and columns from one and UTF-16 offsets from zero.
 
-A single positional string immediately after an ID sets title on an app or page and label elsewhere. The equivalent named property is also available. Use a semicolon to end a leaf and braces to enclose children. Duplicate properties and invalid references produce compile errors.
+A single positional string before named properties sets title on an app or page and label elsewhere. A leaf ends at a semicolon, a newline before the next declaration, a closing brace, or the end of input. Braces enclose children. A named property may continue on a following line. Duplicate properties and invalid references produce compile errors.
+
+A positional value after the ID is available for these declarations. A quoted label can follow it.
+
+| Declaration | Implicit property |
+| --- | --- |
+| state, set | value |
+| include | file |
+| use, slot | component |
+| form | action |
+| link | to |
+| repeat, table | collection |
+| image, video, audio | src |
+
+The named forms are equivalent. For example, `form f=save { … }` and `form f action=save { … }` compile identically. `solui compact <source> <new-source>` converts one entry or module to compact syntax and drops comments. It writes a new file. Building, source lookup, patching, and guarded repair accept both syntax forms.
+
+A button inside a form defaults to submitting that form when it declares neither an action nor a submit value. An explicit action still creates an action button, and an explicit `submit` value still controls its original behavior.
 
 ~~~solui
 app feedback "Feedback" version=1 theme=auto {
@@ -118,6 +134,12 @@ A native number input keeps a numeric state numeric when binding directly or ass
 Action values can read "$state.name", "$form.field" and "$item.field". The special "$item.key" refers to the enclosing row key. Mutations validate collection rows and keys before committing.
 
 ## Styles, localization, and edits
+
+Styles accept `position=relative` and `position=absolute`, logical offsets `x` and `y` in pixels or CSS length units, an integer `layer` for z-order, and `columns` for a grid with equal tracks. An absolute child's offsets use the nearest positioned ancestor. With inherited RTL direction, positive `x` measures from the right. Apply responsive overrides with `at compact`, `at medium` and `at expanded`.
+
+Prefix a style property with `@` to set it directly on a visual element. For example, `stack mark @position=absolute @x=16 @y=8 @width=48 @height=32 @bg=primary` places a filled box in a positioned ancestor. Direct style values override the referenced style, including its breakpoint rules. Use a named style for reusable values or viewport-specific overrides. Use the rendered ID and a property like `@x` to patch a direct style value.
+
+Lookup and patch IDs of the form `style/styleId` and `style/styleId/compact` address the source style or a breakpoint override. A style change reports affected rendered IDs. `solui plan <source> [options.json] [--against <candidate>]` predicts layout and compares an edit by those IDs before browser verification. [Prediction contract](13_AI_NATIVE_LAYOUT.md)
 
 Material colors follow the accent seed. Theme can be light, dark or auto. Style declarations can override colors, typography, spacing, alignment, sizing and layout. A trusted CSS file can define additional styles, fonts and animations. Use the assets build option to package an approved local asset directory. The browser layout uses logical sizing and spacing in right-to-left and left-to-right directions.
 

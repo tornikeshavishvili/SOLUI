@@ -5,7 +5,7 @@ export { exportSite } from "./export.js";
 export { languageGuide } from "./guide.js";
 export { loadProject } from "./project.js";
 export type { SourceEntry } from "./compiler.js";
-export { parse, SourceError } from "./language.js";
+export { compactSource, parse, SourceError } from "./language.js";
 export type { Element, Location, Scalar } from "./language.js";
 export { locate, replaceDeclaration, replaceProperty, sourceEntry } from "./repair.js";
 export { guardedRepair, guardedProjectRepair } from "./guarded-repair.js";
@@ -15,3 +15,5 @@ export { verify, parseScenarios, parseSuite, summarizeVerification } from "./ver
 export type { Exception, InspectOptions, Scenario, Step, View } from "./verify.js";
 export type { Component, ComponentContext, Provider } from "./extensions.js";
 export type { Row } from "./collections.js";
+export { compareLayouts, formatLayoutRows, predictLayout } from "./spatial.js";
+export type { SpatialOptions } from "./spatial.js";

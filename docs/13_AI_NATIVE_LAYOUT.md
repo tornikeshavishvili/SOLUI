@@ -1,0 +1,57 @@
+# AI-native syntax and pre-render layout
+
+The owner authorized optimizing the complete AI development cycle and removed human source readability from the acceptance criteria. The visual objective is at least SVG-level reasoning on matched static problems, with independent responsive evaluation. This amendment affects owner items 1, 4, 5, 14–19 and 24–25, and detailed IDs LANG-02–05, LANG-08–12, AI-01–09, VAL-02–07 and MET-01–12. The [verification matrix](08_VERIFICATION_MATRIX.md) continues to govern release acceptance.
+
+## Implementation decisions
+
+| ID | Decision | Evidence and trade-off |
+| --- | --- | --- |
+| A-111 | Keep one forward path from source locations and semantic AST to browser artifacts. Accept newline-terminated leaves and a positional primary value for common declarations. | Existing v1 files still build. The compact forms use the same validators and edit offsets. Two GGUF tokenizers counted 13–21% fewer source tokens across the four release apps. The JSON tuple experiment increased model token counts on every app. |
+| A-112 | Use the compiler's expanded IDs and resolved declarations for a browser-free layout projection. | SOLUI supplies the layout relationships before rendering. Explicitly sized and positioned boxes have a narrow reliable geometry subset. Text, custom CSS, native controls and extensions create uncertainty that travels with the result. |
+| A-113 | Express spatial constraints with inline or named styles, logical offsets, position, integer layering and grid columns. | Browser CSS implements the same constraints and the spatial planner consumes the relevant breakpoint values. The inline form keeps geometry next to element IDs and allows changing a property directly by ID. Responsive form and content layouts continue to use flow. |
+| A-114 | Compare proposed edits using the same views and element IDs, then guard the change with real browser scenarios. | Style and breakpoint source addresses support expected-value edits. Release proof requires browser verification. |
+| A-115 | Count tokens on real model tokenizers and retain results across all seeded attempts. | The local model runner records authored prompts, raw answers, exact usage and failures. The paired Preferences task compares both SOLUI guides with native HTML/CSS/JS and React plus MUI. |
+
+SVG's explicit shapes and coordinates provide a static comparator. CSS flex and grid offer viewport-dependent flow and sizing that generally require more input than fixed rectangles. The layout projection shares the compiler's semantics and models common constraints without implementing the full CSS cascade, text shaping or native widget layout. VGBench motivated objective geometry questions, and structured decoding separates response-schema compliance from answer accuracy. The token results support a small positional syntax over the tested JSON tuple form. Numeric aliases and opaque compression would add a dictionary or encoder to the workflow and are still unverified as improvements. [SVG coordinates](https://www.w3.org/TR/SVG2/coords.html) · [CSS Flexbox](https://www.w3.org/TR/css-flexbox-1/) · [CSS Grid](https://www.w3.org/TR/css-grid-2/) · [VGBench](https://arxiv.org/abs/2407.10972) · [XGrammar](https://arxiv.org/abs/2411.15100)
+
+Yoga supports flex layout; Taffy also supports grid and block layout. Either still needs a mapping from SOLUI semantics and a measurement function for content. A compact constraint projection avoids adding a second layout dependency for explicitly positioned rectangles, but the full-app results justify evaluating a layout solver for intrinsically sized content. TOON's tabular encoding motivated keeping the same columns across many spatial rows. The accompanying runner counts actual tokens for both JSON and rows. [Yoga](https://www.yogalayout.dev/docs/about-yoga) · [Taffy](https://docs.rs/taffy/latest/taffy/index.html) · [TOON evaluation](https://ieeexplore.ieee.org/abstract/document/11578959)
+
+## Workflow
+
+~~~sh
+node dist/cli.js compact examples/appointment.solui .solui/appointment.compact.solui
+node dist/cli.js plan examples/appointment.solui --rows
+node dist/cli.js plan examples/workboard.solui plan-options.json
+node dist/cli.js plan examples/appointment.solui plan-options.json --against .solui/candidate.solui
+node dist/cli.js source examples/workboard.solui style/statusLine
+~~~
+
+For a project with modules, convert each file to its corresponding path in a new project directory. Include paths are retained. The planning command compiles modules and expands component instances, selecting the first route by default. The optional JSON accepts `page`, `id`, `offset`, `limit`, and `views` entries with width, height, color scheme and text scale. `state` replaces initial scalar values while retaining runtime types. `text` supplies hypothetical display copy keyed by public ID. Set `customCss` or `host` when the eventual build supplies either attachment so uncertainty is carried through the report.
+
+An element row gives ID, kind, rendered parent, initial viewport CSS-pixel x/y/width/height, layout mode, caveats and selected appearance properties. Use IDs with `source`, `patch` and `repair`. Comparisons should use the same page, scope, and views. A finding describes estimated clipping, overflow or intersection with another box. A planned intersection may be intentional. A modeled result gives geometry within the projection's stated constraints. Check rendered coordinates even for modeled results. Larger collections are sampled. Modal state, custom CSS, native controls and font metrics require browser inspection. The report omits private element rows and labels.
+
+Use `--rows` for a line-based report with the same boxes, findings and scope limits. Its caveat indices are one-based into each view's comma-separated caveat list. Use JSON when another tool needs stable fields, and use the row form when feeding repeated boxes to a text model.
+
+Request `relations` with an array of `{"from":"amber","to":"teal"}` pairs to compute offsets, gaps, and intersection without passing a full layout to the model. The signed `gapX` is the target's left edge minus the source's right edge, and `gapY` uses the corresponding bottom and top edges. Relations reflect the initial viewport and are evaluated independently of box pagination. A pair with hidden or private geometry is unavailable. Comparisons include relations before and after the edit.
+
+Use `--after <options.json>` to compare alternate state or text at the same view sizes. Options from that file replace matching fields in the candidate's options. Supply `--against` as well to change the source and the candidate inputs together.
+
+## Acceptance gates
+
+1. Preserve compiled behavior for legacy source and compact equivalents. Exercise compilation, packaging, supported browsers, integrations, accessibility, repair, performance and regression protection.
+2. Compare the complete task from first prompt through verified revision against existing SOLUI, capable native implementations and React/MUI on matched seeds. Report success rate, tokens per success including failed attempts, peak context, documentation, diagnostics, retries, time and protected behavior. Accept an optimization only when the evidence shows lower costs and comparable quality across the supported tasks.
+3. Use at least 30 matched static problems per model family across composition, visual hierarchy, appearance and prospective edits. Require at least SVG's observed accuracy and at least 95% of its accuracy at the lower end of a 95% paired bootstrap interval. Compare context and time costs independently. Cover two model families. Keep a separate responsive set with viewport, orientation, text and data variations. Track every missed answer, failed generation and repair.
+4. For claimed modeled geometry, require box deviations of at most 2 CSS pixels in at least 95% of cases on each of Chromium, Firefox and WebKit. Require seeded overlap and clipping detection against independently measured boxes. Track coverage, false positives and misses separately for estimated layouts, and measure first-render defects and verification cycles on model-generated apps.
+5. Recheck all 25 owner requirements and retain open accessibility, design, deployment and comparative evaluation evidence in the verification matrix.
+
+The first benchmark suite uses coordinate, size, appearance, spacing and prospective intersection questions with known answers. Broader compositions and generation tasks still need verification. The full-application results support using the current projection as a coarse aid. Acceptance remains open.
+
+## Reproduce locally
+
+~~~sh
+npm run test:verify
+node benchmark/spatial-browser.mjs .solui/spatial-browser.json
+node benchmark/spatial-model.mjs <llama-server> <model.gguf> <model-label> .solui/spatial-model.json 3
+~~~
+
+Set `SOLUI_BENCH_ENCODING=compare` and run the existing paired benchmark for the full-cycle Preferences comparison. Model inference is optional during development and absent from compiled applications. See the [benchmark protocol](../benchmark/README.md) and [verification matrix](08_VERIFICATION_MATRIX.md).

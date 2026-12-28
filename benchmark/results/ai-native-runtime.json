@@ -1,0 +1,80 @@
+[
+  {
+    "node": "v24.21.0",
+    "engine": "chromium",
+    "browser": "161.0.8219.4",
+    "results": [
+      {
+        "rows": 10000,
+        "compile": {
+          "samples": 10,
+          "p50Ms": 30.68,
+          "p95Ms": 52.52
+        },
+        "load": {
+          "samples": 10,
+          "p50Ms": 151.84,
+          "p95Ms": 205.8
+        },
+        "update": {
+          "samples": 25,
+          "p50Ms": 8,
+          "p95Ms": 13
+        },
+        "appBytes": 677286
+      }
+    ]
+  },
+  {
+    "node": "v24.21.0",
+    "engine": "firefox",
+    "browser": "162.0.1",
+    "results": [
+      {
+        "rows": 10000,
+        "compile": {
+          "samples": 10,
+          "p50Ms": 34.17,
+          "p95Ms": 54.74
+        },
+        "load": {
+          "samples": 10,
+          "p50Ms": 161.99,
+          "p95Ms": 558.63
+        },
+        "update": {
+          "samples": 25,
+          "p50Ms": 9,
+          "p95Ms": 12
+        },
+        "appBytes": 677286
+      }
+    ]
+  },
+  {
+    "node": "v24.21.0",
+    "engine": "webkit",
+    "browser": "27.2",
+    "results": [
+      {
+        "rows": 10000,
+        "compile": {
+          "samples": 10,
+          "p50Ms": 28.83,
+          "p95Ms": 47.68
+        },
+        "load": {
+          "samples": 10,
+          "p50Ms": 422.46,
+          "p95Ms": 479.16
+        },
+        "update": {
+          "samples": 25,
+          "p50Ms": 10,
+          "p95Ms": 12
+        },
+        "appBytes": 677286
+      }
+    ]
+  }
+]

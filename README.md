@@ -28,6 +28,7 @@ Open the URL printed by the preview server. In another terminal, inspect the ren
 
 ~~~sh
 node dist/cli.js inspect .solui/appointment bookingForm
+node dist/cli.js plan examples/appointment.solui
 node dist/cli.js verify .solui/appointment examples/appointment.scenarios.json
 npm test
 npm run test:browser
@@ -35,7 +36,7 @@ npm run test:release
 npm run test:regression
 ~~~
 
-[Prototype guide](docs/07_MANIFESTATION.md) covers the language, source lookup, targeted repair, the localized example, benchmark accounting, and current limits.
+[Prototype guide](docs/07_MANIFESTATION.md) covers building, inspecting and repairing apps. The [AI-native language and layout review](docs/13_AI_NATIVE_LAYOUT.md) covers compact syntax, browser-free layout comparison and benchmark evidence.
 
 Run `npm run test:verify` for the local release suite and `npm run test:accessibility` for the platform's screen-reader audit. [Local prerequisites and reports](docs/12_RELEASE_REVIEW.md#local-verification)
 
