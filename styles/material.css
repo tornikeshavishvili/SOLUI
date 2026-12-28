@@ -248,6 +248,7 @@ progress { inline-size: 100%; }
   }
 }
 @media (max-width: 599px) {
+  h1 { font-size: 1.5rem; }
   .app-bar { gap: .75rem; }
   .app-bar:has(nav) { padding-block-start: 1rem; }
   nav { flex: 1 1 100%; }

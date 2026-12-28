@@ -63,6 +63,7 @@ test("Material headings and action labels keep their words intact at 320px with 
   await mkdir(".solui", { recursive: true });
   const root = await mkdtemp(join(".solui", "release-reflow-"));
   for (const [app, ids] of [
+    ["appointment", ["bookingTitle"]],
     ["workboard", ["cards--project--actions--done--item--atlas"]],
     ["availability", ["lookupButton"]],
     ["directory", ["title", "addHeading"]],

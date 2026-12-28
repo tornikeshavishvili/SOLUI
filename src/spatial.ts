@@ -223,7 +223,8 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     let leading = 1.5;
     if (kind === "heading") {
       const level = Number(props.level ?? 1);
-      font = level === 1 ? clamp(2 * rem, .033 * vw, 2.875 * rem) : (level === 2 ? 1.375 : level === 3 ? 1.125 : 1) * rem;
+      const headline = vw < 600 ? 1.5 * rem : clamp(2 * rem, .033 * vw, 2.875 * rem);
+      font = level === 1 ? headline : (level === 2 ? 1.375 : level === 3 ? 1.125 : 1) * rem;
       leading = level === 1 ? 1.15 : level === 2 ? 1.28 : level === 3 ? 1.35 : 1.4;
     } else if (props.variant === "display") {
       font = clamp(2.2 * rem, .05 * vw, 3.5 * rem);

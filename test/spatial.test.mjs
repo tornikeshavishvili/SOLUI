@@ -312,6 +312,17 @@ text token "secret label"
   assert.match(formatLayoutRows(detailed), /fontPx=26 label="Course schedule"/);
 });
 
+test("compact default headings keep their responsive size at different text scales", () => {
+  const app = compile('app a version=1 brand=false { page home "Home" { heading title "Book an appointment"; } }', { spatial: true });
+  const views = [
+    { width: 320, height: 800 }, { width: 320, height: 800, textScale: 2 },
+    { width: 844, height: 390 }, { width: 844, height: 390, textScale: 2 },
+  ];
+  const report = predictLayout(app, { views, includeText: true });
+  assert.deepEqual(report.results.map(result =>
+    result.elements.find(([id]) => id === "title")[6].fontPx), [24, 48, 32, 64]);
+});
+
 test("inline styling uses the same layout semantics, keeps coordinates editable and rejects invalid values", () => {
   const fixture = spatialCase(2);
   const options = { views: [{ width: 800, height: 600 }] };
