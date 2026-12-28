@@ -16,7 +16,8 @@
     "dist",
     "starter",
     "styles",
-    "docs/09_LANGUAGE.md"
+    "docs/09_LANGUAGE.md",
+    "docs/15_STARTER_AND_REST_PROXY.md"
   ],
   "engines": {
     "node": ">=24"

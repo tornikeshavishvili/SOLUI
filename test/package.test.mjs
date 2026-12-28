@@ -74,6 +74,8 @@ test("a fresh tarball installation builds, verifies and exports the appointment 
   assert.match(await readFile(join(starter, ".gitignore"), "utf8"), /^\.env$/m);
   const { stdout: operation } = await run(process.execPath, [cli, "proxy", "proxy.json", "search", "--proxy-fixtures", "fixtures.json"], starterOptions);
   assert.deepEqual(Object.keys(JSON.parse(operation).operations), ["search"]);
+  const { stdout: guide } = await run(process.execPath, [cli, "guide", "rest-proxy-quickstart"], starterOptions);
+  assert.match(JSON.parse(guide).text, /POST \/api\/solui\//);
   const npmVerify = await run(process.execPath, [npm, "run", "--silent", "verify"], starterOptions);
   assert.equal(JSON.parse(npmVerify.stdout.trim().split(/\r?\n/).at(-1)).passed, true);
 

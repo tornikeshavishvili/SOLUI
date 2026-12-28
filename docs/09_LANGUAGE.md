@@ -177,6 +177,18 @@ A native number input keeps a numeric state numeric when binding directly or ass
 
 Action values can read "$state.name", "$form.field" and "$item.field". The special "$item.key" refers to the enclosing row key. Mutations validate collection rows and keys before committing.
 
+## REST proxy quickstart
+
+A SOLUI service can call a named same-origin REST operation. Use `solui proxy proxy.json <operation>` to load the operation contract.
+
+- Declare the upstream's origin and, if needed, the server environment variable for its bearer token or API key.
+- Declare the operation's method and path. `query` and `body` map upstream field names to browser argument names. A `{name}` path segment reads the argument with that name.
+- Select the public response fields explicitly. The response may be a JSON object or a list of objects. Convert projected list entries to SOLUI rows in the host service provider when its result is a collection.
+- The browser calls `POST /api/solui/<operation>` with a JSON object of arguments. The proxy builds the upstream request and keeps its credentials on the server.
+- Use `--proxy proxy.json` on the local server and verifier. Use `--proxy-fixtures fixtures.json` for offline verification, or `--proxy-env .env` to read private server credentials for a connected server.
+
+[Starter and full proxy configuration](15_STARTER_AND_REST_PROXY.md)
+
 ## Styles, localization, and edits
 
 Set `maxWidth` on `app` to cap the width of the main area and app bar. For example, `maxWidth="76rem"` makes that constraint available to both the browser and the planner. Numbers use CSS pixels. Patch it through an address such as `app/studio`.
