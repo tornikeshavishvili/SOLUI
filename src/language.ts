@@ -18,6 +18,7 @@ export class SourceError extends Error {
     formReference?: { names: string[]; prefix: "" | "$form." };
     reference?: { kind: "action" | "page" | "state"; names: string[]; expected: string };
     property?: { name: string; choices: string[]; remaining: number };
+    redundantAssignment?: { location: Location };
   }) {
     super(message);
   }
@@ -120,7 +121,6 @@ export function parse(source: string): Element {
       }
       const propertyLocation = location;
       const key = take(propertyName, "a property");
-      if (Object.hasOwn(props, key)) throw new SourceError("Duplicate property " + key, propertyLocation);
       if (token !== "=") {
         throw new SourceError("Expected = after property " + key, location, undefined, {
           hint: "Use one identifier after " + kind + ". Put any quoted title or label directly after the ID. Write each property as name=value.",
@@ -128,18 +128,35 @@ export function parse(source: string): Element {
         });
       }
       advance();
-      values[key] = location;
-      assignments[key] = { ...propertyLocation, end: location.end };
-      props[key] = readValue();
+      const valueLocation = location;
+      const assignment = { ...propertyLocation, end: valueLocation.end };
+      const value = readValue();
+      if (Object.hasOwn(props, key)) {
+        const equal = Object.is(props[key], value);
+        const containsComment = source.slice(assignment.start, valueLocation.start).includes("#");
+        throw new SourceError("Duplicate property " + key, propertyLocation, undefined, {
+          hint: equal
+            ? "The earlier assignment sets the same value. Remove the repeated assignment."
+            : "Choose one value and keep a single assignment.",
+          related: [{ location: assignments[key]! }],
+          ...(equal && !containsComment && { redundantAssignment: { location: assignment } }),
+        });
+      }
+      values[key] = valueLocation;
+      assignments[key] = assignment;
+      props[key] = value;
     }
     if (token.startsWith('"')) {
       const earlierLabel = values[label];
-      throw new SourceError("Unexpected quoted text in " + kind + " " + id, location, undefined, {
+      const quoted = location;
+      const redundant = earlierLabel !== undefined && Object.is(props[label], readValue());
+      throw new SourceError("Unexpected quoted text in " + kind + " " + id, quoted, undefined, {
         hint: earlierLabel
           ? "Give " + kind + " " + id + " a single " + label + ". The earlier value is already set."
           : "Put the quoted " + label + (primary ? " after the ID or its positional value" : " immediately after the ID") +
             " or write " + label + '="text".',
         related: [{ location: earlierLabel ?? idLocation }],
+        ...(redundant && { redundantAssignment: { location: quoted } }),
       });
     }
     let end = location.start;
@@ -176,8 +193,12 @@ export function compactSource(source: string): string {
     const label = textProperty(node.kind);
     const entries = Object.entries(node.props).filter(([name, value]) =>
       !(inForm && node.kind === "button" && name === "submit" && value === true && node.props.action === undefined));
-    const positional = entries[0]?.[0] === primary ? entries.shift() : undefined;
-    const quoted = entries[0]?.[0] === label && typeof entries[0][1] === "string" ? entries.shift() : undefined;
+    const primaryIndex = entries.findIndex(([name]) => name === primary);
+    const positional = primaryIndex >= 0 ? entries.splice(primaryIndex, 1)[0] : undefined;
+    // Metadata can use its positional spelling without reordering the remaining properties.
+    const labelIndex = entries.findIndex(([name, value], index) =>
+      (positional !== undefined || index === 0) && name === label && typeof value === "string");
+    const quoted = labelIndex >= 0 ? entries.splice(labelIndex, 1)[0] : undefined;
     const header = node.kind + " " + node.id + (positional ? "=" + literal(positional[1]) : "") +
       (quoted ? " " + JSON.stringify(quoted[1]) : "") +
       entries.map(([key, value]) => " " + key + "=" + literal(value)).join("");

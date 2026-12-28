@@ -1,0 +1,103 @@
+{
+  "protocol": "paired-booking-encoding-v2",
+  "model": "Qwen3.5-9B-Q4_K_M",
+  "device": "Vulkan1",
+  "modelSha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+  "compilerSha256": "10c793e6333c459c4b3da3eeff39ef826f962c8e6e2d0e67d0a3557406d5c738",
+  "runnerSha256": "79c0ca6e99da5445fbb8a823a19f426acb343e64617fc1fc233025f350e46efc",
+  "browser": "161.0.8219.4",
+  "node": "v24.21.0",
+  "browserTargets": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "dateInputType": "date"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "dateInputType": "text"
+    }
+  ],
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX"
+  },
+  "inference": "version: 1.2.0-dev (build 13723, commit a08d6ab72)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "repeats": 1,
+  "task": "mixed-locale-booking-generation-and-targeted-revision",
+  "stackVersions": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 780
+    },
+    {
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "maxCalls": 5,
+  "temperature": 0.15,
+  "maxOutputTokens": 5000,
+  "encodingComparison": {
+    "mode": "direct",
+    "stacks": [
+      "solui",
+      "html-css-js",
+      "react-mui",
+      "solui-compact",
+      "solui-plain"
+    ],
+    "baseline": "Reply with one JSON object whose only property, \"source\", is a string containing literal SOLUI code. The value is a DSL program, including braces and semicolons.\nSOLUI declarations use kind ID then properties name=value. Quoted positional text is a title for app/page and a label elsewhere.\nEvery rendered ID must be distinct across pages. Each link, heading, input and button needs a different ID. The first page is the initial screen.\nPlan the runtime as one state for the displayed response, an action to copy that input and go to the second page, one shared nav, and two pages. Native inputs retain their values when going back.\nHere is a valid example for a museum pass. Use the requested names, labels, input types and description for your app.\n{\"source\":\"app passes \\\"Museum pass\\\" version=1 { state member value=\\\"\\\"; action registerPass { set member from=guest; go details; } nav passMenu label=\\\"Pass pages\\\" { link requestLink \\\"Request\\\" to=request; link detailsLink \\\"Details\\\" to=details; } page request \\\"Request\\\" { heading requestHeading \\\"Get a museum pass\\\"; text intro \\\"Enter your first name.\\\"; text localNotice \\\"الدخول إلى المتحف مجاني.\\\" lang=ar dir=rtl; form passForm action=registerPass { input guest \\\"First name\\\" required=true; button registerButton \\\"Get pass\\\" submit=true; } } page details \\\"Details\\\" { heading detailsHeading \\\"Your pass\\\"; text passStatus bind=member live=true; link requestAgain \\\"Return\\\" to=request; } }\"}\nFor native input types, write input visitDay \"Visit day\" type=date required=true; and input guestEmail \"Guest email\" type=email required=true; inside the form.\nUse one unquoted ID with no spaces for each element. A state declaration example is: state receiptText value=\"\";\nThe form action can contain these two steps: set receiptText from=guestEmail; go receiptDetails; Substitute the actual input and page IDs.\nSOLUI supplies native required and email validation. The form action only runs after validation. SOLUI actions use declarations, with no JavaScript statements inside.\nUse the native date declaration in the form. SOLUI supplies calendar validation when the browser renders it as text, validates before running the action, and moves focus to the active main.",
+    "compact": "Return `{\"source\":\"...\"}` with compact SOLUI. Use newline-terminated declarations.\nA positional value has the same meaning as the named property. Give each property one value. Place an optional quoted label after the positional value.\nEvery rendered ID must be distinct across pages. Each link, heading, input and button needs a different ID. The first page is the initial screen.\nPlan the runtime as one state for the displayed response, an action to copy that input and go to the second page, one shared nav, and two pages. Native inputs retain their values when going back.\nHere is a valid example for a museum pass. Use the requested names, labels, input types and description for your app.\napp passes \"Museum pass\" version=1{\nstate member=\"\"\naction registerPass{\nset member from=guest\ngo details\n}\nnav passMenu \"Pass pages\"{\nlink requestLink=request \"Request\"\nlink detailsLink=details \"Details\"\n}\npage request \"Request\"{\nheading requestHeading \"Get a museum pass\"\ntext intro \"Enter your first name.\"\ntext localNotice \"الدخول إلى المتحف مجاني.\" lang=ar dir=rtl\nform passForm=registerPass{\ninput guest \"First name\" required=true\nbutton registerButton \"Get pass\"\n}\n}\npage details \"Details\"{\nheading detailsHeading \"Your pass\"\ntext passStatus bind=member live=true\nlink requestAgain=request \"Return\"\n}\n}\n\nUse type=date and type=email with required=true. A form button with no action submits its form. Use the actual input ID as the value of from.",
+    "plain": "Return SOLUI source. Use newline-terminated declarations.\nA positional value has the same meaning as the named property. Give each property one value. Place an optional quoted label after the positional value.\nEvery rendered ID must be distinct across pages. Each link, heading, input and button needs a different ID. The first page is the initial screen.\nPlan the runtime as one state for the displayed response, an action to copy that input and go to the second page, one shared nav, and two pages. Native inputs retain their values when going back.\nHere is a valid example for a museum pass. Use the requested names, labels, input types and description for your app.\napp passes \"Museum pass\" version=1{\nstate member=\"\"\naction registerPass{\nset member from=guest\ngo details\n}\nnav passMenu \"Pass pages\"{\nlink requestLink=request \"Request\"\nlink detailsLink=details \"Details\"\n}\npage request \"Request\"{\nheading requestHeading \"Get a museum pass\"\ntext intro \"Enter your first name.\"\ntext localNotice \"الدخول إلى المتحف مجاني.\" lang=ar dir=rtl\nform passForm=registerPass{\ninput guest \"First name\" required=true\nbutton registerButton \"Get pass\"\n}\n}\npage details \"Details\"{\nheading detailsHeading \"Your pass\"\ntext passStatus bind=member live=true\nlink requestAgain=request \"Return\"\n}\n}\n\nUse type=date and type=email with required=true. A form button with no action submits its form. Use the actual input ID as the value of from.",
+    "guideTokens": {
+      "solui": 493,
+      "html-css-js": 748,
+      "react-mui": 925,
+      "solui-compact": 345,
+      "solui-plain": 338
+    },
+    "note": "Same task, model, verifier and targeted revision. The generation grammar matches each SOLUI guide."
+  },
+  "constraints": {
+    "solui": "booking.gbnf with two required pages",
+    "browserStacks": "required JSON string fields",
+    "revision": "required JSON string fields"
+  },
+  "retries": "Exact artifact edits with compact observations from the rendered page.",
+  "comparableExamples": "Each stack receives a one-field museum pass with two routes and a scoped Arabic paragraph.",
+  "fieldRepair": "SOLUI can repair a form reference through the compiler's scoped field choices.",
+  "visualChecks": [
+    "control-label-overlap"
+  ],
+  "exampleChange": "The MUI example uses an outside label associated with OutlinedInput.",
+  "routeFocus": "Four keyboard transitions must put focus within the visible main. The native example provides explicit head and body tags.",
+  "mixedLocale": "Both widths check English LTR and scoped Arabic lang and RTL direction after navigation and revision. Revise only the Arabic notice.",
+  "generationRecovery": "Allow one complete generation retry for an absent initial screen. Retain the parsed artifact and original diagnostics when its exact edit is rejected.",
+  "formDiagnostics": "Report explicit labels with a broken target and an Arabic notice visible on the wrong route. The brief explicitly locates the notice inside Booking.",
+  "focusPaint": "Check whether the visible main focus outline changes Arabic notice glyph pixels on Booking. Give every stack the same repair feedback.",
+  "dateFallback": "Run both widths on Chromium with a native date field and WebKit with a text fallback. Check the validation message, valid submission and preserved values before accepting each attempt.",
+  "freshDraft": "When the model reaches the output limit before returning a parseable initial artifact, send a fresh request with the same requirements and a compact output reminder. Save the failed output and count every call.",
+  "routeDiagnostics": "Report the observed main, nesting and visibility when a heading exists on a failed route. Preserve that parsed artifact for exact edits. Include bounded browser error messages.",
+  "calendarGuidance": "Explain date fallback, visible focus paint and retaining form values. Both browser stacks receive the same standalone date-validation example. SOLUI receives guidance for its native declaration.",
+  "submitDiagnostics": "Explain that the calendar helper has one target input. When a valid submission fails, report invalid controls, validity flags and browser validation messages.",
+  "focusDiagnostics": "Identify the affected main landmark and its computed outline style, width and offset when the pixel check finds obscured notice text.",
+  "referenceManualChecks": {
+    "solui": [],
+    "html-css-js": [],
+    "react-mui": [
+      "Book an appointment at 360px: color-contrast for #date, #email",
+      "Book an appointment at 1200px: color-contrast for #date, #email"
+    ]
+  }
+}

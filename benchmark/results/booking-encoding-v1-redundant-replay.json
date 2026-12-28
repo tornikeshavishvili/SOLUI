@@ -1,0 +1,65 @@
+{
+  "allowDateFallback": true,
+  "experiments": [
+    {
+      "model": "Qwen3.5-9B-Q4_K_M",
+      "protocol": "paired-booking-encoding-v1",
+      "compilerSha256": "87c597e785620c4f612613adb7c2352c1dd07485d15a6cae34503b127440502e",
+      "runnerSha256": "25fb62ba84e6f6613c68f986f653df32688d7a1cf9dd9773a51040a24fc57091",
+      "accepted": 3
+    }
+  ],
+  "repairs": [
+    {
+      "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+      "removed": []
+    },
+    {
+      "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui-compact",
+      "removed": []
+    },
+    {
+      "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui-plain",
+      "removed": []
+    },
+    {
+      "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui-compact",
+      "removed": []
+    },
+    {
+      "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui-plain",
+      "removed": []
+    },
+    {
+      "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/2/solui",
+      "removed": []
+    },
+    {
+      "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui-compact",
+      "removed": []
+    },
+    {
+      "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui-plain",
+      "removed": []
+    },
+    {
+      "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/3/solui",
+      "removed": []
+    }
+  ],
+  "cases": [],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "dateInputType": "date",
+      "results": []
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "dateInputType": "text",
+      "results": []
+    }
+  ]
+}

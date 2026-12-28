@@ -2,6 +2,39 @@ import type { Scalar } from "./language.js";
 
 export type Row = { key: string; fields: Record<string, Scalar> };
 
+export function copyCollectionRows(name: string, rows: readonly Row[], fields: ReadonlySet<string>): Row[] {
+  if (!Array.isArray(rows) || rows.length > 10000) throw new TypeError("Expected at most 10000 rows for " + name);
+  const keys = new Set<string>();
+  return rows.map(row => {
+    if (!row || typeof row !== "object") throw new TypeError("Expected a row in " + name);
+    const { key, fields: data } = row;
+    if (typeof key !== "string" || !/^[\w-]{1,128}$/.test(key) || key.includes("--item--") || keys.has(key)) {
+      throw new TypeError("Invalid or duplicate key in " + name);
+    }
+    keys.add(key);
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new TypeError("Expected row fields in " + name);
+    const values: Row["fields"] = Object.create(null);
+    for (const [field, value] of Object.entries(data)) {
+      if (!/^[a-zA-Z_][\w-]*$/.test(field) || !(typeof value === "string" || typeof value === "boolean" ||
+        (typeof value === "number" && Number.isFinite(value)))) throw new TypeError("Invalid field in " + name);
+      values[field] = value;
+    }
+    for (const field of fields) {
+      if (!Object.hasOwn(values, field)) throw new Error("Missing field " + name + "." + field);
+    }
+    return { key, fields: values };
+  });
+}
+
+export function selectCollectionRows(rows: readonly Row[], filter: string, sort: string | undefined, lang: string) {
+  const query = filter.trim().toLocaleLowerCase(lang);
+  const items = query ? rows.filter(entry => Object.values(entry.fields).some(value =>
+    String(value).toLocaleLowerCase(lang).includes(query))) : rows;
+  if (!sort) return items;
+  const compare = new Intl.Collator(lang, { numeric: true }).compare;
+  return [...items].sort((a, b) => compare(String(a.fields[sort]), String(b.fields[sort])));
+}
+
 export function collectionRenderer(
   initial: Record<string, Row[]>,
   state: ReadonlyMap<string, Scalar>,
@@ -25,26 +58,8 @@ export function collectionRenderer(
 
   function copy(name: string, rows: readonly Row[]): Row[] {
     if (!Object.hasOwn(initial, name)) throw new Error("Unknown collection " + name);
-    if (!Array.isArray(rows) || rows.length > 10000) throw new TypeError("Expected at most 10000 rows for " + name);
-    const keys = new Set<string>();
     const fields = new Set(views.filter(view => view.name === name).flatMap(view => view.fields));
-    return rows.map(({ key, fields: data }) => {
-      if (typeof key !== "string" || !/^[\w-]{1,128}$/.test(key) || key.includes("--item--") || keys.has(key)) {
-        throw new TypeError("Invalid or duplicate key in " + name);
-      }
-      keys.add(key);
-      if (!data || typeof data !== "object" || Array.isArray(data)) throw new TypeError("Expected row fields in " + name);
-      const values: Row["fields"] = Object.create(null);
-      for (const [field, value] of Object.entries(data)) {
-        if (!/^[a-zA-Z_][\w-]*$/.test(field) || !(typeof value === "string" || typeof value === "boolean" ||
-          (typeof value === "number" && Number.isFinite(value)))) throw new TypeError("Invalid field in " + name);
-        values[field] = value;
-      }
-      for (const field of fields) {
-        if (!Object.hasOwn(values, field)) throw new Error("Missing field " + name + "." + field);
-      }
-      return { key, fields: values };
-    });
+    return copyCollectionRows(name, rows, fields);
   }
 
   function checkSize(changes: ReadonlyMap<string, Row[]>) {
@@ -57,15 +72,8 @@ export function collectionRenderer(
 
   function render(view: typeof views[number]) {
     const { root, template, name, rows } = view;
-    const query = view.filter ? String(state.get(view.filter)).trim().toLocaleLowerCase(document.documentElement.lang) : "";
-    let items = records.get(name)!;
-    if (query) items = items.filter(entry => Object.values(entry.fields).some(value =>
-      String(value).toLocaleLowerCase(document.documentElement.lang).includes(query)));
-    const sort = view.sort;
-    if (sort) {
-      const compare = new Intl.Collator(document.documentElement.lang, { numeric: true }).compare;
-      items = [...items].sort((a, b) => compare(String(a.fields[sort]), String(b.fields[sort])));
-    }
+    const items = selectCollectionRows(records.get(name)!, view.filter ? String(state.get(view.filter)) : "",
+      view.sort, document.documentElement.lang);
     const keep = new Set(records.get(name)!.map(row => row.key));
     const shown = new Set(items.map(row => row.key));
     for (const [key, row] of rows) {

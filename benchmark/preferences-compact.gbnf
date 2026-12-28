@@ -5,6 +5,7 @@ setup ::= state | action
 state ::= "state" gap id "=" scalar
 action ::= "action" gap id ws "{" nl (step nl)+ "}"
 step ::= "set" gap id ("=" scalar | gap "from" ws "=" ws scalar) | "go" gap id
+navigation ::= "nav" gap id label? properties ws "{" nl (link nl)+ "}"
 page ::= "page" gap id label properties ws "{" nl (view nl)+ "}"
 view ::= link | leaf | container | form
 link ::= "link" gap id "=" scalar label? properties

@@ -1,42 +1,86 @@
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { firefox, webkit } from "playwright";
+import { prepareBuild, publish, removeRedundantAssignment } from "../dist/index.js";
 import { previewArtifact } from "./artifact-preview.mjs";
 import { assessBooking, probeDateInput } from "./booking.mjs";
-import { revisedBookingNotice } from "./booking-locale.mjs";
+import { bookingNotice, revisedBookingNotice } from "./booking-locale.mjs";
 
 const args = process.argv.slice(2);
-const allowDateFallback = args[0] === "--date-fallback";
-const [reportPath, ...cohorts] = args.slice(allowDateFallback ? 1 : 0);
+const allowDateFallback = args.includes("--date-fallback");
+const repairRedundant = args.includes("--repair-redundant");
+const [reportPath, ...cohorts] = args.filter(arg => arg !== "--date-fallback" && arg !== "--repair-redundant");
 if (!reportPath || !cohorts.length) {
-  throw new Error("Usage: node benchmark/replay-booking.mjs [--date-fallback] <report.json> <paired-workspace> [...]");
+  throw new Error("Usage: node benchmark/replay-booking.mjs [--date-fallback] [--repair-redundant] <report.json> <paired-workspace> [...]");
 }
 
 const cases = [];
 const experiments = [];
+const repairs = [];
+
+async function repairDraft(run, directory) {
+  for (const [index, round] of run.rounds.entries()) {
+    if (round.revision || round.repairing || !round.tokens) continue;
+    const answer = await readFile(join(directory, "answer-" + index + ".txt"), "utf8");
+    let source;
+    try {
+      source = run.stack === "solui-plain" ? answer : JSON.parse(answer)?.source;
+    } catch {
+      continue;
+    }
+    if (typeof source !== "string") continue;
+    const original = source;
+    const removed = [];
+    try {
+      while (removed.length < 32) {
+        const change = removeRedundantAssignment(source);
+        if (!change) break;
+        removed.push(change.removed);
+        source = change.source;
+      }
+      if (!removed.length) continue;
+      const output = await mkdtemp(join(".solui", "booking-redundant-"));
+      await publish(output, await prepareBuild(source, {}));
+      repairs.push({ id: run.id, attempt: index, removed,
+        originalSha256: createHash("sha256").update(original).digest("hex"), sourceSha256: createHash("sha256").update(source).digest("hex") });
+      return output;
+    } catch (error) {
+      if (!removed.length) continue;
+      repairs.push({ id: run.id, attempt: index, removed, error: error.message });
+      return;
+    }
+  }
+  repairs.push({ id: run.id, removed: [] });
+}
+
 for (const root of cohorts) {
   const metadata = JSON.parse(await readFile(join(root, "metadata.json"), "utf8"));
   const runs = JSON.parse(await readFile(join(root, "runs.json"), "utf8"));
-  if (metadata.task !== "mixed-locale-booking-generation-and-targeted-revision" || runs.length !== metadata.repeats * 3) {
+  const stacks = metadata.encodingComparison?.stacks ?? ["solui", "html-css-js", "react-mui"];
+  if (metadata.task !== "mixed-locale-booking-generation-and-targeted-revision" ||
+    runs.length !== metadata.repeats * stacks.length ||
+    stacks.some(stack => new Set(runs.filter(run => run.stack === stack).map(run => run.pair)).size !== metadata.repeats)) {
     throw new Error("Expected a complete mixed-language booking cohort in " + root);
   }
   const accepted = runs.filter(run => run.verified);
   experiments.push({ model: metadata.model, protocol: metadata.protocol, compilerSha256: metadata.compilerSha256,
     runnerSha256: metadata.runnerSha256, accepted: accepted.length });
-  for (const run of accepted) {
-    if (!/^(solui|react-mui|html-css-js)-[a-zA-Z0-9]+$/.test(run.artifactDirectory) ||
+  for (const run of repairRedundant ? runs.filter(run => run.stack.startsWith("solui")) : accepted) {
+    if (!/^(solui(?:-compact|-plain)?|react-mui|html-css-js)-[a-zA-Z0-9]+$/.test(run.artifactDirectory) ||
         !run.artifactDirectory.startsWith(run.stack + "-")) throw new Error("Invalid artifact directory for " + run.id);
-    const output = join(root, run.artifactDirectory);
+    const directory = join(root, run.artifactDirectory);
+    const output = repairRedundant ? await repairDraft(run, directory) : directory;
+    if (!output) continue;
     const assets = ["index.html", "app.js"];
     if (run.stack !== "react-mui") assets.push("app.css");
-    if (run.stack === "solui") assets.push("roboto.woff2");
+    if (run.stack.startsWith("solui")) assets.push("roboto.woff2");
     const files = Object.fromEntries(await Promise.all(assets.map(async file =>
       [file, createHash("sha256").update(await readFile(join(output, file))).digest("hex")])));
     cases.push({ id: run.id, protocol: run.protocol, stack: run.stack, pair: run.pair, output, files });
   }
 }
-if (!cases.length) throw new Error("No accepted artifacts were found.");
+if (!cases.length && !repairRedundant) throw new Error("No accepted artifacts were found.");
 
 const engines = await Promise.all([firefox, webkit].map(async engine => {
   const browser = await engine.launch();
@@ -44,7 +88,7 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
   try {
     const dateInputType = await probeDateInput(browser);
     for (const item of cases) {
-      const focusDiagnostics = ["paired-v48", "paired-v49"].includes(item.protocol);
+      const focusDiagnostics = ["paired-v48", "paired-v49", "paired-booking-encoding-v1", "paired-booking-encoding-v2"].includes(item.protocol);
       const submitDiagnostics = item.protocol === "paired-v47" || focusDiagnostics;
       const routeDiagnostics = ["paired-v44", "paired-v45"].includes(item.protocol) || submitDiagnostics;
       const twoBrowserProtocol = item.protocol === "paired-v42" || item.protocol === "paired-v43" || routeDiagnostics;
@@ -70,7 +114,7 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
             const manualChecks = new Set();
             const observations = new Set();
             const focusPaint = item.protocol === "paired-v41" || twoBrowserProtocol;
-            const defects = await assessBooking(page, viewport, revisedBookingNotice, manualChecks, observations, {
+            const defects = await assessBooking(page, viewport, repairRedundant ? bookingNotice : revisedBookingNotice, manualChecks, observations, {
               mixedLocale: true, routeFocus: true, targetedRepair: true, visualChecks: true,
               formDiagnostics: focusPaint || item.protocol === "paired-v40", focusPaint,
               allowDateFallback: replayDateFallback, routeDiagnostics, submitDiagnostics, focusDiagnostics,
@@ -99,6 +143,7 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
 const failed = engines.flatMap(engine => engine.results).filter(result =>
   result.defects.length || result.errors.length || result.policyViolations.length);
 await writeFile(reportPath, JSON.stringify({ ...(allowDateFallback && { allowDateFallback }), experiments,
+  ...(repairRedundant && { repairs }),
   cases: cases.map(({ output, ...item }) => item), engines }, null, 2) + "\n");
 console.log(JSON.stringify({ artifacts: cases.length, views: engines.flatMap(engine => engine.results).length, failed: failed.length }));
 if (failed.length) process.exitCode = 1;

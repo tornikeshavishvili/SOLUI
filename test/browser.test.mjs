@@ -7,6 +7,7 @@ import { DatabaseSync } from "node:sqlite";
 import { promisify } from "node:util";
 import test from "node:test";
 import { replaceProperty } from "../dist/repair.js";
+import { compile, predictLayout, prepareBuild, publish } from "../dist/index.js";
 import { parseScenarios, verify } from "../dist/verify.js";
 import { chromium, firefox, webkit } from "playwright";
 import { serve } from "../dist/serve.js";
@@ -23,6 +24,130 @@ const views = [
   { width: 1280, height: 800 },
   { width: 844, height: 390, scheme: "dark" },
 ];
+
+test("projects runtime data replacement and nearest positioned ancestors across browsers", async t => {
+  const source = `app layout version=1 brand=false{
+state query=""
+collection projects{
+item old name="Design 1"
+}
+page home "Projects"{
+heading title "Projects"
+stack frame @position=relative @width=240 @height=100 @border=outline{
+stack inner @width=150 @height=30 @padding=10{
+stack pin @position=absolute @x="25%" @y=24 @width=20 @height=16
+}
+}
+repeat listing=projects filter=query sort=name empty="No matching projects"{
+text entry field=name @height=32
+}
+stack footer @height=12
+}
+}`;
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "spatial-data-"));
+  const app = compile(source, { spatial: true });
+  await publish(work, await prepareBuild(source, {}, app));
+  const { server, url } = await serve(work);
+  try {
+    for (const [engine, browserType] of Object.entries({ chromium, firefox, webkit })) {
+      await t.test(engine, async () => {
+        const browser = await browserType.launch();
+        try {
+          const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+          await page.goto(url);
+          await page.evaluate(() => document.fonts.ready.then(() => undefined));
+          const variants = [
+            { ids: ["listing--entry--item--old"] },
+            { collections: { projects: [
+              { key: "twelve", fields: { name: "Design 12" } },
+              { key: "other", fields: { name: "Operations" } },
+              { key: "two", fields: { name: "Design 2" } },
+            ] }, state: { query: "design" }, ids: ["listing--entry--item--two", "listing--entry--item--twelve"] },
+            { state: { query: "missing" }, ids: [] },
+          ];
+          for (const variant of variants) {
+            const collections = variant.collections ?? variants[1].collections;
+            const options = { collections: variant === variants[0] ? undefined : collections, state: variant.state, views: [views[0]] };
+            if (options.collections) await page.evaluate(({ state, collections }) => window.solui.batch(state, collections), options);
+            const result = predictLayout(app, options).results[0];
+            const actual = await page.locator("[data-solui]:visible").evaluateAll(elements => elements.map(node => {
+              const { x, y, width, height } = node.getBoundingClientRect();
+              return [node.dataset.solui, [x, y, width, height]];
+            }));
+            assert.deepEqual(result.elements.filter(([id]) => id.includes("--item--")).map(([id]) => id), variant.ids);
+            assert.deepEqual(actual.filter(([id]) => id.includes("--item--")).map(([id]) => id), variant.ids);
+            for (const id of ["pin", "listing", "footer", ...variant.ids]) {
+              const box = result.elements.find(row => row[0] === id)[3];
+              const real = actual.find(row => row[0] === id)[1];
+              assert(box.every((value, index) => Math.abs(value - real[index]) <= 2), `${id}: ${box} versus ${real}`);
+            }
+          }
+        } finally {
+          await browser.close();
+        }
+      });
+    }
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+test("layout constraints match browser geometry across sizing, margins, direction and wrapping", async t => {
+  const arrangements = [
+    { width: 240, wrap: "nowrap", items: ["@basis=40 @maxWidth=65", "@basis=40"] },
+    { width: 180, wrap: "nowrap", items: ["@basis=120 @minWidth=100", "@basis=120"] },
+    { width: 200, wrap: "nowrap", items: ["@basis=40 @grow=0.2 @margin=4", "@basis=40 @grow=0.2"] },
+    { width: 216, wrap: "wrap", items: ["@basis=50 @width=130", "@basis=100", "@basis=95"] },
+  ];
+  const rows = arrangements.flatMap(({ width, wrap, items }) => ["ltr", "rtl"].flatMap(dir =>
+    ["row", "row-reverse"].map(direction => ({ width, wrap, items, dir, direction }))));
+  const source = `app geometry version=1 brand=false{
+page home "Flex comparison"{
+${rows.map(({ width, wrap, items, dir, direction }, index) =>
+    `row line${index} @width=${width} @wrap=${wrap} @direction=${direction} dir=${dir} @gap=10 @justify=space-between{
+${items.map((properties, i) => `stack cell${index}-${i} @height=20 ${properties}`).join("\n")}
+}`).join("\n")}
+grid percent @columns=2 @width=240 @height=160 @gap="10%"{
+stack cell-grid-one @height=20
+stack cell-grid-two @height=20
+stack cell-grid-three @height=20
+}
+}
+}`;
+  await mkdir(".solui", { recursive: true });
+  const work = await mkdtemp(join(".solui", "flex-constraints-"));
+  const app = compile(source, { spatial: true });
+  await publish(work, await prepareBuild(source, {}, app));
+  const { server, url } = await serve(work);
+  const view = { width: 800, height: 800 };
+  const projection = predictLayout(app, { views: [view], limit: 200 }).results[0];
+  const planned = new Map(projection.elements.map(([id, , , box]) => [id, box]));
+  try {
+    for (const [engine, browserType] of Object.entries({ chromium, firefox, webkit })) {
+      await t.test(engine, async () => {
+        const browser = await browserType.launch();
+        try {
+          const page = await browser.newPage({ viewport: view });
+          await page.goto(url);
+          const actual = await page.locator("[data-solui^=cell]").evaluateAll(elements => elements.map(node => {
+            const { x, y, width, height } = node.getBoundingClientRect();
+            return [node.dataset.solui, [x, y, width, height]];
+          }));
+          assert.equal(actual.length, rows.reduce((count, row) => count + row.items.length, 3));
+          for (const [id, rect] of actual) {
+            const expected = planned.get(id);
+            assert(expected.every((value, index) => Math.abs(value - rect[index]) <= 1), `${id}: ${expected} versus ${rect}`);
+          }
+        } finally {
+          await browser.close();
+        }
+      });
+    }
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
+});
 
 test("finds a live clipping defect, patches one property, and rechecks browser behavior", async (t) => {
   const start = performance.now();

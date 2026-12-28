@@ -7,7 +7,7 @@ export { loadProject } from "./project.js";
 export type { SourceEntry } from "./compiler.js";
 export { compactSource, parse, SourceError } from "./language.js";
 export type { Element, Location, Scalar } from "./language.js";
-export { locate, replaceDeclaration, replaceProperty, sourceEntry } from "./repair.js";
+export { locate, removeRedundantAssignment, replaceDeclaration, replaceProperty, sourceEntry } from "./repair.js";
 export { guardedRepair, guardedProjectRepair } from "./guarded-repair.js";
 export { serve } from "./serve.js";
 export type { ApiHandler } from "./serve.js";

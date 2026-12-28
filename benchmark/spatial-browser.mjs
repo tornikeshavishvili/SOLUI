@@ -22,7 +22,7 @@ const cases = [];
 function measure(before, actual, expected, revised, clipping) {
   const actualBoxes = new Map(actual.elements.map(({ id, box }) => [id, box]));
   const observed = new Set();
-  const byId = {};
+  const byId = Object.create(null);
   const frame = actualBoxes.get("frame");
   const missing = [];
   for (const [id, , , predicted, , caveats] of before.elements) {
@@ -49,6 +49,7 @@ function measure(before, actual, expected, revised, clipping) {
   const coral = actualBoxes.get("coral");
   const clipped = Boolean(coral && frame && coral[0] + coral[2] > frame[0] + frame[2] + 1);
   return { view: actual.view, byId, absentInBrowser: missing, absentInPlan: [...actualBoxes.keys()].filter(id => !observed.has(id)),
+    ...(expected && { missingOracle: Object.keys(expected).filter(id => !frame || !Object.hasOwn(byId, id)) }),
     findings: before.findings, defects, ...(revised !== undefined && {
       overlapExpected: revised,
       overlapPredicted: before.findings.some(([code, id, other]) => code === "overlap" && id === "teal" && other === "amber"),
@@ -138,7 +139,9 @@ try {
     const oracle = boxes.filter(box => box.oracle);
     return { name, predictionMs, browserMs, matched: boxes.length, within2px: boxes.filter(box => box.maxError <= 2).length,
       modeled: exact.length, modeledWithin2px: exact.filter(box => box.maxError <= 2).length,
-      oracleBoxes: oracle.length, oraclePassed: oracle.filter(box => box.oraclePass).length,
+      oracleBoxes: oracle.length + measured.reduce((sum, view) => sum + (view.missingOracle?.length ?? 0), 0),
+      oraclePassed: oracle.filter(box => box.oraclePass).length,
+      oracleModeled: oracle.filter(box => !box.caveats.length).length,
       overlapChecks: measured.filter(view => view.overlapExpected !== undefined).length,
       overlapCorrect: measured.filter(view => view.overlapExpected !== undefined &&
         view.overlapExpected === view.overlapPredicted && view.overlapExpected === view.overlapRendered).length,
@@ -147,13 +150,21 @@ try {
       missingInPlan: measured.reduce((sum, view) => sum + view.absentInPlan.length, 0),
       missingInBrowser: measured.reduce((sum, view) => sum + view.absentInBrowser.length, 0) };
   });
+  const modeledByEngine = engines.map(engine => {
+    const boxes = cases.flatMap(({ measured }) => measured.filter(result => result.view.engine === engine)
+      .flatMap(result => Object.values(result.byId).filter(box => !box.caveats.length)));
+    return { engine, boxes: boxes.length, within2px: boxes.filter(box => box.maxError <= 2).length };
+  });
   const nativeGrid = equivalentGrid ? await verifyNativeGrid() : [];
-  const result = { protocol: "spatial-browser-v3", node: process.version, platform: process.platform, playwright, layouts, engines, summary, cases,
+  const result = { protocol: "spatial-browser-v4", node: process.version, platform: process.platform, playwright, layouts, engines,
+    modeledByEngine, summary, cases,
     ...(nativeGrid.length && { nativeGrid }) };
   await writeFile(output, JSON.stringify(result, null, 2) + "\n", { flag: "wx" });
   console.log(JSON.stringify(summary));
   if (summary.some(row => row.oracleBoxes !== row.oraclePassed || row.overlapChecks !== row.overlapCorrect ||
-    row.clippingChecks !== row.clippingCorrect) || nativeGrid.some(view => !view.passed)) process.exitCode = 1;
+    row.clippingChecks !== row.clippingCorrect || row.oracleBoxes && row.oracleModeled / row.oracleBoxes < .95) ||
+    nativeGrid.some(view => !view.passed) ||
+    modeledByEngine.some(result => !result.boxes || result.within2px / result.boxes < .95)) process.exitCode = 1;
 } finally {
   await rm(root, { recursive: true, force: true });
 }

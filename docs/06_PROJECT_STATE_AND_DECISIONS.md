@@ -36,6 +36,7 @@ The owner had previously considered an AI-oriented UI development language in th
 | D-018 | Record architecture and related implementation decisions during manifestation. Review those decisions with the owner after manifestation. | Requested |
 | D-019 | Develop and verify locally on Windows. Keep browser output portable and repeat Linux checks when the owner supplies a local Linux environment. Keep the private GitHub repository and use local commands for verification. | Agreed 2026-12-27 |
 | D-020 | Optimize AI comprehension and efficiency across the full cycle without a human-readability requirement. Add browser-free visual reasoning with genuine SVG as a measured static baseline, and preserve browser verification, provider independence and all other product requirements. | Authorized by owner |
+| D-021 | Derive fixes from general language, runtime and browser layout rules. Test unrelated combinations and retain the full application benchmark outcomes. | Required by owner |
 
 The architecture review log captures the individual choices, evidence and open questions. [Architecture review log](10_ARCHITECTURE_REVIEW.md)
 

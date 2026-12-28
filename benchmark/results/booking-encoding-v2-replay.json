@@ -1,0 +1,301 @@
+{
+  "allowDateFallback": true,
+  "experiments": [
+    {
+      "model": "Qwen3.5-9B-Q4_K_M",
+      "protocol": "paired-booking-encoding-v2",
+      "compilerSha256": "10c793e6333c459c4b3da3eeff39ef826f962c8e6e2d0e67d0a3557406d5c738",
+      "runnerSha256": "79c0ca6e99da5445fbb8a823a19f426acb343e64617fc1fc233025f350e46efc",
+      "accepted": 1
+    },
+    {
+      "model": "Gemma-4-E2B-Q4_K_M",
+      "protocol": "paired-booking-encoding-v2",
+      "compilerSha256": "10c793e6333c459c4b3da3eeff39ef826f962c8e6e2d0e67d0a3557406d5c738",
+      "runnerSha256": "79c0ca6e99da5445fbb8a823a19f426acb343e64617fc1fc233025f350e46efc",
+      "accepted": 2
+    }
+  ],
+  "cases": [
+    {
+      "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+      "protocol": "paired-booking-encoding-v2",
+      "stack": "solui",
+      "pair": "1",
+      "files": {
+        "index.html": "5890c972ebbc4bd8f2c0e80f9397b67f9f4fe1ad0f72af683c0bbbac4f0c1084",
+        "app.js": "2551e291669870de4e8c5d06c83ac8f21e155ff75d80223546f98400700c39c3",
+        "app.css": "f32cc4919f8333aeef6033f9454500010562069ed1c50e3328a33ef1971f0853",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+      "protocol": "paired-booking-encoding-v2",
+      "stack": "solui",
+      "pair": "1",
+      "files": {
+        "index.html": "37d73ee8501434ceee0a0eb307ec8cb19e178d81c078ff5606705c49c6e4aa9e",
+        "app.js": "5a6d3bed7822d1ace793f511d6931fc9bee4a769d8717ac6bf35a67a98a4b33b",
+        "app.css": "f32cc4919f8333aeef6033f9454500010562069ed1c50e3328a33ef1971f0853",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui-plain",
+      "protocol": "paired-booking-encoding-v2",
+      "stack": "solui-plain",
+      "pair": "1",
+      "files": {
+        "index.html": "4dbde6bb06f5c264dc53135e6d32517bc4c248192fd0ce02ba3a8bf4c091e775",
+        "app.js": "8fbec46a15b1656f282273aae90d6ba8481b4e36582253db1b8b0f067aed055e",
+        "app.css": "f32cc4919f8333aeef6033f9454500010562069ed1c50e3328a33ef1971f0853",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "dateInputType": "date",
+      "results": [
+        {
+          "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-booking-encoding-v2",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-booking-encoding-v2",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-booking-encoding-v2",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-booking-encoding-v2",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui-plain",
+          "protocol": "paired-booking-encoding-v2",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui-plain",
+          "protocol": "paired-booking-encoding-v2",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "dateInputType": "text",
+      "results": [
+        {
+          "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-booking-encoding-v2",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Qwen3.5-9B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-booking-encoding-v2",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-booking-encoding-v2",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-booking-encoding-v2",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui-plain",
+          "protocol": "paired-booking-encoding-v2",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "Gemma-4-E2B-Q4_K_M/mixed-locale-booking-generation-and-targeted-revision/1/solui-plain",
+          "protocol": "paired-booking-encoding-v2",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

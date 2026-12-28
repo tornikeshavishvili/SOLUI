@@ -1,6 +1,6 @@
 import { parse, SourceError, type Element, type Location, type Scalar } from "./language.js";
 import { browserRuntime, type RuntimeConfig } from "./runtime.js";
-import { collectionRenderer } from "./collections.js";
+import { collectionRenderer, copyCollectionRows, selectCollectionRows } from "./collections.js";
 import { escape, fail, flag, properties, string } from "./values.js";
 import { icon, palette, styleDeclaration, styleProperty } from "./theme.js";
 import { renderMedia } from "./assets.js";
@@ -755,15 +755,19 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
   }
   const navigation = root.children.filter(node => node.kind === "nav").map(node => render(node, node.id)).join("\n");
   const body = root.children.filter(node => node.kind === "page").map(node => render(node, node.id)).join("\n");
+  const collectionFields = spatialNodes && new Map<string, Set<string>>();
   let expanded = 0;
   for (const [id, view] of collectionViews) {
     const items = config.collections[view.name]!;
     expanded += items.length * (1 + (view.node.kind === "table" ? view.node.children.length :
       Object.values(sourceMap).filter(entry => entry.repeat === id).length));
     if (expanded > 100000) fail(view.node, "Collection templates exceed 100000 DOM elements");
+    const fields = collectionFields?.get(view.name) ?? new Set<string>();
     for (const field of view.fields) {
       if (items.some(item => !Object.hasOwn(item.fields, field))) fail(view.node, "Missing collection field " + view.name + "." + field);
+      fields.add(field);
     }
+    collectionFields?.set(view.name, fields);
   }
   for (const action of root.children.filter(node => node.kind === "action")) {
     const references = handlers.get(action.id) ?? [];
@@ -809,14 +813,16 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
     }
   }
   const defaultPage = root.children.find(node => node.kind === "page")!;
-  const title = escape(string(root, "title", string(defaultPage, "title")));
+  const brandTitle = string(root, "title", string(defaultPage, "title"));
+  const title = escape(brandTitle);
   const brand = root.props.brand === undefined || flag(root, "brand") ? '<div class="brand">' + icon(root) + title + "</div>" : "";
   const header = brand || navigation ? '<header><div class="app-bar">' + brand + navigation + "</div></header>" : "";
   const html = '<!doctype html>\n<html lang="' + lang + '" dir="' + direction + '" data-theme="' + theme + '">\n' +
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + title + '</title><link rel="stylesheet" href="app.css"><script type="module" src="app.js"></script>\n' +
     "<body>" + header + '<div role="alert" data-solui-error hidden></div>' + body + "</body>\n</html>\n";
-  const js = "(" + browserRuntime.toString() + ")(JSON.parse(" + JSON.stringify(JSON.stringify(config)) + "), " +
+  const js = copyCollectionRows.toString() + "\n" + selectCollectionRows.toString() + "\n" +
+    "(" + browserRuntime.toString() + ")(JSON.parse(" + JSON.stringify(JSON.stringify(config)) + "), " +
     collectionRenderer.toString() + ", " + installExtensions.toString() + ", " + temporalInputFallback.toString() + ");\n";
   const colors = palette(accent, root.children.filter(node => node.kind === "color"));
   let compatibleHtml = html.replace(/(<(?:p|span|h[1-6]) data-solui="([^"]+)"[^>]*>)(<span data-solui-status-text[^>]*>)?[^<]*/g,
@@ -828,7 +834,8 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
   }
   const { actions: hotActions, initial: hotState, ...runtimeShape } = config;
   return { html, js, sourceMap, assets: [...assets], hotLabels, compatibleHtml, hotActions, hotState, runtimeShape,
-    spatial: spatialNodes && { nodes: spatialNodes, styles, direction, lang, brand: Boolean(brand), theme, accent },
+    spatial: spatialNodes && collectionFields && { nodes: spatialNodes, styles, direction, lang, brand: Boolean(brand), brandTitle,
+      brandIcon: Boolean(brand && root.props.icon), collectionFields, theme, accent },
     hotRegions: Object.fromEntries([...hotRegions].map(([id, region]) => [id, { children: region.children, form: region.form }])),
     cssOverrides: [colors, ...cssOverrides].join("\n") };
 }

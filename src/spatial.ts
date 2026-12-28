@@ -1,4 +1,6 @@
 import type { compile } from "./compiler.js";
+import { copyCollectionRows, selectCollectionRows, type Row } from "./collections.js";
+import { flexWidths, type FlexTrack } from "./flex-geometry.js";
 import { estimateLines, textWidth } from "./font-geometry.js";
 import type { Scalar } from "./language.js";
 import { styleValues } from "./theme.js";
@@ -13,6 +15,7 @@ export type SpatialOptions = {
   offset?: number;
   limit?: number;
   state?: Record<string, Scalar>;
+  collections?: Record<string, Row[]>;
   text?: Record<string, string>;
   relations?: { from: string; to: string }[];
   customCss?: boolean;
@@ -32,6 +35,7 @@ type Node = {
   style: Record<string, Scalar>;
   text?: string;
   rtl: boolean;
+  templateRowActions?: boolean;
   caveats: string[];
   children: Node[];
 };
@@ -41,6 +45,9 @@ type Box = {
   rect: Rect;
   flowHeight: number;
   margin: number;
+  border: number;
+  font: number;
+  positionedOutsideParent?: boolean;
   caveats: Set<string>;
   flowCaveats: Set<string>;
   children: Box[];
@@ -51,7 +58,7 @@ const gridKinds = new Set(["stack", "card", "grid", "form", "when", "repeat", "t
 const nativeKinds = new Set(["input", "select", "textarea", "audio", "video", "progress", "table", "menu", "dialog"]);
 const inlineKinds = new Set(["button", "badge", "link", "image"]);
 const fieldKinds = new Set(["input", "select", "textarea"]);
-const textKinds = new Set(["heading", "text", "button", "badge", "link", "column"]);
+const textKinds = new Set(["heading", "text", "button", "badge", "link", "column", "empty", "menu"]);
 const genericCaveats = ["intrinsic-font-metrics", "browser-and-device-styles", "post-action-and-host-state", "paint-and-accessibility"];
 const paintKeys = ["bg", "color", "border", "radius", "opacity", "elevation", "font", "weight", "size", "layer"];
 const clamp = (min: number, preferred: number, max: number) => Math.max(min, Math.min(preferred, max));
@@ -85,6 +92,14 @@ export function predictLayout(app: App, options: SpatialOptions = {}) {
     }
     state.set(name, value);
   }
+  const collections = new Map(Object.entries(app.runtimeShape.collections));
+  if (options.collections !== undefined && (!options.collections || typeof options.collections !== "object" || Array.isArray(options.collections))) {
+    throw new Error("Expected a collection snapshot object");
+  }
+  for (const [name, rows] of Object.entries(options.collections ?? {})) {
+    if (!collections.has(name)) throw new Error("Unknown collection " + name);
+    collections.set(name, copyCollectionRows(name, rows, spatial.collectionFields.get(name) ?? new Set()));
+  }
   for (const [id, value] of Object.entries(options.text ?? {})) {
     const node = spatial.nodes.get(id.split("--item--")[0]!);
     if (!node || node.private || typeof value !== "string" || value.length > 10000) throw new Error("Invalid spatial text for " + id);
@@ -97,12 +112,12 @@ export function predictLayout(app: App, options: SpatialOptions = {}) {
     findingSchema: ["code", "id", "relativeTo", "evidence"],
     ...(options.relations?.length && { relationSchema: ["from", "to", "dx", "dy", "gapX", "gapY", "overlap", "evidence"] }),
     unverified: [...genericCaveats, ...(options.customCss ? ["custom-css"] : []), ...(options.host ? ["trusted-host"] : [])],
-    results: views.map(view => predictView(app, spatial, options, view, state, page, offset, limit)),
+    results: views.map(view => predictView(app, spatial, options, view, state, collections, page, offset, limit)),
   };
 }
 
-function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: View, state: Map<string, Scalar>, page: string,
-  offset: number, limit: number) {
+function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: View, state: Map<string, Scalar>,
+  collections: ReadonlyMap<string, readonly Row[]>, page: string, offset: number, limit: number) {
   const vw = view.width;
   const vh = view.height;
   const rem = 16 * (view.textScale ?? 1);
@@ -120,9 +135,9 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
   for (const [id, original] of spatial.nodes) {
     const entry = app.sourceMap[id]!;
     const parent = entry.parent ? model.get(entry.parent) : undefined;
-    if (entry.parent && !parent || !entry.parent && entry.kind === "page" && id !== page) continue;
+    if (entry.parent && !parent || parent?.kind === "menu" || !entry.parent && entry.kind === "page" && id !== page) continue;
     const preset = spatial.styles.get(original.style);
-    const style = Object.assign(preset ? styleValues(preset, vw) : Object.create(null) as Record<string, Scalar>, original.visual);
+    const style = styleValues(preset, vw, original.visual);
     const { props } = original;
     if (style.display === "none" || entry.kind === "when" && state.get(String(props.state)) !== props.equals) continue;
     const direction = original.dir ?? (parent ? (parent.rtl ? "rtl" : "ltr") : spatial.direction);
@@ -140,29 +155,24 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     model.set(id, node);
   }
   let sampledRows = 0;
-  function instance(template: Node, key: string, fields: Record<string, Scalar>, parent: string): Node {
+  function instance(template: Node, key: string, fields: Record<string, Scalar>, parent: string, templateRowActions = false): Node {
     const id = template.id + "--item--" + key;
     const fieldText = template.props.field !== undefined && !template.caveats.includes("private-content")
       ? String(fields[String(template.props.field)] ?? "") : template.text;
     const text = Object.hasOwn(options.text ?? {}, id) ? options.text?.[id] : fieldText;
-    return { ...template, id, parent, text, children: template.children.map(child => instance(child, key, fields, id)) };
+    return { ...template, id, parent, text, templateRowActions, children: template.children.map((child, i) =>
+      instance(child, key, fields, id, template.kind === "card" && i === template.children.length - 1 &&
+        child.kind === "row" && child.children.some(item => item.kind === "button"))) };
   }
   for (const node of model.values()) {
     if (node.kind !== "repeat" && node.kind !== "table") continue;
-    const collection = app.runtimeShape.collections[String(node.props.collection)] ?? [];
-    const query = node.props.filter ? String(state.get(String(node.props.filter))).trim().toLocaleLowerCase(spatial.lang) : "";
-    let rows = query ? collection.filter(row => Object.values(row.fields).some(value =>
-      String(value).toLocaleLowerCase(spatial.lang).includes(query))) : collection;
-    const sort = node.props.sort;
-    if (typeof sort === "string") {
-      const compare = new Intl.Collator(spatial.lang, { numeric: true }).compare;
-      rows = rows.toSorted((a, b) => compare(String(a.fields[sort]), String(b.fields[sort])));
-    }
+    const collection = collections.get(String(node.props.collection)) ?? [];
+    const rows = selectCollectionRows(collection, node.props.filter ? String(state.get(String(node.props.filter))) : "",
+      typeof node.props.sort === "string" ? node.props.sort : undefined, spatial.lang);
     const rowBudget = Math.min(24, 1000 - sampledRows);
     const samples = rows.slice(0, rowBudget);
     sampledRows += samples.length;
     if (rows.length > samples.length) node.caveats.push("collection-sample");
-    if (!rows.length && node.props.empty !== undefined) node.caveats.push("empty-collection-message");
     const templates = node.children;
     node.children = samples.map((row): Node => {
       const id = node.id + "--item--" + row.key;
@@ -170,7 +180,14 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
         rtl: node.rtl, caveats: [],
         children: templates.map(child => instance(child, row.key, row.fields, node.id)) };
     });
+    if (!rows.length && node.props.empty) {
+      const isTable = node.kind === "table";
+      node.children.push({ id: node.id, kind: "empty", parent: node.id, props: {},
+        style: { inlinePadding: ".75rem", blockPadding: isTable ? ".75rem" : "2rem" },
+        rtl: node.rtl, caveats: [...node.caveats, "collection-rows"], text: String(node.props.empty), children: [] });
+    }
   }
+  const sampled = [...model.values()].some(node => node.caveats.includes("collection-sample"));
   const findings: Finding[] = [];
   const attached = new Map<string, Box>();
   let comparisons = 0;
@@ -182,14 +199,16 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
   function boundedSize(value: number, min: Scalar | undefined, max: Scalar | undefined, base: number | undefined, em: number) {
     return clamp(length(min, base, em) ?? 0, value, length(max, base, em) ?? Infinity);
   }
-  function measure(node: Node, available: number, allocated?: number, parentHeight?: number): Box {
+  function measure(node: Node, available: number, allocated?: number | { flex: number }, parentHeight?: number, headingSummary = false): Box {
     const { style, kind, props } = node;
+    const parent = node.parent ? model.get(node.parent) : undefined;
+    const navLink = kind === "link" && parent?.kind === "nav";
     const caveats = new Set(node.caveats);
     if (options.customCss) caveats.add("custom-css");
     if (options.host) caveats.add("trusted-host");
     if (nativeKinds.has(kind)) caveats.add("native-or-interactive-layout");
     if (kind === "slot") caveats.add("extension-content");
-    let font = rem;
+    let font = headingSummary ? 1.0625 * rem : rem;
     let leading = 1.5;
     if (kind === "heading") {
       const level = Number(props.level ?? 1);
@@ -198,8 +217,14 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     } else if (props.variant === "display") {
       font = clamp(2.2 * rem, .05 * vw, 3.5 * rem);
       leading = 1.15;
-    } else if (props.variant === "supporting" || props.variant === "label" || kind === "badge" || kind === "button") {
-      font *= kind === "button" ? .9375 : props.variant === "supporting" ? .9 : .875;
+    } else if (kind === "button" || navLink) {
+      font *= .9375;
+      leading = kind === "button" ? 1.4 : 1.5;
+    } else if (kind === "badge") {
+      font *= .8125;
+      leading = 1.3;
+    } else if (props.variant === "supporting" || props.variant === "label") {
+      font *= props.variant === "supporting" ? .9 : .875;
     }
     font = length(style.size, font) ?? font;
     const lineHeight = length(style.lineHeight, font, font) ?? font * leading;
@@ -212,16 +237,20 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     const checkbox = kind === "input" && props.type === "checkbox";
     const hasIcon = typeof props.icon === "string";
     const iconWidth = hasIcon ? 1.75 * rem : 0;
+    const buttonPadding = props.variant === "text" ? 2 * Math.min(.875 * rem, .04375 * vw) :
+      Math.min(1.375 * rem, .06875 * vw) + (hasIcon ? Math.min(rem, .05 * vw) : Math.min(1.375 * rem, .06875 * vw));
     const intrinsic = kind === "image" ? Number(props.width ?? available) :
       kind === "button" ? props.iconOnly ? 3 * rem :
-        inlineAdvance + iconWidth + 2 * Math.min(1.375 * rem, .06875 * vw) + 2 :
-      kind === "link" ? inlineAdvance + iconWidth + (node.parent && model.get(node.parent)?.kind === "nav" ? (vw < 600 ? 1.5 : 2.25) * rem : 0) :
+        inlineAdvance + iconWidth + buttonPadding + 2 :
+      kind === "link" ? inlineAdvance + iconWidth + (navLink ? (vw < 600 ? 1.5 : 2.25) * rem : 0) :
       kind === "badge" ? Math.ceil(inlineAdvance) + 1.25 * rem : checkbox ? 1.25 * rem : available;
     const margin = length(style.margin, available, font) ?? 0;
     const declaredWidth = length(style.width, available, font);
     const declaredHeight = length(style.height, parentHeight, font);
-    const preferredWidth = declaredWidth ?? allocated ?? Math.min(inline || checkbox ? intrinsic : available - margin * 2, available);
-    const width = boundedSize(preferredWidth, style.minWidth, props.maxWidth ?? style.maxWidth ?? (kind === "text" ? rem * 42.125 : undefined), available, font);
+    const preferredWidth = typeof allocated === "object" ? allocated.flex :
+      declaredWidth ?? allocated ?? Math.min(inline || checkbox ? intrinsic : available - margin * 2, available);
+    const width = boundedSize(preferredWidth, style.minWidth, props.maxWidth ?? style.maxWidth ??
+      (kind === "text" ? textWidth("0", font, useRoboto) * 75 : undefined), available, font);
     if (declaredWidth === undefined && inline && kind !== "image") caveats.add("intrinsic-inline-size");
     if (style.display === "inline" || style.display === "inline-flex" ||
       [style.width, style.height, style.minWidth, style.maxWidth, style.minHeight, style.maxHeight].some(v =>
@@ -231,82 +260,90 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     const border = style.border !== undefined || kind === "card" && props.variant === "outlined" || kind === "table" ? 1 : 0;
     const pagePadding = clamp(2 * rem, vw * .045, 4 * rem);
     const cardPadding = clamp(1.25 * rem, vw * .025, 1.75 * rem);
-    const padX = (length(style.inlinePadding ?? style.padding, width, font) ??
+    const padX = (length(style.inlinePadding, width, font) ??
       (kind === "card" ? clamp(Math.min(1.25 * rem, vw * .0625), vw * .025, 1.75 * rem) : kind === "column" ? .75 * rem : 0)) + border;
-    const padTop = (length(style.blockPadding ?? style.padding, width, font) ??
+    const cardActions = node.templateRowActions;
+    const padTop = (length(style.blockPadding, width, font) ??
       (kind === "page" ? vw < 600 ? 1.75 * rem : pagePadding : kind === "card" ? cardPadding :
-        kind === "table" ? 6 * rem : kind === "column" ? .75 * rem : 0)) + border;
-    const padBottom = style.blockPadding === undefined && style.padding === undefined &&
-      (kind === "table" || kind === "page") ? (kind === "table" ? 0 : pagePadding) + border : padTop;
+        kind === "table" ? 6 * rem : kind === "column" ? .75 * rem : cardActions ? .5 * rem : 0)) + border;
+    const padBottom = style.blockPadding === undefined
+      ? kind === "table" || cardActions ? border : kind === "page" ? pagePadding + border : padTop : padTop;
     const innerWidth = Math.max(0, width - 2 * padX);
     const fieldRow = kind === "row" && node.children.some(child => fieldKinds.has(child.kind));
     const buttonRow = kind === "row" && !fieldRow && node.children.some(child => child.kind === "button");
-    const gap = length(props.gap ?? style.gap, innerWidth, font) ?? (kind === "page" || kind === "grid" ? gutter :
-      buttonRow ? rem / 2 : kind === "table" || kind === "item" ? 0 :
-        kind === "row" || gridKinds.has(kind) ? rem : kind === "nav" ? rem * .375 : 0);
-    const innerHeight = declaredHeight === undefined ? undefined : Math.max(0, declaredHeight - padTop - padBottom);
     const layout = String(style.display ?? (kind === "row" || kind === "nav" ? "flex" : gridKinds.has(kind) ? "grid" : "block"));
+    const defaultGap = kind === "page" || kind === "grid" || kind === "repeat" && props.grid === true ? gutter :
+      kind === "form" ? 1.25 * rem : kind === "repeat" ? .875 * rem :
+      buttonRow ? rem / 2 : kind === "table" || kind === "item" ? 0 :
+        kind === "row" || gridKinds.has(kind) ? rem : kind === "nav" ? rem * .375 : 0;
+    const innerHeight = declaredHeight === undefined ? undefined : Math.max(0,
+      boundedSize(declaredHeight, style.minHeight, style.maxHeight, parentHeight, font) - padTop - padBottom);
+    const gapValue = props.gap ?? style.gap;
+    const laidOutWithGaps = layout === "grid" || /flex/.test(layout);
+    const inlineGap = laidOutWithGaps ? length(gapValue, innerWidth, font) ?? defaultGap : 0;
+    const relativeGap = typeof gapValue === "string" && gapValue.endsWith("%");
+    const blockGap = laidOutWithGaps ? length(gapValue, innerHeight, font) ?? (relativeGap ? 0 : defaultGap) : kind === "page" ? gutter : 0;
+    if (relativeGap && innerHeight === undefined && layout === "grid") caveats.add("cyclic-grid-gap");
+    if (layout === "block" && node.children.some(child => child.style.margin !== undefined)) caveats.add("block-margin-collapse");
     const horizontal = /flex/.test(layout) && style.direction !== "column" && style.direction !== "column-reverse";
     const direction = String(style.direction ?? "row");
-    const reverse = horizontal && direction === "row-reverse" || !horizontal && direction === "column-reverse";
-    if (style.wrap === "wrap-reverse" || style.align === "baseline" || style.grow !== undefined && !horizontal ||
-      style.padding !== undefined && Object.keys(style).indexOf("padding") > Object.keys(style).findIndex(k => k === "inlinePadding" || k === "blockPadding") &&
-        (style.inlinePadding !== undefined || style.blockPadding !== undefined)) caveats.add("css-layout-detail");
+    const reverseInline = horizontal && direction === "row-reverse";
+    const reverseBlock = /flex/.test(layout) && direction === "column-reverse";
+    if (style.wrap === "wrap-reverse" || style.align === "baseline" || style.grow !== undefined && !horizontal) caveats.add("css-layout-detail");
     const inFlow = node.children.filter(child => child.style.position !== "absolute" && child.kind !== "dialog");
-    const outOfFlow = node.children.filter(child => child.style.position === "absolute" && child.kind !== "dialog");
     const cols = layout === "grid"
       ? Number(style.columns ?? (kind === "grid" || kind === "repeat" && props.grid === true
-        ? Math.max(1, Math.min(inFlow.length, Math.floor((innerWidth + gap) / (19 * rem + gap)))) : 1))
+        ? Math.max(1, Math.min(inFlow.length, Math.floor((innerWidth + inlineGap) / (19 * rem + inlineGap)))) : 1))
       : 1;
-    const track = Math.max(0, (innerWidth - (cols - 1) * gap) / cols);
-    type Track = { node: Node; width?: number; outer: number; grow: number };
+    const track = Math.max(0, (innerWidth - (cols - 1) * inlineGap) / cols);
+    type Track = FlexTrack & { node: Node; allocation?: number; outer: number };
     const rows: Track[][] = [];
     let line: Track[] = [];
     let used = 0;
-    for (const child of reverse ? inFlow.toReversed() : inFlow) {
+    for (const child of reverseBlock ? inFlow.toReversed() : inFlow) {
       const childMargin = length(child.style.margin, innerWidth) ?? 0;
       const childInline = inlineKinds.has(child.kind);
-      const standardGrow = kind === "row" && !childInline ? 1 : 0;
-      const flexBasis = length(child.style.basis, innerWidth, font) ?? length(child.style.width, innerWidth, font);
-      const allocated = horizontal ? flexBasis ??
-        (childInline ? undefined : (fieldKinds.has(child.kind) && vw < 600 ? innerWidth : Math.min(innerWidth, rem * 15))) :
+      const standardGrow = kind === "row" && !childInline || kind === "nav" && child.kind === "link" && vw < 600 ? 1 : 0;
+      const defaultBasis = kind === "row" && !childInline
+        ? fieldKinds.has(child.kind) && vw < 600 ? innerWidth : 15 * rem : undefined;
+      const declaredBasis = length(child.style.basis, innerWidth, font);
+      const declaredWidth = length(child.style.width, innerWidth, font);
+      const flexBasis = declaredBasis ?? (child.style.basis === "auto" ? undefined : defaultBasis) ?? declaredWidth;
+      const allocation = horizontal ? flexBasis :
         layout === "grid" && !childInline ? Math.max(0, track - 2 * childMargin) : undefined;
-      const knownInline = childInline ? measure({ ...child, children: [] }, innerWidth).rect[2] : innerWidth;
-      const outer = (allocated ?? knownInline) + 2 * childMargin;
+      const basis = allocation ?? (childInline ? measure({ ...child, children: [] }, innerWidth).rect[2] : innerWidth);
+      if (horizontal && !childInline && flexBasis === undefined) caveats.add("flex-intrinsic-basis");
+      const min = length(child.style.minWidth, innerWidth) ?? 0;
+      const max = length(child.props.maxWidth ?? child.style.maxWidth, innerWidth) ?? Infinity;
+      const outer = Math.max(min, Math.min(basis, max)) + 2 * childMargin;
       const wrap = style.wrap !== "nowrap" && (style.wrap !== undefined || kind === "row" || kind === "nav");
-      if (line.length && (horizontal ? wrap && used + gap + outer > innerWidth + .01 : line.length >= cols)) {
+      if (line.length && (horizontal ? wrap && used + inlineGap + outer > innerWidth + .01 : line.length >= cols)) {
         rows.push(line);
         line = [];
         used = 0;
       }
-      used += (line.length ? gap : 0) + outer;
-      line.push({ node: child, width: allocated, outer, grow: Number(child.style.grow ?? standardGrow) });
+      used += (line.length ? inlineGap : 0) + outer;
+      line.push({ node: child, allocation, basis, outer, min, max, margin: childMargin, grow: Number(child.style.grow ?? standardGrow) });
     }
     if (line.length) rows.push(line);
+    if (horizontal && rows.length > 1 && innerHeight !== undefined) caveats.add("flex-line-cross-alignment");
     const children: Box[] = [];
     let y = padTop;
     for (const [index, tracks] of rows.entries()) {
-      const occupied = tracks.reduce((sum, b) => sum + (layout === "grid" ? track : b.outer), gap * (tracks.length - 1));
-      const spare = innerWidth - occupied;
-      const growth = tracks.reduce((sum, track) => sum + track.grow, 0);
-      if (horizontal && tracks.some(track => track.node.style.width !== undefined || track.node.style.minWidth !== undefined ||
-        track.node.style.maxWidth !== undefined) && (growth > 0 || spare < 0)) caveats.add("flex-size-constraints");
-      const row = tracks.map(track => {
-        const delta = !horizontal ? 0 : spare < 0 ? spare * track.outer / Math.max(1, occupied) :
-          growth ? spare * track.grow / growth : 0;
-        const basis = track.width === undefined && !delta ? undefined :
-          Math.max(0, (track.width ?? track.outer - 2 * (length(track.node.style.margin, innerWidth) ?? 0)) + delta);
-        return measure(track.node, innerWidth, basis, innerHeight);
-      });
       const previous = rows[index - 1]?.[0]?.node;
+      const isHeadingSummary = kind === "page" && previous?.kind === "heading" && (previous.props.level ?? 1) === 1;
+      const widths = horizontal ? flexWidths(tracks, innerWidth, inlineGap) : undefined;
+      const row = tracks.map((track, i) => measure(track.node, innerWidth, widths ? { flex: widths[i]! } : track.allocation,
+        innerHeight, isHeadingSummary && track.node.kind === "text"));
       if (kind === "page" && previous && row.length === 1) {
         const node = row[0]!.node;
-        if (previous.kind === "heading" && (previous.props.level ?? 1) === 1 && node.kind === "text") y += .75 * rem - gap;
+        if (isHeadingSummary && node.kind === "text") y += .75 * rem - blockGap;
         if ((node.props.role === "status" || node.props.live === true && node.props.role === undefined) && node.text === "" &&
-          (node.style.margin ?? 0) === 0) y -= previous.kind === "heading" && (previous.props.level ?? 1) === 1 && node.kind === "text" ? .75 * rem : gap;
+          (node.style.margin ?? 0) === 0) y -= isHeadingSummary && node.kind === "text" ? .75 * rem : blockGap;
       }
       const justify = style.justify;
-      const extra = horizontal && growth === 0 && spare > 0 ? spare : 0;
+      const occupied = row.reduce((sum, box) => sum + box.rect[2] + box.margin * 2, inlineGap * (row.length - 1));
+      const extra = horizontal ? Math.max(0, innerWidth - occupied) : 0;
       const step = justify === "space-between" && row.length > 1 ? extra / (row.length - 1) :
         justify === "space-around" ? extra / row.length : justify === "space-evenly" ? extra / (row.length + 1) : 0;
       let x = padX + (justify === "end" ? extra : justify === "center" ? extra / 2 :
@@ -314,19 +351,21 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
       const rowHeight = Math.max(0, ...row.map(b => b.flowHeight + 2 * b.margin));
       for (const b of row) {
         const positionX = x + b.margin;
-        b.rect[0] += node.rtl ? width - positionX - b.rect[2] : positionX;
+        b.rect[0] += node.rtl !== reverseInline ? width - positionX - b.rect[2] : positionX;
         const free = rowHeight - b.flowHeight - 2 * b.margin;
         const align = style.align ?? (fieldRow ? "end" : buttonRow ? "center" : "start");
         b.rect[1] += y + b.margin + (align === "end" ? free : align === "center" ? free / 2 : 0);
-        x += (layout === "grid" ? track : b.rect[2] + 2 * b.margin) + gap + step;
+        x += (layout === "grid" ? track : b.rect[2] + 2 * b.margin) + inlineGap + step;
         children.push(b);
       }
-      y += rowHeight + gap;
+      y += rowHeight + blockGap;
     }
-    if (rows.length) y -= gap;
+    if (rows.length) y -= blockGap;
     const visibleText = textKinds.has(kind);
     const textHeight = visibleText && text ? (props.clip || ["button", "badge", "link"].includes(kind) ? 1 :
       estimateLines(text, font, Math.max(1, innerWidth), useRoboto, spacing)) * lineHeight : 0;
+    const buttonHeight = kind === "button" && !props.iconOnly ? .7 * rem * 2 + 2 +
+      estimateLines(text, font, Math.max(1, width - buttonPadding - iconWidth - 2), useRoboto, spacing) * lineHeight : 0;
     if (visibleText && text || ["input", "textarea", "select"].includes(kind)) caveats.add("text-metrics");
     const nativeHeight = checkbox ? 1.25 * rem : kind === "input" || kind === "select" ? 3.25 * rem :
       kind === "textarea" ? (Number(props.rows ?? 2) * 1.4 + 1.75) * rem :
@@ -335,22 +374,13 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     if (kind === "image" && !(props.width && props.height)) caveats.add("intrinsic-media-size");
     if (kind === "repeat" || kind === "table") caveats.add("collection-rows");
     if (kind === "dialog" || node.children.some(child => child.kind === "dialog")) caveats.add("modal-state");
-    const contentHeight = Math.max(y - padTop, textHeight, nativeHeight,
+    const contentHeight = Math.max(y - padTop, textHeight, nativeHeight, buttonHeight,
       kind === "button" ? (node.parent && model.get(node.parent)?.children.some(child => fieldKinds.has(child.kind)) &&
         model.get(node.parent)?.kind === "row" ? 3.25 : 3) * rem :
-        kind === "link" || kind === "badge" ? 2.75 * rem : kind === "divider" ? 1 : 0);
+        kind === "link" ? 2.75 * rem : kind === "badge" ? font * leading + .7 * rem :
+          kind === "menu" ? 3 * rem : kind === "divider" ? 1 : 0);
     const height = boundedSize(declaredHeight ?? contentHeight + padTop + padBottom, style.minHeight, style.maxHeight, parentHeight, font);
     if (props.clip === true && inlineAdvance > innerWidth + 1) issue("text-clipping", node.id, node.id, true);
-    for (const child of outOfFlow) {
-      const b = measure(child, width - border * 2, undefined, height - border * 2);
-      if (style.position !== "relative" && style.position !== "absolute" || child.style.x === undefined || child.style.y === undefined) {
-        b.caveats.add("absolute-containing-block");
-      }
-      const x = length(child.style.x, width - border * 2, font) ?? 0;
-      b.rect[0] = child.rtl ? width - border - x - b.margin - b.rect[2] : border + x + b.margin;
-      b.rect[1] = border + (length(child.style.y, height - border * 2, font) ?? 0) + b.margin;
-      children.push(b);
-    }
     const x = style.position === "relative" ? length(style.x, available, font) ?? 0 : 0;
     const shift = style.position === "relative" ? length(style.y, parentHeight, font) ?? 0 : 0;
     const labelHeight = !checkbox && fieldKinds.has(kind) ? rem * .875 * 1.5 *
@@ -363,12 +393,45 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     }
     const flow = layout === "grid" ? "grid/" + cols : horizontal ? layout + "/" + direction : layout;
     return { node, layout: flow, rect: [node.rtl ? -x : x, shift + labelHeight, width, height],
-      flowHeight: checkbox ? Math.max(height, rem * 2.75) : height + labelHeight, margin, caveats, flowCaveats, children };
+      flowHeight: checkbox ? Math.max(height, rem * 2.75) : height + labelHeight, margin, border, font, caveats, flowCaveats, children };
+  }
+
+  function placePositioned(box: Box, parentX: number, parentY: number, containing: Rect) {
+    const [x, y, width, height] = box.rect;
+    const originX = parentX + x;
+    const originY = parentY + y;
+    const { position } = box.node.style;
+    const ownBlock = position === "relative" || position === "absolute";
+    const border = box.border;
+    const block: Rect = ownBlock
+      ? [originX + border, originY + border, Math.max(0, width - border * 2), Math.max(0, height - border * 2)]
+      : containing;
+    const [bx, by, bw, bh] = block;
+    for (const child of box.node.children) {
+      if (child.style.position !== "absolute" || child.kind === "dialog") continue;
+      const layout = measure(child, bw, undefined, bh);
+      const inline = length(child.style.x, bw, layout.font);
+      const vertical = length(child.style.y, bh, layout.font);
+      if (inline === undefined || vertical === undefined) layout.caveats.add("absolute-static-position");
+      if (length(child.style.width, bw, layout.font) === undefined && !inlineKinds.has(child.kind)) {
+        layout.caveats.add("absolute-intrinsic-width");
+      }
+      const inset = (inline ?? 0) + layout.margin;
+      layout.rect[0] = bx - originX + (child.rtl ? bw - inset - layout.rect[2] : inset);
+      layout.rect[1] = by - originY + (vertical ?? 0) + layout.margin;
+      layout.positionedOutsideParent = !ownBlock;
+      box.children.push(layout);
+    }
+    for (const child of box.children) placePositioned(child, originX, originY, block);
   }
 
   const nav = [...model.values()].filter(node => !node.parent && node.kind === "nav");
   const mainWidth = Math.max(0, Math.min(70 * rem, vw - 2 * defaultEdge));
-  let header = spatial.brand || nav.length ? 4.5 * rem + 1 : 0;
+  const brandFont = 1.375 * rem;
+  const brandIcon = spatial.brandIcon ? 2.625 * rem : 0;
+  const brandHeight = spatial.brand ? Math.max(spatial.brandIcon ? 2 * rem : 0,
+    1.25 * brandFont * estimateLines(spatial.brandTitle, brandFont, Math.max(1, mainWidth - brandIcon), true, -.025 * brandFont)) : 0;
+  let header = spatial.brand || nav.length ? Math.max(4.5 * rem, brandHeight + 1.5 * rem) + 1 : 0;
   const roots = nav.map(node => {
     const natural = node.children.reduce((sum, child) => sum + measure(child, mainWidth).rect[2], 0) +
       Math.max(0, node.children.length - 1) * .375 * rem;
@@ -377,7 +440,7 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     box.caveats.add("app-bar-layout");
     const onRight = spatial.brand ? !node.rtl : node.rtl;
     box.rect[0] += (vw - mainWidth) / 2 + (onRight ? mainWidth - box.rect[2] : 0);
-    box.rect[1] += rem * (spatial.brand && vw < 600 ? 3.5 : .875);
+    box.rect[1] += vw < 600 ? rem + (spatial.brand ? brandHeight + .75 * rem : 0) : .875 * rem;
     header = Math.max(header, box.rect[1] + box.rect[3] + .75 * rem + 1);
     return box;
   });
@@ -389,6 +452,7 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     if (nav.length) box.caveats.add("app-bar-layout");
     roots.push(box);
   }
+  for (const root of roots) placePositioned(root, 0, 0, [0, 0, vw, vh]);
   const elements: Item[] = [];
   const relationIds = new Set(options.relations?.flatMap(({ from, to }) => [from, to]));
   const relationBoxes = new Map<string, { rect: Rect; estimated: boolean }>();
@@ -398,27 +462,28 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     const caveats = new Set([...inherited, ...box.caveats]);
     const boundsCaveats = new Set([...caveats, ...box.flowCaveats]);
     const scope = selected || node.id === options.id;
-    attached.set(node.id, box);
+    const internal = node.kind === "item" || node.kind === "empty";
+    if (!internal) attached.set(node.id, box);
     const appearance: Record<string, Scalar> = {};
     if (app.sourceMap[node.id.split("--item--")[0]!]?.style) appearance.style = app.sourceMap[node.id.split("--item--")[0]!]!.style!;
     if (node.props.variant && !node.caveats.includes("private-content")) appearance.variant = node.props.variant;
     if (node.props.level && !node.caveats.includes("private-content")) appearance.level = node.props.level;
     for (const key of paintKeys) if (node.style[key] !== undefined) appearance[key] = node.style[key]!;
-    if (scope && node.kind !== "item" && !node.caveats.includes("private-content")) {
+    if (scope && !internal && !node.caveats.includes("private-content")) {
       elements.push([node.id, node.kind, node.parent ?? null, [round(originX + x), round(originY + y), round(w), round(h)],
         box.layout, [...boundsCaveats], appearance]);
     }
-    if (relationIds.has(node.id) && node.kind !== "item" && !node.caveats.includes("private-content")) {
+    if (relationIds.has(node.id) && !internal && !node.caveats.includes("private-content")) {
       relationBoxes.set(node.id, { rect: [originX + x, originY + y, w, h], estimated: boundsCaveats.size > 0 });
     }
-    if (!node.caveats.includes("private-content")) {
+    if (node.kind !== "empty" && !node.caveats.includes("private-content")) {
       if (originX + x < -.1 || originX + x + w > vw + .1) issue("horizontal-overflow", node.id, "viewport", boundsCaveats.size > 0);
       const siblings: Box[] = [];
       for (const child of box.children) {
-        if (child.node.caveats.includes("private-content")) continue;
+        if (child.node.kind === "empty" || child.node.caveats.includes("private-content")) continue;
         const [cx, cy, cw, ch] = child.rect;
         const estimated = boundsCaveats.size > 0 || child.flowCaveats.size > 0;
-        if (cx < -.1 || cy < -.1 || cx + cw > w + .1 || cy + ch > h + .1) {
+        if (!child.positionedOutsideParent && (cx < -.1 || cy < -.1 || cx + cw > w + .1 || cy + ch > h + .1)) {
           const clip = node.props.clip === true || node.style.overflow === "hidden" || node.style.overflow === "clip";
           if (clip || node.style.overflow !== "auto" && node.style.overflow !== "scroll") {
             issue(clip ? "clipping" : "overflow", child.node.id, node.id, estimated);
@@ -456,6 +521,7 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     view, scheme: spatial.theme === "auto" ? view.scheme ?? "light" : spatial.theme,
     elements: elements.slice(offset, offset + limit), total: elements.length,
     scopeVisible: options.id === undefined || elements.length > 0 && attached.has(options.id),
+    ...(sampled && { sampled }),
     findings: scopedIds ? findings.filter(([, id, other]) => scopedIds.has(id) || scopedIds.has(other)) : findings,
     findingsTruncated,
     ...(relations?.length && { relations }),
@@ -475,13 +541,20 @@ export function compareLayouts(before: ReturnType<typeof predictLayout>, after: 
     const next = after.results[index]!;
     const beforeItems = new Map(result.elements.map(item => [item[0], item]));
     const afterItems = new Map(next.elements.map(item => [item[0], item]));
+    const partialBefore = Boolean(result.sampled) || result.total > result.elements.length;
+    const partialAfter = Boolean(next.sampled) || next.total > next.elements.length;
     return {
       view: result.view,
-      truncated: result.total > result.elements.length || next.total > next.elements.length,
+      truncated: partialBefore || partialAfter,
       changes: [...new Set([...beforeItems.keys(), ...afterItems.keys()])].flatMap(id => {
         const old = beforeItems.get(id);
         const updated = afterItems.get(id);
-        return JSON.stringify(old) === JSON.stringify(updated) ? [] : [{ id, before: old?.slice(1) ?? null, after: updated?.slice(1) ?? null }];
+        if (JSON.stringify(old) === JSON.stringify(updated)) return [];
+        return [{
+          id,
+          before: old?.slice(1) ?? (partialBefore ? "unobserved" : null),
+          after: updated?.slice(1) ?? (partialAfter ? "unobserved" : null),
+        }];
       }),
       beforeFindings: result.findings,
       afterFindings: next.findings,
@@ -513,6 +586,7 @@ export function formatLayoutRows(report: ReturnType<typeof predictLayout>) {
       lines.push(["relation", from, to, ...(values[0] === null ? ["unavailable"] : values)].join(" "));
     }
     if (!result.scopeVisible) lines.push("scope absent");
+    if (result.sampled) lines.push("collections sampled");
     if (result.total > result.elements.length) lines.push("total " + result.total);
     if (result.findingsTruncated) lines.push("findings truncated");
   }

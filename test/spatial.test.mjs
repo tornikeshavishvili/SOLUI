@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { test } from "node:test";
 import { spatialCase } from "../benchmark/spatial-cases.mjs";
-import { compile, compactSource, compareLayouts, parse, predictLayout, replaceProperty, loadProject } from "../dist/index.js";
+import { compile, compactSource, compareLayouts, parse, predictLayout, removeRedundantAssignment, replaceProperty, loadProject } from "../dist/index.js";
 
 const run = promisify(execFile);
 
@@ -41,6 +41,60 @@ test("an implicit form submit uses native validation without changing action but
   assert.throws(() => compile(base.replace('button save "Save"', 'button save "Save" submit=false')), /Unknown action/);
 });
 
+test("compact encoding puts supported metadata ahead of mixed ordinary and visual properties", () => {
+  const source = `app geometry version=1{
+state name value=""
+action save{
+set name from=answer
+go second
+}
+page index "Home"{
+link next "Second" @padding=4 to=second @inlinePadding=8
+form details action=save{
+input answer "Answer"
+button done "Save" submit=true
+}
+}
+page second "Details"{
+text output bind=name
+}
+}`;
+  const compact = compactSource(source);
+  assert.match(compact, /link next=second "Second" @padding=4 @inlinePadding=8/);
+  const original = compile(source);
+  const result = compile(compact);
+  assert.equal(original.html, result.html);
+  assert.equal(original.cssOverrides, result.cssOverrides);
+  assert.equal(original.js, result.js);
+});
+
+test("redundant assignments have an exact removal across declaration forms", () => {
+  const declarations = [
+    ['link goto=home "Home" to="home"', 'to="home"'],
+    ['state show=true value=true', "value=true"],
+    ['state budget=12 value=12.0', "value=12.0"],
+    ['text note "Notice" label="Notice"', 'label="Notice"'],
+    ['text note label="Notice" "Notice"', '"Notice"'],
+    ['style surface @width=120 @width=1.2e2', "@width=1.2e2"],
+    ['text note label="Notice" label="Notice"', 'label="Notice"'],
+  ];
+  for (const [declaration, extra] of declarations) {
+    const input = declaration + " # keep";
+    const fixed = removeRedundantAssignment(input);
+    const start = declaration.lastIndexOf(extra);
+    assert.equal(fixed.removed.expected, extra);
+    assert.equal(fixed.source, input.slice(0, start) + input.slice(start + extra.length));
+    assert.equal(removeRedundantAssignment(fixed.source), undefined);
+  }
+  for (const input of ['state enabled=true value=false', 'link a=one to=two', 'state threshold=-0 value=0',
+    'text note label="Notice" "Other notice"']) {
+    assert.throws(() => removeRedundantAssignment(input), error =>
+      Boolean(error.detail.related.length && !error.detail.redundantAssignment));
+  }
+  assert.throws(() => removeRedundantAssignment('state a=1 value # keep\n= 1'), /Duplicate property/);
+  assert.equal(parse(removeRedundantAssignment('state a=1 value\n=\n 1').source).props.value, 1);
+});
+
 test("compact modules retain original source coordinates and compact CLI preserves an existing destination", async () => {
   const root = await mkdtemp(join(tmpdir(), "solui-spatial-"));
   try {
@@ -64,6 +118,12 @@ test("compact modules retain original source coordinates and compact CLI preserv
     await writeFile(after, JSON.stringify({ text: { notice: "A much longer label with additional copy. ".repeat(20) } }));
     const delta = await run(process.execPath, ["dist/cli.js", "plan", compact, "--after", after]);
     assert(JSON.parse(delta.stdout).comparison[0].changes.some(change => change.id === "notice"));
+    const duplicate = join(root, "duplicate.solui");
+    await writeFile(duplicate, 'app draft version=1{\npage index "Home" title="Home" {}\n}');
+    const fixed = join(root, "fixed.solui");
+    await run(process.execPath, ["dist/cli.js", "fix-syntax", duplicate, fixed]);
+    assert.match((await loadProject(fixed)).app.html, /<title>Home<\/title>/);
+    await assert.rejects(run(process.execPath, ["dist/cli.js", "fix-syntax", duplicate, fixed]), /EEXIST/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -144,4 +204,55 @@ test("spatial collection layouts use rendered row IDs and respect state-driven f
   const table = predictLayout(app, { page: "directory", id: "roster", views: [{ width: 800, height: 600 }] });
   assert(table.results[0].elements.some(([id, kind, , , , caveats]) =>
     id === "roster--name--item--atlas" && kind === "column" && caveats.includes("native-or-interactive-layout")));
+});
+
+test("collection snapshots use the runtime row contract across all routes", () => {
+  const app = compile(`app test version=1 brand=false{
+collection contacts{
+item old name="Old" category="Archive"
+}
+page home "Contacts"{
+repeat cardList=contacts{
+text entry field=name
+}
+}
+page detail "Categories"{
+table categories=contacts "Categories"{
+column category "Category"
+}
+}
+}`, { spatial: true });
+  const collections = { contacts: [{ key: "new", fields: { name: "New", category: "Current" } }] };
+  assert(predictLayout(app, { collections }).results[0].elements.some(([id]) => id.endsWith("--item--new")));
+  assert(!predictLayout(app, { collections }).results[0].elements.some(([id]) => id.endsWith("--item--old")));
+  assert(predictLayout(app).results[0].elements.some(([id]) => id.endsWith("--item--old")));
+  assert.throws(() => predictLayout(app, { collections: { invalid: [] } }), /Unknown collection invalid/);
+  assert.throws(() => predictLayout(app, { collections: { contacts: [{ key: "new", fields: { name: "Missing" } }] } }),
+    /Missing field contacts\.category/);
+  assert.throws(() => predictLayout(app, { collections: { contacts: [...collections.contacts, ...collections.contacts] } }),
+    /Invalid or duplicate key/);
+  const rows = [collections.contacts[0], { key: "older", fields: { name: "Older", category: "Archive" } }];
+  const first = predictLayout(app, { id: "cardList", offset: 1, limit: 1, collections: { contacts: rows } });
+  const second = predictLayout(app, { id: "cardList", offset: 1, limit: 1, collections: { contacts: rows.toReversed() } });
+  const comparison = compareLayouts(first, second)[0];
+  assert.equal(comparison.truncated, true);
+  assert.equal(comparison.changes.find(change => change.id.endsWith("--item--new")).after, "unobserved");
+});
+
+test("padding cascades in declaration order through named, breakpoint and inline styles", () => {
+  const app = compile(`app layout version=1 brand=false{
+style spacing padding=10 inlinePadding=15{
+at compact padding=20
+at medium blockPadding=30
+}
+page home "Layout"{
+stack panel style=spacing @inlinePadding=5{
+stack child @height=40
+}
+}
+}`, { spatial: true });
+  const sizes = [390, 720, 1000];
+  const plan = predictLayout(app, { views: sizes.map(width => ({ width, height: 600 })),
+    relations: [{ from: "panel", to: "child" }] });
+  assert.deepEqual(plan.results.map(view => view.relations[0].slice(2, 4)), [[5, 20], [5, 30], [5, 10]]);
 });

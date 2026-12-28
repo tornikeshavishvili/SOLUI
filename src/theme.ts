@@ -104,9 +104,22 @@ export function styleProperty(node: Element, name: string, value: Scalar): strin
 
 const media = new Map([["compact", "(max-width:599px)"], ["medium", "(min-width:600px) and (max-width:839px)"], ["expanded", "(min-width:840px)"]]);
 
-export function styleValues(node: Element, width: number) {
+export function styleValues(node: Element | undefined, width: number, inline: Record<string, Scalar>) {
   const mode = width < 600 ? "compact" : width < 840 ? "medium" : "expanded";
-  return Object.assign(Object.create(null) as Record<string, Scalar>, node.props, node.children.find(variant => variant.id === mode)?.props);
+  const values: Record<string, Scalar> = Object.create(null);
+  for (const layer of [node?.props, node?.children.find(variant => variant.id === mode)?.props, inline]) {
+    if (!layer) continue;
+    for (const [key, value] of Object.entries(layer)) {
+      if (key === "padding" || key === "inlinePadding" || key === "blockPadding") {
+        if (typeof value !== "number" && !/(?:px|rem|em|vw|vh|%)$/.test(String(value))) continue;
+        if (key !== "blockPadding") values.inlinePadding = value;
+        if (key !== "inlinePadding") values.blockPadding = value;
+      } else {
+        values[key] = value;
+      }
+    }
+  }
+  return values;
 }
 
 export function styleDeclaration(node: Element) {

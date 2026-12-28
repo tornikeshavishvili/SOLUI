@@ -1,5 +1,17 @@
 import { compile, type SourceEntry } from "./compiler.js";
-import { parse, type Scalar } from "./language.js";
+import { parse, SourceError, type Scalar } from "./language.js";
+
+export function removeRedundantAssignment(source: string) {
+  try {
+    parse(source);
+  } catch (error) {
+    const candidate = error instanceof SourceError ? error.detail?.redundantAssignment : undefined;
+    if (!candidate) throw error;
+    const { start, end } = candidate.location;
+    return { source: source.slice(0, start) + source.slice(end), removed: { ...candidate, expected: source.slice(start, end) } };
+  }
+  return undefined;
+}
 
 export function locate(sourceMap: Record<string, SourceEntry>, id: string) {
   const [base, key, ...extra] = id.split("--item--");

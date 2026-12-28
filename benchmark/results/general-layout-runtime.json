@@ -1,0 +1,84 @@
+{
+    "command":  "node benchmark/runtime.mjs 10000 with SOLUI_BENCH_ENGINE set for each engine",
+    "platform":  "win32",
+    "engines":  [
+                    {
+                        "node":  "v24.21.0",
+                        "engine":  "chromium",
+                        "browser":  "161.0.8219.4",
+                        "results":  [
+                                        {
+                                            "rows":  10000,
+                                            "compile":  {
+                                                            "samples":  10,
+                                                            "p50Ms":  27.48,
+                                                            "p95Ms":  51.46
+                                                        },
+                                            "load":  {
+                                                         "samples":  10,
+                                                         "p50Ms":  128.14,
+                                                         "p95Ms":  195.62
+                                                     },
+                                            "update":  {
+                                                           "samples":  25,
+                                                           "p50Ms":  7,
+                                                           "p95Ms":  13
+                                                       },
+                                            "appBytes":  677436
+                                        }
+                                    ]
+                    },
+                    {
+                        "node":  "v24.21.0",
+                        "engine":  "firefox",
+                        "browser":  "162.0.1",
+                        "results":  [
+                                        {
+                                            "rows":  10000,
+                                            "compile":  {
+                                                            "samples":  10,
+                                                            "p50Ms":  28.91,
+                                                            "p95Ms":  47.45
+                                                        },
+                                            "load":  {
+                                                         "samples":  10,
+                                                         "p50Ms":  151.15,
+                                                         "p95Ms":  371.81
+                                                     },
+                                            "update":  {
+                                                           "samples":  25,
+                                                           "p50Ms":  9,
+                                                           "p95Ms":  16
+                                                       },
+                                            "appBytes":  677436
+                                        }
+                                    ]
+                    },
+                    {
+                        "node":  "v24.21.0",
+                        "engine":  "webkit",
+                        "browser":  "27.2",
+                        "results":  [
+                                        {
+                                            "rows":  10000,
+                                            "compile":  {
+                                                            "samples":  10,
+                                                            "p50Ms":  30.33,
+                                                            "p95Ms":  52.86
+                                                        },
+                                            "load":  {
+                                                         "samples":  10,
+                                                         "p50Ms":  427.74,
+                                                         "p95Ms":  624.54
+                                                     },
+                                            "update":  {
+                                                           "samples":  25,
+                                                           "p50Ms":  9,
+                                                           "p95Ms":  13
+                                                       },
+                                            "appBytes":  677436
+                                        }
+                                    ]
+                    }
+                ]
+}

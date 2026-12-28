@@ -38,10 +38,13 @@ const requestedTask = process.env.SOLUI_BENCH_TASK;
 const encodingMode = process.env.SOLUI_BENCH_ENCODING;
 const compareDirect = encodingMode === "direct";
 const compareCompact = encodingMode === "compare" || encodingMode === "syntax" || compareDirect;
+const encodingBooking = compareCompact && requestedTask === "booking" && process.env.SOLUI_BENCH_GUIDE === "keep-draft";
 if (requestedTask !== undefined && !["repair", "functional", "booking", "booking-brand", "directory"].includes(requestedTask)) {
   throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking, booking-brand or directory when set");
 }
-if (compareCompact && requestedTask !== undefined) throw new Error("Encoding comparison uses the Preferences task");
+if (compareCompact && requestedTask !== undefined && !encodingBooking) {
+  throw new Error("Encoding comparison requires Preferences or booking with the keep-draft guide");
+}
 const directoryTask = requestedTask === "directory";
 const directoryDescribeState = directoryTask && process.env.SOLUI_BENCH_GUIDE === "directory-observations";
 const directoryResolvedIds = directoryDescribeState || directoryTask && process.env.SOLUI_BENCH_GUIDE === "resolved-ids";
@@ -61,7 +64,8 @@ const typedBrand = brandTask && process.env.SOLUI_BENCH_GUIDE === "typed";
 const bookingTask = requestedTask === "booking" || brandTask;
 const compactPreferences = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-compact";
 const preferencesIdExample = requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-id-example";
-const preferencesFormGuide = compareCompact || requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-form-guide";
+const preferencesFormGuide = requestedTask === undefined &&
+  (compareCompact || process.env.SOLUI_BENCH_GUIDE === "preferences-form-guide");
 const preferencesFieldScope = preferencesFormGuide ||
   requestedTask === undefined && process.env.SOLUI_BENCH_GUIDE === "preferences-field-scope";
 const preferencesAdaptExample = preferencesFieldScope ||
@@ -123,7 +127,7 @@ const directoryProtocol = directoryDescribeState ? "paired-v46" : directoryResol
   directoryActionDiagnostics ? "paired-v30" :
   directoryBounded ? "paired-v29" : directoryFeedback ? "paired-v28" :
   directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24";
-const protocol = compareDirect ? "paired-encoding-v4" : compareCompact ? "paired-encoding-v3" :
+const protocol = encodingBooking ? "paired-booking-encoding-v2" : compareDirect ? "paired-encoding-v4" : compareCompact ? "paired-encoding-v3" :
   directoryTask ? directoryProtocol : brandTask ? scopedBrand ? "paired-v37" : typedBrand ? "paired-v20" : "paired-v18" :
   bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   preferencesFormGuide ? "paired-v57" : preferencesFieldScope ? "paired-v55" : preferencesAdaptExample ? "paired-v54" :
@@ -137,7 +141,10 @@ const revision = directoryTask ? directoryCopy.revision : mixedLocale ? revisedB
 const maxOutputTokens = preferencesGrammar ? 2000 : constrained ? 5000 : bookingTask ? 3000 : 2000;
 const baseBookingGrammar = constrained && (bookingTask || preferencesGrammar)
   ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
-const compactGrammar = compareCompact ? await readFile(new URL("./preferences-compact.gbnf", import.meta.url), "utf8") : undefined;
+const compactBase = compareCompact ? await readFile(new URL("./preferences-compact.gbnf", import.meta.url), "utf8") : undefined;
+const compactGrammar = encodingBooking ? compactBase
+  .replace("(setup nl)* page nl (setup nl)*", "(setup nl)* page nl (setup nl)* page nl (setup nl)*")
+  .replace("setup ::= state | action", "setup ::= state | action | navigation") : compactBase;
 const plainGrammar = compareDirect ? compactGrammar
   .replace(/^root ::= .*$/m, "root ::= app ws")
   .replace(/^quote ::= .*$/m, () => 'quote ::= "\\""')
@@ -193,19 +200,18 @@ const bookingSyntax = [
   "Use two page declarations inside the app, with the default page first. For shared navigation, use nav navId label=\"Pages\" { link linkId \"Other\" to=other; } where other is a page ID.",
   "A form action can have multiple ordered steps. After set saved from=email; use go receipt; where receipt is the other page's ID. Use input fieldId \"Field label\" type=date required=true; for a native date field.",
 ];
+const focusedExample = 'app passes "Museum pass" version=1 { state member value=""; action registerPass { set member from=guest; go details; } ' +
+  'nav passMenu label="Pass pages" { link requestLink "Request" to=request; link detailsLink "Details" to=details; } ' +
+  'page request "Request" { heading requestHeading "Get a museum pass"; text intro "Enter your first name."; ' +
+  (mixedLocale ? localizedParagraph("solui", "الدخول إلى المتحف مجاني.") : "") +
+  'form passForm action=registerPass { input guest "First name" required=true; button registerButton "Get pass" submit=true; } } ' +
+  'page details "Details" { heading detailsHeading "Your pass"; text passStatus bind=member live=true; link requestAgain "Return" to=request; } }';
 const focusedSyntax = [
   syntax[0], syntax[1],
   "Every rendered ID must be distinct across pages. Each link, heading, input and button needs a different ID. The first page is the initial screen.",
   "Plan the runtime as one state for the displayed response, an action to copy that input and go to the second page, one shared nav, and two pages. Native inputs retain their values when going back.",
   "Here is a valid example for a museum pass. Use the requested names, labels, input types and description for your app.",
-  JSON.stringify({
-    source: 'app passes "Museum pass" version=1 { state member value=""; action registerPass { set member from=guest; go details; } ' +
-      'nav passMenu label="Pass pages" { link requestLink "Request" to=request; link detailsLink "Details" to=details; } ' +
-      'page request "Request" { heading requestHeading "Get a museum pass"; text intro "Enter your first name."; ' +
-      (mixedLocale ? localizedParagraph("solui", "الدخول إلى المتحف مجاني.") : "") +
-      'form passForm action=registerPass { input guest "First name" required=true; button registerButton "Get pass" submit=true; } } ' +
-      'page details "Details" { heading detailsHeading "Your pass"; text passStatus bind=member live=true; link requestAgain "Return" to=request; } }',
-  }),
+  JSON.stringify({ source: focusedExample }),
   'For native input types, write input visitDay "Visit day" type=date required=true; and input guestEmail "Guest email" type=email required=true; inside the form.',
 ];
 if (preciseFeedback) focusedSyntax.push(
@@ -246,10 +252,20 @@ const stacks = {
   "html-css-js": webSyntax,
   "react-mui": reactSyntax,
 };
-const compactGuide = compareCompact ? soluiSyntax.replace(/(~~~solui\r?\n)([\s\S]*?)(~~~)/, (_, start, source, end) =>
+const compactGuide = encodingBooking ? [
+  'Return `{"source":"..."}` with compact SOLUI. Use newline-terminated declarations.',
+  'A positional value has the same meaning as the named property. Give each property one value. Place an optional quoted label after the positional value.',
+  ...focusedSyntax.slice(2, 5),
+  compactSource(focusedExample),
+  'Use type=date and type=email with required=true. A form button with no action submits its form. Use the actual input ID as the value of from.',
+].join("\n") : compareCompact ? soluiSyntax.replace(/(~~~solui\r?\n)([\s\S]*?)(~~~)/, (_, start, source, end) =>
   start + compactSource(source) + end) : "";
 const plainGuide = compareDirect
-  ? compactGuide.replace('Return `{"source":"..."}`.', "Return SOLUI source.") : "";
+  ? compactGuide.replace(encodingBooking ? 'Return `{"source":"..."}` with compact SOLUI.' : 'Return `{"source":"..."}`.',
+    "Return SOLUI source.") : "";
+const candidates = encodingMode === "syntax" ? ["solui", "solui-compact"] :
+  compareDirect && !encodingBooking ? ["solui", "solui-compact", "solui-plain"] :
+    [...Object.keys(stacks), ...(compareCompact ? ["solui-compact"] : []), ...(compareDirect ? ["solui-plain"] : [])];
 if (directoryTask) {
   const advice = "\nUse an async native submit handler to clear the old results, fetch the endpoint with URLSearchParams, and check response.ok before decoding rows. Keep status, matches and busy state separate.";
   stacks["html-css-js"] += advice + " Put the links to app.css in head and app.js at the end of body. Use DOM textContent for the response fields.";
@@ -592,7 +608,7 @@ try {
       inference: [version.stdout.trim(), version.stderr.trim()].filter(Boolean).join("\n"),
       repeats, task, stackVersions: JSON.parse(await readFile(new URL("./package.json", import.meta.url), "utf8")).dependencies,
       views, maxCalls: 5, temperature: 0.15, maxOutputTokens,
-      ...(compareCompact && { encodingComparison: { mode: encodingMode, baseline: stacks.solui, compact: compactGuide, ...(compareDirect && { plain: plainGuide }),
+      ...(compareCompact && { encodingComparison: { mode: encodingMode, stacks: candidates, baseline: stacks.solui, compact: compactGuide, ...(compareDirect && { plain: plainGuide }),
         guideTokens: Object.fromEntries(await Promise.all(Object.entries({
           ...stacks, "solui-compact": compactGuide, ...(compareDirect && { "solui-plain": plainGuide }),
         }).map(async ([stack, text]) =>
@@ -728,8 +744,6 @@ try {
     }, null, 2) + "\n");
     const runs = [];
     for (let run = 1; run <= repeats; run++) {
-      const candidates = compareDirect ? ["solui", "solui-compact", "solui-plain"] : encodingMode === "syntax" ? ["solui", "solui-compact"] :
-        [...Object.keys(stacks), ...(compareCompact ? ["solui-compact"] : [])];
       const pivot = (run - 1) % candidates.length;
       const order = [...candidates.slice(pivot), ...candidates.slice(0, pivot)];
       for (const candidateStack of order) {

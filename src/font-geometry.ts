@@ -21,6 +21,7 @@ function advance(char: string, useRoboto: boolean) {
     if (width !== undefined) return width / 2048;
   }
   if (/\s/.test(char)) return .26;
+  if (/\p{Nonspacing_Mark}/u.test(char)) return 0;
   return code < 128 ? .53 : .85;
 }
 

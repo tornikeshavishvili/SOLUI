@@ -32,6 +32,8 @@ A positional value after the ID is available for these declarations. A quoted la
 
 The named forms are equivalent. For example, `form f=save { … }` and `form f action=save { … }` compile identically. `solui compact <source> <new-source>` converts one entry or module to compact syntax and drops comments. It writes a new file. Building, source lookup, patching, and guarded repair accept both syntax forms.
 
+`solui fix-syntax <source> <new-source>` copies the source with one redundant assignment removed when the earlier assignment has the same value. This applies to named properties, inline styles, and properties supplied first in positional form. Preserve a conflicting assignment until the intended value is selected. Use `solui build` to verify the resulting program.
+
 A button inside a form defaults to submitting that form when it declares neither an action nor a submit value. An explicit action still creates an action button, and an explicit `submit` value still controls its original behavior.
 
 ~~~solui

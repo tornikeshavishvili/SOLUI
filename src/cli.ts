@@ -10,7 +10,7 @@ import { loadProject } from "./project.js";
 import { compactSource, SourceError } from "./language.js";
 import { watchApp } from "./live.js";
 import { compareRuns, summarizeRuns } from "./metrics.js";
-import { replaceProperty, sourceEntry } from "./repair.js";
+import { removeRedundantAssignment, replaceProperty, sourceEntry } from "./repair.js";
 import { serve, type ApiHandler } from "./serve.js";
 import { compareLayouts, formatLayoutRows, predictLayout, type SpatialOptions } from "./spatial.js";
 import { defaultViews, parseScenarios, parseSuite, summarizeVerification, verify } from "./verify.js";
@@ -45,6 +45,13 @@ async function main() {
   const [output, ...flags] = args;
   if (command === "compact" && input && output && !flags.length) {
     await writeFile(output, compactSource(await readFile(input, "utf8")), { flag: "wx" });
+    return;
+  }
+  if (command === "fix-syntax" && input && output && !flags.length) {
+    const fix = removeRedundantAssignment(await readFile(input, "utf8"));
+    if (!fix) throw new Error("No redundant assignment found");
+    await writeFile(output, fix.source, { flag: "wx" });
+    console.log(JSON.stringify({ removed: fix.removed.location }));
     return;
   }
   if (command === "plan" && input) {
@@ -163,6 +170,7 @@ async function main() {
       "  solui verify <output-directory> [scenarios.json] [--summary] [--report report.json] [--api <trusted.mjs>]",
       "  solui source <source.solui> <element-id>",
       "  solui compact <source.solui> <new-source.solui>",
+      "  solui fix-syntax <source.solui> <new-source.solui>",
       "  solui patch <source.solui> <change.json> <new-source.solui>",
       "  solui repair <source.solui> <repair.json> <new-source.solui> [build options] [--api <trusted.mjs>]",
       "  solui repair-project <entry.solui> <repair.json> <new-source-directory> [build options] [--api <trusted.mjs>]",
