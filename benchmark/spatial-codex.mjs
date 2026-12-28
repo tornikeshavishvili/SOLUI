@@ -5,6 +5,7 @@ import { compile, formatLayoutRows, predictLayout } from "../dist/index.js";
 import { codexTrial } from "./codex-trial.mjs";
 import { gridCase, nestedCase, spatialCase } from "./spatial-cases.mjs";
 import { contentCase } from "./spatial-content.mjs";
+import { compositionCases } from "./spatial-composition.mjs";
 import { compareStatic } from "./spatial-score.mjs";
 
 const [clientPath, model, output] = process.argv.slice(2);
@@ -16,13 +17,15 @@ const firstSeed = Number(process.env.SOLUI_SPATIAL_SEED ?? 6);
 if (!Number.isInteger(firstSeed) || firstSeed < 0 || firstSeed > 26) throw new Error("Invalid spatial seed range");
 const seeds = Array.from({ length: 6 }, (_, index) => firstSeed + index);
 const contentOnly = process.env.SOLUI_SPATIAL_CONTENT_ONLY === "1";
+const compositionOnly = process.env.SOLUI_SPATIAL_COMPOSITION_ONLY === "1";
+if (contentOnly && compositionOnly) throw new Error("Select one focused spatial comparison");
 const guide = "A SOLUI stack is a box. With position=absolute, x and y are offsets from the nearest positioned ancestor. Numeric dimensions are CSS pixels. bg is fill. Inline @ properties style the element. A page supplies a main container.";
 const gridGuide = "Grid columns divide the content width evenly after gaps. At compact applies below 600px. Column one is on the right in RTL. Numeric dimensions are CSS pixels.";
 const rowsGuide = "The box table gives x,y,width,height relative to the named origin. A proposed move relative to a parent changes the corresponding local offset.";
 const system = "Answer each question from the supplied representation only. Do not render, run programs, or access files. Return only JSON with a single answers object keyed by the question identifiers. Rectangles are [x,y,width,height].";
 const desktop = { width: 844, height: 390 };
 const phone = { width: 390, height: 844 };
-const baselines = { static: "svg", nested: "svg", "responsive-grid": "html-css", "responsive-content": "solui-source" };
+const baselines = { static: "svg", nested: "svg", composition: "svg", "responsive-grid": "html-css", "responsive-content": "solui-source" };
 const modelVersion = spawnSync(process.execPath, [clientPath, "--version"], { encoding: "utf8", windowsHide: true });
 if (modelVersion.status !== 0) throw new Error("Could not identify the installed Codex version.");
 
@@ -32,7 +35,8 @@ function plan(source, views) {
 }
 
 const content = contentOnly ? await contentCase([phone, desktop]) : undefined;
-const layouts = content ? { "responsive-content": [content.fixture] } : {
+const composition = compositionOnly ? await compositionCases() : undefined;
+const layouts = composition ? { composition: composition.fixtures } : content ? { "responsive-content": [content.fixture] } : {
   static: seeds.map(seed => {
     const fixture = spatialCase(seed);
     return { seed, questions: fixture.questions, expected: fixture.answers, bodies: {
@@ -62,15 +66,17 @@ const layouts = content ? { "responsive-content": [content.fixture] } : {
 const hashes = Object.fromEntries(await Promise.all([
   "spatial-codex.mjs", "spatial-cases.mjs", "spatial-score.mjs", "codex-trial.mjs", "../dist/spatial.js",
   ...(content ? ["spatial-content.mjs"] : []),
+  ...(composition ? ["spatial-composition.mjs", "../dist/compiler.js", "../styles/material.css"] : []),
 ].map(async file => [file, createHash("sha256").update(await readFile(new URL(file, import.meta.url))).digest("hex")])));
 const report = {
-  protocol: content ? "spatial-codex-content-v1" : "spatial-codex-v1", started: new Date().toISOString(), model, effort: "medium",
-  inference: modelVersion.stdout.trim(), ...(content ? { content: content.evidence } : { firstSeed, seeds }),
-  views: [phone, desktop], system, hashes,
+  protocol: composition ? "spatial-codex-composition-v1" : content ? "spatial-codex-content-v1" : "spatial-codex-v1",
+  started: new Date().toISOString(), model, effort: "medium", inference: modelVersion.stdout.trim(),
+  ...(composition ? { composition: composition.evidence } : content ? { content: content.evidence } : { firstSeed, seeds }),
+  views: composition ? [composition.evidence.view] : [phone, desktop], system, hashes,
   batches: [], runs: [], summary: {}, comparisons: [], setup: {},
 };
 await writeFile(output, JSON.stringify(report, null, 2) + "\n", { flag: "wx" });
-if (content?.evidence.browserProof.some(view => !view.agrees)) throw new Error("The browser contradicted the authored content answers.");
+if ((composition ?? content)?.evidence.browserProof.some(view => !view.agrees)) throw new Error("The browser contradicted the authored answers.");
 const client = await codexTrial(clientPath, model, { continuing: true });
 const sessions = new Map();
 try {

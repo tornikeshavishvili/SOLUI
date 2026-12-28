@@ -286,6 +286,32 @@ text token "secret label"
   assert.throws(() => predictLayout(app, { text: { token: "attempt" } }), /Invalid spatial text/);
 });
 
+test("opt-in visual copy and font estimates preserve privacy and compact defaults", () => {
+  const long = "a".repeat(119) + "🟢" + "b";
+  const app = compile(`app a version=1 brand=false{
+state name=Alice
+page home "Home"{
+heading headline "Course schedule" @size=26 @textAlign=center
+text long "${long}"
+text result bind=name
+stack secret private=true{
+text token "secret label"
+}
+}
+}`, { spatial: true });
+  const defaults = predictLayout(app);
+  assert(!JSON.stringify(defaults).includes("Course schedule"));
+  const detailed = predictLayout(app, { includeText: true });
+  const first = detailed.results[0].elements;
+  assert.deepEqual(first.find(([id]) => id === "headline")[6],
+    { size: 26, textAlign: "center", fontPx: 26, label: "Course schedule" });
+  assert.equal(first.find(([id]) => id === "long")[6].label, "a".repeat(119) + "🟢");
+  assert.equal(first.find(([id]) => id === "long")[6].labelTruncated, true);
+  assert(!JSON.stringify(detailed).includes("Alice"));
+  assert(!JSON.stringify(detailed).includes("secret"));
+  assert.match(formatLayoutRows(detailed), /fontPx=26 label="Course schedule"/);
+});
+
 test("inline styling uses the same layout semantics, keeps coordinates editable and rejects invalid values", () => {
   const fixture = spatialCase(2);
   const options = { views: [{ width: 800, height: 600 }] };

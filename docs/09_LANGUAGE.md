@@ -107,6 +107,8 @@ stack tile @position=absolute @x=16 @y=24 @width=48 @height=32 @bg=primary
 
 Use `solui plan <source> [options.json] --rows` for a scoped report before the browser. Use `--against <candidate>` to compare two revisions. Use `--changes <changes.json>` to preview a batch of exact property or declaration edits on the current project. The file contains the same `changes` array accepted by `repair-project`. For a selected pair, pass `relations` with `from` and `to` IDs to get gaps and intersection. Browser verification checks the predicted outcome after compilation.
 
+Set `includeText: true` in the planning options when a task needs visible labels or estimated font sizes. The report includes up to 120 characters per public label and flags truncation. Bound state, collection field values and private text are excluded.
+
 ## Application declarations
 
 | Declaration | Meaning |

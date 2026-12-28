@@ -1,0 +1,1159 @@
+{
+  "protocol": "spatial-codex-composition-v1",
+  "started": "2026-12-28T18:34:14.532Z",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "inference": "codex-cli 0.180.0",
+  "composition": {
+    "view": {
+      "width": 844,
+      "height": 540
+    },
+    "browserProof": [
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "seed": 0,
+        "solui": [
+          "Equipment return",
+          "title",
+          "#135e51",
+          "actions",
+          "center",
+          "summary",
+          true
+        ],
+        "svg": [
+          "Equipment return",
+          "title",
+          "#135e51",
+          "actions",
+          "center",
+          "summary",
+          true
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "seed": 1,
+        "solui": [
+          "Workspace access",
+          "summary",
+          "#6c3b84",
+          "metrics",
+          "end",
+          "title",
+          false
+        ],
+        "svg": [
+          "Workspace access",
+          "summary",
+          "#6c3b84",
+          "metrics",
+          "end",
+          "title",
+          false
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "seed": 2,
+        "solui": [
+          "Transfer review",
+          "title",
+          "#13538a",
+          "metrics",
+          "center",
+          "summary",
+          false
+        ],
+        "svg": [
+          "Transfer review",
+          "title",
+          "#13538a",
+          "metrics",
+          "center",
+          "summary",
+          false
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "seed": 3,
+        "solui": [
+          "Delivery options",
+          "summary",
+          "#843b45",
+          "actions",
+          "end",
+          "title",
+          true
+        ],
+        "svg": [
+          "Delivery options",
+          "summary",
+          "#843b45",
+          "actions",
+          "end",
+          "title",
+          true
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "seed": 4,
+        "solui": [
+          "Course checkout",
+          "title",
+          "#4f5088",
+          "actions",
+          "center",
+          "summary",
+          false
+        ],
+        "svg": [
+          "Course checkout",
+          "title",
+          "#4f5088",
+          "actions",
+          "center",
+          "summary",
+          false
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "seed": 5,
+        "solui": [
+          "Release approval",
+          "summary",
+          "#644b17",
+          "metrics",
+          "end",
+          "title",
+          true
+        ],
+        "svg": [
+          "Release approval",
+          "summary",
+          "#644b17",
+          "metrics",
+          "end",
+          "title",
+          true
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "seed": 0,
+        "solui": [
+          "Equipment return",
+          "title",
+          "#135e51",
+          "actions",
+          "center",
+          "summary",
+          true
+        ],
+        "svg": [
+          "Equipment return",
+          "title",
+          "#135e51",
+          "actions",
+          "center",
+          "summary",
+          true
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "seed": 1,
+        "solui": [
+          "Workspace access",
+          "summary",
+          "#6c3b84",
+          "metrics",
+          "end",
+          "title",
+          false
+        ],
+        "svg": [
+          "Workspace access",
+          "summary",
+          "#6c3b84",
+          "metrics",
+          "end",
+          "title",
+          false
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "seed": 2,
+        "solui": [
+          "Transfer review",
+          "title",
+          "#13538a",
+          "metrics",
+          "center",
+          "summary",
+          false
+        ],
+        "svg": [
+          "Transfer review",
+          "title",
+          "#13538a",
+          "metrics",
+          "center",
+          "summary",
+          false
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "seed": 3,
+        "solui": [
+          "Delivery options",
+          "summary",
+          "#843b45",
+          "actions",
+          "end",
+          "title",
+          true
+        ],
+        "svg": [
+          "Delivery options",
+          "summary",
+          "#843b45",
+          "actions",
+          "end",
+          "title",
+          true
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "seed": 4,
+        "solui": [
+          "Course checkout",
+          "title",
+          "#4f5088",
+          "actions",
+          "center",
+          "summary",
+          false
+        ],
+        "svg": [
+          "Course checkout",
+          "title",
+          "#4f5088",
+          "actions",
+          "center",
+          "summary",
+          false
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "seed": 5,
+        "solui": [
+          "Release approval",
+          "summary",
+          "#644b17",
+          "metrics",
+          "end",
+          "title",
+          true
+        ],
+        "svg": [
+          "Release approval",
+          "summary",
+          "#644b17",
+          "metrics",
+          "end",
+          "title",
+          true
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "seed": 0,
+        "solui": [
+          "Equipment return",
+          "title",
+          "#135e51",
+          "actions",
+          "center",
+          "summary",
+          true
+        ],
+        "svg": [
+          "Equipment return",
+          "title",
+          "#135e51",
+          "actions",
+          "center",
+          "summary",
+          true
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "seed": 1,
+        "solui": [
+          "Workspace access",
+          "summary",
+          "#6c3b84",
+          "metrics",
+          "end",
+          "title",
+          false
+        ],
+        "svg": [
+          "Workspace access",
+          "summary",
+          "#6c3b84",
+          "metrics",
+          "end",
+          "title",
+          false
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "seed": 2,
+        "solui": [
+          "Transfer review",
+          "title",
+          "#13538a",
+          "metrics",
+          "center",
+          "summary",
+          false
+        ],
+        "svg": [
+          "Transfer review",
+          "title",
+          "#13538a",
+          "metrics",
+          "center",
+          "summary",
+          false
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "seed": 3,
+        "solui": [
+          "Delivery options",
+          "summary",
+          "#843b45",
+          "actions",
+          "end",
+          "title",
+          true
+        ],
+        "svg": [
+          "Delivery options",
+          "summary",
+          "#843b45",
+          "actions",
+          "end",
+          "title",
+          true
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "seed": 4,
+        "solui": [
+          "Course checkout",
+          "title",
+          "#4f5088",
+          "actions",
+          "center",
+          "summary",
+          false
+        ],
+        "svg": [
+          "Course checkout",
+          "title",
+          "#4f5088",
+          "actions",
+          "center",
+          "summary",
+          false
+        ],
+        "agrees": true
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "seed": 5,
+        "solui": [
+          "Release approval",
+          "summary",
+          "#644b17",
+          "metrics",
+          "end",
+          "title",
+          true
+        ],
+        "svg": [
+          "Release approval",
+          "summary",
+          "#644b17",
+          "metrics",
+          "end",
+          "title",
+          true
+        ],
+        "agrees": true
+      }
+    ]
+  },
+  "views": [
+    {
+      "width": 844,
+      "height": 540
+    }
+  ],
+  "system": "Answer each question from the supplied representation only. Do not render, run programs, or access files. Return only JSON with a single answers object keyed by the question identifiers. Rectangles are [x,y,width,height].",
+  "hashes": {
+    "spatial-codex.mjs": "37c2e6056356f4a43fdc163a1cf56ce8ad73447dc3ec3d298b0eac0fae624110",
+    "spatial-cases.mjs": "eee008b31dea0d83e2181f3878e2d14004a70e876068b4f7597a304d71405db9",
+    "spatial-score.mjs": "1330b273ab321e79810ecb997ffd04beab71c27f112e7df6ac3509496796273c",
+    "codex-trial.mjs": "c26b566bc4c1b2290d65efe386718491b4c08bc32ed288a8347ed60e7b8165f3",
+    "../dist/spatial.js": "72563685dc7b2531fbbda9d4d8368080d5ac088fd6d499ecde33606bbf9aa89c",
+    "spatial-composition.mjs": "d8c9373ad3322a9a0c98d1332742a6c2ee60962d89699dcbdc1d23cfc462e3e3",
+    "../dist/compiler.js": "2052dcd36df5f4cd15e9e6b53c36b57afa7ffd1b457ef18e1607532bbc0ecaaa",
+    "../styles/material.css": "c8fe04b3916bd38e0d80a31c82151371e8f29566dad8e63c8ff366443a9c02dc"
+  },
+  "batches": [
+    {
+      "task": "composition",
+      "representation": "svg",
+      "prompt": "Layout 0\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"392\" height=\"250\" font-family=\"Roboto,sans-serif\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"392\" height=\"250\" rx=\"0\" fill=\"#f8f7fb\"/>\n<text id=\"title\" x=\"16\" y=\"46\" font-size=\"30\" font-weight=\"510\" text-anchor=\"start\" fill=\"#20212a\">Equipment return</text>\n<text id=\"summary\" x=\"16\" y=\"76\" font-size=\"16\" font-weight=\"400\" text-anchor=\"start\" fill=\"#20212a\">Return window</text>\n<g transform=\"translate(16 94)\">\n<rect id=\"metrics\" x=\"0\" y=\"0\" width=\"168\" height=\"120\" rx=\"12\" fill=\"#e6ebef\"/>\n<text id=\"detail\" x=\"16\" y=\"36\" font-size=\"16\" font-weight=\"400\" text-anchor=\"start\" fill=\"#20212a\">Details</text>\n</g>\n<g transform=\"translate(208 94)\">\n<rect id=\"actions\" x=\"0\" y=\"0\" width=\"168\" height=\"120\" rx=\"12\" fill=\"#ebedf7\"/>\n<rect id=\"proceed\" x=\"16\" y=\"20\" width=\"136\" height=\"40\" rx=\"10\" fill=\"#135e51\"/>\n<text id=\"actionLabel\" x=\"84\" y=\"45\" font-size=\"15\" font-weight=\"550\" text-anchor=\"middle\" fill=\"#ffffff\">Confirm</text>\n<text id=\"notice\" x=\"84\" y=\"94\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#20212a\">After inspection</text>\n</g>\n</svg>\ns0q1 What exact text appears first at the top, title or summary copy?\ns0q2 Which element uses larger type, title or summary?\ns0q3 What is the six-digit hex background of proceed?\ns0q4 Which panel is on the right, metrics or actions?\ns0q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns0q6 If the title font becomes 12px, which element then uses larger type, title or summary?\ns0q7 If the top of proceed moves to 68px from the top of its own panel, would its box intersect the notice text?\n\nLayout 1\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"392\" height=\"250\" font-family=\"Roboto,sans-serif\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"392\" height=\"250\" rx=\"0\" fill=\"#f8f7fb\"/>\n<text id=\"title\" x=\"16\" y=\"38\" font-size=\"22\" font-weight=\"510\" text-anchor=\"start\" fill=\"#20212a\">Workspace access</text>\n<text id=\"summary\" x=\"16\" y=\"84\" font-size=\"24\" font-weight=\"400\" text-anchor=\"start\" fill=\"#20212a\">Request details</text>\n<g transform=\"translate(208 100)\">\n<rect id=\"metrics\" x=\"0\" y=\"0\" width=\"168\" height=\"120\" rx=\"12\" fill=\"#e6ebef\"/>\n<text id=\"detail\" x=\"16\" y=\"36\" font-size=\"16\" font-weight=\"400\" text-anchor=\"start\" fill=\"#20212a\">Details</text>\n</g>\n<g transform=\"translate(16 100)\">\n<rect id=\"actions\" x=\"0\" y=\"0\" width=\"168\" height=\"120\" rx=\"12\" fill=\"#ebedf7\"/>\n<rect id=\"proceed\" x=\"16\" y=\"20\" width=\"136\" height=\"40\" rx=\"10\" fill=\"#6c3b84\"/>\n<text id=\"actionLabel\" x=\"84\" y=\"45\" font-size=\"15\" font-weight=\"550\" text-anchor=\"middle\" fill=\"#ffffff\">Request</text>\n<text id=\"notice\" x=\"152\" y=\"94\" font-size=\"14\" font-weight=\"400\" text-anchor=\"end\" fill=\"#20212a\">Needs approval</text>\n</g>\n</svg>\ns1q1 What exact text appears first at the top, title or summary copy?\ns1q2 Which element uses larger type, title or summary?\ns1q3 What is the six-digit hex background of proceed?\ns1q4 Which panel is on the right, metrics or actions?\ns1q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns1q6 If the title font becomes 28px, which element then uses larger type, title or summary?\ns1q7 If the top of proceed moves to 29px from the top of its own panel, would its box intersect the notice text?\n\nLayout 2\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"392\" height=\"250\" font-family=\"Roboto,sans-serif\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"392\" height=\"250\" rx=\"0\" fill=\"#f8f7fb\"/>\n<text id=\"title\" x=\"16\" y=\"50\" font-size=\"34\" font-weight=\"510\" text-anchor=\"start\" fill=\"#20212a\">Transfer review</text>\n<text id=\"summary\" x=\"16\" y=\"78\" font-size=\"18\" font-weight=\"400\" text-anchor=\"start\" fill=\"#20212a\">Payment summary</text>\n<g transform=\"translate(208 106)\">\n<rect id=\"metrics\" x=\"0\" y=\"0\" width=\"168\" height=\"120\" rx=\"12\" fill=\"#e6ebef\"/>\n<text id=\"detail\" x=\"16\" y=\"36\" font-size=\"16\" font-weight=\"400\" text-anchor=\"start\" fill=\"#20212a\">Details</text>\n</g>\n<g transform=\"translate(16 106)\">\n<rect id=\"actions\" x=\"0\" y=\"0\" width=\"168\" height=\"120\" rx=\"12\" fill=\"#ebedf7\"/>\n<rect id=\"proceed\" x=\"16\" y=\"20\" width=\"136\" height=\"40\" rx=\"10\" fill=\"#13538a\"/>\n<text id=\"actionLabel\" x=\"84\" y=\"45\" font-size=\"15\" font-weight=\"550\" text-anchor=\"middle\" fill=\"#ffffff\">Send</text>\n<text id=\"notice\" x=\"84\" y=\"94\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#20212a\">Fees included</text>\n</g>\n</svg>\ns2q1 What exact text appears first at the top, title or summary copy?\ns2q2 Which element uses larger type, title or summary?\ns2q3 What is the six-digit hex background of proceed?\ns2q4 Which panel is on the right, metrics or actions?\ns2q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns2q6 If the title font becomes 14px, which element then uses larger type, title or summary?\ns2q7 If the top of proceed moves to 29px from the top of its own panel, would its box intersect the notice text?\n\nLayout 3\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"392\" height=\"250\" font-family=\"Roboto,sans-serif\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"392\" height=\"250\" rx=\"0\" fill=\"#f8f7fb\"/>\n<text id=\"title\" x=\"16\" y=\"42\" font-size=\"26\" font-weight=\"510\" text-anchor=\"start\" fill=\"#20212a\">Delivery options</text>\n<text id=\"summary\" x=\"16\" y=\"88\" font-size=\"28\" font-weight=\"400\" text-anchor=\"start\" fill=\"#20212a\">Choose a slot</text>\n<g transform=\"translate(16 94)\">\n<rect id=\"metrics\" x=\"0\" y=\"0\" width=\"168\" height=\"120\" rx=\"12\" fill=\"#e6ebef\"/>\n<text id=\"detail\" x=\"16\" y=\"36\" font-size=\"16\" font-weight=\"400\" text-anchor=\"start\" fill=\"#20212a\">Details</text>\n</g>\n<g transform=\"translate(208 94)\">\n<rect id=\"actions\" x=\"0\" y=\"0\" width=\"168\" height=\"120\" rx=\"12\" fill=\"#ebedf7\"/>\n<rect id=\"proceed\" x=\"16\" y=\"20\" width=\"136\" height=\"40\" rx=\"10\" fill=\"#843b45\"/>\n<text id=\"actionLabel\" x=\"84\" y=\"45\" font-size=\"15\" font-weight=\"550\" text-anchor=\"middle\" fill=\"#ffffff\">Reserve</text>\n<text id=\"notice\" x=\"152\" y=\"94\" font-size=\"14\" font-weight=\"400\" text-anchor=\"end\" fill=\"#20212a\">Limited slots</text>\n</g>\n</svg>\ns3q1 What exact text appears first at the top, title or summary copy?\ns3q2 Which element uses larger type, title or summary?\ns3q3 What is the six-digit hex background of proceed?\ns3q4 Which panel is on the right, metrics or actions?\ns3q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns3q6 If the title font becomes 32px, which element then uses larger type, title or summary?\ns3q7 If the top of proceed moves to 68px from the top of its own panel, would its box intersect the notice text?\n\nLayout 4\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"392\" height=\"250\" font-family=\"Roboto,sans-serif\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"392\" height=\"250\" rx=\"0\" fill=\"#f8f7fb\"/>\n<text id=\"title\" x=\"16\" y=\"44\" font-size=\"28\" font-weight=\"510\" text-anchor=\"start\" fill=\"#20212a\">Course checkout</text>\n<text id=\"summary\" x=\"16\" y=\"77\" font-size=\"17\" font-weight=\"400\" text-anchor=\"start\" fill=\"#20212a\">Your enrollment</text>\n<g transform=\"translate(16 100)\">\n<rect id=\"metrics\" x=\"0\" y=\"0\" width=\"168\" height=\"120\" rx=\"12\" fill=\"#e6ebef\"/>\n<text id=\"detail\" x=\"16\" y=\"36\" font-size=\"16\" font-weight=\"400\" text-anchor=\"start\" fill=\"#20212a\">Details</text>\n</g>\n<g transform=\"translate(208 100)\">\n<rect id=\"actions\" x=\"0\" y=\"0\" width=\"168\" height=\"120\" rx=\"12\" fill=\"#ebedf7\"/>\n<rect id=\"proceed\" x=\"16\" y=\"20\" width=\"136\" height=\"40\" rx=\"10\" fill=\"#4f5088\"/>\n<text id=\"actionLabel\" x=\"84\" y=\"45\" font-size=\"15\" font-weight=\"550\" text-anchor=\"middle\" fill=\"#ffffff\">Enroll</text>\n<text id=\"notice\" x=\"84\" y=\"94\" font-size=\"14\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#20212a\">Seats available</text>\n</g>\n</svg>\ns4q1 What exact text appears first at the top, title or summary copy?\ns4q2 Which element uses larger type, title or summary?\ns4q3 What is the six-digit hex background of proceed?\ns4q4 Which panel is on the right, metrics or actions?\ns4q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns4q6 If the title font becomes 13px, which element then uses larger type, title or summary?\ns4q7 If the top of proceed moves to 29px from the top of its own panel, would its box intersect the notice text?\n\nLayout 5\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"392\" height=\"250\" font-family=\"Roboto,sans-serif\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"392\" height=\"250\" rx=\"0\" fill=\"#f8f7fb\"/>\n<text id=\"title\" x=\"16\" y=\"37\" font-size=\"21\" font-weight=\"510\" text-anchor=\"start\" fill=\"#20212a\">Release approval</text>\n<text id=\"summary\" x=\"16\" y=\"85\" font-size=\"25\" font-weight=\"400\" text-anchor=\"start\" fill=\"#20212a\">Build summary</text>\n<g transform=\"translate(208 106)\">\n<rect id=\"metrics\" x=\"0\" y=\"0\" width=\"168\" height=\"120\" rx=\"12\" fill=\"#e6ebef\"/>\n<text id=\"detail\" x=\"16\" y=\"36\" font-size=\"16\" font-weight=\"400\" text-anchor=\"start\" fill=\"#20212a\">Details</text>\n</g>\n<g transform=\"translate(16 106)\">\n<rect id=\"actions\" x=\"0\" y=\"0\" width=\"168\" height=\"120\" rx=\"12\" fill=\"#ebedf7\"/>\n<rect id=\"proceed\" x=\"16\" y=\"20\" width=\"136\" height=\"40\" rx=\"10\" fill=\"#644b17\"/>\n<text id=\"actionLabel\" x=\"84\" y=\"45\" font-size=\"15\" font-weight=\"550\" text-anchor=\"middle\" fill=\"#ffffff\">Approve</text>\n<text id=\"notice\" x=\"152\" y=\"94\" font-size=\"14\" font-weight=\"400\" text-anchor=\"end\" fill=\"#20212a\">Two checks left</text>\n</g>\n</svg>\ns5q1 What exact text appears first at the top, title or summary copy?\ns5q2 Which element uses larger type, title or summary?\ns5q3 What is the six-digit hex background of proceed?\ns5q4 Which panel is on the right, metrics or actions?\ns5q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns5q6 If the title font becomes 29px, which element then uses larger type, title or summary?\ns5q7 If the top of proceed moves to 68px from the top of its own panel, would its box intersect the notice text?",
+      "answer": "{\n  \"answers\": {\n    \"s0q1\": \"Equipment return\",\n    \"s0q2\": \"title\",\n    \"s0q3\": \"#135e51\",\n    \"s0q4\": \"actions\",\n    \"s0q5\": \"center\",\n    \"s0q6\": \"summary\",\n    \"s0q7\": true,\n    \"s1q1\": \"Workspace access\",\n    \"s1q2\": \"summary\",\n    \"s1q3\": \"#6c3b84\",\n    \"s1q4\": \"metrics\",\n    \"s1q5\": \"end\",\n    \"s1q6\": \"title\",\n    \"s1q7\": false,\n    \"s2q1\": \"Transfer review\",\n    \"s2q2\": \"title\",\n    \"s2q3\": \"#13538a\",\n    \"s2q4\": \"metrics\",\n    \"s2q5\": \"center\",\n    \"s2q6\": \"summary\",\n    \"s2q7\": false,\n    \"s3q1\": \"Delivery options\",\n    \"s3q2\": \"summary\",\n    \"s3q3\": \"#843b45\",\n    \"s3q4\": \"actions\",\n    \"s3q5\": \"end\",\n    \"s3q6\": \"title\",\n    \"s3q7\": true,\n    \"s4q1\": \"Course checkout\",\n    \"s4q2\": \"title\",\n    \"s4q3\": \"#4f5088\",\n    \"s4q4\": \"actions\",\n    \"s4q5\": \"center\",\n    \"s4q6\": \"summary\",\n    \"s4q7\": false,\n    \"s5q1\": \"Release approval\",\n    \"s5q2\": \"summary\",\n    \"s5q3\": \"#644b17\",\n    \"s5q4\": \"metrics\",\n    \"s5q5\": \"end\",\n    \"s5q6\": \"title\",\n    \"s5q7\": true\n  }\n}",
+      "usage": {
+        "input": 17516,
+        "output": 454,
+        "cachedInput": 14270,
+        "promptBytes": 10107,
+        "workInput": 3917,
+        "codexUsage": {
+          "input": 31115,
+          "output": 459,
+          "cachedInput": 23486
+        }
+      },
+      "elapsedMs": 17028
+    },
+    {
+      "task": "composition",
+      "representation": "solui-source",
+      "prompt": "A SOLUI stack is a box. With position=absolute, x and y are offsets from the nearest positioned ancestor. Numeric dimensions are CSS pixels. bg is fill. Inline @ properties style the element. A page supplies a main container.\n\nLayout 0\napp review version=1 brand=false{\nstate submitted=false\naction complete { set submitted value=true; }\npage home \"Review\"{\nstack frame @position=relative @width=392 @height=250 @bg=\"#f8f7fb\"{\nheading title \"Equipment return\" @position=absolute @x=16 @y=14 @width=360 @height=42 @size=30 @color=\"#20212a\"\ntext summary \"Return window\" @position=absolute @x=16 @y=58 @width=360 @height=34 @size=16 @color=\"#20212a\"\nstack metrics @position=absolute @x=16 @y=94 @width=168 @height=120 @bg=\"#e6ebef\" @radius=12{\ntext detail \"Details\" @position=absolute @x=16 @y=18 @width=136 @height=26 @size=16 @color=\"#20212a\"\n}\nstack actions @position=absolute @x=208 @y=94 @width=168 @height=120 @bg=\"#ebedf7\" @radius=12{\nbutton proceed \"Confirm\" action=complete @position=absolute @x=16 @y=20 @width=136 @height=40 @radius=10 @size=15 @bg=\"#135e51\" @color=\"#ffffff\"\ntext notice \"After inspection\" @position=absolute @x=16 @y=78 @width=136 @height=26 @size=14 @textAlign=center @color=\"#20212a\"\n}\n}\n}\n}\ns0q1 What exact text appears first at the top, title or summary copy?\ns0q2 Which element uses larger type, title or summary?\ns0q3 What is the six-digit hex background of proceed?\ns0q4 Which panel is on the right, metrics or actions?\ns0q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns0q6 If the title font becomes 12px, which element then uses larger type, title or summary?\ns0q7 If the top of proceed moves to 68px from the top of its own panel, would its box intersect the notice text?\n\nLayout 1\napp review version=1 brand=false{\nstate submitted=false\naction complete { set submitted value=true; }\npage home \"Review\"{\nstack frame @position=relative @width=392 @height=250 @bg=\"#f8f7fb\"{\nheading title \"Workspace access\" @position=absolute @x=16 @y=14 @width=360 @height=42 @size=22 @color=\"#20212a\"\ntext summary \"Request details\" @position=absolute @x=16 @y=58 @width=360 @height=34 @size=24 @color=\"#20212a\"\nstack metrics @position=absolute @x=208 @y=100 @width=168 @height=120 @bg=\"#e6ebef\" @radius=12{\ntext detail \"Details\" @position=absolute @x=16 @y=18 @width=136 @height=26 @size=16 @color=\"#20212a\"\n}\nstack actions @position=absolute @x=16 @y=100 @width=168 @height=120 @bg=\"#ebedf7\" @radius=12{\nbutton proceed \"Request\" action=complete @position=absolute @x=16 @y=20 @width=136 @height=40 @radius=10 @size=15 @bg=\"#6c3b84\" @color=\"#ffffff\"\ntext notice \"Needs approval\" @position=absolute @x=16 @y=78 @width=136 @height=26 @size=14 @textAlign=end @color=\"#20212a\"\n}\n}\n}\n}\ns1q1 What exact text appears first at the top, title or summary copy?\ns1q2 Which element uses larger type, title or summary?\ns1q3 What is the six-digit hex background of proceed?\ns1q4 Which panel is on the right, metrics or actions?\ns1q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns1q6 If the title font becomes 28px, which element then uses larger type, title or summary?\ns1q7 If the top of proceed moves to 29px from the top of its own panel, would its box intersect the notice text?\n\nLayout 2\napp review version=1 brand=false{\nstate submitted=false\naction complete { set submitted value=true; }\npage home \"Review\"{\nstack frame @position=relative @width=392 @height=250 @bg=\"#f8f7fb\"{\nheading title \"Transfer review\" @position=absolute @x=16 @y=14 @width=360 @height=42 @size=34 @color=\"#20212a\"\ntext summary \"Payment summary\" @position=absolute @x=16 @y=58 @width=360 @height=34 @size=18 @color=\"#20212a\"\nstack metrics @position=absolute @x=208 @y=106 @width=168 @height=120 @bg=\"#e6ebef\" @radius=12{\ntext detail \"Details\" @position=absolute @x=16 @y=18 @width=136 @height=26 @size=16 @color=\"#20212a\"\n}\nstack actions @position=absolute @x=16 @y=106 @width=168 @height=120 @bg=\"#ebedf7\" @radius=12{\nbutton proceed \"Send\" action=complete @position=absolute @x=16 @y=20 @width=136 @height=40 @radius=10 @size=15 @bg=\"#13538a\" @color=\"#ffffff\"\ntext notice \"Fees included\" @position=absolute @x=16 @y=78 @width=136 @height=26 @size=14 @textAlign=center @color=\"#20212a\"\n}\n}\n}\n}\ns2q1 What exact text appears first at the top, title or summary copy?\ns2q2 Which element uses larger type, title or summary?\ns2q3 What is the six-digit hex background of proceed?\ns2q4 Which panel is on the right, metrics or actions?\ns2q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns2q6 If the title font becomes 14px, which element then uses larger type, title or summary?\ns2q7 If the top of proceed moves to 29px from the top of its own panel, would its box intersect the notice text?\n\nLayout 3\napp review version=1 brand=false{\nstate submitted=false\naction complete { set submitted value=true; }\npage home \"Review\"{\nstack frame @position=relative @width=392 @height=250 @bg=\"#f8f7fb\"{\nheading title \"Delivery options\" @position=absolute @x=16 @y=14 @width=360 @height=42 @size=26 @color=\"#20212a\"\ntext summary \"Choose a slot\" @position=absolute @x=16 @y=58 @width=360 @height=34 @size=28 @color=\"#20212a\"\nstack metrics @position=absolute @x=16 @y=94 @width=168 @height=120 @bg=\"#e6ebef\" @radius=12{\ntext detail \"Details\" @position=absolute @x=16 @y=18 @width=136 @height=26 @size=16 @color=\"#20212a\"\n}\nstack actions @position=absolute @x=208 @y=94 @width=168 @height=120 @bg=\"#ebedf7\" @radius=12{\nbutton proceed \"Reserve\" action=complete @position=absolute @x=16 @y=20 @width=136 @height=40 @radius=10 @size=15 @bg=\"#843b45\" @color=\"#ffffff\"\ntext notice \"Limited slots\" @position=absolute @x=16 @y=78 @width=136 @height=26 @size=14 @textAlign=end @color=\"#20212a\"\n}\n}\n}\n}\ns3q1 What exact text appears first at the top, title or summary copy?\ns3q2 Which element uses larger type, title or summary?\ns3q3 What is the six-digit hex background of proceed?\ns3q4 Which panel is on the right, metrics or actions?\ns3q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns3q6 If the title font becomes 32px, which element then uses larger type, title or summary?\ns3q7 If the top of proceed moves to 68px from the top of its own panel, would its box intersect the notice text?\n\nLayout 4\napp review version=1 brand=false{\nstate submitted=false\naction complete { set submitted value=true; }\npage home \"Review\"{\nstack frame @position=relative @width=392 @height=250 @bg=\"#f8f7fb\"{\nheading title \"Course checkout\" @position=absolute @x=16 @y=14 @width=360 @height=42 @size=28 @color=\"#20212a\"\ntext summary \"Your enrollment\" @position=absolute @x=16 @y=58 @width=360 @height=34 @size=17 @color=\"#20212a\"\nstack metrics @position=absolute @x=16 @y=100 @width=168 @height=120 @bg=\"#e6ebef\" @radius=12{\ntext detail \"Details\" @position=absolute @x=16 @y=18 @width=136 @height=26 @size=16 @color=\"#20212a\"\n}\nstack actions @position=absolute @x=208 @y=100 @width=168 @height=120 @bg=\"#ebedf7\" @radius=12{\nbutton proceed \"Enroll\" action=complete @position=absolute @x=16 @y=20 @width=136 @height=40 @radius=10 @size=15 @bg=\"#4f5088\" @color=\"#ffffff\"\ntext notice \"Seats available\" @position=absolute @x=16 @y=78 @width=136 @height=26 @size=14 @textAlign=center @color=\"#20212a\"\n}\n}\n}\n}\ns4q1 What exact text appears first at the top, title or summary copy?\ns4q2 Which element uses larger type, title or summary?\ns4q3 What is the six-digit hex background of proceed?\ns4q4 Which panel is on the right, metrics or actions?\ns4q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns4q6 If the title font becomes 13px, which element then uses larger type, title or summary?\ns4q7 If the top of proceed moves to 29px from the top of its own panel, would its box intersect the notice text?\n\nLayout 5\napp review version=1 brand=false{\nstate submitted=false\naction complete { set submitted value=true; }\npage home \"Review\"{\nstack frame @position=relative @width=392 @height=250 @bg=\"#f8f7fb\"{\nheading title \"Release approval\" @position=absolute @x=16 @y=14 @width=360 @height=42 @size=21 @color=\"#20212a\"\ntext summary \"Build summary\" @position=absolute @x=16 @y=58 @width=360 @height=34 @size=25 @color=\"#20212a\"\nstack metrics @position=absolute @x=208 @y=106 @width=168 @height=120 @bg=\"#e6ebef\" @radius=12{\ntext detail \"Details\" @position=absolute @x=16 @y=18 @width=136 @height=26 @size=16 @color=\"#20212a\"\n}\nstack actions @position=absolute @x=16 @y=106 @width=168 @height=120 @bg=\"#ebedf7\" @radius=12{\nbutton proceed \"Approve\" action=complete @position=absolute @x=16 @y=20 @width=136 @height=40 @radius=10 @size=15 @bg=\"#644b17\" @color=\"#ffffff\"\ntext notice \"Two checks left\" @position=absolute @x=16 @y=78 @width=136 @height=26 @size=14 @textAlign=end @color=\"#20212a\"\n}\n}\n}\n}\ns5q1 What exact text appears first at the top, title or summary copy?\ns5q2 Which element uses larger type, title or summary?\ns5q3 What is the six-digit hex background of proceed?\ns5q4 Which panel is on the right, metrics or actions?\ns5q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns5q6 If the title font becomes 29px, which element then uses larger type, title or summary?\ns5q7 If the top of proceed moves to 68px from the top of its own panel, would its box intersect the notice text?",
+      "answer": "{\n  \"answers\": {\n    \"s0q1\": \"Equipment return\",\n    \"s0q2\": \"title\",\n    \"s0q3\": \"#135e51\",\n    \"s0q4\": \"actions\",\n    \"s0q5\": \"center\",\n    \"s0q6\": \"summary\",\n    \"s0q7\": true,\n    \"s1q1\": \"Workspace access\",\n    \"s1q2\": \"summary\",\n    \"s1q3\": \"#6c3b84\",\n    \"s1q4\": \"metrics\",\n    \"s1q5\": \"end\",\n    \"s1q6\": \"title\",\n    \"s1q7\": false,\n    \"s2q1\": \"Transfer review\",\n    \"s2q2\": \"title\",\n    \"s2q3\": \"#13538a\",\n    \"s2q4\": \"metrics\",\n    \"s2q5\": \"center\",\n    \"s2q6\": \"summary\",\n    \"s2q7\": false,\n    \"s3q1\": \"Delivery options\",\n    \"s3q2\": \"summary\",\n    \"s3q3\": \"#843b45\",\n    \"s3q4\": \"actions\",\n    \"s3q5\": \"end\",\n    \"s3q6\": \"title\",\n    \"s3q7\": true,\n    \"s4q1\": \"Course checkout\",\n    \"s4q2\": \"title\",\n    \"s4q3\": \"#4f5088\",\n    \"s4q4\": \"actions\",\n    \"s4q5\": \"center\",\n    \"s4q6\": \"summary\",\n    \"s4q7\": false,\n    \"s5q1\": \"Release approval\",\n    \"s5q2\": \"summary\",\n    \"s5q3\": \"#644b17\",\n    \"s5q4\": \"metrics\",\n    \"s5q5\": \"end\",\n    \"s5q6\": \"title\",\n    \"s5q7\": true\n  }\n}",
+      "usage": {
+        "input": 17174,
+        "output": 454,
+        "cachedInput": 14270,
+        "promptBytes": 9575,
+        "workInput": 3575,
+        "codexUsage": {
+          "input": 30773,
+          "output": 459,
+          "cachedInput": 27582
+        }
+      },
+      "elapsedMs": 16374
+    },
+    {
+      "task": "composition",
+      "representation": "solui-rows",
+      "prompt": "The box table gives x,y,width,height relative to the named origin. A proposed move relative to a parent changes the corresponding local offset.\n\nLayout 0\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 540 light 1\ncaveats text-metrics\nbox frame home stack 0 0 392 250 grid/1 - bg=\"#f8f7fb\"\nbox title frame heading 16 14 360 42 block 1 color=\"#20212a\" size=30 fontPx=30 label=\"Equipment return\"\nbox summary frame text 16 58 360 34 block 1 color=\"#20212a\" size=16 fontPx=16 label=\"Return window\"\nbox metrics frame stack 16 94 168 120 grid/1 - bg=\"#e6ebef\" radius=12\nbox detail metrics text 32 112 136 26 block 1 color=\"#20212a\" size=16 fontPx=16 label=\"Details\"\nbox actions frame stack 208 94 168 120 grid/1 - bg=\"#ebedf7\" radius=12\nbox proceed actions button 224 114 136 40 block 1 bg=\"#135e51\" color=\"#ffffff\" radius=10 size=15 fontPx=15 label=\"Confirm\"\nbox notice actions text 224 172 136 26 block 1 color=\"#20212a\" size=14 textAlign=\"center\" fontPx=14 label=\"After inspection\"\ns0q1 What exact text appears first at the top, title or summary copy?\ns0q2 Which element uses larger type, title or summary?\ns0q3 What is the six-digit hex background of proceed?\ns0q4 Which panel is on the right, metrics or actions?\ns0q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns0q6 If the title font becomes 12px, which element then uses larger type, title or summary?\ns0q7 If the top of proceed moves to 68px from the top of its own panel, would its box intersect the notice text?\n\nLayout 1\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 540 light 1\ncaveats text-metrics\nbox frame home stack 0 0 392 250 grid/1 - bg=\"#f8f7fb\"\nbox title frame heading 16 14 360 42 block 1 color=\"#20212a\" size=22 fontPx=22 label=\"Workspace access\"\nbox summary frame text 16 58 360 34 block 1 color=\"#20212a\" size=24 fontPx=24 label=\"Request details\"\nbox metrics frame stack 208 100 168 120 grid/1 - bg=\"#e6ebef\" radius=12\nbox detail metrics text 224 118 136 26 block 1 color=\"#20212a\" size=16 fontPx=16 label=\"Details\"\nbox actions frame stack 16 100 168 120 grid/1 - bg=\"#ebedf7\" radius=12\nbox proceed actions button 32 120 136 40 block 1 bg=\"#6c3b84\" color=\"#ffffff\" radius=10 size=15 fontPx=15 label=\"Request\"\nbox notice actions text 32 178 136 26 block 1 color=\"#20212a\" size=14 textAlign=\"end\" fontPx=14 label=\"Needs approval\"\ns1q1 What exact text appears first at the top, title or summary copy?\ns1q2 Which element uses larger type, title or summary?\ns1q3 What is the six-digit hex background of proceed?\ns1q4 Which panel is on the right, metrics or actions?\ns1q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns1q6 If the title font becomes 28px, which element then uses larger type, title or summary?\ns1q7 If the top of proceed moves to 29px from the top of its own panel, would its box intersect the notice text?\n\nLayout 2\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 540 light 1\ncaveats text-metrics\nbox frame home stack 0 0 392 250 grid/1 - bg=\"#f8f7fb\"\nbox title frame heading 16 14 360 42 block 1 color=\"#20212a\" size=34 fontPx=34 label=\"Transfer review\"\nbox summary frame text 16 58 360 34 block 1 color=\"#20212a\" size=18 fontPx=18 label=\"Payment summary\"\nbox metrics frame stack 208 106 168 120 grid/1 - bg=\"#e6ebef\" radius=12\nbox detail metrics text 224 124 136 26 block 1 color=\"#20212a\" size=16 fontPx=16 label=\"Details\"\nbox actions frame stack 16 106 168 120 grid/1 - bg=\"#ebedf7\" radius=12\nbox proceed actions button 32 126 136 40 block 1 bg=\"#13538a\" color=\"#ffffff\" radius=10 size=15 fontPx=15 label=\"Send\"\nbox notice actions text 32 184 136 26 block 1 color=\"#20212a\" size=14 textAlign=\"center\" fontPx=14 label=\"Fees included\"\ns2q1 What exact text appears first at the top, title or summary copy?\ns2q2 Which element uses larger type, title or summary?\ns2q3 What is the six-digit hex background of proceed?\ns2q4 Which panel is on the right, metrics or actions?\ns2q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns2q6 If the title font becomes 14px, which element then uses larger type, title or summary?\ns2q7 If the top of proceed moves to 29px from the top of its own panel, would its box intersect the notice text?\n\nLayout 3\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 540 light 1\ncaveats text-metrics\nbox frame home stack 0 0 392 250 grid/1 - bg=\"#f8f7fb\"\nbox title frame heading 16 14 360 42 block 1 color=\"#20212a\" size=26 fontPx=26 label=\"Delivery options\"\nbox summary frame text 16 58 360 34 block 1 color=\"#20212a\" size=28 fontPx=28 label=\"Choose a slot\"\nbox metrics frame stack 16 94 168 120 grid/1 - bg=\"#e6ebef\" radius=12\nbox detail metrics text 32 112 136 26 block 1 color=\"#20212a\" size=16 fontPx=16 label=\"Details\"\nbox actions frame stack 208 94 168 120 grid/1 - bg=\"#ebedf7\" radius=12\nbox proceed actions button 224 114 136 40 block 1 bg=\"#843b45\" color=\"#ffffff\" radius=10 size=15 fontPx=15 label=\"Reserve\"\nbox notice actions text 224 172 136 26 block 1 color=\"#20212a\" size=14 textAlign=\"end\" fontPx=14 label=\"Limited slots\"\ns3q1 What exact text appears first at the top, title or summary copy?\ns3q2 Which element uses larger type, title or summary?\ns3q3 What is the six-digit hex background of proceed?\ns3q4 Which panel is on the right, metrics or actions?\ns3q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns3q6 If the title font becomes 32px, which element then uses larger type, title or summary?\ns3q7 If the top of proceed moves to 68px from the top of its own panel, would its box intersect the notice text?\n\nLayout 4\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 540 light 1\ncaveats text-metrics\nbox frame home stack 0 0 392 250 grid/1 - bg=\"#f8f7fb\"\nbox title frame heading 16 14 360 42 block 1 color=\"#20212a\" size=28 fontPx=28 label=\"Course checkout\"\nbox summary frame text 16 58 360 34 block 1 color=\"#20212a\" size=17 fontPx=17 label=\"Your enrollment\"\nbox metrics frame stack 16 100 168 120 grid/1 - bg=\"#e6ebef\" radius=12\nbox detail metrics text 32 118 136 26 block 1 color=\"#20212a\" size=16 fontPx=16 label=\"Details\"\nbox actions frame stack 208 100 168 120 grid/1 - bg=\"#ebedf7\" radius=12\nbox proceed actions button 224 120 136 40 block 1 bg=\"#4f5088\" color=\"#ffffff\" radius=10 size=15 fontPx=15 label=\"Enroll\"\nbox notice actions text 224 178 136 26 block 1 color=\"#20212a\" size=14 textAlign=\"center\" fontPx=14 label=\"Seats available\"\ns4q1 What exact text appears first at the top, title or summary copy?\ns4q2 Which element uses larger type, title or summary?\ns4q3 What is the six-digit hex background of proceed?\ns4q4 Which panel is on the right, metrics or actions?\ns4q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns4q6 If the title font becomes 13px, which element then uses larger type, title or summary?\ns4q7 If the top of proceed moves to 29px from the top of its own panel, would its box intersect the notice text?\n\nLayout 5\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 540 light 1\ncaveats text-metrics\nbox frame home stack 0 0 392 250 grid/1 - bg=\"#f8f7fb\"\nbox title frame heading 16 14 360 42 block 1 color=\"#20212a\" size=21 fontPx=21 label=\"Release approval\"\nbox summary frame text 16 58 360 34 block 1 color=\"#20212a\" size=25 fontPx=25 label=\"Build summary\"\nbox metrics frame stack 208 106 168 120 grid/1 - bg=\"#e6ebef\" radius=12\nbox detail metrics text 224 124 136 26 block 1 color=\"#20212a\" size=16 fontPx=16 label=\"Details\"\nbox actions frame stack 16 106 168 120 grid/1 - bg=\"#ebedf7\" radius=12\nbox proceed actions button 32 126 136 40 block 1 bg=\"#644b17\" color=\"#ffffff\" radius=10 size=15 fontPx=15 label=\"Approve\"\nbox notice actions text 32 184 136 26 block 1 color=\"#20212a\" size=14 textAlign=\"end\" fontPx=14 label=\"Two checks left\"\ns5q1 What exact text appears first at the top, title or summary copy?\ns5q2 Which element uses larger type, title or summary?\ns5q3 What is the six-digit hex background of proceed?\ns5q4 Which panel is on the right, metrics or actions?\ns5q5 Is notice text centered in its panel or aligned to the right? Answer center or end.\ns5q6 If the title font becomes 29px, which element then uses larger type, title or summary?\ns5q7 If the top of proceed moves to 68px from the top of its own panel, would its box intersect the notice text?",
+      "answer": "{\n  \"answers\": {\n    \"s0q1\": \"Equipment return\",\n    \"s0q2\": \"title\",\n    \"s0q3\": \"#135e51\",\n    \"s0q4\": \"actions\",\n    \"s0q5\": \"center\",\n    \"s0q6\": \"summary\",\n    \"s0q7\": true,\n    \"s1q1\": \"Workspace access\",\n    \"s1q2\": \"summary\",\n    \"s1q3\": \"#6c3b84\",\n    \"s1q4\": \"metrics\",\n    \"s1q5\": \"end\",\n    \"s1q6\": \"title\",\n    \"s1q7\": false,\n    \"s2q1\": \"Transfer review\",\n    \"s2q2\": \"title\",\n    \"s2q3\": \"#13538a\",\n    \"s2q4\": \"metrics\",\n    \"s2q5\": \"center\",\n    \"s2q6\": \"summary\",\n    \"s2q7\": false,\n    \"s3q1\": \"Delivery options\",\n    \"s3q2\": \"summary\",\n    \"s3q3\": \"#843b45\",\n    \"s3q4\": \"actions\",\n    \"s3q5\": \"end\",\n    \"s3q6\": \"title\",\n    \"s3q7\": true,\n    \"s4q1\": \"Course checkout\",\n    \"s4q2\": \"title\",\n    \"s4q3\": \"#4f5088\",\n    \"s4q4\": \"actions\",\n    \"s4q5\": \"center\",\n    \"s4q6\": \"summary\",\n    \"s4q7\": false,\n    \"s5q1\": \"Release approval\",\n    \"s5q2\": \"summary\",\n    \"s5q3\": \"#644b17\",\n    \"s5q4\": \"metrics\",\n    \"s5q5\": \"end\",\n    \"s5q6\": \"title\",\n    \"s5q7\": true\n  }\n}",
+      "usage": {
+        "input": 17159,
+        "output": 481,
+        "cachedInput": 14270,
+        "promptBytes": 9754,
+        "workInput": 3560,
+        "codexUsage": {
+          "input": 30758,
+          "output": 486,
+          "cachedInput": 23486
+        }
+      },
+      "elapsedMs": 17005
+    }
+  ],
+  "runs": [
+    {
+      "seed": 0,
+      "task": "composition",
+      "representation": "svg",
+      "expected": [
+        "Equipment return",
+        "title",
+        "#135e51",
+        "actions",
+        "center",
+        "summary",
+        true
+      ],
+      "actual": [
+        "Equipment return",
+        "title",
+        "#135e51",
+        "actions",
+        "center",
+        "summary",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 1,
+      "task": "composition",
+      "representation": "svg",
+      "expected": [
+        "Workspace access",
+        "summary",
+        "#6c3b84",
+        "metrics",
+        "end",
+        "title",
+        false
+      ],
+      "actual": [
+        "Workspace access",
+        "summary",
+        "#6c3b84",
+        "metrics",
+        "end",
+        "title",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 2,
+      "task": "composition",
+      "representation": "svg",
+      "expected": [
+        "Transfer review",
+        "title",
+        "#13538a",
+        "metrics",
+        "center",
+        "summary",
+        false
+      ],
+      "actual": [
+        "Transfer review",
+        "title",
+        "#13538a",
+        "metrics",
+        "center",
+        "summary",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 3,
+      "task": "composition",
+      "representation": "svg",
+      "expected": [
+        "Delivery options",
+        "summary",
+        "#843b45",
+        "actions",
+        "end",
+        "title",
+        true
+      ],
+      "actual": [
+        "Delivery options",
+        "summary",
+        "#843b45",
+        "actions",
+        "end",
+        "title",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 4,
+      "task": "composition",
+      "representation": "svg",
+      "expected": [
+        "Course checkout",
+        "title",
+        "#4f5088",
+        "actions",
+        "center",
+        "summary",
+        false
+      ],
+      "actual": [
+        "Course checkout",
+        "title",
+        "#4f5088",
+        "actions",
+        "center",
+        "summary",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 5,
+      "task": "composition",
+      "representation": "svg",
+      "expected": [
+        "Release approval",
+        "summary",
+        "#644b17",
+        "metrics",
+        "end",
+        "title",
+        true
+      ],
+      "actual": [
+        "Release approval",
+        "summary",
+        "#644b17",
+        "metrics",
+        "end",
+        "title",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 0,
+      "task": "composition",
+      "representation": "solui-source",
+      "expected": [
+        "Equipment return",
+        "title",
+        "#135e51",
+        "actions",
+        "center",
+        "summary",
+        true
+      ],
+      "actual": [
+        "Equipment return",
+        "title",
+        "#135e51",
+        "actions",
+        "center",
+        "summary",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 1,
+      "task": "composition",
+      "representation": "solui-source",
+      "expected": [
+        "Workspace access",
+        "summary",
+        "#6c3b84",
+        "metrics",
+        "end",
+        "title",
+        false
+      ],
+      "actual": [
+        "Workspace access",
+        "summary",
+        "#6c3b84",
+        "metrics",
+        "end",
+        "title",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 2,
+      "task": "composition",
+      "representation": "solui-source",
+      "expected": [
+        "Transfer review",
+        "title",
+        "#13538a",
+        "metrics",
+        "center",
+        "summary",
+        false
+      ],
+      "actual": [
+        "Transfer review",
+        "title",
+        "#13538a",
+        "metrics",
+        "center",
+        "summary",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 3,
+      "task": "composition",
+      "representation": "solui-source",
+      "expected": [
+        "Delivery options",
+        "summary",
+        "#843b45",
+        "actions",
+        "end",
+        "title",
+        true
+      ],
+      "actual": [
+        "Delivery options",
+        "summary",
+        "#843b45",
+        "actions",
+        "end",
+        "title",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 4,
+      "task": "composition",
+      "representation": "solui-source",
+      "expected": [
+        "Course checkout",
+        "title",
+        "#4f5088",
+        "actions",
+        "center",
+        "summary",
+        false
+      ],
+      "actual": [
+        "Course checkout",
+        "title",
+        "#4f5088",
+        "actions",
+        "center",
+        "summary",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 5,
+      "task": "composition",
+      "representation": "solui-source",
+      "expected": [
+        "Release approval",
+        "summary",
+        "#644b17",
+        "metrics",
+        "end",
+        "title",
+        true
+      ],
+      "actual": [
+        "Release approval",
+        "summary",
+        "#644b17",
+        "metrics",
+        "end",
+        "title",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 0,
+      "task": "composition",
+      "representation": "solui-rows",
+      "expected": [
+        "Equipment return",
+        "title",
+        "#135e51",
+        "actions",
+        "center",
+        "summary",
+        true
+      ],
+      "actual": [
+        "Equipment return",
+        "title",
+        "#135e51",
+        "actions",
+        "center",
+        "summary",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 1,
+      "task": "composition",
+      "representation": "solui-rows",
+      "expected": [
+        "Workspace access",
+        "summary",
+        "#6c3b84",
+        "metrics",
+        "end",
+        "title",
+        false
+      ],
+      "actual": [
+        "Workspace access",
+        "summary",
+        "#6c3b84",
+        "metrics",
+        "end",
+        "title",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 2,
+      "task": "composition",
+      "representation": "solui-rows",
+      "expected": [
+        "Transfer review",
+        "title",
+        "#13538a",
+        "metrics",
+        "center",
+        "summary",
+        false
+      ],
+      "actual": [
+        "Transfer review",
+        "title",
+        "#13538a",
+        "metrics",
+        "center",
+        "summary",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 3,
+      "task": "composition",
+      "representation": "solui-rows",
+      "expected": [
+        "Delivery options",
+        "summary",
+        "#843b45",
+        "actions",
+        "end",
+        "title",
+        true
+      ],
+      "actual": [
+        "Delivery options",
+        "summary",
+        "#843b45",
+        "actions",
+        "end",
+        "title",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 4,
+      "task": "composition",
+      "representation": "solui-rows",
+      "expected": [
+        "Course checkout",
+        "title",
+        "#4f5088",
+        "actions",
+        "center",
+        "summary",
+        false
+      ],
+      "actual": [
+        "Course checkout",
+        "title",
+        "#4f5088",
+        "actions",
+        "center",
+        "summary",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 5,
+      "task": "composition",
+      "representation": "solui-rows",
+      "expected": [
+        "Release approval",
+        "summary",
+        "#644b17",
+        "metrics",
+        "end",
+        "title",
+        true
+      ],
+      "actual": [
+        "Release approval",
+        "summary",
+        "#644b17",
+        "metrics",
+        "end",
+        "title",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "summary": {
+    "composition:svg": {
+      "correct": 42,
+      "questions": 42
+    },
+    "composition:solui-source": {
+      "correct": 42,
+      "questions": 42
+    },
+    "composition:solui-rows": {
+      "correct": 42,
+      "questions": 42
+    }
+  },
+  "comparisons": [
+    {
+      "task": "composition",
+      "candidate": "solui-source",
+      "baseline": "svg",
+      "seeds": 6,
+      "questions": 42,
+      "observed": 42,
+      "svg": 42,
+      "lower95": 0.05000000000000008,
+      "passed": true
+    },
+    {
+      "task": "composition",
+      "candidate": "solui-rows",
+      "baseline": "svg",
+      "seeds": 6,
+      "questions": 42,
+      "observed": 42,
+      "svg": 42,
+      "lower95": 0.05000000000000008,
+      "passed": true
+    }
+  ],
+  "setup": {
+    "static/svg": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    },
+    "static/solui-source": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 13312,
+      "promptBytes": 95
+    },
+    "static/solui-rows": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  }
+}

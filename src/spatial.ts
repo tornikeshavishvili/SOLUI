@@ -18,6 +18,7 @@ export type SpatialOptions = {
   state?: Record<string, Scalar>;
   collections?: Record<string, Row[]>;
   text?: Record<string, string>;
+  includeText?: boolean;
   relations?: { from: string; to: string }[];
   customCss?: boolean;
   host?: boolean;
@@ -61,7 +62,7 @@ const inlineKinds = new Set(["button", "badge", "link", "image"]);
 const fieldKinds = new Set(["input", "select", "textarea"]);
 const textKinds = new Set(["heading", "text", "button", "badge", "link", "column", "empty", "menu"]);
 const genericCaveats = ["intrinsic-font-metrics", "browser-and-device-styles", "post-action-and-host-state", "paint-and-accessibility"];
-const paintKeys = ["bg", "color", "border", "radius", "opacity", "elevation", "font", "weight", "size", "layer"];
+const paintKeys = ["bg", "color", "border", "radius", "opacity", "elevation", "font", "weight", "size", "layer", "textAlign"];
 const clamp = (min: number, preferred: number, max: number) => Math.max(min, Math.min(preferred, max));
 const round = (n: number) => Math.round(n * 10) / 10;
 
@@ -90,6 +91,9 @@ export function predictLayout(app: App, options: SpatialOptions = {}, baselineSc
   }
   if (options.origin !== undefined && (typeof options.origin !== "string" || !options.origin)) {
     throw new Error("Expected a spatial origin ID");
+  }
+  if (options.includeText !== undefined && typeof options.includeText !== "boolean") {
+    throw new Error("Expected a boolean includeText option");
   }
   const state = new Map(Object.entries(app.hotState));
   for (const [name, value] of Object.entries(options.state ?? {})) {
@@ -478,6 +482,14 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     if (node.props.level && !node.caveats.includes("private-content")) appearance.level = node.props.level;
     for (const key of paintKeys) if (node.style[key] !== undefined) appearance[key] = node.style[key]!;
     if (scope && !internal && !node.caveats.includes("private-content")) {
+      if (options.includeText && textKinds.has(node.kind) && !node.props.iconOnly) {
+        appearance.fontPx = round(box.font);
+        if (node.text && !node.caveats.includes("dynamic-content")) {
+          const characters = Array.from(node.text);
+          appearance.label = characters.slice(0, 120).join("");
+          if (characters.length > 120) appearance.labelTruncated = true;
+        }
+      }
       elements.push([node.id, node.kind, node.parent ?? null, [originX + x, originY + y, w, h],
         box.layout, [...boundsCaveats], appearance]);
     }
