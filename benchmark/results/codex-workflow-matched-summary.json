@@ -1,0 +1,203 @@
+{
+  "model": "gpt-6.2-sol",
+  "scope": "Browser-verified generation and targeted revision",
+  "total": {
+    "pairs": 7,
+    "raw": {
+      "solui": 209290,
+      "native": 224620
+    },
+    "work": {
+      "solui": 18892,
+      "native": 34222
+    },
+    "elapsedMs": {
+      "solui": 162561,
+      "native": 306904
+    }
+  },
+  "cohorts": [
+    {
+      "source": "codex-preferences-continuing.runs.json",
+      "task": "preferences-generation-and-revision",
+      "pairedRuns": 1,
+      "verifiedPairs": 1,
+      "setupFailures": [],
+      "costs": {
+        "raw": {
+          "candidate": 28223,
+          "baseline": 29375
+        },
+        "work": {
+          "candidate": 1025,
+          "baseline": 2177
+        },
+        "elapsedMs": {
+          "candidate": 17013,
+          "baseline": 29439
+        }
+      },
+      "peakWorkInput": [
+        {
+          "pair": "1",
+          "solui": 521,
+          "native": 1105
+        }
+      ]
+    },
+    {
+      "source": "codex-booking-continuing.runs.json",
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "pairedRuns": 1,
+      "verifiedPairs": 1,
+      "setupFailures": [],
+      "costs": {
+        "raw": {
+          "candidate": 29681,
+          "baseline": 32821
+        },
+        "work": {
+          "candidate": 2475,
+          "baseline": 5615
+        },
+        "elapsedMs": {
+          "candidate": 23850,
+          "baseline": 52926
+        }
+      },
+      "peakWorkInput": [
+        {
+          "pair": "1",
+          "solui": 1264,
+          "native": 2790
+        }
+      ]
+    },
+    {
+      "source": "codex-directory-continuing.runs.json",
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "pairedRuns": 1,
+      "verifiedPairs": 1,
+      "setupFailures": [],
+      "costs": {
+        "raw": {
+          "candidate": 30598,
+          "baseline": 32591
+        },
+        "work": {
+          "candidate": 3396,
+          "baseline": 5389
+        },
+        "elapsedMs": {
+          "candidate": 22281,
+          "baseline": 41417
+        }
+      },
+      "peakWorkInput": [
+        {
+          "pair": "1",
+          "solui": 1719,
+          "native": 2711
+        }
+      ]
+    },
+    {
+      "source": "codex-booking-replication.runs.json",
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "pairedRuns": 2,
+      "verifiedPairs": 1,
+      "setupFailures": [
+        {
+          "stack": "solui",
+          "pair": "1"
+        },
+        {
+          "stack": "react-mui",
+          "pair": "2"
+        }
+      ],
+      "costs": {
+        "raw": {
+          "candidate": 29703,
+          "baseline": 32775
+        },
+        "work": {
+          "candidate": 2505,
+          "baseline": 5577
+        },
+        "elapsedMs": {
+          "candidate": 24821,
+          "baseline": 54384
+        }
+      },
+      "peakWorkInput": [
+        {
+          "pair": "2",
+          "solui": 1266,
+          "native": 2749
+        }
+      ]
+    },
+    {
+      "source": "codex-directory-replication.runs.json",
+      "task": "arabic-directory-generation-and-targeted-revision",
+      "pairedRuns": 2,
+      "verifiedPairs": 2,
+      "setupFailures": [],
+      "costs": {
+        "raw": {
+          "candidate": 61272,
+          "baseline": 64434
+        },
+        "work": {
+          "candidate": 6876,
+          "baseline": 10038
+        },
+        "elapsedMs": {
+          "candidate": 46809,
+          "baseline": 75129
+        }
+      },
+      "peakWorkInput": [
+        {
+          "pair": "1",
+          "solui": 1722,
+          "native": 2525
+        },
+        {
+          "pair": "2",
+          "solui": 1721,
+          "native": 2527
+        }
+      ]
+    },
+    {
+      "source": "codex-booking-setup-rerun.runs.json",
+      "task": "mixed-locale-booking-generation-and-targeted-revision",
+      "pairedRuns": 1,
+      "verifiedPairs": 1,
+      "setupFailures": [],
+      "costs": {
+        "raw": {
+          "candidate": 29813,
+          "baseline": 32624
+        },
+        "work": {
+          "candidate": 2615,
+          "baseline": 5426
+        },
+        "elapsedMs": {
+          "candidate": 27787,
+          "baseline": 53609
+        }
+      },
+      "peakWorkInput": [
+        {
+          "pair": "1",
+          "solui": 1274,
+          "native": 2689
+        }
+      ]
+    }
+  ]
+}

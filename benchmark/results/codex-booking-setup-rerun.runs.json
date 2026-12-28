@@ -1,0 +1,407 @@
+[
+  {
+    "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "solui-6FU6Ub",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v49-compiler-edit-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 27787,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 14505,
+        "output": 394,
+        "cachedInput": 13630,
+        "promptBytes": 4336,
+        "workInput": 906,
+        "codexUsage": {
+          "input": 28104,
+          "output": 399,
+          "cachedInput": 26942
+        }
+      },
+      {
+        "input": 14873,
+        "output": 41,
+        "cachedInput": 14511,
+        "promptBytes": 499,
+        "workInput": 1274,
+        "codexUsage": {
+          "input": 42977,
+          "output": 440,
+          "cachedInput": 41453
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 14505,
+          "output": 394,
+          "cachedInput": 13630,
+          "promptBytes": 4336,
+          "workInput": 906,
+          "codexUsage": {
+            "input": 28104,
+            "output": 399,
+            "cachedInput": 26942
+          }
+        },
+        "elapsedMs": 19037,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 14873,
+          "output": 41,
+          "cachedInput": 14511,
+          "promptBytes": 499,
+          "workInput": 1274,
+          "codexUsage": {
+            "input": 42977,
+            "output": 440,
+            "cachedInput": 41453
+          }
+        },
+        "elapsedMs": 8750,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "setup": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 13312,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "html-css-js-ltn2iL",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v49-compiler-edit-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 53609,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 14757,
+        "output": 1538,
+        "cachedInput": 13648,
+        "promptBytes": 4936,
+        "workInput": 1158,
+        "codexUsage": {
+          "input": 28356,
+          "output": 1543,
+          "cachedInput": 22864
+        }
+      },
+      {
+        "input": 16288,
+        "output": 41,
+        "cachedInput": 14745,
+        "promptBytes": 499,
+        "workInput": 2689,
+        "codexUsage": {
+          "input": 44644,
+          "output": 1584,
+          "cachedInput": 37609
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 14757,
+          "output": 1538,
+          "cachedInput": 13648,
+          "promptBytes": 4936,
+          "workInput": 1158,
+          "codexUsage": {
+            "input": 28356,
+            "output": 1543,
+            "cachedInput": 22864
+          }
+        },
+        "elapsedMs": 44766,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 16288,
+          "output": 41,
+          "cachedInput": 14745,
+          "promptBytes": 499,
+          "workInput": 2689,
+          "codexUsage": {
+            "input": 44644,
+            "output": 1584,
+            "cachedInput": 37609
+          }
+        },
+        "elapsedMs": 8843,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "setup": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+    "pair": "1",
+    "task": "mixed-locale-booking-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "react-mui-gkXfx6",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v49-compiler-edit-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 45027,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 14942,
+        "output": 1245,
+        "cachedInput": 13630,
+        "promptBytes": 5735,
+        "workInput": 1343,
+        "codexUsage": {
+          "input": 28541,
+          "output": 1250,
+          "cachedInput": 26942
+        }
+      },
+      {
+        "input": 16208,
+        "output": 41,
+        "cachedInput": 14948,
+        "promptBytes": 499,
+        "workInput": 2609,
+        "codexUsage": {
+          "input": 44749,
+          "output": 1291,
+          "cachedInput": 41890
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 14942,
+          "output": 1245,
+          "cachedInput": 13630,
+          "promptBytes": 5735,
+          "workInput": 1343,
+          "codexUsage": {
+            "input": 28541,
+            "output": 1250,
+            "cachedInput": 26942
+          }
+        },
+        "elapsedMs": 36341,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 16208,
+          "output": 41,
+          "cachedInput": 14948,
+          "promptBytes": 499,
+          "workInput": 2609,
+          "codexUsage": {
+            "input": 44749,
+            "output": 1291,
+            "cachedInput": 41890
+          }
+        },
+        "elapsedMs": 8686,
+        "manualChecks": [
+          "Book an appointment at 360px: color-contrast for #appointment-date, #email",
+          "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+        ],
+        "repairing": false,
+        "observations": [
+          {
+            "dateFallback": {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          },
+          {
+            "dateFallback": {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "setup": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 13312,
+      "promptBytes": 95
+    }
+  }
+]

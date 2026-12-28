@@ -1,0 +1,832 @@
+[
+  {
+    "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/solui",
+    "pair": "1",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "solui-BvuIcq",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v46-compiler-edit-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 23380,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 14878,
+        "output": 389,
+        "cachedInput": 13639,
+        "promptBytes": 5487,
+        "workInput": 1279,
+        "codexUsage": {
+          "input": 28477,
+          "output": 394,
+          "cachedInput": 22855
+        }
+      },
+      {
+        "input": 15321,
+        "output": 46,
+        "cachedInput": 14875,
+        "promptBytes": 493,
+        "workInput": 1722,
+        "codexUsage": {
+          "input": 43798,
+          "output": 440,
+          "cachedInput": 37730
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 14878,
+          "output": 389,
+          "cachedInput": 13639,
+          "promptBytes": 5487,
+          "workInput": 1279,
+          "codexUsage": {
+            "input": 28477,
+            "output": 394,
+            "cachedInput": 22855
+          }
+        },
+        "elapsedMs": 17214,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 15321,
+          "output": 46,
+          "cachedInput": 14875,
+          "promptBytes": 493,
+          "workInput": 1722,
+          "codexUsage": {
+            "input": 43798,
+            "output": 440,
+            "cachedInput": 37730
+          }
+        },
+        "elapsedMs": 6166,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ],
+    "setup": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+    "pair": "1",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "html-css-js-mOT4Vg",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v46-compiler-edit-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 37734,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 14913,
+        "output": 1132,
+        "cachedInput": 13648,
+        "promptBytes": 5318,
+        "workInput": 1314,
+        "codexUsage": {
+          "input": 28512,
+          "output": 1137,
+          "cachedInput": 26960
+        }
+      },
+      {
+        "input": 16124,
+        "output": 46,
+        "cachedInput": 14901,
+        "promptBytes": 493,
+        "workInput": 2525,
+        "codexUsage": {
+          "input": 44636,
+          "output": 1183,
+          "cachedInput": 41861
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 14913,
+          "output": 1132,
+          "cachedInput": 13648,
+          "promptBytes": 5318,
+          "workInput": 1314,
+          "codexUsage": {
+            "input": 28512,
+            "output": 1137,
+            "cachedInput": 26960
+          }
+        },
+        "elapsedMs": 31014,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 14.836628526921327
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 14.836628526921327
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 14.836628526921327
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 14.836628526921327
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 16124,
+          "output": 46,
+          "cachedInput": 14901,
+          "promptBytes": 493,
+          "workInput": 2525,
+          "codexUsage": {
+            "input": 44636,
+            "output": 1183,
+            "cachedInput": 41861
+          }
+        },
+        "elapsedMs": 6720,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 14.836628526921327
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 14.836628526921327
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 14.836628526921327
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 14.836628526921327
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ],
+    "setup": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 13312,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/react-mui",
+    "pair": "1",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "react-mui-bv6Pwh",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v46-compiler-edit-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 30447,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 14917,
+        "output": 760,
+        "cachedInput": 13630,
+        "promptBytes": 5471,
+        "workInput": 1318,
+        "codexUsage": {
+          "input": 28516,
+          "output": 765,
+          "cachedInput": 26942
+        }
+      },
+      {
+        "input": 15774,
+        "output": 46,
+        "cachedInput": 14923,
+        "promptBytes": 493,
+        "workInput": 2175,
+        "codexUsage": {
+          "input": 44290,
+          "output": 811,
+          "cachedInput": 41865
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 14917,
+          "output": 760,
+          "cachedInput": 13630,
+          "promptBytes": 5471,
+          "workInput": 1318,
+          "codexUsage": {
+            "input": 28516,
+            "output": 765,
+            "cachedInput": 26942
+          }
+        },
+        "elapsedMs": 23894,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #directory-query",
+          "results at 360px: color-contrast for #directory-query",
+          "initial view at 1200px: color-contrast for #directory-query",
+          "results at 1200px: color-contrast for #directory-query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 16.293495425950333
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 16.293495425950333
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 16.293495425950333
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 16.293495425950333
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 15774,
+          "output": 46,
+          "cachedInput": 14923,
+          "promptBytes": 493,
+          "workInput": 2175,
+          "codexUsage": {
+            "input": 44290,
+            "output": 811,
+            "cachedInput": 41865
+          }
+        },
+        "elapsedMs": 6552,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #directory-query",
+          "results at 360px: color-contrast for #directory-query",
+          "initial view at 1200px: color-contrast for #directory-query",
+          "results at 1200px: color-contrast for #directory-query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 16.293495425950333
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 16.293495425950333
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 16.293495425950333
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 16.293495425950333
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ],
+    "setup": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 13312,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+    "pair": "2",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "html-css-js",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "html-css-js-4mhYQK",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v46-compiler-edit-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 37395,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 14913,
+        "output": 1134,
+        "cachedInput": 13648,
+        "promptBytes": 5318,
+        "workInput": 1314,
+        "codexUsage": {
+          "input": 28512,
+          "output": 1139,
+          "cachedInput": 13648
+        }
+      },
+      {
+        "input": 16126,
+        "output": 46,
+        "cachedInput": 14901,
+        "promptBytes": 493,
+        "workInput": 2527,
+        "codexUsage": {
+          "input": 44638,
+          "output": 1185,
+          "cachedInput": 28549
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 14913,
+          "output": 1134,
+          "cachedInput": 13648,
+          "promptBytes": 5318,
+          "workInput": 1314,
+          "codexUsage": {
+            "input": 28512,
+            "output": 1139,
+            "cachedInput": 13648
+          }
+        },
+        "elapsedMs": 31813,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 14.752880971707409
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 14.752880971707409
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 14.752880971707409
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 14.752880971707409
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 16126,
+          "output": 46,
+          "cachedInput": 14901,
+          "promptBytes": 493,
+          "workInput": 2527,
+          "codexUsage": {
+            "input": 44638,
+            "output": 1185,
+            "cachedInput": 28549
+          }
+        },
+        "elapsedMs": 5583,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 14.752880971707409
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 14.752880971707409
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 14.752880971707409
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 14.752880971707409
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ],
+    "setup": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 0,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/react-mui",
+    "pair": "2",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "react-mui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "react-mui-wgcOKi",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v46-compiler-edit-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 32320,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 14917,
+        "output": 850,
+        "cachedInput": 13630,
+        "promptBytes": 5471,
+        "workInput": 1318,
+        "codexUsage": {
+          "input": 28516,
+          "output": 855,
+          "cachedInput": 22846
+        }
+      },
+      {
+        "input": 15864,
+        "output": 46,
+        "cachedInput": 14923,
+        "promptBytes": 493,
+        "workInput": 2265,
+        "codexUsage": {
+          "input": 44380,
+          "output": 901,
+          "cachedInput": 37769
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 14917,
+          "output": 850,
+          "cachedInput": 13630,
+          "promptBytes": 5471,
+          "workInput": 1318,
+          "codexUsage": {
+            "input": 28516,
+            "output": 855,
+            "cachedInput": 22846
+          }
+        },
+        "elapsedMs": 25967,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #directory-query",
+          "results at 360px: color-contrast for #directory-query",
+          "initial view at 1200px: color-contrast for #directory-query",
+          "results at 1200px: color-contrast for #directory-query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 14.89392785128423
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 14.89392785128423
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 14.89392785128423
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 14.89392785128423
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 15864,
+          "output": 46,
+          "cachedInput": 14923,
+          "promptBytes": 493,
+          "workInput": 2265,
+          "codexUsage": {
+            "input": 44380,
+            "output": 901,
+            "cachedInput": 37769
+          }
+        },
+        "elapsedMs": 6352,
+        "manualChecks": [
+          "initial view at 360px: color-contrast for #directory-query",
+          "results at 360px: color-contrast for #directory-query",
+          "initial view at 1200px: color-contrast for #directory-query",
+          "results at 1200px: color-contrast for #directory-query"
+        ],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 14.89392785128423
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 14.89392785128423
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 14.89392785128423
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 14.89392785128423
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ],
+    "setup": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/solui",
+    "pair": "2",
+    "task": "arabic-directory-generation-and-targeted-revision",
+    "stack": "solui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "solui-KvQjUo",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v46-compiler-edit-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 23429,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 14878,
+        "output": 394,
+        "cachedInput": 13639,
+        "promptBytes": 5487,
+        "workInput": 1279,
+        "codexUsage": {
+          "input": 28477,
+          "output": 399,
+          "cachedInput": 22855
+        }
+      },
+      {
+        "input": 15320,
+        "output": 46,
+        "cachedInput": 14875,
+        "promptBytes": 493,
+        "workInput": 1721,
+        "codexUsage": {
+          "input": 43797,
+          "output": 445,
+          "cachedInput": 37730
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 14878,
+          "output": 394,
+          "cachedInput": 13639,
+          "promptBytes": 5487,
+          "workInput": 1279,
+          "codexUsage": {
+            "input": 28477,
+            "output": 399,
+            "cachedInput": 22855
+          }
+        },
+        "elapsedMs": 17257,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 15320,
+          "output": 46,
+          "cachedInput": 14875,
+          "promptBytes": 493,
+          "workInput": 1721,
+          "codexUsage": {
+            "input": 43797,
+            "output": 445,
+            "cachedInput": 37730
+          }
+        },
+        "elapsedMs": 6171,
+        "manualChecks": [],
+        "inputContrast": [
+          {
+            "state": "initial view",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 360,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "initial view",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          },
+          {
+            "state": "results",
+            "width": 1200,
+            "ratio": 16.200735618286867
+          }
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ],
+    "setup": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  }
+]

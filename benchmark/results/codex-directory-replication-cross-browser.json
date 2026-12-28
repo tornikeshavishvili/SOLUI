@@ -1,0 +1,631 @@
+{
+  "preview": "Same artifact server and content security policy as the paired benchmark",
+  "experiments": [
+    {
+      "model": "gpt-6.2-sol",
+      "protocol": "paired-v46-compiler-edit-codex-continuing",
+      "compilerSha256": "3fea8114ef072f3a974ebac60b9de31ddade4d7c2412b872331f94048bf6f925",
+      "runnerSha256": "a550ce50ee2d23e500c6ad6ab4062047e7082b8ce156ec061d7a82f30cb79b63",
+      "accepted": 6
+    }
+  ],
+  "comparedRevision": "اكتب اسم أحد الزملاء أو اسم الفريق للعثور على جهات الاتصال المطابقة في الدليل.",
+  "cases": [
+    {
+      "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/solui",
+      "model": "gpt-6.2-sol",
+      "stack": "solui",
+      "pair": "1",
+      "artifact": "solui-BvuIcq",
+      "files": {
+        "index.html": "3a8e542d1ac1b5af4e5bc3b569ecf1321f21826d8e12d87b86809b124cf2015c",
+        "app.js": "cc9a3e4fff3a1dcd1f808d017bad80a256c2663bb2ce20650befd44e8735ec25",
+        "app.css": "32afdced53d7ba8770843946cdfe28a5fa613a59d9381d6b8613004eb0477ac1",
+        "host.js": "bb49b0f3032984a1fda602c184bb0bec8c987aa3d5a0c8a2eaf32c14a69d48f4",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+      "model": "gpt-6.2-sol",
+      "stack": "html-css-js",
+      "pair": "1",
+      "artifact": "html-css-js-mOT4Vg",
+      "files": {
+        "index.html": "48793a20dc62f9e2c0e9d595e45aff887fc0dac6f0dd9aaa8ea40b6880de9739",
+        "app.js": "a41006079820dcd4c9deee2b7ba433bef1c893528445ed1a945d6bb96e5b0fe8",
+        "app.css": "a11e7a15b6ff0d5a85a41fd1225ead60e4f3e5ead89edbca24f3f68594bdce39"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/react-mui",
+      "model": "gpt-6.2-sol",
+      "stack": "react-mui",
+      "pair": "1",
+      "artifact": "react-mui-bv6Pwh",
+      "files": {
+        "index.html": "e3a099d96b2f62fe53bd391955d961c14e3599a517ff0653c9af205a61b42c79",
+        "app.js": "efd27ec6d1d0ec82271c6f3ae1dc6337dcc1b0dbcc877c2e6ce0d48dfefb3834"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+      "model": "gpt-6.2-sol",
+      "stack": "html-css-js",
+      "pair": "2",
+      "artifact": "html-css-js-4mhYQK",
+      "files": {
+        "index.html": "300fb6c4c3eb9c0e5175914b5a8035bb0261b14a5c8eb6aad2043be678075f17",
+        "app.js": "679cf9bce7f906f8ddf2e4b1b4c0ce851ffd58630a2a526e34c1ef10c449d965",
+        "app.css": "a2e2d65a01e7cf89c4c60fe7590de374d083006bf43cb5c1da136d64a30f2b11"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/react-mui",
+      "model": "gpt-6.2-sol",
+      "stack": "react-mui",
+      "pair": "2",
+      "artifact": "react-mui-wgcOKi",
+      "files": {
+        "index.html": "e3a099d96b2f62fe53bd391955d961c14e3599a517ff0653c9af205a61b42c79",
+        "app.js": "0f8e84a54132c485dbfeb4a3533a8f2a6689e0cb30dfea32a1d2bad84183c609"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/solui",
+      "model": "gpt-6.2-sol",
+      "stack": "solui",
+      "pair": "2",
+      "artifact": "solui-KvQjUo",
+      "files": {
+        "index.html": "5905a4ab097087b110d40a360cbaf3cdc9e0fe40df715cbbac5f05a6db63377b",
+        "app.js": "27ded80139ad4bd82cd8685dc593dc6e1dcc9ed5a26efa50cc1d46a46ee3f58b",
+        "app.css": "32afdced53d7ba8770843946cdfe28a5fa613a59d9381d6b8613004eb0477ac1",
+        "host.js": "3072b19e70306a4bb68f42744dc493b845803a84b4b7a6dc54888f7b3cb89837",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "results": [
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.836628526921327
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.836628526921327
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.836628526921327
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.836628526921327
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/react-mui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #directory-query",
+            "results at 360px: color-contrast for #directory-query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.293495425950333
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.293495425950333
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/react-mui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #directory-query",
+            "results at 1200px: color-contrast for #directory-query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.293495425950333
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.293495425950333
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.752880971707409
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.752880971707409
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.752880971707409
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.752880971707409
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/react-mui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #directory-query",
+            "results at 360px: color-contrast for #directory-query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.89392785128423
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.89392785128423
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/react-mui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #directory-query",
+            "results at 1200px: color-contrast for #directory-query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.89392785128423
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.89392785128423
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "results": [
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.836628526921327
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.836628526921327
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.836628526921327
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.836628526921327
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/react-mui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #directory-query",
+            "results at 360px: color-contrast for #directory-query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.293495425950333
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.293495425950333
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/react-mui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #directory-query",
+            "results at 1200px: color-contrast for #directory-query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.293495425950333
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.293495425950333
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.752880971707409
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.752880971707409
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.752880971707409
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.752880971707409
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/react-mui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 360px: color-contrast for #directory-query",
+            "results at 360px: color-contrast for #directory-query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 14.89392785128423
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 14.89392785128423
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/react-mui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "initial view at 1200px: color-contrast for #directory-query",
+            "results at 1200px: color-contrast for #directory-query"
+          ],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 14.89392785128423
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 14.89392785128423
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

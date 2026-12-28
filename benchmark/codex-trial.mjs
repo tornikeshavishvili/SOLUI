@@ -62,9 +62,10 @@ export async function codexTrial(executable, model, { continuing = false } = {})
     let session = sessions.get(calls);
     if (continuing && !session) {
       const setup = await turn("This is a benchmark session. Use only supplied text and answer each task directly. Reply READY.", {});
-      if (setup.failed || setup.usedTools || !setup.id || setup.answer?.trim().toUpperCase() !== "READY") {
-        throw new Error("Codex did not complete the common setup turn.");
-      }
+      if (setup.failed) throw new Error("Codex setup turn failed" + (setup.detail ? ": " + String(setup.detail).slice(0, 180) : "."));
+      if (!setup.id) throw new Error("Codex setup did not return a session ID.");
+      if (setup.usedTools) throw new Error("Codex setup used tools instead of acknowledging the text.");
+      if (!/^\W*ready\W*$/i.test(setup.answer ?? "")) throw new Error("Codex setup did not acknowledge readiness.");
       session = { id: setup.id, setup: setup.tokens, usage: setup.tokens };
       sessions.set(calls, session);
     }
