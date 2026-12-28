@@ -58,7 +58,7 @@ Retain the reviewed export. Once the authorized site is running, set `SOLUI_CHEC
 node examples/directory-check.mjs https://directory.example.test .solui/directory-public
 ~~~
 
-The check validates the certificate, checks that the gateway requires sign-in, compares the six served files byte for byte with the reviewed export and checks that an empty authenticated search reaches the API. It makes GET requests and reports file names and status codes. Use staging for write, load and recovery tests.
+The check validates the certificate and requires HTTP 401 without credentials on the home page, its `/index.html` alias, the five static assets and the directory API. It compares the six authenticated files byte for byte with the reviewed export and checks that an empty authenticated search reaches the API. It makes GET requests and reports the protected paths, checked files and status codes. Use staging for write, load and recovery tests.
 
 Set SOLUI_DIRECTORY_CADDY to the absolute path of a Caddy binary. The benchmark creates an independent loopback deployment, SQLite file and short-lived local certificate state under .solui. The Node HTTPS client verifies the certificate and hostname with the generated root. The isolated browser context allows the fixture certificate and limits its requests to the local gateway. The test includes authenticated access, denial of anonymous requests and wrong-origin writes, exclusion of private files, failure and recovery after a service restart, and persistence after reopening SQLite.
 
@@ -97,5 +97,7 @@ The Ubuntu 24.04 CI smoke run also used four browsers. All 12 workload cycles pa
 The v5 Windows replay started with an empty production database. Four browsers completed 120 cycles against 512 fixture contacts. The backup command verified 637 rows, including 632 fixture and workload contacts plus five retry records. A second backup attempt preserved the first file, and the restored service passed the browser search and save checks. Browser errors were zero. [Unseeded startup and backup replay](../benchmark/results/directory-https-unseeded-backup.json)
 
 The v6 Windows replay added the operator deployment check. The check verified all six files served by Caddy over trusted HTTPS and failed when the comparison export contained a different `app.js`. All 120 browser cycles and the 637-row snapshot restore passed with zero browser errors. [Deployment check replay](../benchmark/results/directory-https-deployment-check.json)
+
+The v7 Windows replay verified authentication on all eight paths checked by the operator command. A second isolated gateway allowed anonymous access to the API while protecting the home page. The checker rejected that configuration. The correctly configured gateway completed all 120 browser cycles and the 637-row snapshot restore with zero browser errors. [Protected routes replay](../benchmark/results/directory-https-protected-routes.json)
 
 On December 27, 2026, npm reported zero advisories for the locked production, development and benchmark dependencies. The timestamped report records each command and the lockfile digest. Deployment acceptance also depends on the intended host, account policy and operational review. [Dependency audit](../benchmark/results/npm-dependency-audit.json)

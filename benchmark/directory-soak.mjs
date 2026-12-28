@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
-import { appendFile, mkdir, mkdtemp, readFile } from "node:fs/promises";
+import { appendFile, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { cpus } from "node:os";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -32,6 +32,14 @@ const caddy = process.env.SOLUI_DIRECTORY_CADDY || (requireHttps ? "caddy" : und
 const run = promisify(execFile);
 const backupScript = fileURLToPath(new URL("../examples/directory-backup.mjs", import.meta.url));
 const checkScript = fileURLToPath(new URL("../examples/directory-check.mjs", import.meta.url));
+
+function checkDeployment(deployment, directory) {
+  const { username, password } = deployment.httpsOptions.httpCredentials;
+  return run(process.execPath, [checkScript, deployment.url, directory], {
+    env: { ...process.env, NODE_EXTRA_CA_CERTS: deployment.certificateAuthorityPath,
+      SOLUI_CHECK_USER: username, SOLUI_CHECK_PASSWORD: password },
+  });
+}
 
 function summarize(samples) {
   const sorted = [...samples].sort((a, b) => a - b);
@@ -236,25 +244,33 @@ try {
     await proof("authorization required for application and API", async () => {
       for (const path of ["/", "/api/directory?q=Design"]) assert.equal((await deployed.request(path, { anonymous: true })).status, 401);
     });
+    await proof("the deployment check rejects an API route outside gateway authentication", async () => {
+      const reference = await readFile(new URL("../examples/directory.Caddyfile", import.meta.url), "utf8");
+      const config = join(work, "anonymous-api.Caddyfile");
+      await writeFile(config, reference.replace("basic_auth {", "@protected not path /api/directory\n\tbasic_auth @protected {"));
+      const misconfigured = await launchDirectoryDeployment({ caddy, site: exported, config,
+        database: join(work, "anonymous-api.sqlite"), workspace: join(work, "anonymous-api") });
+      try {
+        assert.equal((await misconfigured.request("/", { anonymous: true })).status, 401);
+        assert.equal((await misconfigured.request("/api/directory?q=", { anonymous: true })).status, 422);
+        await assert.rejects(checkDeployment(misconfigured, exported), {
+          code: 1, stderr: /^\/api\/directory\?q= returned 422, expected 401\./,
+        });
+      } finally { await misconfigured.close(); }
+    });
     await proof("the deployment check validates TLS and rejects stale export bytes", async () => {
-      const { username, password } = deployed.httpsOptions.httpCredentials;
-      const env = {
-        ...process.env,
-        NODE_EXTRA_CA_CERTS: deployed.certificateAuthorityPath,
-        SOLUI_CHECK_USER: username,
-        SOLUI_CHECK_PASSWORD: password
-      };
-      const { stdout } = await run(process.execPath, [checkScript, url, exported], { env });
+      const { stdout } = await checkDeployment(deployed, exported);
       assert.deepEqual(JSON.parse(stdout), {
         origin: new URL(url).origin,
         verifiedFiles: ["index.html", "app.css", "app.js", "host.js", "roboto.woff2", "third-party-licenses.txt"],
+        protectedPaths: ["/", "/app.css", "/app.js", "/host.js", "/roboto.woff2", "/third-party-licenses.txt", "/index.html", "/api/directory?q="],
         anonymousAccess: 401,
         apiValidation: 422
       });
       const stale = join(work, "stale-public");
       await exportSite(site, stale);
       await appendFile(join(stale, "app.js"), "\n");
-      await assert.rejects(run(process.execPath, [checkScript, url, stale], { env }), {
+      await assert.rejects(checkDeployment(deployed, stale), {
         code: 1, stderr: /^app\.js differs from the reviewed export\./
       });
     });
@@ -493,7 +509,7 @@ try {
 }
 assert.deepEqual(await readFile(manifestPath), manifest, "Build changed during the workload");
 console.log(JSON.stringify({
-  protocol: caddy ? "directory-https-soak-v6" : "directory-soak-v1",
+  protocol: caddy ? "directory-https-soak-v7" : "directory-soak-v1",
   ...(caddy && { gateway: deployed.version, transportChecks, browserCertificateMode: "Isolated browser accepts the local test issuer. The Node client verifies TLS and the server name using the generated root." }),
   node: process.version,
   chromium: chromiumVersion,

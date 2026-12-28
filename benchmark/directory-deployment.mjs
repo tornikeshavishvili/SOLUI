@@ -58,7 +58,7 @@ function request(agent, url, options) {
   });
 }
 
-export async function launchDirectoryDeployment({ caddy, site, database, workspace }) {
+export async function launchDirectoryDeployment({ caddy, site, database, workspace, config = example("directory.Caddyfile") }) {
   if (caddy.includes("/") || caddy.includes("\\")) caddy = resolve(caddy);
   const origin = "https://127.0.0.1:" + await availablePort();
   const token = randomBytes(36).toString("base64url");
@@ -119,7 +119,7 @@ export async function launchDirectoryDeployment({ caddy, site, database, workspa
 
   try {
     await startService();
-    gateway = spawn(caddy, ["run", "--config", example("directory.Caddyfile"), "--adapter", "caddyfile"], {
+    gateway = spawn(caddy, ["run", "--config", config, "--adapter", "caddyfile"], {
       windowsHide: true, stdio: ["ignore", "ignore", "pipe"],
       env: { ...process.env, XDG_DATA_HOME: dataHome, XDG_CONFIG_HOME: resolve(workspace, "gateway-config"),
         SOLUI_SITE_ADDRESS: origin, SOLUI_SITE_BIND: "127.0.0.1", SOLUI_SITE_ROOT: resolve(site).replaceAll("\\", "/"),

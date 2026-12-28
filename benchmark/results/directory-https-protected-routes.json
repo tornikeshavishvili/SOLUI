@@ -1,0 +1,294 @@
+{
+  "protocol": "directory-https-soak-v7",
+  "gateway": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+  "transportChecks": [
+    "authorization required for application and API",
+    "the deployment check rejects an API route outside gateway authentication",
+    "the deployment check validates TLS and rejects stale export bytes",
+    "production startup leaves an empty directory unseeded",
+    "HTTPS certificate validated by the Node client and security headers present",
+    "deployment paths exclude source and SQLite data",
+    "upstream requires gateway credentials",
+    "write requires the site origin",
+    "same browser recovers after the separate service restarts",
+    "a lost create response is recovered through a service restart",
+    "four browsers recover writes across one service restart",
+    "an online SQLite snapshot restores read and write access behind the same HTTPS gateway"
+  ],
+  "browserCertificateMode": "Isolated browser accepts the local test issuer. The Node client verifies TLS and the server name using the generated root.",
+  "node": "v24.21.0",
+  "chromium": "161.0.8219.4",
+  "cpu": "Intel(R) Core(TM) Ultra 9 285HX",
+  "buildManifestSha256": "852825e2f2a7201af3755728bfaa805d7dc95ff79432831eea5b51cacd6bb2b3",
+  "clients": 4,
+  "cyclesPerClient": 30,
+  "fixtureCount": 512,
+  "elapsedMs": 8769,
+  "persistedContactCount": 632,
+  "recovery": {
+    "pages": 36,
+    "contacts": 637,
+    "backupMs": 70,
+    "keptExistingSnapshot": true,
+    "restoreMs": 165,
+    "recoveredWorkloadContacts": 632
+  },
+  "writeRecovery": {
+    "firstCommitStatus": 201,
+    "retryStatus": 201,
+    "conflictingRetryStatus": 409,
+    "persistedMatches": 1,
+    "msThroughRestart": 123,
+    "snapshotRetryStatus": 201
+  },
+  "concurrentWriteRecovery": {
+    "clientCount": 4,
+    "committedBeforeRestart": 2,
+    "persistedAfterRetry": 4,
+    "msThroughRestart": 107,
+    "requests": [
+      {
+        "name": "Restart fixture contact 1",
+        "commitBeforeRestart": true,
+        "firstStatus": 201,
+        "retryStatus": 201,
+        "reusedKey": true,
+        "retryMs": 61
+      },
+      {
+        "name": "Restart fixture contact 2",
+        "commitBeforeRestart": false,
+        "firstStatus": 502,
+        "retryStatus": 201,
+        "reusedKey": true,
+        "retryMs": 65
+      },
+      {
+        "name": "Restart fixture contact 3",
+        "commitBeforeRestart": true,
+        "firstStatus": 201,
+        "retryStatus": 201,
+        "reusedKey": true,
+        "retryMs": 60
+      },
+      {
+        "name": "Restart fixture contact 4",
+        "commitBeforeRestart": false,
+        "firstStatus": 502,
+        "retryStatus": 201,
+        "reusedKey": true,
+        "retryMs": 65
+      }
+    ],
+    "restoredCount": 4
+  },
+  "browserErrors": 0,
+  "navigation": {
+    "samples": 4,
+    "p50Ms": 50.71,
+    "p95Ms": 54.17,
+    "maxMs": 54.17
+  },
+  "measurements": {
+    "create": {
+      "samples": 120,
+      "p50Ms": 58.64,
+      "p95Ms": 75.36,
+      "maxMs": 85.65
+    },
+    "search-exact": {
+      "samples": 120,
+      "p50Ms": 61.48,
+      "p95Ms": 75.55,
+      "maxMs": 86.88
+    },
+    "search-empty": {
+      "samples": 120,
+      "p50Ms": 59.57,
+      "p95Ms": 72.36,
+      "maxMs": 74.21
+    },
+    "search-invalid": {
+      "samples": 120,
+      "p50Ms": 59.27,
+      "p95Ms": 72.53,
+      "maxMs": 76.01
+    },
+    "search-full": {
+      "samples": 28,
+      "p50Ms": 80.57,
+      "p95Ms": 98.42,
+      "maxMs": 101.09
+    }
+  },
+  "checkpoints": [
+    {
+      "client": 0,
+      "cycle": 5,
+      "browserNodes": 4645,
+      "nodeRssBytes": 141910016,
+      "serviceRssBytes": 63700992
+    },
+    {
+      "client": 1,
+      "cycle": 5,
+      "browserNodes": 4645,
+      "nodeRssBytes": 142409728,
+      "serviceRssBytes": 64090112
+    },
+    {
+      "client": 2,
+      "cycle": 5,
+      "browserNodes": 4645,
+      "nodeRssBytes": 142409728,
+      "serviceRssBytes": 64090112
+    },
+    {
+      "client": 3,
+      "cycle": 5,
+      "browserNodes": 4645,
+      "nodeRssBytes": 143028224,
+      "serviceRssBytes": 64090112
+    },
+    {
+      "client": 0,
+      "cycle": 10,
+      "browserNodes": 4645,
+      "nodeRssBytes": 171597824,
+      "serviceRssBytes": 64192512
+    },
+    {
+      "client": 1,
+      "cycle": 10,
+      "browserNodes": 4645,
+      "nodeRssBytes": 170975232,
+      "serviceRssBytes": 64475136
+    },
+    {
+      "client": 2,
+      "cycle": 10,
+      "browserNodes": 4645,
+      "nodeRssBytes": 170975232,
+      "serviceRssBytes": 64475136
+    },
+    {
+      "client": 3,
+      "cycle": 10,
+      "browserNodes": 4645,
+      "nodeRssBytes": 170975232,
+      "serviceRssBytes": 64475136
+    },
+    {
+      "client": 0,
+      "cycle": 15,
+      "browserNodes": 4645,
+      "nodeRssBytes": 174977024,
+      "serviceRssBytes": 64749568
+    },
+    {
+      "client": 1,
+      "cycle": 15,
+      "browserNodes": 4645,
+      "nodeRssBytes": 176369664,
+      "serviceRssBytes": 64942080
+    },
+    {
+      "client": 2,
+      "cycle": 15,
+      "browserNodes": 4645,
+      "nodeRssBytes": 176369664,
+      "serviceRssBytes": 64942080
+    },
+    {
+      "client": 3,
+      "cycle": 15,
+      "browserNodes": 4645,
+      "nodeRssBytes": 176369664,
+      "serviceRssBytes": 64942080
+    },
+    {
+      "client": 0,
+      "cycle": 20,
+      "browserNodes": 4645,
+      "nodeRssBytes": 177033216,
+      "serviceRssBytes": 65003520
+    },
+    {
+      "client": 1,
+      "cycle": 20,
+      "browserNodes": 4645,
+      "nodeRssBytes": 177307648,
+      "serviceRssBytes": 65159168
+    },
+    {
+      "client": 2,
+      "cycle": 20,
+      "browserNodes": 4645,
+      "nodeRssBytes": 177307648,
+      "serviceRssBytes": 65159168
+    },
+    {
+      "client": 3,
+      "cycle": 20,
+      "browserNodes": 4645,
+      "nodeRssBytes": 177307648,
+      "serviceRssBytes": 65159168
+    },
+    {
+      "client": 0,
+      "cycle": 25,
+      "browserNodes": 4645,
+      "nodeRssBytes": 181751808,
+      "serviceRssBytes": 65429504
+    },
+    {
+      "client": 1,
+      "cycle": 25,
+      "browserNodes": 4645,
+      "nodeRssBytes": 181825536,
+      "serviceRssBytes": 65171456
+    },
+    {
+      "client": 2,
+      "cycle": 25,
+      "browserNodes": 4645,
+      "nodeRssBytes": 181825536,
+      "serviceRssBytes": 65171456
+    },
+    {
+      "client": 3,
+      "cycle": 25,
+      "browserNodes": 4645,
+      "nodeRssBytes": 181825536,
+      "serviceRssBytes": 65171456
+    },
+    {
+      "client": 0,
+      "cycle": 30,
+      "browserNodes": 4645,
+      "nodeRssBytes": 183259136,
+      "serviceRssBytes": 65339392
+    },
+    {
+      "client": 1,
+      "cycle": 30,
+      "browserNodes": 4645,
+      "nodeRssBytes": 183930880,
+      "serviceRssBytes": 66105344
+    },
+    {
+      "client": 2,
+      "cycle": 30,
+      "browserNodes": 4645,
+      "nodeRssBytes": 183930880,
+      "serviceRssBytes": 66097152
+    },
+    {
+      "client": 3,
+      "cycle": 30,
+      "browserNodes": 4645,
+      "nodeRssBytes": 183930880,
+      "serviceRssBytes": 66105344
+    }
+  ]
+}

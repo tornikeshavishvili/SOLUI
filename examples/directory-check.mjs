@@ -20,6 +20,10 @@ if (process.env.NODE_TLS_REJECT_UNAUTHORIZED === "0") {
 }
 
 const headers = { Authorization: "Basic " + Buffer.from(username + ":" + password).toString("base64") };
+const files = ["index.html", "app.css", "app.js", "host.js", "roboto.woff2", "third-party-licenses.txt"];
+const exportPath = file => file === "index.html" ? "/" : "/" + file;
+const validationPath = "/api/directory?q=";
+const protectedPaths = [...files.map(exportPath), "/index.html", validationPath];
 
 async function get(path, status, requestHeaders) {
   const response = await fetch(new URL(path, origin), {
@@ -37,14 +41,14 @@ async function get(path, status, requestHeaders) {
 }
 
 try {
-  const anonymous = await get("/", 401);
-  await anonymous.body?.cancel();
+  for (const path of protectedPaths) {
+    const anonymous = await get(path, 401);
+    await anonymous.body?.cancel();
+  }
 
-  const files = ["index.html", "app.css", "app.js", "host.js", "roboto.woff2", "third-party-licenses.txt"];
   for (const file of files) {
     const expected = await readFile(join(exportDirectory, file));
-    const path = file === "index.html" ? "/" : "/" + file;
-    const response = await get(path, 200, headers);
+    const response = await get(exportPath(file), 200, headers);
     let offset = 0;
     for await (const chunk of response.body) {
       if (!expected.subarray(offset, offset + chunk.byteLength).equals(chunk)) {
@@ -55,14 +59,14 @@ try {
     if (offset !== expected.byteLength) throw new Error(file + " differs from the reviewed export.");
   }
 
-  const validation = await get("/api/directory?q=", 422, headers);
+  const validation = await get(validationPath, 422, headers);
   const contentType = validation.headers.get("content-type");
   await validation.body?.cancel();
   if (contentType?.split(";")[0] !== "application/json") {
     throw new Error("The directory API validation response must be JSON.");
   }
 
-  console.log(JSON.stringify({ origin: origin.origin, verifiedFiles: files, anonymousAccess: 401, apiValidation: 422 }));
+  console.log(JSON.stringify({ origin: origin.origin, verifiedFiles: files, protectedPaths, anonymousAccess: 401, apiValidation: 422 }));
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
