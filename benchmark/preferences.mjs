@@ -5,7 +5,7 @@ export const preferencesCopy = {
   revision: "Set the name you want us to use. Saving a new name replaces the previous preference.",
 };
 
-export async function assessPreferences(page, viewport, expected, url, manualChecks) {
+export async function assessPreferences(page, viewport, expected, url, manualChecks, capture) {
   const failures = new Set();
   const main = page.getByRole("main");
   const title = main.getByRole("heading", { name: "Preferences", level: 1, exact: true });
@@ -53,17 +53,21 @@ export async function assessPreferences(page, viewport, expected, url, manualChe
   for (const finding of audit.incomplete) manualChecks?.add(finding.id + " for " +
     finding.nodes.map(node => node.target.join(" ")).join(", "));
   try {
+    if (capture) await capture("initial");
     await save.click();
     if ((await result.textContent()).trim()) failures.add("Blank form submission changed the result.");
-    for (const name of ["Avery", "Jo <b>Rivera</b>"]) {
+    if (capture) await capture("required");
+    for (const [name, state] of [["Avery", "saved"], ["Jo <b>Rivera</b>", "updated"]]) {
       await nameField.fill(name);
       await nameField.press("Enter");
       if ((await result.textContent()).trim() !== name || await result.locator("b").count()) {
         failures.add("Keyboard save must show the exact latest name as plain text.");
       }
+      if (capture) await capture(state);
     }
     if (page.url() !== url) failures.add("Saving changed the location.");
-  } catch {
+  } catch (error) {
+    if (capture) throw error;
     failures.add("Name or Save was unusable during the keyboard test.");
   }
   return [...failures];

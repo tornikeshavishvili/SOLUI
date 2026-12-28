@@ -44,6 +44,8 @@ The continuing GPT‑6.2 Sol comparisons added seven matched app authoring and r
 
 Owner items 7, 11 and 25 need independent design and accessibility review of the release UIs and comparison artifacts. Owner item 22 needs verification against the intended deployment. No staging environment was supplied for this review.
 
+The local owner packet links 132 checked screenshots and 15 archived screen-reader clips. It includes the current default release apps and the matched OpenAI Preferences, Booking and Directory artifacts. One command starts the four current release apps with a separate SQLite fixture for live review. These materials are ready for independent review. [Capture and audio evidence](../benchmark/results/owner-review-materials.json) · [Review steps](12_RELEASE_REVIEW.md)
+
 The [release review guide](12_RELEASE_REVIEW.md) gives the reviewer steps and production inputs for the checks below.
 
 On Windows, commit `7b4da27` passed all 96 compiler, build, browser, release, repair and benchmark integration tests. The release suite passed 63 scenario runs, the guarded repair suite passed 33, and the fresh package passed 12. A four-session authenticated HTTPS smoke test recovered all 28 fixture and workload records and all four writes across a restart, with zero browser errors. The same commit passed full Linux verification. All five screen-reader jobs passed on the compact verifier commit `93a06c5`. [Linux verification](https://github.com/tornikeshavishvili/SOLUI/actions/runs/52079523266) · [Screen-reader verification](https://github.com/tornikeshavishvili/SOLUI/actions/runs/52078433968)

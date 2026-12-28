@@ -2,6 +2,8 @@
 
 Record the commit, reviewer, date and any failed or unverified check. Include the screenshot filename or the exact steps, expected result and observed result. The [verification matrix](08_VERIFICATION_MATRIX.md) tracks acceptance.
 
+Use `.solui/owner-acceptance-review.md` when the local packet is available. It collects the latest release and blinded comparison images, the archived Arabic audio clips, and a place to record each acceptance result. [Prepared materials](../benchmark/results/owner-review-materials.json)
+
 ## Owner checklist
 
 1. Review the default and blinded comparison screenshots. Return the comparison scores and any issues, including the affected screen and width.
@@ -43,36 +45,22 @@ To select one engine, run `npm run test:accessibility -- firefox` or use `chromi
 2. Check hierarchy, readable labels, visible focus, separation between controls, and whether feedback makes the next step clear. Review the invalid, busy, empty and recovery states in the index. Use the live app for focus or browser validation messages that a screenshot cannot show.
 3. For the blinded benchmark review, use the booking, directory and Preferences screenshot indexes and the same criteria for each variant. Record issues and whether they hinder task completion before opening the key or capture manifest. The results apply to the reviewed artifacts. [Preferences review evidence](../benchmark/README.md#reproduce) · [Directory review](../benchmark/README.md#arabic-directory) · [Booking review](../benchmark/README.md#mixed-language-booking)
 
+For the continuing OpenAI Preferences cohort, run `node benchmark/review-preferences.mjs <paired-workspace> 1`. The script replays validation and keyboard saves and captures the initial, required, saved and updated states at both widths. It saves the images and a separate identity key under `.solui`.
+
 For each app or blinded variant, mark hierarchy, legibility, focus cues and feedback as **Pass**, **Minor issue**, **Blocking issue** or **Unverified**. A blocking issue obscures a required control, label or status, or prevents the reviewer from completing the task. Record issues with the screenshot filename and visible effect. Use **Unverified** where the capture lacks the necessary state, such as a browser validation popup. Keep the variant letters in the first set of results so they can be matched to the capture manifest after review.
 
 ## Screen-reader review
 
-Listen to the five Orca excerpts per session and record whether each expected phrase is complete, intelligible and spoken with appropriate Arabic pronunciation. [Current Orca recordings](https://github.com/tornikeshavishvili/SOLUI/actions/runs/52075986240) · [Earlier clip manifest](../benchmark/results/orca-arabic-playback-clips.json)
+Listen to the five Orca excerpts per session and record whether each expected phrase is complete, intelligible and spoken with appropriate Arabic pronunciation. Use the locally archived clips when available. [Earlier clip manifest](../benchmark/results/orca-arabic-playback-clips.json)
 
-For Windows, use NVDA in an audio-capable desktop session. Record the browser, NVDA version, synthesizer and voice. Enable automatic language switching and use a synthesizer with Arabic support. Build the review apps from the repository root.
+For Windows, use NVDA in an audio-capable desktop session. Record the browser, NVDA version, synthesizer and voice. Enable automatic language switching and use a synthesizer with Arabic support. Start the four review apps from the repository root.
 
 ~~~sh
 npm run compile
-node dist/cli.js build examples/appointment.solui .solui/review-appointment
-node dist/cli.js build examples/workboard.solui .solui/review-workboard
-node dist/cli.js build examples/availability.solui .solui/review-availability --host examples/availability.host.js
-node dist/cli.js build examples/directory.solui .solui/review-directory --host examples/directory.host.js
+node benchmark/review-local.mjs
 ~~~
 
-Run each preview in its own terminal and open its printed address.
-
-~~~sh
-node dist/cli.js serve .solui/review-appointment 8411
-node dist/cli.js serve .solui/review-workboard 8412
-node dist/cli.js serve .solui/review-availability 8413 --api examples/availability.api.mjs
-~~~
-
-Start Directory from PowerShell using a separate fixture database.
-
-~~~powershell
-$env:SOLUI_DIRECTORY_DATABASE = ".solui/review-directory-contacts.sqlite"
-node dist/cli.js serve .solui/review-directory 8414 --api examples/directory.api.mjs
-~~~
+Open the printed local addresses. Each run builds into a fresh review directory with an isolated SQLite fixture. Stop the previews with Ctrl+C when finished.
 
 | App | Manual check |
 | --- | --- |
