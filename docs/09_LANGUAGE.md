@@ -65,6 +65,44 @@ app survey version=1 {
 }
 ~~~
 
+## Compact form quickstart
+
+Return SOLUI source. Use the requested copy and distinct rendered IDs. Read a submitted control by its actual input ID. A form button without an action uses native submission.
+
+~~~solui
+app poll version=1{
+state result=""
+action send{
+set result from=reply
+}
+page home "Poll"{
+heading question "Your response"
+form answer=send{
+input reply "Response" required=true
+button sendReply "Send"
+}
+text status bind=result live=true
+}
+}
+~~~
+
+## Spatial quickstart
+
+Use a row, stack or grid for flow. To place a fixed box, declare a positioned ancestor and logical offsets relative to it.
+
+~~~solui
+app geometry version=1 brand=false{
+page home "Composition"{
+heading title "Composition"
+stack panel @position=relative @width="100%" @maxWidth=240 @height=120 @bg=surfaceContainer{
+stack tile @position=absolute @x=16 @y=24 @width=48 @height=32 @bg=primary
+}
+}
+}
+~~~
+
+Use `solui plan <source> [options.json] --rows` for a scoped report before the browser. Use `--against <candidate>` to compare two revisions. For a selected pair, pass `relations` with `from` and `to` IDs to get gaps and intersection. Browser verification checks the predicted outcome after compilation.
+
 ## Application declarations
 
 | Declaration | Meaning |

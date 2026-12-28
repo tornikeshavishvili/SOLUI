@@ -1,0 +1,356 @@
+[
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/1/solui",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "solui-wdbamJ",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v3",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3556,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 254,
+        "output": 89,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 254,
+          "output": 89,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2356,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1201,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/1/solui-compact",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-compact",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "solui-compact-yFjFf5",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v3",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3299,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 243,
+        "output": 93,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 243,
+          "output": 93,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2065,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1234,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/2/solui-compact",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-compact",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "solui-compact-Vli8XQ",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v3",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3263,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 243,
+        "output": 93,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 243,
+          "output": 93,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2032,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1231,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/2/solui",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "solui-fyqEfd",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v3",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3084,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 254,
+        "output": 87,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 254,
+          "output": 87,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1901,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1183,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/3/solui",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "solui-gSLEIL",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v3",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3215,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 254,
+        "output": 89,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 254,
+          "output": 89,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1966,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1249,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/3/solui-compact",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-compact",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "solui-compact-Q7CkOm",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v3",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3402,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 243,
+        "output": 93,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 243,
+          "output": 93,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2100,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1303,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  }
+]

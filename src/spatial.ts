@@ -1,4 +1,5 @@
 import type { compile } from "./compiler.js";
+import { estimateLines, textWidth } from "./font-geometry.js";
 import type { Scalar } from "./language.js";
 import { styleValues } from "./theme.js";
 
@@ -55,8 +56,6 @@ const genericCaveats = ["intrinsic-font-metrics", "browser-and-device-styles", "
 const paintKeys = ["bg", "color", "border", "radius", "opacity", "elevation", "font", "weight", "size", "layer"];
 const clamp = (min: number, preferred: number, max: number) => Math.max(min, Math.min(preferred, max));
 const round = (n: number) => Math.round(n * 10) / 10;
-const textUnits = (text: string) => Array.from(text.slice(0, 10000)).reduce((sum, char) =>
-  sum + (/\s/.test(char) ? .26 : /[^\x00-\x7f]/.test(char) ? .85 : .53), 0);
 
 export function predictLayout(app: App, options: SpatialOptions = {}) {
   const spatial = app.spatial;
@@ -205,16 +204,19 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     font = length(style.size, font) ?? font;
     const lineHeight = length(style.lineHeight, font, font) ?? font * leading;
     const text = node.text ?? "";
-    const textWidth = textUnits(text) * font;
+    const useRoboto = style.font === undefined || style.font === "Roboto";
+    const level = kind === "heading" ? Number(props.level ?? 1) : 0;
+    const spacing = length(style.spacing, font, font) ?? (level === 1 ? -.025 : level === 2 ? -.012 : kind === "button" ? .005 : 0) * font;
+    const inlineAdvance = textWidth(text, font, useRoboto, spacing);
     const inline = inlineKinds.has(kind);
     const checkbox = kind === "input" && props.type === "checkbox";
     const hasIcon = typeof props.icon === "string";
     const iconWidth = hasIcon ? 1.75 * rem : 0;
     const intrinsic = kind === "image" ? Number(props.width ?? available) :
       kind === "button" ? props.iconOnly ? 3 * rem :
-        textWidth + iconWidth + 2 * Math.min(1.375 * rem, .06875 * vw) + 2 :
-      kind === "link" ? textWidth + iconWidth + (node.parent && model.get(node.parent)?.kind === "nav" ? (vw < 600 ? 1.5 : 2.25) * rem : 0) :
-      kind === "badge" ? Math.ceil(textWidth) + 1.25 * rem : checkbox ? 1.25 * rem : available;
+        inlineAdvance + iconWidth + 2 * Math.min(1.375 * rem, .06875 * vw) + 2 :
+      kind === "link" ? inlineAdvance + iconWidth + (node.parent && model.get(node.parent)?.kind === "nav" ? (vw < 600 ? 1.5 : 2.25) * rem : 0) :
+      kind === "badge" ? Math.ceil(inlineAdvance) + 1.25 * rem : checkbox ? 1.25 * rem : available;
     const margin = length(style.margin, available, font) ?? 0;
     const declaredWidth = length(style.width, available, font);
     const declaredHeight = length(style.height, parentHeight, font);
@@ -323,8 +325,8 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     }
     if (rows.length) y -= gap;
     const visibleText = textKinds.has(kind);
-    const textHeight = visibleText && text ? Math.max(1, props.clip || ["button", "badge", "link"].includes(kind) ? 1 :
-      Math.ceil(textWidth / Math.max(1, innerWidth))) * lineHeight : 0;
+    const textHeight = visibleText && text ? (props.clip || ["button", "badge", "link"].includes(kind) ? 1 :
+      estimateLines(text, font, Math.max(1, innerWidth), useRoboto, spacing)) * lineHeight : 0;
     if (visibleText && text || ["input", "textarea", "select"].includes(kind)) caveats.add("text-metrics");
     const nativeHeight = checkbox ? 1.25 * rem : kind === "input" || kind === "select" ? 3.25 * rem :
       kind === "textarea" ? (Number(props.rows ?? 2) * 1.4 + 1.75) * rem :
@@ -338,7 +340,7 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
         model.get(node.parent)?.kind === "row" ? 3.25 : 3) * rem :
         kind === "link" || kind === "badge" ? 2.75 * rem : kind === "divider" ? 1 : 0);
     const height = boundedSize(declaredHeight ?? contentHeight + padTop + padBottom, style.minHeight, style.maxHeight, parentHeight, font);
-    if (props.clip === true && textWidth > innerWidth + 1) issue("text-clipping", node.id, node.id, true);
+    if (props.clip === true && inlineAdvance > innerWidth + 1) issue("text-clipping", node.id, node.id, true);
     for (const child of outOfFlow) {
       const b = measure(child, width - border * 2, undefined, height - border * 2);
       if (style.position !== "relative" && style.position !== "absolute" || child.style.x === undefined || child.style.y === undefined) {
@@ -352,7 +354,7 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
     const x = style.position === "relative" ? length(style.x, available, font) ?? 0 : 0;
     const shift = style.position === "relative" ? length(style.y, parentHeight, font) ?? 0 : 0;
     const labelHeight = !checkbox && fieldKinds.has(kind) ? rem * .875 * 1.5 *
-      Math.max(1, Math.ceil(textWidth / Math.max(1, width))) + rem * .375 : 0;
+      estimateLines(text, rem * .875, Math.max(1, width), useRoboto) + rem * .375 : 0;
     const flowCaveats = new Set(caveats);
     if (declaredHeight === undefined) {
       for (const child of children) {
@@ -368,10 +370,14 @@ function predictView(app: App, spatial: Spatial, options: SpatialOptions, view: 
   const mainWidth = Math.max(0, Math.min(70 * rem, vw - 2 * defaultEdge));
   let header = spatial.brand || nav.length ? 4.5 * rem + 1 : 0;
   const roots = nav.map(node => {
-    const box = measure(node, mainWidth);
+    const natural = node.children.reduce((sum, child) => sum + measure(child, mainWidth).rect[2], 0) +
+      Math.max(0, node.children.length - 1) * .375 * rem;
+    const navWidth = vw < 600 ? mainWidth : Math.min(mainWidth, natural);
+    const box = measure(node, mainWidth, navWidth);
     box.caveats.add("app-bar-layout");
-    box.rect[0] += (vw - mainWidth) / 2;
-    box.rect[1] += rem * (spatial.brand && vw < 600 ? 3.5 : .75);
+    const onRight = spatial.brand ? !node.rtl : node.rtl;
+    box.rect[0] += (vw - mainWidth) / 2 + (onRight ? mainWidth - box.rect[2] : 0);
+    box.rect[1] += rem * (spatial.brand && vw < 600 ? 3.5 : .875);
     header = Math.max(header, box.rect[1] + box.rect[3] + .75 * rem + 1);
     return box;
   });

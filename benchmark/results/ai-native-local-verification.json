@@ -3,8 +3,8 @@
   "platform": "win32",
   "results": [
     {
-      "tests": 34,
-      "pass": 34,
+      "tests": 36,
+      "pass": 36,
       "fail": 0
     },
     {
@@ -42,14 +42,14 @@
     "clients": 4,
     "cyclesPerClient": 3,
     "fixtureCount": 16,
-    "elapsedMs": 1060,
+    "elapsedMs": 1008,
     "persistedContactCount": 28,
     "recovery": {
       "pages": 6,
       "contacts": 33,
-      "backupMs": 71,
+      "backupMs": 59,
       "keptExistingSnapshot": true,
-      "restoreMs": 166,
+      "restoreMs": 139,
       "recoveredWorkloadContacts": 28
     },
     "writeRecovery": {
@@ -57,14 +57,14 @@
       "retryStatus": 201,
       "conflictingRetryStatus": 409,
       "persistedMatches": 1,
-      "msThroughRestart": 138,
+      "msThroughRestart": 152,
       "snapshotRetryStatus": 201
     },
     "concurrentWriteRecovery": {
       "clientCount": 4,
       "committedBeforeRestart": 2,
       "persistedAfterRetry": 4,
-      "msThroughRestart": 101,
+      "msThroughRestart": 109,
       "requests": [
         {
           "name": "Restart fixture contact 1",
@@ -72,7 +72,7 @@
           "firstStatus": 201,
           "retryStatus": 201,
           "reusedKey": true,
-          "retryMs": 50
+          "retryMs": 66
         },
         {
           "name": "Restart fixture contact 2",
@@ -80,7 +80,7 @@
           "firstStatus": 502,
           "retryStatus": 201,
           "reusedKey": true,
-          "retryMs": 50
+          "retryMs": 65
         },
         {
           "name": "Restart fixture contact 3",
@@ -88,7 +88,7 @@
           "firstStatus": 201,
           "retryStatus": 201,
           "reusedKey": true,
-          "retryMs": 50
+          "retryMs": 66
         },
         {
           "name": "Restart fixture contact 4",
@@ -96,7 +96,7 @@
           "firstStatus": 502,
           "retryStatus": 201,
           "reusedKey": true,
-          "retryMs": 49
+          "retryMs": 66
         }
       ],
       "restoredCount": 4
@@ -104,40 +104,40 @@
     "browserErrors": 0,
     "navigation": {
       "samples": 4,
-      "p50Ms": 56.02,
-      "p95Ms": 60,
-      "maxMs": 60
+      "p50Ms": 43.56,
+      "p95Ms": 54.9,
+      "maxMs": 54.9
     },
     "measurements": {
       "create": {
         "samples": 12,
-        "p50Ms": 62.38,
-        "p95Ms": 76.96,
-        "maxMs": 76.96
+        "p50Ms": 68.15,
+        "p95Ms": 72.62,
+        "maxMs": 72.62
       },
       "search-exact": {
         "samples": 12,
-        "p50Ms": 62.18,
-        "p95Ms": 72.66,
-        "maxMs": 72.66
+        "p50Ms": 71.73,
+        "p95Ms": 73.93,
+        "maxMs": 73.93
       },
       "search-empty": {
         "samples": 12,
-        "p50Ms": 56.09,
-        "p95Ms": 60.07,
-        "maxMs": 60.07
+        "p50Ms": 57,
+        "p95Ms": 58.56,
+        "maxMs": 58.56
       },
       "search-invalid": {
         "samples": 12,
-        "p50Ms": 61.12,
-        "p95Ms": 82.92,
-        "maxMs": 82.92
+        "p50Ms": 59.58,
+        "p95Ms": 60.62,
+        "maxMs": 60.62
       },
       "search-full": {
         "samples": 4,
-        "p50Ms": 77.79,
-        "p95Ms": 84.48,
-        "maxMs": 84.48
+        "p50Ms": 75.65,
+        "p95Ms": 81.32,
+        "maxMs": 81.32
       }
     },
     "checkpoints": [
@@ -145,31 +145,30 @@
         "client": 0,
         "cycle": 3,
         "browserNodes": 37,
-        "nodeRssBytes": 143663104,
-        "serviceRssBytes": 65404928
+        "nodeRssBytes": 142069760,
+        "serviceRssBytes": 64614400
       },
       {
         "client": 1,
         "cycle": 3,
         "browserNodes": 37,
-        "nodeRssBytes": 142897152,
-        "serviceRssBytes": 65441792
+        "nodeRssBytes": 142069760,
+        "serviceRssBytes": 64614400
       },
       {
         "client": 2,
         "cycle": 3,
         "browserNodes": 37,
-        "nodeRssBytes": 142897152,
-        "serviceRssBytes": 65441792
+        "nodeRssBytes": 142069760,
+        "serviceRssBytes": 64614400
       },
       {
         "client": 3,
         "cycle": 3,
         "browserNodes": 37,
-        "nodeRssBytes": 143663104,
-        "serviceRssBytes": 65404928
+        "nodeRssBytes": 142069760,
+        "serviceRssBytes": 64614400
       }
     ]
-  },
-  "scope": "The full suite ran before two unit cases for collection planning and default form submit were added. Both cases passed on the final implementation in npm test."
+  }
 }

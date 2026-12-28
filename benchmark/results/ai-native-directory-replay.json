@@ -1,0 +1,611 @@
+{
+  "preview": "Same artifact server and content security policy as the paired benchmark",
+  "experiments": [
+    {
+      "model": "Gemma4-E2B-Unsloth-Q4_K_M",
+      "protocol": "paired-v46",
+      "compilerSha256": "ee4f5cd9be4cd1e43f281cbab864c81c4f4b7e26eb364fa5dc5dfcb08b26fa06",
+      "runnerSha256": "3b041160542e69ea0dbbbe8e2c8d5ad5158477c7450a7cce1fc6627d5b8bf9ba",
+      "accepted": 6
+    }
+  ],
+  "comparedRevision": "اكتب اسم أحد الزملاء أو اسم الفريق للعثور على جهات الاتصال المطابقة في الدليل.",
+  "cases": [
+    {
+      "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+      "model": "Gemma4-E2B-Unsloth-Q4_K_M",
+      "stack": "solui",
+      "pair": "1",
+      "artifact": "solui-RKUwI7",
+      "files": {
+        "index.html": "55ad075b33dc5efb3c2ba7044f6871a0c1c87c352ca25254c323b5ed0a6e982a",
+        "app.js": "9b887bd08b38e134c06f27b63f4bae81b3e8bf0992230f074b6f317116209adf",
+        "app.css": "345a7c448f3d7c630ec552a8735a3309f50958858105ba3a74bddbf45dfa5a6b",
+        "host.js": "83642b12f9a8420ee87e8aebaf9ab0ac56dad0b1e500e3537352f5304c6b90e0",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+      "model": "Gemma4-E2B-Unsloth-Q4_K_M",
+      "stack": "html-css-js",
+      "pair": "1",
+      "artifact": "html-css-js-nUWJBa",
+      "files": {
+        "index.html": "87e5c7cd5b552432b7f10f0ea9341730b6c2ffce13221dff3a856cb0368936e5",
+        "app.js": "2df2c4c4536a1ba3a7d4958cb78c742650e3f050b8e1424a933ad1ad721b6685",
+        "app.css": "856c957ae0cdfabea772845b3437c227cca8b14f30dea310f3200cab07f41740"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+      "model": "Gemma4-E2B-Unsloth-Q4_K_M",
+      "stack": "html-css-js",
+      "pair": "2",
+      "artifact": "html-css-js-EzyosH",
+      "files": {
+        "index.html": "87e5c7cd5b552432b7f10f0ea9341730b6c2ffce13221dff3a856cb0368936e5",
+        "app.js": "56c001cb3e9630ce681b89ef3a9dad882f972eb728d4069b6209926c7bc712dd",
+        "app.css": "856c957ae0cdfabea772845b3437c227cca8b14f30dea310f3200cab07f41740"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+      "model": "Gemma4-E2B-Unsloth-Q4_K_M",
+      "stack": "solui",
+      "pair": "2",
+      "artifact": "solui-nCwltd",
+      "files": {
+        "index.html": "55ad075b33dc5efb3c2ba7044f6871a0c1c87c352ca25254c323b5ed0a6e982a",
+        "app.js": "9b887bd08b38e134c06f27b63f4bae81b3e8bf0992230f074b6f317116209adf",
+        "app.css": "345a7c448f3d7c630ec552a8735a3309f50958858105ba3a74bddbf45dfa5a6b",
+        "host.js": "83642b12f9a8420ee87e8aebaf9ab0ac56dad0b1e500e3537352f5304c6b90e0",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+      "model": "Gemma4-E2B-Unsloth-Q4_K_M",
+      "stack": "solui",
+      "pair": "3",
+      "artifact": "solui-HsEqB9",
+      "files": {
+        "index.html": "55ad075b33dc5efb3c2ba7044f6871a0c1c87c352ca25254c323b5ed0a6e982a",
+        "app.js": "9b887bd08b38e134c06f27b63f4bae81b3e8bf0992230f074b6f317116209adf",
+        "app.css": "345a7c448f3d7c630ec552a8735a3309f50958858105ba3a74bddbf45dfa5a6b",
+        "host.js": "4a6e52f716582808ea0ecf6a74285b707b92c350a9591a8b2855b6660d71db51",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+      "model": "Gemma4-E2B-Unsloth-Q4_K_M",
+      "stack": "html-css-js",
+      "pair": "3",
+      "artifact": "html-css-js-XRkkFy",
+      "files": {
+        "index.html": "56ccdaba9edb2a2c613cb30f860b31c32b1a0d5f341c427fdd0bab04214984ce",
+        "app.js": "4b2dace73a74c2d7164e3863c5e0b397c5fc5229adcebaac0de7cc8a6a2db1a7",
+        "app.css": "c4c07c534c8ac6f8f8f551a0dc326c85d768e0a8d7773de354873d489e3ad705"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "results": [
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 19.946130734663996
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 19.946130734663996
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 19.946130734663996
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 19.946130734663996
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 19.946130734663996
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 19.946130734663996
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 19.946130734663996
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 19.946130734663996
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 19.946130734663996
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 19.946130734663996
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 19.946130734663996
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 19.946130734663996
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "results": [
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 19.946130734663996
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 19.946130734663996
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/1/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 19.946130734663996
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 19.946130734663996
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 19.946130734663996
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 19.946130734663996
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 19.946130734663996
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 19.946130734663996
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/2/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/solui",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 16.200735618286867
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 360,
+              "ratio": 19.946130734663996
+            },
+            {
+              "state": "results",
+              "width": 360,
+              "ratio": 19.946130734663996
+            }
+          ]
+        },
+        {
+          "id": "Gemma4-E2B-Unsloth-Q4_K_M/arabic-directory-generation-and-targeted-revision/3/html-css-js",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "securityViolations": [],
+          "contrast": [
+            {
+              "state": "initial view",
+              "width": 1200,
+              "ratio": 19.946130734663996
+            },
+            {
+              "state": "results",
+              "width": 1200,
+              "ratio": 19.946130734663996
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

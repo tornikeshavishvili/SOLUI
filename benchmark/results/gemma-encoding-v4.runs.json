@@ -1,0 +1,533 @@
+[
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/1/solui",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-qnPahC",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v4",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3271,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 256,
+        "output": 91,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 256,
+          "output": 91,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2067,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1204,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/1/solui-compact",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-compact",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-compact-pNsZWB",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v4",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2827,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 245,
+        "output": 103,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 245,
+          "output": 103,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1649,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1178,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/1/solui-plain",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-plain",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-plain-2SCFuJ",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v4",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2416,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 242,
+        "output": 93,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 242,
+          "output": 93,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1380,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1036,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/2/solui-compact",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-compact",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-compact-SX4qVV",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v4",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2266,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 245,
+        "output": 103,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 245,
+          "output": 103,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1315,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 951,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/2/solui-plain",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-plain",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-plain-KgQZbv",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v4",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2165,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 242,
+        "output": 93,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 242,
+          "output": 93,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1161,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1004,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/2/solui",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-OAfHEO",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v4",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2251,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 256,
+        "output": 91,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 256,
+          "output": 91,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1252,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 999,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/3/solui-plain",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-plain",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-plain-LUhI2q",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v4",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2249,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 242,
+        "output": 93,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 242,
+          "output": 93,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1245,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1003,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/3/solui",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-22BTRo",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v4",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2161,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 256,
+        "output": 91,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 256,
+          "output": 91,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1214,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 947,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Gemma-4-E2B-Q4_K_M/preferences-generation-and-revision/3/solui-compact",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-compact",
+    "model": "Gemma-4-E2B-Q4_K_M",
+    "artifactDirectory": "solui-compact-twmTtP",
+    "tokenizer": "Gemma-4-E2B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v4",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 2217,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 245,
+        "output": 103,
+        "cachedInput": 0
+      },
+      {
+        "input": 99,
+        "output": 52,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 245,
+          "output": 103,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1253,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 99,
+          "output": 52,
+          "cachedInput": 0
+        },
+        "elapsedMs": 964,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  }
+]

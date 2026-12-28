@@ -1,0 +1,1074 @@
+[
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/1/solui",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "solui-uGDrBJ",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3718,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 254,
+        "output": 89,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 254,
+          "output": 89,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2460,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1258,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/1/html-css-js",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "html-css-js-RuoV93",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 16199,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 195,
+        "output": 1072,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 195,
+          "output": 1072,
+          "cachedInput": 0
+        },
+        "elapsedMs": 14831,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1368,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/1/react-mui",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "react-mui-Etg4N6",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 37995,
+    "defects": 3,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 224,
+        "output": 713,
+        "cachedInput": 0
+      },
+      {
+        "input": 1049,
+        "output": 508,
+        "cachedInput": 0
+      },
+      {
+        "input": 1073,
+        "output": 670,
+        "cachedInput": 0
+      },
+      {
+        "input": 1074,
+        "output": 170,
+        "cachedInput": 0
+      },
+      {
+        "input": 1073,
+        "output": 93,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px across the document.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 224,
+          "output": 713,
+          "cachedInput": 0
+        },
+        "elapsedMs": 13818,
+        "diagnosticTokens": 36,
+        "manualChecks": [
+          "color-contrast for #_r_0_"
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px across the document.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 1049,
+          "output": 508,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7221,
+        "diagnosticTokens": 60,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px across the document.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. An edit must change the source text. Replace text in jsx with a different value that addresses the original diagnostic."
+        ],
+        "tokens": {
+          "input": 1073,
+          "output": 670,
+          "cachedInput": 0
+        },
+        "elapsedMs": 8987,
+        "diagnosticTokens": 61,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Rendered content clips or overflows at 360px across the document.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 1074,
+          "output": 170,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2586,
+        "diagnosticTokens": 60,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The description does not show the required text.",
+          "Rendered content clips or overflows at 360px across the document.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1073,
+          "output": 93,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5375,
+        "diagnosticTokens": 45,
+        "manualChecks": [
+          "color-contrast for #_r_0_"
+        ],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/1/solui-compact",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-compact",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "solui-compact-qr40kj",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3316,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 245,
+        "output": 95,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 245,
+          "output": 95,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2102,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1215,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/2/html-css-js",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "html-css-js-lPMmse",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 32395,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 195,
+        "output": 1207,
+        "cachedInput": 0
+      },
+      {
+        "input": 1490,
+        "output": 158,
+        "cachedInput": 0
+      },
+      {
+        "input": 1552,
+        "output": 116,
+        "cachedInput": 0
+      },
+      {
+        "input": 1536,
+        "output": 149,
+        "cachedInput": 0
+      },
+      {
+        "input": 1597,
+        "output": 263,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Blank form submission changed the result."
+        ],
+        "tokens": {
+          "input": 195,
+          "output": 1207,
+          "cachedInput": 0
+        },
+        "elapsedMs": 16147,
+        "diagnosticTokens": 15,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Blank form submission changed the result."
+        ],
+        "tokens": {
+          "input": 1490,
+          "output": 158,
+          "cachedInput": 0
+        },
+        "elapsedMs": 3166,
+        "diagnosticTokens": 15,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Blank form submission changed the result."
+        ],
+        "tokens": {
+          "input": 1552,
+          "output": 116,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2580,
+        "diagnosticTokens": 15,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1536,
+          "output": 149,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5980,
+        "diagnosticTokens": 27,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 1597,
+          "output": 263,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4515,
+        "diagnosticTokens": 20,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/2/react-mui",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "react-mui-XVYHk3",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 21372,
+    "defects": 4,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 224,
+        "output": 828,
+        "cachedInput": 0
+      },
+      {
+        "input": 1176,
+        "output": 124,
+        "cachedInput": 0
+      },
+      {
+        "input": 1200,
+        "output": 47,
+        "cachedInput": 0
+      },
+      {
+        "input": 1200,
+        "output": 105,
+        "cachedInput": 0
+      },
+      {
+        "input": 1170,
+        "output": 69,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"AlertDescription\" at 12:3\nSource line \"  AlertDescription,\""
+        ],
+        "tokens": {
+          "input": 224,
+          "output": 828,
+          "cachedInput": 0
+        },
+        "elapsedMs": 11006,
+        "diagnosticTokens": 43,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"AlertDescription\" at 12:3\nSource line \"  AlertDescription,\"",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 1176,
+          "output": 124,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2081,
+        "diagnosticTokens": 68,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"AlertDescription\" at 12:3\nSource line \"  AlertDescription,\"",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 1200,
+          "output": 47,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1086,
+        "diagnosticTokens": 68,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one initially empty status region.",
+          "Rendered content clips or overflows at 360px across the document.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1200,
+          "output": 105,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5598,
+        "diagnosticTokens": 43,
+        "manualChecks": [
+          "color-contrast for #name"
+        ],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Expected one initially empty status region.",
+          "Rendered content clips or overflows at 360px across the document.",
+          "Name or Save was unusable during the keyboard test.",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 1170,
+          "output": 69,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1594,
+        "diagnosticTokens": 67,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/2/solui-compact",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-compact",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "solui-compact-mmUz5N",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3330,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 245,
+        "output": 95,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 245,
+          "output": 95,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2063,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1268,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/2/solui",
+    "pair": "2",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "solui-f016xs",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3115,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 254,
+        "output": 87,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 254,
+          "output": 87,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1898,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1217,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/3/react-mui",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "react-mui",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "react-mui-9kKWBS",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 28219,
+    "defects": 1,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 224,
+        "output": 1277,
+        "cachedInput": 0
+      },
+      {
+        "input": 1625,
+        "output": 507,
+        "cachedInput": 0
+      },
+      {
+        "input": 1649,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 1649,
+        "output": 32,
+        "cachedInput": 0
+      },
+      {
+        "input": 1649,
+        "output": 123,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"AlertDescription\" at 12:3\nSource line \"  AlertDescription,\""
+        ],
+        "tokens": {
+          "input": 224,
+          "output": 1277,
+          "cachedInput": 0
+        },
+        "elapsedMs": 16647,
+        "diagnosticTokens": 43,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"AlertDescription\" at 12:3\nSource line \"  AlertDescription,\"",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 1625,
+          "output": 507,
+          "cachedInput": 0
+        },
+        "elapsedMs": 7110,
+        "diagnosticTokens": 68,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"AlertDescription\" at 12:3\nSource line \"  AlertDescription,\"",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 1649,
+          "output": 32,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1073,
+        "diagnosticTokens": 68,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "No matching export in \"benchmark/node_modules/@mui/material/index.mjs\" for import \"AlertDescription\" at 12:3\nSource line \"  AlertDescription,\"",
+          "Rejected edit. Find text must match exactly once in field jsx. Copy the exact current source, including whitespace and punctuation."
+        ],
+        "tokens": {
+          "input": 1649,
+          "output": 32,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1043,
+        "diagnosticTokens": 68,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "The symbol \"Alert\" has already been declared at 12:3\nSource line \"  Alert,\""
+        ],
+        "tokens": {
+          "input": 1649,
+          "output": 123,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2340,
+        "diagnosticTokens": 30,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/3/solui-compact",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui-compact",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "solui-compact-UlfEtY",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3295,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 245,
+        "output": 95,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 245,
+          "output": 95,
+          "cachedInput": 0
+        },
+        "elapsedMs": 2077,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1218,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/3/solui",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "solui-7Q8QBH",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 3198,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 254,
+        "output": 89,
+        "cachedInput": 0
+      },
+      {
+        "input": 102,
+        "output": 38,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 254,
+          "output": 89,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1997,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 102,
+          "output": 38,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1201,
+        "diagnosticTokens": 0,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ]
+  },
+  {
+    "id": "Qwen3.5-9B-Q4_K_M/preferences-generation-and-revision/3/html-css-js",
+    "pair": "3",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "artifactDirectory": "html-css-js-yXA1SI",
+    "tokenizer": "Qwen3.5-9B-Q4_K_M GGUF",
+    "protocol": "paired-encoding-v2",
+    "mode": "text",
+    "verified": false,
+    "elapsedMs": 31030,
+    "defects": 2,
+    "repairIterations": 4,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 195,
+        "output": 1320,
+        "cachedInput": 0
+      },
+      {
+        "input": 1603,
+        "output": 41,
+        "cachedInput": 0
+      },
+      {
+        "input": 1602,
+        "output": 58,
+        "cachedInput": 0
+      },
+      {
+        "input": 1632,
+        "output": 85,
+        "cachedInput": 0
+      },
+      {
+        "input": 1639,
+        "output": 32,
+        "cachedInput": 0
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [
+          "Blank form submission changed the result."
+        ],
+        "tokens": {
+          "input": 195,
+          "output": 1320,
+          "cachedInput": 0
+        },
+        "elapsedMs": 17612,
+        "diagnosticTokens": 15,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Blank form submission changed the result."
+        ],
+        "tokens": {
+          "input": 1603,
+          "output": 41,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1683,
+        "diagnosticTokens": 15,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Blank form submission changed the result.",
+          "Keyboard save must show the exact latest name as plain text."
+        ],
+        "tokens": {
+          "input": 1602,
+          "output": 58,
+          "cachedInput": 0
+        },
+        "elapsedMs": 1896,
+        "diagnosticTokens": 27,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1632,
+          "output": 85,
+          "cachedInput": 0
+        },
+        "elapsedMs": 5303,
+        "diagnosticTokens": 27,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      },
+      {
+        "revision": false,
+        "defects": [
+          "Browser JavaScript produced an uncaught error.",
+          "Name or Save was unusable during the keyboard test."
+        ],
+        "tokens": {
+          "input": 1639,
+          "output": 32,
+          "cachedInput": 0
+        },
+        "elapsedMs": 4529,
+        "diagnosticTokens": 27,
+        "manualChecks": [],
+        "repairing": true,
+        "observations": []
+      }
+    ]
+  }
+]

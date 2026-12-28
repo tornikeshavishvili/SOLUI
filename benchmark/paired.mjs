@@ -36,7 +36,8 @@ const views = [{ width: 360, height: 780 }, { width: 1200, height: 800 }];
 const device = process.env.SOLUI_BENCH_DEVICE ?? "Vulkan1";
 const requestedTask = process.env.SOLUI_BENCH_TASK;
 const encodingMode = process.env.SOLUI_BENCH_ENCODING;
-const compareCompact = encodingMode === "compare" || encodingMode === "syntax";
+const compareDirect = encodingMode === "direct";
+const compareCompact = encodingMode === "compare" || encodingMode === "syntax" || compareDirect;
 if (requestedTask !== undefined && !["repair", "functional", "booking", "booking-brand", "directory"].includes(requestedTask)) {
   throw new Error("SOLUI_BENCH_TASK must be repair, functional, booking, booking-brand or directory when set");
 }
@@ -122,7 +123,8 @@ const directoryProtocol = directoryDescribeState ? "paired-v46" : directoryResol
   directoryActionDiagnostics ? "paired-v30" :
   directoryBounded ? "paired-v29" : directoryFeedback ? "paired-v28" :
   directoryContrast ? "paired-v27" : directoryGuide ? "paired-v26" : "paired-v24";
-const protocol = compareCompact ? "paired-encoding-v3" : directoryTask ? directoryProtocol : brandTask ? scopedBrand ? "paired-v37" : typedBrand ? "paired-v20" : "paired-v18" :
+const protocol = compareDirect ? "paired-encoding-v4" : compareCompact ? "paired-encoding-v3" :
+  directoryTask ? directoryProtocol : brandTask ? scopedBrand ? "paired-v37" : typedBrand ? "paired-v20" : "paired-v18" :
   bookingTask ? (Object.hasOwn(bookingProtocols, guide) ? bookingProtocols[guide] : "paired-v10") :
   preferencesFormGuide ? "paired-v57" : preferencesFieldScope ? "paired-v55" : preferencesAdaptExample ? "paired-v54" :
   preferencesIdExample ? "paired-v53" : preferencesExample ? "paired-v52" : compactPreferences ? "paired-v51" :
@@ -136,6 +138,10 @@ const maxOutputTokens = preferencesGrammar ? 2000 : constrained ? 5000 : booking
 const baseBookingGrammar = constrained && (bookingTask || preferencesGrammar)
   ? await readFile(new URL("./booking.gbnf", import.meta.url), "utf8") : undefined;
 const compactGrammar = compareCompact ? await readFile(new URL("./preferences-compact.gbnf", import.meta.url), "utf8") : undefined;
+const plainGrammar = compareDirect ? compactGrammar
+  .replace(/^root ::= .*$/m, "root ::= app ws")
+  .replace(/^quote ::= .*$/m, () => 'quote ::= "\\""')
+  .replace(/^newline ::= .*$/m, () => 'newline ::= "\\n"') : undefined;
 const bookingSetup = "((state | action | navigation) ws)*";
 const bookingGrammar = bookingRecovery ? baseBookingGrammar.replace("(declaration ws)+",
   [bookingSetup, "page ws", bookingSetup, "page ws", bookingSetup].join(" ")) :
@@ -242,6 +248,8 @@ const stacks = {
 };
 const compactGuide = compareCompact ? soluiSyntax.replace(/(~~~solui\r?\n)([\s\S]*?)(~~~)/, (_, start, source, end) =>
   start + compactSource(source) + end) : "";
+const plainGuide = compareDirect
+  ? compactGuide.replace('Return `{"source":"..."}`.', "Return SOLUI source.") : "";
 if (directoryTask) {
   const advice = "\nUse an async native submit handler to clear the old results, fetch the endpoint with URLSearchParams, and check response.ok before decoding rows. Keep status, matches and busy state separate.";
   stacks["html-css-js"] += advice + " Put the links to app.css in head and app.js at the end of body. Use DOM textContent for the response fields.";
@@ -349,11 +357,12 @@ async function ready() {
   throw new Error("The inference server did not become ready.");
 }
 
-function responseConstraint(stack, revising, repairTarget, compact) {
+function responseConstraint(stack, revising, repairTarget, candidateStack) {
   if (scopedBrand) return { json_schema: brandValueSchema };
   if (!constrained && !brandTask) return { response_format: { type: "json_object" } };
   if (repairTarget) return { json_schema: targetedRepair ? artifactEditSchema(Object.keys(repairTarget)) : editsSchema };
-  if (!revising && compact) return { grammar: compactGrammar };
+  if (!revising && candidateStack === "solui-plain") return { grammar: plainGrammar };
+  if (!revising && candidateStack === "solui-compact") return { grammar: compactGrammar };
   if (!revising && stack === "solui" && (bookingGrammar || directoryGrammar)) return { grammar: bookingGrammar ?? directoryGrammar };
   const fields = revising || brandTask ? ["find", "replace"] : stack === "react-mui" ? ["jsx"] :
     stack === "solui" ? ["source", "host"] : ["html", "css", "js"];
@@ -556,6 +565,7 @@ try {
     if (mixedLocale) runner.update(await readFile(new URL("booking-locale.mjs", import.meta.url)));
     if (bookingGrammar) runner.update(bookingGrammar);
     if (compactGrammar) runner.update(compactGrammar);
+    if (plainGrammar) runner.update(plainGrammar);
     if (directoryGrammar) runner.update(directoryGrammar);
     if (preferencesFormGuide) runner.update(soluiSyntax);
     if (repairFeedback) {
@@ -582,10 +592,12 @@ try {
       inference: [version.stdout.trim(), version.stderr.trim()].filter(Boolean).join("\n"),
       repeats, task, stackVersions: JSON.parse(await readFile(new URL("./package.json", import.meta.url), "utf8")).dependencies,
       views, maxCalls: 5, temperature: 0.15, maxOutputTokens,
-      ...(compareCompact && { encodingComparison: { baseline: stacks.solui, compact: compactGuide, guideTokens:
-        Object.fromEntries(await Promise.all(Object.entries({ ...stacks, "solui-compact": compactGuide }).map(async ([stack, text]) =>
+      ...(compareCompact && { encodingComparison: { mode: encodingMode, baseline: stacks.solui, compact: compactGuide, ...(compareDirect && { plain: plainGuide }),
+        guideTokens: Object.fromEntries(await Promise.all(Object.entries({
+          ...stacks, "solui-compact": compactGuide, ...(compareDirect && { "solui-plain": plainGuide }),
+        }).map(async ([stack, text]) =>
           [stack, await tokenizerCount(text)]))),
-        note: "Same task, model, verifier and JSON response shape. Each SOLUI guide has a matching generation grammar." } }),
+        note: "Same task, model, verifier and targeted revision. The generation grammar matches each SOLUI guide." } }),
       ...(constrained && { constraints: {
         solui: directoryBounded ? directoryGrammarName : directoryFeedback ? "directory.gbnf plus service feedback properties" :
           directoryGuide ? directoryGrammarName : bookingRecovery ? "booking.gbnf with two required pages" :
@@ -716,12 +728,13 @@ try {
     }, null, 2) + "\n");
     const runs = [];
     for (let run = 1; run <= repeats; run++) {
-      const candidates = encodingMode === "syntax" ? ["solui", "solui-compact"] :
+      const candidates = compareDirect ? ["solui", "solui-compact", "solui-plain"] : encodingMode === "syntax" ? ["solui", "solui-compact"] :
         [...Object.keys(stacks), ...(compareCompact ? ["solui-compact"] : [])];
       const pivot = (run - 1) % candidates.length;
       const order = [...candidates.slice(pivot), ...candidates.slice(0, pivot)];
       for (const candidateStack of order) {
-        const stack = candidateStack === "solui-compact" ? "solui" : candidateStack;
+        const stack = candidateStack.startsWith("solui-") ? "solui" : candidateStack;
+        const authoringGuide = candidateStack === "solui-plain" ? plainGuide : candidateStack === "solui-compact" ? compactGuide : stacks[stack];
         const dir = await mkdtemp(join(work, candidateStack + "-"));
         const seeded = repairTask ? seededArtifact(stack, originals[stack]) : undefined;
         let working = seeded?.artifact;
@@ -738,7 +751,7 @@ try {
             : "A Preferences screen clips its description. Let the full description wrap on narrow screens while retaining its exact wording. The source excerpt is ") +
               (scopedBrand ? "" : (brandTask ? " The source excerpt is " : "") + seeded.excerpt) },
         ] : [
-          { role: "system", content: (candidateStack === "solui-compact" ? compactGuide : stacks[stack]) +
+          { role: "system", content: authoringGuide +
             (repairFeedback && !bookingRecovery && !compactPreferences && !preferencesExample ? "\n" + patchInstructions : "") },
           { role: "user", content: prompt + bookingConstraints },
         ];
@@ -805,8 +818,7 @@ try {
           let parsed = false;
           try {
             const seed = preciseFeedback && attempt ? run * 100 + attempt : run;
-            const constraint = fieldScope?.request ?? responseConstraint(stack, revising, repairing ? repairTarget : undefined,
-              candidateStack === "solui-compact");
+            const constraint = fieldScope?.request ?? responseConstraint(stack, revising, repairing ? repairTarget : undefined, candidateStack);
             ({ answer, finish } = await ask(fieldScope?.messages ?? messages, calls, seed, constraint));
           } catch (error) {
             defects = ["Inference transport failed: " + error.message];
@@ -814,7 +826,8 @@ try {
             break;
           }
           try {
-            let candidate = artifactFrom(answer);
+            const plainDraft = candidateStack === "solui-plain" && !revising && !repairing && !fieldScope;
+            let candidate = plainDraft ? { source: answer } : artifactFrom(answer);
             parsed = true;
             if (fieldScope) candidate = fieldScope.apply(candidate);
             else if (repairing) candidate = applyArtifactEdits(repairTarget, candidate, targetedRepair);

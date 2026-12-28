@@ -17,6 +17,8 @@ SOLUI is an AI-first UI description language **and** its execution environment. 
 
 Requirements and high-level competitor research remain the baseline. D-015 establishes HTML, CSS and JavaScript as the compiler targets. D-016 authorizes the first vertical slice under delegated authority. See the decision log and prototype guide for the scope of that work.
 
+D-020 authorizes revising the architecture and language for full-cycle AI efficiency and pre-render visual reasoning. Carry out that work end to end and record the choices for the owner's architecture review. See `docs/13_AI_NATIVE_LAYOUT.md` for the current evidence and acceptance criteria.
+
 - First establish shared understanding of the requirements and research. Identify missing information, ambiguity, trade-offs, contradictions and unrealistic assumptions.
 - Discuss and compare architecture options without assuming a final solution.
 - Obtain the owner's agreement before committing to a final architecture, syntax, technology stack or MVP scope. Carry out implementation within the scope the owner authorizes.

@@ -4,7 +4,7 @@ The 25 rows follow the [project checklist](02_REQUIREMENTS_CHECKLIST.md). The ow
 
 Using the revised owner's grouping, 19 of the 25 items have prior verification evidence, and owner items 4, 5, 7, 11, 22 and 25 have open acceptance criteria. Item 4 now covers pre-render reasoning. Owner item 24 is the measurement requirement verified within row 25. That combined row remains open for the efficiency and quality outcomes in owner items 5 and 25.
 
-The AI-native implementation re-ran the Windows release suite, including the three-browser guarded style repair and local authenticated HTTPS recovery. The 10,000-row benchmark passed on Chromium, Firefox and WebKit. A local NVDA 2026.3.3 run passed 24 of 24 announcement probes in Chromium and 24 of 24 in Firefox. These traces establish automated announcement behavior. Owner listening and the eventual production deployment remain open. [Local suite](../benchmark/results/ai-native-local-verification.json) · [Scale evidence](../benchmark/results/ai-native-runtime.json) · [NVDA Chromium](../benchmark/results/ai-native-nvda-chromium.json) · [NVDA Firefox](../benchmark/results/ai-native-nvda-firefox.json)
+The AI-native implementation passed all 107 tests in the Windows release suite, including the three-browser guarded style repair, followed by local authenticated HTTPS recovery. The 10,000-row benchmark passed on Chromium, Firefox and WebKit. A local NVDA 2026.3.3 run passed 24 of 24 announcement probes in Chromium and 24 of 24 in Firefox. These traces establish automated announcement behavior. Owner listening and the eventual production deployment remain open. [Local suite](../benchmark/results/ai-native-local-verification.json) · [Scale evidence](../benchmark/results/ai-native-runtime.json) · [NVDA Chromium](../benchmark/results/ai-native-nvda-chromium.json) · [NVDA Firefox](../benchmark/results/ai-native-nvda-firefox.json)
 
 | # | Owner | Status | Acceptance criterion | Evidence | Scope or remaining work |
 |---|---|---|---|---|---|
@@ -36,7 +36,7 @@ The AI-native implementation re-ran the Windows release suite, including the thr
 
 ## Release evidence still needed
 
-Twenty of the 25 owner requirements are verified. The five open owner items are 5 and 25 for broader efficiency at comparable quality, 7 for independent design review, 11 for manual accessibility and 22 for the intended deployment.
+Owner items 4, 5 and 25 need broader visual reasoning and full-cycle efficiency evidence. Owner items 7 and 11 need independent design and accessibility review. Owner item 22 needs verification against the intended deployment. No staging environment was supplied for this review.
 
 The [release review guide](12_RELEASE_REVIEW.md) gives the reviewer steps and production inputs for the checks below.
 
@@ -52,7 +52,7 @@ After the reflow changes, the same Windows command passed 98 tests, including 84
 
 The document-overflow fix passed all 99 Windows tests and the authenticated HTTPS recovery check. The regression catches CSS overflow on a secondary route in Chromium, Firefox and WebKit. [Browser regression](../test/browser.test.mjs)
 
-An initial local NVDA attempt lost desktop focus. The Windows audit now marks its own browser window and checks its foreground handle before injecting keyboard input. The local helper rejected an invalid handle, and the guarded Chromium and Firefox runs stopped at browser activation because the test windows could not take foreground focus from the automated Windows session. A full local NVDA run still needs an interactive desktop where the test browser can take focus. The earlier hosted NVDA and Orca findings are archived locally under `.solui/ci-archive/0b6222d`.
+Earlier NVDA attempts exposed a window-focus issue. The Windows audit marks its own browser window and checks its foreground handle before injecting keyboard input. The latest local Chromium and Firefox runs passed on the interactive desktop. The older hosted NVDA and Orca findings remain archived locally under `.solui/ci-archive/0b6222d`.
 
 - Rows 3 and 25 need broader quality-matched results, including independent assessment of the accepted artifacts. The archive audit through v55 found 69 comparisons with matched automated passes and complete token data for those pairs. In 47, SOLUI used fewer total tokens and had a smaller peak input. In 36, a matched run had a manual follow-up or incomplete manual-check coverage. The compact verifier reduced output tokens by 42% to 53% across the four passing release apps and by about 81% on a seeded failure. Each suite ran in nine real browser views. [Benchmark accounting](../benchmark/README.md#reproduce) · [Verifier output measurement](../benchmark/results/verification-report-token-counts.json)
 - The enlarged-text release suite passed 84 scenario runs across 12 views per app. Using the full and compact JSON from those same runs, the compact verifier used 44% to 56% fewer output tokens across two local tokenizers. This measures verification output size. [Expanded suite token counts](../benchmark/results/reflow-verification-report-token-counts.json)

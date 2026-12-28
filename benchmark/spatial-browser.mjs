@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { performance } from "node:perf_hooks";
+import { chromium, firefox, webkit } from "playwright";
 import { compile, predictLayout, prepareBuild, publish, verify } from "../dist/index.js";
 import { gridCase, spatialCase } from "./spatial-cases.mjs";
 
@@ -11,6 +12,7 @@ const [output] = process.argv.slice(2);
 if (!output) throw new Error("Usage: node benchmark/spatial-browser.mjs <new-report.json>");
 const engines = ["chromium", "firefox", "webkit"];
 const playwright = createRequire(import.meta.url)("playwright/package.json").version;
+const equivalentGrid = process.env.SOLUI_SPATIAL_GRID === "1";
 const layouts = [{ width: 390, height: 844 }, { width: 1280, height: 800 }, { width: 844, height: 390 },
   { width: 320, height: 800, textScale: 2 }];
 const views = engines.flatMap(engine => layouts.map(view => ({ ...view, engine })));
@@ -72,6 +74,37 @@ async function execute(name, source, options, oracle, revised, clipping) {
   cases.push({ name, predictionMs, browserMs, sourceSha256: createHash("sha256").update(source).digest("hex"), build: report.build, measured });
 }
 
+async function verifyNativeGrid() {
+  const results = [];
+  for (const [engine, browserType] of Object.entries({ chromium, firefox, webkit })) {
+    const browser = await browserType.launch();
+    try {
+      const page = await browser.newPage();
+      for (let seed = 0; seed < 6; seed++) {
+        const fixture = gridCase(seed % 2 === 1, seed);
+        for (const { width, height } of layouts) {
+          await page.setViewportSize({ width, height });
+          await page.setContent(fixture.html);
+          const boxes = await page.evaluate(() => {
+            const frame = document.querySelector("#frame").getBoundingClientRect();
+            return Object.fromEntries(["frame", "amber", "teal", "coral"].map(id => {
+              const { x, y, width, height } = document.getElementById(id).getBoundingClientRect();
+              return [id, [x - frame.x, y - frame.y, width, height]];
+            }));
+          });
+          const oracle = width < 600 ? fixture.phone : fixture.wide;
+          const maxError = Math.max(...Object.entries(boxes).flatMap(([id, box]) =>
+            box.map((value, index) => Math.abs(value - oracle[id][index]))));
+          results.push({ engine, browser: browser.version(), seed, width, height, boxes, oracle, maxError, passed: maxError < .2 });
+        }
+      }
+    } finally {
+      await browser.close();
+    }
+  }
+  return results;
+}
+
 try {
   for (let seed = 0; seed < 3; seed++) {
     const fixture = spatialCase(seed);
@@ -84,6 +117,12 @@ try {
   for (const rtl of [false, true]) {
     const fixture = gridCase(rtl);
     await execute(rtl ? "grid-rtl" : "grid-ltr", fixture.source, {}, view => view.width < 600 ? fixture.phone : fixture.wide, false);
+  }
+  if (equivalentGrid) {
+    for (let seed = 0; seed < 6; seed++) {
+      const fixture = gridCase(seed % 2 === 1, seed);
+      await execute("matched-grid-" + seed, fixture.source, {}, view => view.width < 600 ? fixture.phone : fixture.wide, false);
+    }
   }
   const fixture = spatialCase();
   const clipped = fixture.inline.replace("@x=156", "@x=224");
@@ -108,11 +147,13 @@ try {
       missingInPlan: measured.reduce((sum, view) => sum + view.absentInPlan.length, 0),
       missingInBrowser: measured.reduce((sum, view) => sum + view.absentInBrowser.length, 0) };
   });
-  const result = { protocol: "spatial-browser-v3", node: process.version, platform: process.platform, playwright, layouts, engines, summary, cases };
+  const nativeGrid = equivalentGrid ? await verifyNativeGrid() : [];
+  const result = { protocol: "spatial-browser-v3", node: process.version, platform: process.platform, playwright, layouts, engines, summary, cases,
+    ...(nativeGrid.length && { nativeGrid }) };
   await writeFile(output, JSON.stringify(result, null, 2) + "\n", { flag: "wx" });
   console.log(JSON.stringify(summary));
   if (summary.some(row => row.oracleBoxes !== row.oraclePassed || row.overlapChecks !== row.overlapCorrect ||
-    row.clippingChecks !== row.clippingCorrect)) process.exitCode = 1;
+    row.clippingChecks !== row.clippingCorrect) || nativeGrid.some(view => !view.passed)) process.exitCode = 1;
 } finally {
   await rm(root, { recursive: true, force: true });
 }

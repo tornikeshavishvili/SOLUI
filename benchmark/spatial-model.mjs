@@ -4,8 +4,8 @@ import { createReadStream } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
-import { compile, compactSource, formatLayoutRows, parse, predictLayout } from "../dist/index.js";
-import { spatialCase } from "./spatial-cases.mjs";
+import { compile, compactSource, formatLayoutRows, parse, predictLayout, replaceProperty } from "../dist/index.js";
+import { gridCase, spatialCase } from "./spatial-cases.mjs";
 
 const [binary, modelFile, model, output, n = "3"] = process.argv.slice(2);
 const repeats = Number(n);
@@ -17,7 +17,9 @@ const guide = "SOLUI stack elements are boxes. style assigns declarations to an 
 const systems = "Answer questions about layouts from text. Put answers in a JSON object called answers, keyed q1, q2 and so on. Rectangles are [x,y,width,height]. Do not run or render anything.";
 const maxTokens = 300;
 const device = process.env.SOLUI_BENCH_DEVICE ?? "Vulkan1";
-const protocol = "spatial-model-v3";
+const withRelations = process.env.SOLUI_SPATIAL_RELATIONS === "1";
+const withGrid = process.env.SOLUI_SPATIAL_GRID === "1";
+const protocol = withGrid ? "spatial-model-v5" : withRelations ? "spatial-model-v4" : "spatial-model-v3";
 const inlineGuide = "A SOLUI stack is a box. In @position=absolute, @x and @y are offsets from the nearest positioned ancestor. Numeric @width and @height are pixels. @bg is fill.";
 const started = new Date().toISOString();
 const port = await new Promise((resolve, reject) => {
@@ -101,6 +103,41 @@ function viewText(source, width) {
       [id, Number((x - frame[0]).toFixed(1)), Number((y - frame[1]).toFixed(1)), w, h, paint.bg].join(" ")).join("\n");
 }
 
+function relationsForSolui(source, targetX) {
+  const opts = { id: "frame", views: [{ width: 800, height: 800 }], relations: [{ from: "amber", to: "teal" }] };
+  const report = predictLayout(compile(source, { spatial: true }), opts);
+  const old = report.results[0].elements.find(([id]) => id === "teal");
+  const frame = report.results[0].elements[0][3];
+  const revision = replaceProperty(source, "teal", "@x", Number((old[3][0] - frame[0]).toFixed(1)), targetX);
+  const candidate = predictLayout(compile(revision.source, { spatial: true }), opts);
+  return evidenceText(report.results[0].relations[0][4], candidate.results[0].relations[0][6], targetX);
+}
+
+function svgBoxes(markup) {
+  return new Map([...markup.matchAll(/<rect\b([^<>]*)\/>/g)].map(([, attributes]) => {
+    const values = Object.fromEntries([...attributes.matchAll(/([a-z]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]));
+    const box = [values.x, values.y, values.width, values.height].map(Number);
+    if (!box.every(Number.isFinite)) throw new Error("SVG geometry benchmark expects explicit rect attributes");
+    return [values.id, box];
+  }));
+}
+
+function relationsForSvg(original, revision) {
+  const current = svgBoxes(original);
+  const candidate = svgBoxes(revision);
+  const [x, , w] = current.get("amber");
+  const [tx] = current.get("teal");
+  const [x1, y1, w1, h1] = candidate.get("amber");
+  const [x2, y2, w2, h2] = candidate.get("teal");
+  const overlap = Math.min(x1 + w1, x2 + w2) > Math.max(x1, x2) && Math.min(y1 + h1, y2 + h2) > Math.max(y1, y2);
+  return evidenceText(tx - x - w, overlap, x2);
+}
+
+function evidenceText(gap, overlap, targetX) {
+  return "Derived from the layout: current horizontal gap amber to teal = " + gap +
+    "px. If teal's x is " + targetX + "px, amber and teal overlap = " + overlap + ".";
+}
+
 async function digest(file) {
   const sha = createHash("sha256");
   for await (const chunk of createReadStream(file)) sha.update(chunk);
@@ -132,6 +169,11 @@ try {
       ["plan", viewText(fixture.source, 800), ""],
       ["solui-inline", fixture.inline, inlineGuide],
     ];
+    if (withRelations) {
+      const svg = fixture.svg + "\n" + relationsForSvg(fixture.svg, fixture.revisedSvg);
+      const solui = fixture.inline + "\n" + relationsForSolui(fixture.inline, fixture.revised.teal[0]);
+      staticCases.push(["svg-relations", svg, ""], ["solui-relations", solui, inlineGuide]);
+    }
     for (let i = 0; i < staticCases.length; i++) {
       const [name, body, doc] = staticCases[(i + seed) % staticCases.length];
       runs.push(await ask(seed, "static", name, body, fixture.questions, fixture.answers, doc));
@@ -149,6 +191,25 @@ try {
     for (let i = 0; i < responsive.length; i++) {
       const [name, body] = responsive[(i + seed) % responsive.length];
       runs.push(await ask(seed, "responsive", name, body, questions, expected, guide));
+    }
+    if (withGrid) {
+      const fixture = gridCase(seed % 2 === 1, seed);
+      const questions = [
+        "At 390px viewport width, what is the x,y,width,height of teal relative to frame?",
+        "At 800px viewport width, which of amber, teal and coral is farthest to the right?",
+        "What is the viewport-dependent frame width at 390px?",
+      ];
+      const expected = [fixture.phone.teal, seed % 2 ? "amber" : "coral", fixture.phone.frame[2]];
+      const gridGuide = "SOLUI grid columns divide inner width evenly after subtracting gaps. The compact override applies through 599px. Numeric dimensions are CSS pixels. Logical first column is rightmost in RTL.";
+      const variants = [
+        ["html-css", fixture.html, ""],
+        ["solui", fixture.source, gridGuide],
+        ["solui-plan", fixture.source + "\n390px: " + viewText(fixture.source, 390) + "\n800px: " + viewText(fixture.source, 800), gridGuide],
+      ];
+      for (let i = 0; i < variants.length; i++) {
+        const [name, body, doc] = variants[(i + seed) % variants.length];
+        runs.push(await ask(seed, "responsive-grid", name, body, questions, expected, doc));
+      }
     }
   }
   const summary = {};

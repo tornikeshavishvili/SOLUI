@@ -53,27 +53,42 @@ ${Object.entries(base).slice(1).map(([id, [x, y, w, h]]) =>
   return { source: source(), revisedSource: source(true), inline, svg: svg(base), revisedSvg: svg(revised), base, revised, phone, questions, answers };
 }
 
-export function gridCase(rtl) {
+export function gridCase(rtl, seed = 0) {
+  const wideWidth = 240 + 6 * seed;
+  const narrowWidth = 184 + 4 * seed;
+  const narrowHeight = 164 + 2 * seed;
+  const amberHeight = 36 + seed;
+  const tealHeight = 58 + seed;
   const source = `app gridExample version=1 brand=false dir=${rtl ? "rtl" : "ltr"}{
-style layout display=grid columns=3 width=240 height=140 padding=8 gap=6{
-at compact columns=1 width=184 height=164
+style layout display=grid columns=3 width=${wideWidth} height=140 padding=8 gap=6{
+at compact columns=1 width=${narrowWidth} height=${narrowHeight}
 }
 page index "Grid"{
 stack frame style=layout{
-stack amber @height=36
-stack teal @height=58
+stack amber @height=${amberHeight}
+stack teal @height=${tealHeight}
 stack coral @height=34
 }
 }
 }
 `;
-  const wide = { frame: [0, 0, 240, 140], amber: [8, 8, 70.67, 36], teal: [84.67, 8, 70.67, 58], coral: [161.33, 8, 70.67, 34] };
+  const track = (wideWidth - 28) / 3;
+  const wide = { frame: [0, 0, wideWidth, 140], amber: [8, 8, track, amberHeight], teal: [14 + track, 8, track, tealHeight],
+    coral: [20 + 2 * track, 8, track, 34] };
   if (rtl) {
     for (const id of ["amber", "teal", "coral"]) {
       const [x, , w] = wide[id];
-      wide[id][0] = 240 - x - w;
+      wide[id][0] = wideWidth - x - w;
     }
   }
-  const phone = { frame: [0, 0, 184, 164], amber: [8, 8, 168, 36], teal: [8, 50, 168, 58], coral: [8, 114, 168, 34] };
-  return { source, wide, phone };
+  const phone = { frame: [0, 0, narrowWidth, narrowHeight], amber: [8, 8, narrowWidth - 16, amberHeight],
+    teal: [8, 14 + amberHeight, narrowWidth - 16, tealHeight], coral: [8, 20 + amberHeight + tealHeight, narrowWidth - 16, 34] };
+  const html = `<!doctype html><html lang="en" dir="${rtl ? "rtl" : "ltr"}"><meta charset="utf-8"><title>Grid</title>
+<style>
+#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:${wideWidth}px;
+height:140px;padding:8px;gap:6px;align-content:start}
+#amber{height:${amberHeight}px}#teal{height:${tealHeight}px}#coral{height:34px}
+@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:${narrowWidth}px;height:${narrowHeight}px}}
+</style><main><section id="frame"><div id="amber"></div><div id="teal"></div><div id="coral"></div></section></main></html>`;
+  return { source, wide, phone, html };
 }

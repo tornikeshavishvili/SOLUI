@@ -15,7 +15,14 @@ const experiments = [];
 for (const root of cohorts) {
   const metadata = JSON.parse(await readFile(join(root, "metadata.json"), "utf8"));
   const runs = JSON.parse(await readFile(join(root, "runs.json"), "utf8"));
-  if (!tasks.has(metadata.task) || runs.length !== metadata.repeats * 3) {
+  const encoding = metadata.encodingComparison;
+  const four = ["solui", "solui-compact", "html-css-js", "react-mui"];
+  const stacks = encoding
+    ? encoding.mode === "direct" ? ["solui", "solui-compact", "solui-plain"] :
+      encoding.mode === "syntax" || encoding.mode === undefined && runs.length === metadata.repeats * 2 ? four.slice(0, 2) : four
+    : four.filter(stack => stack !== "solui-compact");
+  if (!tasks.has(metadata.task) || runs.length !== metadata.repeats * stacks.length ||
+    stacks.some(stack => new Set(runs.filter(run => run.stack === stack).map(run => run.pair)).size !== metadata.repeats)) {
     throw new Error("Expected a completed Preferences cohort in " + root);
   }
   const accepted = runs.filter(run => run.verified);
@@ -23,12 +30,12 @@ for (const root of cohorts) {
     compilerSha256: metadata.compilerSha256, runnerSha256: metadata.runnerSha256, accepted: accepted.length });
   const expected = metadata.task === "preferences-generation-and-revision" ? preferencesCopy.revision : preferencesCopy.original;
   for (const run of accepted) {
-    if (!/^(solui|react-mui|html-css-js)-[a-zA-Z0-9]+$/.test(run.artifactDirectory) ||
+    if (!/^(solui(?:-compact|-plain)?|react-mui|html-css-js)-[a-zA-Z0-9]+$/.test(run.artifactDirectory) ||
         !run.artifactDirectory.startsWith(run.stack + "-")) throw new Error("Invalid artifact directory for " + run.id);
     const output = join(root, run.artifactDirectory);
     const names = ["index.html", "app.js"];
     if (run.stack !== "react-mui") names.push("app.css");
-    if (run.stack === "solui") names.push("roboto.woff2");
+    if (run.stack.startsWith("solui")) names.push("roboto.woff2");
     const files = Object.fromEntries(await Promise.all(names.map(async file =>
       [file, createHash("sha256").update(await readFile(join(output, file))).digest("hex")])));
     cases.push({ id: run.id, protocol: run.protocol, stack: run.stack, pair: run.pair, expected, output, files });
