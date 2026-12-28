@@ -102,6 +102,10 @@ The questions below are discussion prompts, not decisions:
 
 The answers should emerge from architecture discussion and evidence, not be inferred from the names of existing technologies.
 
+### Implementation backlog
+
+- [ ] **Declarative service-result triggers.** Let a SOLUI service run a named action when a request completes with a matching outcome. In the catalog starter, an empty result should open the Product not found dialog using SOLUI's `open` action. Verify that it opens once for each completed empty search, opens again on a later empty search after dismissal, and stays closed for successful, failed or superseded requests. This should work entirely in `.solui` with the existing API provider.
+
 ## 6. Next proposed workflow in Codex
 
 1. Read and understand every handoff document. Confirm the product definition, identify unresolved requirement conflicts, and ask only material clarifying questions.
