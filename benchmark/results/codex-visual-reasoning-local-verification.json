@@ -1,0 +1,38 @@
+{
+  "platform": "win32",
+  "node": "v24.21.0",
+  "runtimeCommit": "14496ed",
+  "release": [
+    {
+      "phase": "Compiler, build and spatial",
+      "tests": 48,
+      "failed": 0
+    },
+    {
+      "phase": "Package installation",
+      "tests": 1,
+      "failed": 0
+    },
+    {
+      "phase": "Browser, release, repair and integration",
+      "tests": 78,
+      "failed": 0
+    }
+  ],
+  "httpsRerun": {
+    "command": "npm run test:directory",
+    "gateway": "v2.11.9",
+    "initial": "Caddy unavailable on PATH",
+    "resolution": "Set SOLUI_DIRECTORY_CADDY to the existing local Caddy executable",
+    "transportChecks": 11,
+    "persistedContacts": 28,
+    "browserErrors": 0
+  },
+  "design": {
+    "browser": "161.0.8219.4",
+    "captures": 54,
+    "doubledText": 18,
+    "overflow": 0,
+    "independentReview": "pending"
+  }
+}
