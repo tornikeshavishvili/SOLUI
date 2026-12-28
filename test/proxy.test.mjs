@@ -66,6 +66,28 @@ test("proxies named REST operations through server credentials and returns only 
     body: '{"title":"Draft"}' });
 });
 
+test("uses the upstream status for operations that do not project a response body", async t => {
+  const { send } = await prepare(t, async (req, res) => {
+    if (req.method === "GET") return res.writeHead(200).end("plain text");
+    const chunks = await Array.fromAsync(req);
+    const { title } = JSON.parse(Buffer.concat(chunks).toString());
+    if (title === "empty") return res.writeHead(200).end();
+    if (title === "created") return res.writeHead(201).end("private-test-value");
+    return res.writeHead(422).end("private-test-value");
+  });
+  for (const name of ["empty", "created"]) {
+    const result = await send("save", { name });
+    assert.equal(result.status, 200, name);
+    assert.equal(await result.json(), null);
+  }
+  const rejected = await send("save", { name: "invalid" });
+  assert.equal(rejected.status, 502);
+  assert.equal((await rejected.json()).code, "upstream_status");
+  const malformed = await send("search", { product: "sample" });
+  assert.equal(malformed.status, 502);
+  assert.equal((await malformed.json()).code, "invalid_json");
+});
+
 test("rejects unknown arguments and origins and keeps redirects, credentials and errors private", async t => {
   const seen = [];
   const { send } = await prepare(t, (req, res) => {

@@ -114,14 +114,14 @@ function targetOf(upstream: Upstream, operation: Operation, input: Record<string
   return { url, payload: entries.length ? JSON.stringify(Object.fromEntries(entries.map(([key, field]) => [key, input[field]]))) : undefined };
 }
 
-function outbound(upstream: Upstream, url: URL, method: string, headers: Record<string, string>,
+function outbound(upstream: Upstream, operation: Operation, url: URL, headers: Record<string, string>,
   payload: string | undefined, disconnected: AbortSignal) {
   return new Promise<unknown>((resolve, reject) => {
     const deadline = AbortSignal.timeout(timeoutMs);
     const signal = AbortSignal.any([deadline, disconnected]);
     const send = url.protocol === "https:" ? httpsRequest : httpRequest;
     const requestOptions: RequestOptions & { autoSelectFamily: boolean } = {
-      method, headers, signal, agent: false, autoSelectFamily: false, rejectUnauthorized: true,
+      method: operation.method, headers, signal, agent: false, autoSelectFamily: false, rejectUnauthorized: true,
       ...(upstream.loopback ? {} : { lookup(host, _options, done) {
         lookup(host, { all: true }, (error, peers) => {
           if (error) return done(error, "", 4);
@@ -141,8 +141,8 @@ function outbound(upstream: Upstream, url: URL, method: string, headers: Record<
           incoming.destroy();
           throw new ProxyError(502, "upstream_status", "The upstream returned HTTP " + status + ". Check the operation and credentials.");
         }
-        if (status === 204) {
-          incoming.resume();
+        if (!operation.response || status === 204) {
+          incoming.destroy();
           resolve(null);
           return;
         }
@@ -223,7 +223,7 @@ export function createRestProxy(input: unknown, options: ProxyOptions = {}): Api
           headers["content-type"] = "application/json";
           headers["content-length"] = String(Buffer.byteLength(payload));
         }
-        result = await outbound(upstream, url, operation.method, headers, payload, disconnect.signal);
+        result = await outbound(upstream, operation, url, headers, payload, disconnect.signal);
       }
       reply(response, 200, project(result, operation, credentials));
     } catch (error) {
