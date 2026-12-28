@@ -13,8 +13,36 @@ import { previewArtifact } from "./artifact-preview.mjs";
 import { bookingDescription, bookingNotice, checkBookingLanguages } from "./booking-locale.mjs";
 import { calendarValidationExample } from "./booking-examples.mjs";
 import { checkBookingFocusPaint } from "./booking-focus-paint.mjs";
+import { measureContrastPaint } from "./input-contrast-paint.mjs";
 import { describeBookingLandmark, describeBookingValidation } from "./booking-observation.mjs";
 import { bookingReferences } from "./references.mjs";
+
+test("paint contrast preserves fractional luminance and separates selection backgrounds", async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    const images = await page.evaluate(() => [["#ffffff", "#000000"], ["#3399ff", "#ffffff"]].map(colors => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 2;
+      canvas.height = 1;
+      const context = canvas.getContext("2d");
+      for (const [index, color] of colors.entries()) {
+        context.fillStyle = color;
+        context.fillRect(index, 0, 1, 1);
+      }
+      return canvas.toDataURL("image/png").split(",")[1];
+    }));
+    const result = await page.evaluate(measureContrastPaint, { images, ink: null, separateBackgrounds: true });
+    assert.equal(result.changed, 2);
+    assert.deepEqual(result.backgrounds, ["#3399ff", "#ffffff"]);
+    assert.equal(result.peakObserved, 21);
+    const selected = result.backgroundGroups[0];
+    assert.equal(selected.strongestInk, "#ffffff");
+    assert.ok(Math.abs(selected.peakObserved - 2.94) < 0.01);
+  } finally {
+    await browser.close();
+  }
+});
 
 test("a bundled React component integrates with SOLUI state and unmounts with its collection row", async t => {
   await mkdir(".solui", { recursive: true });

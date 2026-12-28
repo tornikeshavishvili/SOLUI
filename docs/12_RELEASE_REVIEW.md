@@ -49,7 +49,7 @@ For the continuing OpenAI Preferences cohort, run `node benchmark/review-prefere
 
 For each app or blinded variant, mark hierarchy, legibility, focus cues and feedback as **Pass**, **Minor issue**, **Blocking issue** or **Unverified**. A blocking issue obscures a required control, label or status, or prevents the reviewer from completing the task. Record issues with the screenshot filename and visible effect. Use **Unverified** where the capture lacks the necessary state, such as a browser validation popup. Keep the variant letters in the first set of results so they can be matched to the capture manifest after review.
 
-The comparison's measured text-field contrast passed in the original light scheme. Check the date segments in the live Chromium and Firefox Booking screens, including the empty and populated field with keyboard focus. The contrast runner leaves native segment colors open. Use the same checks on each blinded variant before opening its identity key. [Contrast evidence](../benchmark/results/codex-input-contrast-review.json)
+The comparison's measured text-field contrast passed in the original light scheme. The selected date digits in Firefox measured 2.94:1 in both SOLUI Appointment and an unstyled HTML date input, against the [4.5:1 threshold for normal text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). Check whether that selected segment is readable with your display settings, and record the browser and scheme. The same probe measured at least 5.25:1 in Chromium. [Native date evidence](../benchmark/results/native-date-reference.json)
 
 ## Screen-reader review
 

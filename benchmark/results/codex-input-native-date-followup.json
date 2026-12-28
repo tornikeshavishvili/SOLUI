@@ -1,0 +1,523 @@
+{
+  "criterion": "WCAG 2.2 SC 1.4.3",
+  "threshold": 4.5,
+  "scheme": "light",
+  "method": "Compare the checked field before and after hiding its ink. Compute the nominal ratio against pixels under changed ink. Native date segments are unverified because user-agent styles can differ from input styles.",
+  "sourceCases": [
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "replay": "codex-preferences-continuing-cross-browser.json",
+      "assets": {
+        "index.html": "562a084645c0bf316f5290857f4acacbb02c707280cc1535a403a85c0900aaf1",
+        "app.js": "026c5cbc0e227c0b77bb2463046027a9773a987140d9dcb15336f2f3b7178c5a"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "replay": "codex-booking-setup-rerun-cross-browser.json",
+      "assets": {
+        "index.html": "57f759c705b17ed191404a377ec1ace954bccb7d5f6d48e02f8a5000c537d880",
+        "app.js": "254d4e4aebbf294bf0954c71879913343a778f6c7621860c62a59d151a6d7b19"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/1/react-mui",
+      "replay": "codex-directory-replication-cross-browser.json",
+      "assets": {
+        "index.html": "e3a099d96b2f62fe53bd391955d961c14e3599a517ff0653c9af205a61b42c79",
+        "app.js": "efd27ec6d1d0ec82271c6f3ae1dc6337dcc1b0dbcc877c2e6ce0d48dfefb3834"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/arabic-directory-generation-and-targeted-revision/2/react-mui",
+      "replay": "codex-directory-replication-cross-browser.json",
+      "assets": {
+        "index.html": "e3a099d96b2f62fe53bd391955d961c14e3599a517ff0653c9af205a61b42c79",
+        "app.js": "0f8e84a54132c485dbfeb4a3533a8f2a6689e0cb30dfea32a1d2bad84183c609"
+      }
+    }
+  ],
+  "summary": {
+    "pass": 52,
+    "fail": 0,
+    "empty": 26,
+    "unverified": 12
+  },
+  "ordinaryText": {
+    "minimumComputedRatio": 14.89392785128423
+  },
+  "nativeDate": [
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "initial",
+      "selector": "#appointment-date",
+      "inputType": "date",
+      "hasValue": false,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 588,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 14.938418916797357,
+      "backgroundGroups": [
+        {
+          "background": "#ffffff",
+          "pixels": 588,
+          "peakObserved": 14.938418916797357,
+          "strongestInk": "#272727"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "focused with value",
+      "selector": "#appointment-date",
+      "inputType": "date",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 493,
+      "backgrounds": [
+        "#3367d1",
+        "#ffffff"
+      ],
+      "backgroundCount": 2,
+      "computedMinimum": 3.6910432730450986,
+      "peakObserved": 14.938418916797357,
+      "backgroundGroups": [
+        {
+          "background": "#3367d1",
+          "pixels": 121,
+          "peakObserved": 5.247965756099759,
+          "strongestInk": "#ffffff"
+        },
+        {
+          "background": "#ffffff",
+          "pixels": 372,
+          "peakObserved": 14.938418916797357,
+          "strongestInk": "#272727"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "unfocused with value",
+      "selector": "#appointment-date",
+      "inputType": "date",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 493,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 14.938418916797357,
+      "backgroundGroups": [
+        {
+          "background": "#ffffff",
+          "pixels": 493,
+          "peakObserved": 14.938418916797357,
+          "strongestInk": "#272727"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "initial",
+      "selector": "#appointment-date",
+      "inputType": "date",
+      "hasValue": false,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 588,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 14.938418916797357,
+      "backgroundGroups": [
+        {
+          "background": "#ffffff",
+          "pixels": 588,
+          "peakObserved": 14.938418916797357,
+          "strongestInk": "#272727"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "focused with value",
+      "selector": "#appointment-date",
+      "inputType": "date",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 493,
+      "backgrounds": [
+        "#3367d1",
+        "#ffffff"
+      ],
+      "backgroundCount": 2,
+      "computedMinimum": 3.6910432730450986,
+      "peakObserved": 14.938418916797357,
+      "backgroundGroups": [
+        {
+          "background": "#3367d1",
+          "pixels": 121,
+          "peakObserved": 5.247965756099759,
+          "strongestInk": "#ffffff"
+        },
+        {
+          "background": "#ffffff",
+          "pixels": 372,
+          "peakObserved": 14.938418916797357,
+          "strongestInk": "#272727"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "unfocused with value",
+      "selector": "#appointment-date",
+      "inputType": "date",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 493,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 14.938418916797357,
+      "backgroundGroups": [
+        {
+          "background": "#ffffff",
+          "pixels": 493,
+          "peakObserved": 14.938418916797357,
+          "strongestInk": "#272727"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "initial",
+      "selector": "#appointment-date",
+      "inputType": "date",
+      "hasValue": false,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 619,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 16.102191704447957,
+      "backgroundGroups": [
+        {
+          "background": "#ffffff",
+          "pixels": 619,
+          "peakObserved": 16.102191704447957,
+          "strongestInk": "#212121"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "focused with value",
+      "selector": "#appointment-date",
+      "inputType": "date",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 539,
+      "backgrounds": [
+        "#ffffff",
+        "#3399ff"
+      ],
+      "backgroundCount": 2,
+      "computedMinimum": 6.319839902042456,
+      "peakObserved": 16.102191704447957,
+      "backgroundGroups": [
+        {
+          "background": "#ffffff",
+          "pixels": 433,
+          "peakObserved": 16.102191704447957,
+          "strongestInk": "#212121"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 106,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "unfocused with value",
+      "selector": "#appointment-date",
+      "inputType": "date",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 539,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 16.102191704447957,
+      "backgroundGroups": [
+        {
+          "background": "#ffffff",
+          "pixels": 539,
+          "peakObserved": 16.102191704447957,
+          "strongestInk": "#212121"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "initial",
+      "selector": "#appointment-date",
+      "inputType": "date",
+      "hasValue": false,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 619,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 16.102191704447957,
+      "backgroundGroups": [
+        {
+          "background": "#ffffff",
+          "pixels": 619,
+          "peakObserved": 16.102191704447957,
+          "strongestInk": "#212121"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "focused with value",
+      "selector": "#appointment-date",
+      "inputType": "date",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 539,
+      "backgrounds": [
+        "#ffffff",
+        "#3399ff"
+      ],
+      "backgroundCount": 2,
+      "computedMinimum": 6.319839902042456,
+      "peakObserved": 16.102191704447957,
+      "backgroundGroups": [
+        {
+          "background": "#ffffff",
+          "pixels": 433,
+          "peakObserved": 16.102191704447957,
+          "strongestInk": "#212121"
+        },
+        {
+          "background": "#3399ff",
+          "pixels": 106,
+          "peakObserved": 2.9406597621705757,
+          "strongestInk": "#ffffff"
+        }
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "unfocused with value",
+      "selector": "#appointment-date",
+      "inputType": "date",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 539,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 16.102191704447957,
+      "backgroundGroups": [
+        {
+          "background": "#ffffff",
+          "pixels": 539,
+          "peakObserved": 16.102191704447957,
+          "strongestInk": "#212121"
+        }
+      ],
+      "status": "unverified"
+    }
+  ]
+}

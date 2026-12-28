@@ -3,6 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 import { previewArtifact } from "./artifact-preview.mjs";
+import { measureContrastPaint } from "./input-contrast-paint.mjs";
 
 const [output, preferences, booking, directory] = process.argv.slice(2);
 if (!output || !preferences || !booking || !directory) {
@@ -42,43 +43,10 @@ async function inputPaint(page, decoder, selector) {
   const screenshot = { animations: "disabled", caret: "hide", scale: "css" };
   const shown = await input.screenshot(screenshot);
   const hidden = await input.screenshot({ ...screenshot, style: selector + rule + selector + "::placeholder" + rule });
-  const paint = await decoder.evaluate(async ({ images, ink }) => {
-    const decoded = await Promise.all(images.map(async bytes => {
-      const image = new Image();
-      image.src = "data:image/png;base64," + bytes;
-      await image.decode();
-      const canvas = document.createElement("canvas");
-      canvas.width = image.width;
-      canvas.height = image.height;
-      const context = canvas.getContext("2d");
-      context.drawImage(image, 0, 0);
-      return { width: image.width, height: image.height, data: context.getImageData(0, 0, image.width, image.height).data };
-    }));
-    const [visible, background] = decoded;
-    if (visible.width !== background.width || visible.height !== background.height) return null;
-    const luminance = rgb => rgb.map(channel => {
-      const value = channel / 255;
-      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-    }).reduce((total, channel, index) => total + channel * [0.2126, 0.7152, 0.0722][index], 0);
-    const contrast = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
-    let changed = 0;
-    let minRatio = Infinity;
-    let peakObserved = 0;
-    const backgrounds = new Set();
-    for (let i = 0; i < visible.data.length; i += 4) {
-      const fg = visible.data.slice(i, i + 3);
-      const bg = background.data.slice(i, i + 3);
-      if (Math.max(...fg.map((channel, j) => Math.abs(channel - bg[j]))) < 2) continue;
-      changed++;
-      backgrounds.add("#" + Array.from(bg, channel => channel.toString(16).padStart(2, "0")).join(""));
-      const base = luminance(bg);
-      peakObserved = Math.max(peakObserved, contrast(luminance(fg), base));
-      if (ink) minRatio = Math.min(minRatio, contrast(luminance(ink.slice(0, 3).map((channel, j) =>
-        channel * ink[3] + bg[j] * (1 - ink[3]))), base));
-    }
-    return { changed, backgrounds: [...backgrounds].slice(0, 8), backgroundCount: backgrounds.size,
-      computedMinimum: Number.isFinite(minRatio) ? minRatio : null, peakObserved: changed ? peakObserved : null };
-  }, { images: [shown.toString("base64"), hidden.toString("base64")], ink: appearance.ink });
+  const paint = await decoder.evaluate(measureContrastPaint, {
+    images: [shown.toString("base64"), hidden.toString("base64")], ink: appearance.ink,
+    separateBackgrounds: appearance.inputType === "date",
+  });
 
   let status = "unverified";
   if (!appearance.effects && paint) {

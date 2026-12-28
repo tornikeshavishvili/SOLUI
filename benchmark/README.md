@@ -104,6 +104,8 @@ The contrast follow-up checked four unmodified React + MUI artifacts with asset 
 
 Reproduce with `node benchmark/review-input-contrast.mjs <report.json> <preferences-workspace> <booking-workspace> <directory-workspace>` using the continuing Preferences run, the Booking setup rerun and the Directory replication. The runner verifies asset identities before measuring field paint.
 
+The native date follow-up keeps floating-point luminance through the pixel calculation and measures each painted background separately. All 52 populated ordinary text-field results remained passes. On Windows Firefox, the white digits on the focused blue native date segment measured 2.94:1 in the React comparison, the SOLUI release app and an unstyled native date input. Chromium's corresponding focused segment measured at least 5.25:1. The test records the Firefox limitation under the default light scheme. Reproduce the control comparison with `node benchmark/review-native-date.mjs <report.json>`. [Corrected input measurements](results/codex-input-native-date-followup.json) · [Native control comparison](results/native-date-reference.json)
+
 ### OpenAI text-only visual reasoning
 
 Run `node benchmark/spatial-codex.mjs <installed-codex.js> gpt-6.2-sol <new-report.json>` with the existing ChatGPT login. This compares genuine SVG, direct SOLUI source and the published relative-coordinate plan on six flat and six nested layouts. It compares responsive source and plans with equivalent HTML/CSS in six grid fixtures that switch between portrait and landscape. Each arm receives identical questions and has an isolated session for each task family. Codex uses supplied text only. The report retains prompts, answers, cumulative usage, setup-adjusted estimates and errors.
