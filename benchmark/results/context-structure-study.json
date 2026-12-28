@@ -1,0 +1,76 @@
+{
+  "measurement": "UTF-8 bytes except where marked as observed or estimated model usage",
+  "directory": {
+    "onboarding": {
+      "files": 8,
+      "bytes": 80523
+    },
+    "docs": {
+      "files": 13,
+      "bytes": 236598
+    },
+    "compilerAndRuntime": {
+      "files": 25,
+      "bytes": 274301
+    },
+    "exampleSource": {
+      "files": 4,
+      "bytes": 8540
+    },
+    "benchmarkExecutables": {
+      "files": 55,
+      "bytes": 554090
+    },
+    "benchmarkEvidence": {
+      "files": 441,
+      "bytes": 10702945
+    }
+  },
+  "guides": {
+    "grammar": 3443,
+    "form-echo-quickstart": 579,
+    "spatial-quickstart": 1249,
+    "projects-and-modules": 1264
+  },
+  "scans": [
+    {
+      "path": "examples/workboard.solui",
+      "id": "update",
+      "sourceFile": 3845,
+      "sourceLookup": 176,
+      "defaultPlanJSON": 33167,
+      "defaultPlanRows": 14682,
+      "oneViewScopedRows": 463
+    },
+    {
+      "path": "examples/directory.solui",
+      "id": "searchStatus",
+      "sourceFile": 2075,
+      "sourceLookup": 179,
+      "defaultPlanJSON": 6342,
+      "defaultPlanRows": 2923,
+      "oneViewScopedRows": 394
+    },
+    {
+      "path": "examples/appointment.solui",
+      "id": "bookingTitle",
+      "sourceFile": 1372,
+      "sourceLookup": 185,
+      "defaultPlanJSON": 7705,
+      "defaultPlanRows": 3782,
+      "oneViewScopedRows": 350
+    }
+  ],
+  "measured": {
+    "verifiedPairs": 7,
+    "rawWorkTurns": {
+      "solui": 209290,
+      "native": 224620
+    },
+    "estimatedProjectWork": {
+      "solui": 18892,
+      "native": 34222
+    },
+    "averageCommonInputPerModelTurn": 13599.857142857143
+  }
+}

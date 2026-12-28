@@ -1,0 +1,81 @@
+{
+  "model": "gpt-6.2-sol",
+  "protocol": "same-report-task-fresh-isolated-turns",
+  "source": "examples/workboard.solui",
+  "target": "boardTitle",
+  "view": {
+    "width": 390,
+    "height": 844
+  },
+  "attempts": [
+    {
+      "representation": "full-json",
+      "reportBytes": 33167,
+      "expected": [
+        16,
+        145,
+        358,
+        27.6
+      ],
+      "answer": [
+        16,
+        145,
+        358,
+        27.6
+      ],
+      "verified": true,
+      "usage": {
+        "input": 22428,
+        "output": 23,
+        "cachedInput": 0,
+        "promptBytes": 33457
+      }
+    },
+    {
+      "representation": "full-rows",
+      "reportBytes": 14682,
+      "expected": [
+        16,
+        145,
+        358,
+        27.6
+      ],
+      "answer": [
+        16,
+        145,
+        358,
+        27.6
+      ],
+      "verified": true,
+      "usage": {
+        "input": 19775,
+        "output": 23,
+        "cachedInput": 0,
+        "promptBytes": 14972
+      }
+    },
+    {
+      "representation": "scoped-rows",
+      "reportBytes": 380,
+      "expected": [
+        16,
+        145,
+        358,
+        27.6
+      ],
+      "answer": [
+        16,
+        145,
+        358,
+        27.6
+      ],
+      "verified": true,
+      "usage": {
+        "input": 13795,
+        "output": 23,
+        "cachedInput": 0,
+        "promptBytes": 670
+      }
+    }
+  ]
+}
