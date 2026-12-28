@@ -29,6 +29,7 @@ import { codexTrial } from "./codex-trial.mjs";
 
 const [binary, modelPath, model, repeatInput = "3"] = process.argv.slice(2);
 const codex = binary === "--codex";
+const continuing = codex && process.env.SOLUI_BENCH_CODEX_SESSION === "1";
 const repeats = Number(repeatInput);
 if (!binary || !modelPath || !model || !Number.isInteger(repeats) || repeats < 1 || repeats > 20) {
   throw new Error("Usage: node benchmark/paired.mjs <llama-server> <GGUF path> <model label> [repeats] or --codex <codex.js> <model> [repeats]");
@@ -136,7 +137,8 @@ const baseProtocol = encodingBooking ? "paired-booking-encoding-v2" : compareDir
   preferencesFormGuide ? "paired-v57" : preferencesFieldScope ? "paired-v55" : preferencesAdaptExample ? "paired-v54" :
   preferencesIdExample ? "paired-v53" : preferencesExample ? "paired-v52" : compactPreferences ? "paired-v51" :
   preferencesGrammar ? "paired-v50" : requestedTask === "functional" ? "paired-v9" : "paired-v7";
-const protocol = baseProtocol + (diagnosticEdits ? "-compiler-edit" : "") + (codex ? "-codex" : "");
+const protocol = baseProtocol + (diagnosticEdits ? "-compiler-edit" : "") + (codex ? "-codex" : "") +
+  (continuing ? "-continuing" : "");
 const original = directoryTask ? directoryCopy.description : mixedLocale ? bookingNotice : bookingTask ? bookingDescription :
   preferencesCopy.original;
 const revision = directoryTask ? directoryCopy.revision : mixedLocale ? revisedBookingNotice :
@@ -191,7 +193,7 @@ const bookingConstraints = (bookingTask && preciseFeedback ? "\nKeep the applica
   (dateFallback ? "\nWork in browsers without a native date input. When the browser falls back to text, accept YYYY-MM-DD and report a validation message for malformed or impossible calendar dates before submitting." : "");
 const syntax = [
   'Reply with one JSON object whose only property, "source", is a string containing literal SOLUI code. The value is a DSL program, including braces and semicolons.',
-  'SOLUI declarations use kind ID then properties name=value. Quoted positional text is a title for app/page and a label elsewhere.',
+  'SOLUI declarations use kind ID then properties name=value. Quoted positional text is a title for app/page and a label elsewhere. A page supplies the main landmark. Put the content directly inside the page.',
   'Leaves end in ; and containers use braces. Common declarations are app, page, state, action, set, heading, text, card, form, input and button.',
   'The root needs version=1. Reference an action on a form with action=saveAction. Use submit=true on the button and required=true on the input.',
   'Declare state with value="". A set declaration inside an action takes a state ID and from=name to copy the named control.',
@@ -369,7 +371,7 @@ if (!codex) {
   server.stdout.resume();
   server.stderr.on("data", chunk => { tail = (tail + chunk).slice(-3000); });
 }
-const codexClient = codex ? await codexTrial(modelPath, model) : undefined;
+const codexClient = codex ? await codexTrial(modelPath, model, { continuing }) : undefined;
 
 async function ready() {
   if (codex) return;
@@ -614,7 +616,9 @@ try {
       { encoding: "utf8", windowsHide: true });
     if (version.status !== 0) throw version.error ?? new Error("Could not identify the inference server version.");
     const metadata = {
-      protocol, model, ...(codex ? { effort: "medium", transport: "Codex CLI", seedControl: "fixed task and settings" } :
+      protocol, model, ...(codex ? { effort: "medium", transport: "Codex CLI", seedControl: "fixed task and settings",
+        session: continuing ? "continuing with common setup measured separately" : "fresh per request",
+        ...(continuing && { tokenAccounting: "Successive Codex session totals give turn usage. Subtract setup input from each work turn to estimate project input." }) } :
         { device, modelSha256: weights.digest("hex"), temperature: 0.15, maxOutputTokens }),
       compilerSha256: compiler.digest("hex"), runnerSha256: runner.digest("hex"), browser: browser.version(), node: process.version,
       ...(dateFallback && { browserTargets: targets.map(target => ({ engine: target.browser.browserType().name(),
@@ -985,6 +989,7 @@ try {
           verified: !defects.length && (repairTask || rounds.at(-1).revision), elapsedMs: Math.round(performance.now() - started),
           defects: defects.length, repairIterations: repairs, regressions: regressions.size,
           usageComplete: rounds.every(round => round.tokens !== null), calls, rounds,
+          ...(continuing && { setup: codexClient.setup(calls) }),
         };
         runs.push(record);
         await writeFile(join(work, "runs.json"), JSON.stringify(runs, null, 2) + "\n");

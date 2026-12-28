@@ -1,4 +1,4 @@
-type Call = { input: number; output: number; cachedInput: number };
+type Call = { input: number; output: number; cachedInput: number; workInput: number | null };
 type Run = {
   id: string;
   task: string;
@@ -32,7 +32,9 @@ function readCall(entry: unknown): Call {
   const output = count(call.output, "output");
   const cachedInput = count(call.cachedInput ?? 0, "cachedInput");
   if (cachedInput > input) throw new Error("Cached input exceeds total input");
-  return { input, output, cachedInput };
+  const workInput = call.workInput == null ? null : count(call.workInput, "workInput");
+  if (workInput !== null && workInput > input) throw new Error("Work input exceeds total input");
+  return { input, output, cachedInput, workInput };
 }
 
 function readRun(json: unknown): Run {
@@ -71,6 +73,15 @@ function readRuns(json: unknown) {
   });
 }
 
+function workUsage(runs: Run[]) {
+  const calls = runs.flatMap(run => run.calls);
+  if (!calls.length || runs.some(run => !run.usageComplete) || calls.some(call => call.workInput === null)) return null;
+  return {
+    tokens: calls.reduce((sum, call) => sum + call.workInput! + call.output, 0),
+    peakInputTokens: calls.reduce((peak, call) => Math.max(peak, call.workInput!), 0),
+  };
+}
+
 export function summarizeRuns(json: unknown) {
   const groups = new Map<string, Run[]>();
   for (const { run } of readRuns(json)) {
@@ -106,12 +117,18 @@ export function summarizeRuns(json: unknown) {
       }
     }
     const totalTokens = inputTokens + outputTokens;
+    const work = workUsage(runs);
     return {
       task, stack, model, tokenizer, protocol, mode, runs: runs.length, verified,
       successRate: verified / runs.length,
       inputTokens, outputTokens, totalTokens, cachedInputTokens, peakInputTokens, elapsedMs,
       incompleteUsage,
       tokensPerVerifiedTask: verified && !incompleteUsage ? totalTokens / verified : null,
+      ...(work && {
+        estimatedWorkTokens: work.tokens,
+        estimatedPeakWorkInputTokens: work.peakInputTokens,
+        estimatedWorkTokensPerVerifiedTask: verified ? work.tokens / verified : null,
+      }),
       msPerVerifiedTask: verified ? elapsedMs / verified : null,
       repairIterations, defects, regressions,
     };
@@ -167,10 +184,12 @@ function roundEvidence(value: unknown) {
 }
 
 function outcome(run: Run, row: Record<string, unknown>) {
+  const work = workUsage([run]);
   return {
     id: run.id, verified: run.verified, usageComplete: run.usageComplete,
     observedTokens: run.calls.reduce((sum, call) => sum + call.input + call.output, 0),
     peakInputTokens: run.calls.length ? run.calls.reduce((peak, call) => Math.max(peak, call.input), 0) : null,
+    ...(work && { estimatedWorkTokens: work.tokens, estimatedPeakWorkInputTokens: work.peakInputTokens }),
     elapsedMs: run.elapsedMs, defects: run.defects, repairIterations: run.repairIterations, regressions: run.regressions,
     evidence: roundEvidence(row.rounds),
   };
@@ -203,6 +222,8 @@ export function compareRuns(json: unknown, candidate = "solui") {
       const verifiedPairs = pairs.filter(pair => pair.candidate?.verified && pair.baseline?.verified);
       const exactUsage = verifiedPairs.length > 0 &&
         verifiedPairs.every(pair => pair.candidate!.usageComplete && pair.baseline!.usageComplete);
+      const workUsageAvailable = verifiedPairs.length > 0 && verifiedPairs.every(pair =>
+        pair.candidate!.estimatedWorkTokens !== undefined && pair.baseline!.estimatedWorkTokens !== undefined);
       comparisons.push({
         task, model, tokenizer, protocol, mode, candidate, baseline,
         pairedRuns: pairs.filter(pair => pair.candidate && pair.baseline).length,
@@ -211,6 +232,10 @@ export function compareRuns(json: unknown, candidate = "solui") {
           candidate: verifiedPairs.reduce((sum, pair) => sum + pair.candidate!.observedTokens, 0),
           baseline: verifiedPairs.reduce((sum, pair) => sum + pair.baseline!.observedTokens, 0),
         } : null,
+        ...(workUsageAvailable && { estimatedVerifiedPairWorkTokens: {
+          candidate: verifiedPairs.reduce((sum, pair) => sum + pair.candidate!.estimatedWorkTokens!, 0),
+          baseline: verifiedPairs.reduce((sum, pair) => sum + pair.baseline!.estimatedWorkTokens!, 0),
+        } }),
         verifiedPairPeakInputTokens: exactUsage ? {
           candidate: verifiedPairs.reduce((peak, pair) => Math.max(peak, pair.candidate!.peakInputTokens!), 0),
           baseline: verifiedPairs.reduce((peak, pair) => Math.max(peak, pair.baseline!.peakInputTokens!), 0),

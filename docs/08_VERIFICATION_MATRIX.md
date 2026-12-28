@@ -36,6 +36,8 @@ The Windows release suite passed 126 tests, followed by local authenticated HTTP
 
 ## Release evidence still needed
 
+For owner items 5, 24 and 25, a continuing GPT‑6.2 Sol session compared generation and revision under the same task and browser checks. Compared with native HTML/CSS/JS, SOLUI used 1,025 versus 2,177 estimated project tokens for Preferences and 2,475 versus 5,615 for mixed-language Booking. Raw work-turn usage was 28,223 versus 29,375 and 29,681 versus 32,821 respectively. All four runs passed with zero repairs. These are single paired trials per task. [Protocol and results](../benchmark/README.md#continuing-codex-sessions)
+
 Owner items 4, 5 and 25 need broader visual reasoning and full-cycle efficiency evidence. Owner items 7 and 11 need independent design and accessibility review. Owner item 22 needs verification against the intended deployment. No staging environment was supplied for this review.
 
 The [release review guide](12_RELEASE_REVIEW.md) gives the reviewer steps and production inputs for the checks below.

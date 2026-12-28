@@ -1,0 +1,299 @@
+{
+  "allowDateFallback": true,
+  "experiments": [
+    {
+      "model": "gpt-6.2-sol",
+      "protocol": "paired-v49-compiler-edit-codex",
+      "compilerSha256": "3fea8114ef072f3a974ebac60b9de31ddade4d7c2412b872331f94048bf6f925",
+      "runnerSha256": "0a8f9a1edfa97285ad20ef0ac5cec9efa2ed1a843128cfef0e4904ff7ff5758e",
+      "accepted": 3
+    }
+  ],
+  "cases": [
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+      "protocol": "paired-v49-compiler-edit-codex",
+      "stack": "solui",
+      "pair": "1",
+      "files": {
+        "index.html": "0c8f986bc1c9b6834aac404931f981749d095e6c7a1ca90085f89cbf7d0d692c",
+        "app.js": "126cf47c1dd445f862b090d7baefe5bd8ad6ded5b22e08b7946111634179b746",
+        "app.css": "32afdced53d7ba8770843946cdfe28a5fa613a59d9381d6b8613004eb0477ac1",
+        "roboto.woff2": "60d1b094cd619eb11dc1ef17c1c373596b7477f60ed4bf34574094b03c502359"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+      "protocol": "paired-v49-compiler-edit-codex",
+      "stack": "html-css-js",
+      "pair": "1",
+      "files": {
+        "index.html": "f1415b4bb2ea92ddb7cd5572e4bca5dfb5f6db78684e029955a7f58fc3ed90ec",
+        "app.js": "fe2999ebd386ae877598dbbfc2d56e4d9af6e94addc47841f8eaea861f413b06",
+        "app.css": "c0ceb1060fa2f229d7f45669416d52efeb5f858c8e81e3a8fff8c399ce35f34a"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+      "protocol": "paired-v49-compiler-edit-codex",
+      "stack": "react-mui",
+      "pair": "1",
+      "files": {
+        "index.html": "57f759c705b17ed191404a377ec1ace954bccb7d5f6d48e02f8a5000c537d880",
+        "app.js": "50be7f0768bb2b6b089b7884eafdc7d62bd1105726cc7d002915e1523d8fa758"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "dateInputType": "date",
+      "results": [
+        {
+          "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v49-compiler-edit-codex",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v49-compiler-edit-codex",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+          "protocol": "paired-v49-compiler-edit-codex",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+          "protocol": "paired-v49-compiler-edit-codex",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+          "protocol": "paired-v49-compiler-edit-codex",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for #appointment-date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        },
+        {
+          "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+          "protocol": "paired-v49-compiler-edit-codex",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+          ],
+          "errors": [],
+          "policyViolations": []
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "dateInputType": "text",
+      "results": [
+        {
+          "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v49-compiler-edit-codex",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/solui",
+          "protocol": "paired-v49-compiler-edit-codex",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+          "protocol": "paired-v49-compiler-edit-codex",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/html-css-js",
+          "protocol": "paired-v49-compiler-edit-codex",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+          "protocol": "paired-v49-compiler-edit-codex",
+          "width": 360,
+          "height": 780,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 360px: color-contrast for #appointment-date, #email"
+          ],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol/mixed-locale-booking-generation-and-targeted-revision/1/react-mui",
+          "protocol": "paired-v49-compiler-edit-codex",
+          "width": 1200,
+          "height": 800,
+          "defects": [],
+          "manualChecks": [
+            "Book an appointment at 1200px: color-contrast for #appointment-date, #email"
+          ],
+          "errors": [],
+          "policyViolations": [],
+          "dateFallback": [
+            {
+              "value": "2027-02-29",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            },
+            {
+              "value": "02/15/2027",
+              "stayedOnBooking": true,
+              "validation": {
+                "invalid": true,
+                "hasMessage": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

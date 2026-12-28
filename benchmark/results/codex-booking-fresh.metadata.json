@@ -1,0 +1,77 @@
+{
+  "protocol": "paired-v49-compiler-edit-codex",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "transport": "Codex CLI",
+  "seedControl": "fixed task and settings",
+  "compilerSha256": "3fea8114ef072f3a974ebac60b9de31ddade4d7c2412b872331f94048bf6f925",
+  "runnerSha256": "0a8f9a1edfa97285ad20ef0ac5cec9efa2ed1a843128cfef0e4904ff7ff5758e",
+  "browser": "161.0.8219.4",
+  "node": "v24.21.0",
+  "browserTargets": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "dateInputType": "date"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "dateInputType": "text"
+    }
+  ],
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX"
+  },
+  "inference": "codex-cli 0.180.0",
+  "repeats": 1,
+  "task": "mixed-locale-booking-generation-and-targeted-revision",
+  "stackVersions": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 780
+    },
+    {
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "maxCalls": 5,
+  "retries": "Exact artifact edits with compact observations from the rendered page.",
+  "compilerEdits": "Eligible SOLUI compiler errors offer a guarded token edit and a scoped choice prompt.",
+  "comparableExamples": "Each stack receives a one-field museum pass with two routes and a scoped Arabic paragraph.",
+  "fieldRepair": "SOLUI can repair a form reference through the compiler's scoped field choices.",
+  "visualChecks": [
+    "control-label-overlap"
+  ],
+  "exampleChange": "The MUI example uses an outside label associated with OutlinedInput.",
+  "routeFocus": "Four keyboard transitions must put focus within the visible main. The native example provides explicit head and body tags.",
+  "mixedLocale": "Both widths check English LTR and scoped Arabic lang and RTL direction after navigation and revision. Revise only the Arabic notice.",
+  "generationRecovery": "Allow one complete generation retry for an absent initial screen. Retain the parsed artifact and original diagnostics when its exact edit is rejected.",
+  "formDiagnostics": "Report explicit labels with a broken target and an Arabic notice visible on the wrong route. The brief explicitly locates the notice inside Booking.",
+  "focusPaint": "Check whether the visible main focus outline changes Arabic notice glyph pixels on Booking. Give every stack the same repair feedback.",
+  "dateFallback": "Run both widths on Chromium with a native date field and WebKit with a text fallback. Check the validation message, valid submission and preserved values before accepting each attempt.",
+  "freshDraft": "When the model reaches the output limit before returning a parseable initial artifact, send a fresh request with the same requirements and a compact output reminder. Save the failed output and count every call.",
+  "routeDiagnostics": "Report the observed main, nesting and visibility when a heading exists on a failed route. Preserve that parsed artifact for exact edits. Include bounded browser error messages.",
+  "calendarGuidance": "Explain date fallback, visible focus paint and retaining form values. Both browser stacks receive the same standalone date-validation example. SOLUI receives guidance for its native declaration.",
+  "submitDiagnostics": "Explain that the calendar helper has one target input. When a valid submission fails, report invalid controls, validity flags and browser validation messages.",
+  "focusDiagnostics": "Identify the affected main landmark and its computed outline style, width and offset when the pixel check finds obscured notice text.",
+  "referenceManualChecks": {
+    "solui": [],
+    "html-css-js": [],
+    "react-mui": [
+      "Book an appointment at 360px: color-contrast for #date, #email",
+      "Book an appointment at 1200px: color-contrast for #date, #email"
+    ]
+  }
+}

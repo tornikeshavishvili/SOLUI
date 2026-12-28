@@ -88,11 +88,11 @@ const engines = await Promise.all([firefox, webkit].map(async engine => {
   try {
     const dateInputType = await probeDateInput(browser);
     for (const item of cases) {
-      const focusDiagnostics = ["paired-v48", "paired-v49", "paired-booking-encoding-v1", "paired-booking-encoding-v2"]
-        .includes(item.protocol.replace(/-compiler-edit$/, ""));
-      const submitDiagnostics = item.protocol === "paired-v47" || focusDiagnostics;
-      const routeDiagnostics = ["paired-v44", "paired-v45"].includes(item.protocol) || submitDiagnostics;
-      const twoBrowserProtocol = item.protocol === "paired-v42" || item.protocol === "paired-v43" || routeDiagnostics;
+      const protocol = item.protocol.replace(/(?:-compiler-edit)?(?:-codex(?:-continuing)?)?$/, "");
+      const focusDiagnostics = ["paired-v48", "paired-v49", "paired-booking-encoding-v1", "paired-booking-encoding-v2"].includes(protocol);
+      const submitDiagnostics = protocol === "paired-v47" || focusDiagnostics;
+      const routeDiagnostics = ["paired-v44", "paired-v45"].includes(protocol) || submitDiagnostics;
+      const twoBrowserProtocol = protocol === "paired-v42" || protocol === "paired-v43" || routeDiagnostics;
       const replayDateFallback = (allowDateFallback || twoBrowserProtocol) && dateInputType === "text";
       const boundary = await previewArtifact(item.output);
       try {

@@ -6,6 +6,7 @@ import { SourceError } from "../dist/language.js";
 import { compareRuns, summarizeRuns } from "../dist/metrics.js";
 import { applyDiagnosticEdit, replaceDeclaration, replaceProperty } from "../dist/repair.js";
 import { languageGuide } from "../dist/guide.js";
+import { codexWorkCall } from "../benchmark/codex-trial.mjs";
 
 const example = await readFile(new URL("../examples/appointment.solui", import.meta.url), "utf8");
 
@@ -86,6 +87,30 @@ test("benchmark accounting includes failed runs and counts cached input once", (
   const next = { ...first, protocol: "revised-trial", calls: [{ input: 20, output: 10 }] };
   assert.deepEqual(summarizeRuns([first, next]).map(group => group.totalTokens), [50, 30]);
   assert.throws(() => summarizeRuns([first, first]), /Duplicate run ID a in trial/);
+});
+
+test("Codex session accounting compares work from cumulative counters", () => {
+  const setup = { input: 100, output: 5, cachedInput: 50 };
+  const draft = { input: 220, output: 15, cachedInput: 100, promptBytes: 60 };
+  const revision = { input: 360, output: 20, cachedInput: 200, promptBytes: 40 };
+  const firstCall = codexWorkCall(draft, setup, setup);
+  const secondCall = codexWorkCall(revision, draft, setup);
+  assert.deepEqual([firstCall.input, firstCall.output, firstCall.cachedInput, firstCall.workInput], [120, 10, 50, 20]);
+  assert.deepEqual([secondCall.input, secondCall.output, secondCall.cachedInput, secondCall.workInput], [140, 5, 100, 40]);
+  assert.throws(() => codexWorkCall(draft, revision, setup), /inconsistent/);
+  const run = {
+    id: "candidate", pair: "a", task: "booking", protocol: "trial", mode: "text", model: "example", tokenizer: "example",
+    stack: "solui", verified: true, elapsedMs: 100, defects: 0, repairIterations: 0, regressions: 0,
+    calls: [firstCall, secondCall],
+  };
+  const baseline = { ...run, id: "baseline", stack: "html-css-js", calls: [firstCall, { ...secondCall, workInput: 60 }] };
+  const { totals, comparisons } = compareRuns([run, baseline]);
+  assert.equal(totals[0].totalTokens, 275);
+  assert.equal(totals[0].estimatedPeakWorkInputTokens, 40);
+  assert.equal(totals[0].estimatedWorkTokensPerVerifiedTask, 75);
+  assert.deepEqual(comparisons[0].estimatedVerifiedPairWorkTokens, { candidate: 75, baseline: 95 });
+  const partial = { ...baseline, calls: [firstCall, { ...secondCall, workInput: null }] };
+  assert.equal(compareRuns([run, partial]).comparisons[0].estimatedVerifiedPairWorkTokens, undefined);
 });
 
 test("paired benchmark accounting retains failures, missing partners, and quality gaps", () => {
