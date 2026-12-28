@@ -1,0 +1,2241 @@
+{
+  "protocol": "spatial-codex-v1",
+  "started": "2026-12-28T18:15:52.204Z",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "inference": "codex-cli 0.180.0",
+  "firstSeed": 6,
+  "seeds": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "views": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 844,
+      "height": 390
+    }
+  ],
+  "system": "Answer each question from the supplied representation only. Do not render, run programs, or access files. Return only JSON with a single answers object keyed by the question identifiers. Rectangles are [x,y,width,height].",
+  "hashes": {
+    "spatial-codex.mjs": "bd8d129e03ca002dca9240d517493be3dc4e1522572ecdd1c5406dacf4c3aac9",
+    "spatial-cases.mjs": "eee008b31dea0d83e2181f3878e2d14004a70e876068b4f7597a304d71405db9",
+    "spatial-score.mjs": "1330b273ab321e79810ecb997ffd04beab71c27f112e7df6ac3509496796273c",
+    "codex-trial.mjs": "c26b566bc4c1b2290d65efe386718491b4c08bc32ed288a8347ed60e7b8165f3",
+    "../dist/spatial.js": "77c1b93d53451842541477fc7e17748b7b9bbf71c24cd961f0173eea01c4b9e7"
+  },
+  "batches": [
+    {
+      "task": "static",
+      "representation": "svg",
+      "prompt": "Layout 6\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"30\" y=\"30\" width=\"74\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"128\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\ns6q1 What is the x,y,width,height of amber relative to frame?\ns6q2 Which of amber, teal and coral is tallest?\ns6q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns6q4 What is the six-digit hex fill of coral?\ns6q5 After moving teal's left edge to 35 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 7\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"33\" y=\"32\" width=\"78\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"133\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\ns7q1 What is the x,y,width,height of amber relative to frame?\ns7q2 Which of amber, teal and coral is tallest?\ns7q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns7q4 What is the six-digit hex fill of coral?\ns7q5 After moving teal's left edge to 38 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 8\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"36\" y=\"34\" width=\"82\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"138\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\ns8q1 What is the x,y,width,height of amber relative to frame?\ns8q2 Which of amber, teal and coral is tallest?\ns8q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns8q4 What is the six-digit hex fill of coral?\ns8q5 After moving teal's left edge to 41 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 9\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"39\" y=\"36\" width=\"86\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"143\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\ns9q1 What is the x,y,width,height of amber relative to frame?\ns9q2 Which of amber, teal and coral is tallest?\ns9q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns9q4 What is the six-digit hex fill of coral?\ns9q5 After moving teal's left edge to 44 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 10\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"42\" y=\"38\" width=\"90\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"148\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\ns10q1 What is the x,y,width,height of amber relative to frame?\ns10q2 Which of amber, teal and coral is tallest?\ns10q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns10q4 What is the six-digit hex fill of coral?\ns10q5 After moving teal's left edge to 47 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 11\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"140\"><rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"140\" fill=\"#efeff2\"/><rect id=\"amber\" x=\"45\" y=\"40\" width=\"94\" height=\"36\" fill=\"#aa670b\"/><rect id=\"teal\" x=\"153\" y=\"24\" width=\"32\" height=\"58\" fill=\"#007470\"/><rect id=\"coral\" x=\"156\" y=\"88\" width=\"44\" height=\"34\" fill=\"#b13c45\"/></svg>\ns11q1 What is the x,y,width,height of amber relative to frame?\ns11q2 Which of amber, teal and coral is tallest?\ns11q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns11q4 What is the six-digit hex fill of coral?\ns11q5 After moving teal's left edge to 50 pixels relative to frame, does its rectangle overlap amber?",
+      "answer": "{\n  \"answers\": {\n    \"s6q1\": [30, 30, 74, 36],\n    \"s6q2\": \"teal\",\n    \"s6q3\": 24,\n    \"s6q4\": \"#b13c45\",\n    \"s6q5\": true,\n    \"s7q1\": [33, 32, 78, 36],\n    \"s7q2\": \"teal\",\n    \"s7q3\": 22,\n    \"s7q4\": \"#b13c45\",\n    \"s7q5\": true,\n    \"s8q1\": [36, 34, 82, 36],\n    \"s8q2\": \"teal\",\n    \"s8q3\": 20,\n    \"s8q4\": \"#b13c45\",\n    \"s8q5\": true,\n    \"s9q1\": [39, 36, 86, 36],\n    \"s9q2\": \"teal\",\n    \"s9q3\": 18,\n    \"s9q4\": \"#b13c45\",\n    \"s9q5\": true,\n    \"s10q1\": [42, 38, 90, 36],\n    \"s10q2\": \"teal\",\n    \"s10q3\": 16,\n    \"s10q4\": \"#b13c45\",\n    \"s10q5\": true,\n    \"s11q1\": [45, 40, 94, 36],\n    \"s11q2\": \"teal\",\n    \"s11q3\": 14,\n    \"s11q4\": \"#b13c45\",\n    \"s11q5\": true\n  }\n}",
+      "usage": {
+        "input": 15651,
+        "output": 419,
+        "cachedInput": 14186,
+        "promptBytes": 4535,
+        "workInput": 2052,
+        "codexUsage": {
+          "input": 29250,
+          "output": 424,
+          "cachedInput": 23402
+        }
+      },
+      "elapsedMs": 16670
+    },
+    {
+      "task": "static",
+      "representation": "solui-source",
+      "prompt": "A SOLUI stack is a box. With position=absolute, x and y are offsets from the nearest positioned ancestor. Numeric dimensions are CSS pixels. bg is fill. Inline @ properties style the element. A page supplies a main container.\n\nLayout 6\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=30 @y=30 @width=74 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=128 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\ns6q1 What is the x,y,width,height of amber relative to frame?\ns6q2 Which of amber, teal and coral is tallest?\ns6q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns6q4 What is the six-digit hex fill of coral?\ns6q5 After moving teal's left edge to 35 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 7\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=33 @y=32 @width=78 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=133 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\ns7q1 What is the x,y,width,height of amber relative to frame?\ns7q2 Which of amber, teal and coral is tallest?\ns7q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns7q4 What is the six-digit hex fill of coral?\ns7q5 After moving teal's left edge to 38 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 8\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=36 @y=34 @width=82 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=138 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\ns8q1 What is the x,y,width,height of amber relative to frame?\ns8q2 Which of amber, teal and coral is tallest?\ns8q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns8q4 What is the six-digit hex fill of coral?\ns8q5 After moving teal's left edge to 41 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 9\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=39 @y=36 @width=86 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=143 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\ns9q1 What is the x,y,width,height of amber relative to frame?\ns9q2 Which of amber, teal and coral is tallest?\ns9q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns9q4 What is the six-digit hex fill of coral?\ns9q5 After moving teal's left edge to 44 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 10\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=42 @y=38 @width=90 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=148 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\ns10q1 What is the x,y,width,height of amber relative to frame?\ns10q2 Which of amber, teal and coral is tallest?\ns10q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns10q4 What is the six-digit hex fill of coral?\ns10q5 After moving teal's left edge to 47 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 11\napp geometry brand=false version=1{\npage index \"Geometry\"{\nstack frame @position=relative @width=240 @height=140 @bg=\"#efeff2\" @overflow=hidden{\nstack amber @position=absolute @x=45 @y=40 @width=94 @height=36 @bg=\"#aa670b\"\nstack teal @position=absolute @x=153 @y=24 @width=32 @height=58 @bg=\"#007470\"\nstack coral @position=absolute @x=156 @y=88 @width=44 @height=34 @bg=\"#b13c45\"\n}\n}\n}\n\ns11q1 What is the x,y,width,height of amber relative to frame?\ns11q2 Which of amber, teal and coral is tallest?\ns11q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns11q4 What is the six-digit hex fill of coral?\ns11q5 After moving teal's left edge to 50 pixels relative to frame, does its rectangle overlap amber?",
+      "answer": "{\n  \"answers\": {\n    \"s6q1\": [30, 30, 74, 36],\n    \"s6q2\": \"teal\",\n    \"s6q3\": 24,\n    \"s6q4\": \"#b13c45\",\n    \"s6q5\": true,\n    \"s7q1\": [33, 32, 78, 36],\n    \"s7q2\": \"teal\",\n    \"s7q3\": 22,\n    \"s7q4\": \"#b13c45\",\n    \"s7q5\": true,\n    \"s8q1\": [36, 34, 82, 36],\n    \"s8q2\": \"teal\",\n    \"s8q3\": 20,\n    \"s8q4\": \"#b13c45\",\n    \"s8q5\": true,\n    \"s9q1\": [39, 36, 86, 36],\n    \"s9q2\": \"teal\",\n    \"s9q3\": 18,\n    \"s9q4\": \"#b13c45\",\n    \"s9q5\": true,\n    \"s10q1\": [42, 38, 90, 36],\n    \"s10q2\": \"teal\",\n    \"s10q3\": 16,\n    \"s10q4\": \"#b13c45\",\n    \"s10q5\": true,\n    \"s11q1\": [45, 40, 94, 36],\n    \"s11q2\": \"teal\",\n    \"s11q3\": 14,\n    \"s11q4\": \"#b13c45\",\n    \"s11q5\": true\n  }\n}",
+      "usage": {
+        "input": 15651,
+        "output": 391,
+        "cachedInput": 14186,
+        "promptBytes": 4966,
+        "workInput": 2052,
+        "codexUsage": {
+          "input": 29250,
+          "output": 396,
+          "cachedInput": 23402
+        }
+      },
+      "elapsedMs": 15518
+    },
+    {
+      "task": "static",
+      "representation": "solui-rows",
+      "prompt": "The box table gives x,y,width,height relative to the named origin. A proposed move relative to a parent changes the corresponding local offset.\n\nLayout 6\nplan index pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 390 light 1\nbox frame index stack 0 0 240 140 grid/1 - bg=\"#efeff2\"\nbox amber frame stack 30 30 74 36 grid/1 - bg=\"#aa670b\"\nbox teal frame stack 128 24 32 58 grid/1 - bg=\"#007470\"\nbox coral frame stack 156 88 44 34 grid/1 - bg=\"#b13c45\"\ns6q1 What is the x,y,width,height of amber relative to frame?\ns6q2 Which of amber, teal and coral is tallest?\ns6q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns6q4 What is the six-digit hex fill of coral?\ns6q5 After moving teal's left edge to 35 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 7\nplan index pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 390 light 1\nbox frame index stack 0 0 240 140 grid/1 - bg=\"#efeff2\"\nbox amber frame stack 33 32 78 36 grid/1 - bg=\"#aa670b\"\nbox teal frame stack 133 24 32 58 grid/1 - bg=\"#007470\"\nbox coral frame stack 156 88 44 34 grid/1 - bg=\"#b13c45\"\ns7q1 What is the x,y,width,height of amber relative to frame?\ns7q2 Which of amber, teal and coral is tallest?\ns7q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns7q4 What is the six-digit hex fill of coral?\ns7q5 After moving teal's left edge to 38 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 8\nplan index pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 390 light 1\nbox frame index stack 0 0 240 140 grid/1 - bg=\"#efeff2\"\nbox amber frame stack 36 34 82 36 grid/1 - bg=\"#aa670b\"\nbox teal frame stack 138 24 32 58 grid/1 - bg=\"#007470\"\nbox coral frame stack 156 88 44 34 grid/1 - bg=\"#b13c45\"\ns8q1 What is the x,y,width,height of amber relative to frame?\ns8q2 Which of amber, teal and coral is tallest?\ns8q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns8q4 What is the six-digit hex fill of coral?\ns8q5 After moving teal's left edge to 41 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 9\nplan index pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 390 light 1\nbox frame index stack 0 0 240 140 grid/1 - bg=\"#efeff2\"\nbox amber frame stack 39 36 86 36 grid/1 - bg=\"#aa670b\"\nbox teal frame stack 143 24 32 58 grid/1 - bg=\"#007470\"\nbox coral frame stack 156 88 44 34 grid/1 - bg=\"#b13c45\"\ns9q1 What is the x,y,width,height of amber relative to frame?\ns9q2 Which of amber, teal and coral is tallest?\ns9q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns9q4 What is the six-digit hex fill of coral?\ns9q5 After moving teal's left edge to 44 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 10\nplan index pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 390 light 1\nbox frame index stack 0 0 240 140 grid/1 - bg=\"#efeff2\"\nbox amber frame stack 42 38 90 36 grid/1 - bg=\"#aa670b\"\nbox teal frame stack 148 24 32 58 grid/1 - bg=\"#007470\"\nbox coral frame stack 156 88 44 34 grid/1 - bg=\"#b13c45\"\ns10q1 What is the x,y,width,height of amber relative to frame?\ns10q2 Which of amber, teal and coral is tallest?\ns10q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns10q4 What is the six-digit hex fill of coral?\ns10q5 After moving teal's left edge to 47 pixels relative to frame, does its rectangle overlap amber?\n\nLayout 11\nplan index pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 390 light 1\nbox frame index stack 0 0 240 140 grid/1 - bg=\"#efeff2\"\nbox amber frame stack 45 40 94 36 grid/1 - bg=\"#aa670b\"\nbox teal frame stack 153 24 32 58 grid/1 - bg=\"#007470\"\nbox coral frame stack 156 88 44 34 grid/1 - bg=\"#b13c45\"\ns11q1 What is the x,y,width,height of amber relative to frame?\ns11q2 Which of amber, teal and coral is tallest?\ns11q3 What is the horizontal gap in CSS pixels between amber's right edge and teal's left edge?\ns11q4 What is the six-digit hex fill of coral?\ns11q5 After moving teal's left edge to 50 pixels relative to frame, does its rectangle overlap amber?",
+      "answer": "{\n  \"answers\": {\n    \"s6q1\": [30, 30, 74, 36],\n    \"s6q2\": \"teal\",\n    \"s6q3\": 24,\n    \"s6q4\": \"#b13c45\",\n    \"s6q5\": true,\n    \"s7q1\": [33, 32, 78, 36],\n    \"s7q2\": \"teal\",\n    \"s7q3\": 22,\n    \"s7q4\": \"#b13c45\",\n    \"s7q5\": true,\n    \"s8q1\": [36, 34, 82, 36],\n    \"s8q2\": \"teal\",\n    \"s8q3\": 20,\n    \"s8q4\": \"#b13c45\",\n    \"s8q5\": true,\n    \"s9q1\": [39, 36, 86, 36],\n    \"s9q2\": \"teal\",\n    \"s9q3\": 18,\n    \"s9q4\": \"#b13c45\",\n    \"s9q5\": true,\n    \"s10q1\": [42, 38, 90, 36],\n    \"s10q2\": \"teal\",\n    \"s10q3\": 16,\n    \"s10q4\": \"#b13c45\",\n    \"s10q5\": true,\n    \"s11q1\": [45, 40, 94, 36],\n    \"s11q2\": \"teal\",\n    \"s11q3\": 14,\n    \"s11q4\": \"#b13c45\",\n    \"s11q5\": true\n  }\n}",
+      "usage": {
+        "input": 15774,
+        "output": 415,
+        "cachedInput": 14186,
+        "promptBytes": 5496,
+        "workInput": 2175,
+        "codexUsage": {
+          "input": 29373,
+          "output": 420,
+          "cachedInput": 27498
+        }
+      },
+      "elapsedMs": 15806
+    },
+    {
+      "task": "nested",
+      "representation": "solui-source",
+      "prompt": "A SOLUI stack is a box. With position=absolute, x and y are offsets from the nearest positioned ancestor. Numeric dimensions are CSS pixels. bg is fill. Inline @ properties style the element. A page supplies a main container.\n\nLayout 6\napp diagram version=1 brand=false{\npage home \"Layout\"{\nstack frame @position=relative @x=0 @y=0 @width=240 @height=170 @bg=\"#f4f3fa\"{\nstack panel @position=absolute @x=42 @y=38 @width=145 @height=100 @bg=\"#9dadf2\"{\nstack marker @position=absolute @x=20 @y=12 @width=24 @height=24 @bg=\"#2841a0\"\n}\nstack tile @position=absolute @x=122 @y=42 @width=40 @height=39 @bg=\"#a74419\"\n}\n}\n}\ns6q1 What is the x,y,width,height of marker relative to frame?\ns6q2 How many pixels is marker's top edge below panel's top edge?\ns6q3 Which of marker and tile has the larger area?\ns6q4 What is the six-digit hex fill of panel?\ns6q5 Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?\n\nLayout 7\napp diagram version=1 brand=false{\npage home \"Layout\"{\nstack frame @position=relative @x=0 @y=0 @width=240 @height=170 @bg=\"#f4f3fa\"{\nstack panel @position=absolute @x=47 @y=41 @width=145 @height=100 @bg=\"#9dadf2\"{\nstack marker @position=absolute @x=22 @y=12 @width=40 @height=50 @bg=\"#2841a0\"\n}\nstack tile @position=absolute @x=123 @y=44 @width=40 @height=38 @bg=\"#a74419\"\n}\n}\n}\ns7q1 What is the x,y,width,height of marker relative to frame?\ns7q2 How many pixels is marker's top edge below panel's top edge?\ns7q3 Which of marker and tile has the larger area?\ns7q4 What is the six-digit hex fill of panel?\ns7q5 Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?\n\nLayout 8\napp diagram version=1 brand=false{\npage home \"Layout\"{\nstack frame @position=relative @x=0 @y=0 @width=240 @height=170 @bg=\"#f4f3fa\"{\nstack panel @position=absolute @x=52 @y=44 @width=145 @height=100 @bg=\"#9dadf2\"{\nstack marker @position=absolute @x=24 @y=12 @width=24 @height=26 @bg=\"#2841a0\"\n}\nstack tile @position=absolute @x=124 @y=46 @width=40 @height=37 @bg=\"#a74419\"\n}\n}\n}\ns8q1 What is the x,y,width,height of marker relative to frame?\ns8q2 How many pixels is marker's top edge below panel's top edge?\ns8q3 Which of marker and tile has the larger area?\ns8q4 What is the six-digit hex fill of panel?\ns8q5 Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?\n\nLayout 9\napp diagram version=1 brand=false{\npage home \"Layout\"{\nstack frame @position=relative @x=0 @y=0 @width=240 @height=170 @bg=\"#f4f3fa\"{\nstack panel @position=absolute @x=57 @y=47 @width=145 @height=100 @bg=\"#9dadf2\"{\nstack marker @position=absolute @x=26 @y=12 @width=40 @height=50 @bg=\"#2841a0\"\n}\nstack tile @position=absolute @x=125 @y=48 @width=40 @height=36 @bg=\"#a74419\"\n}\n}\n}\ns9q1 What is the x,y,width,height of marker relative to frame?\ns9q2 How many pixels is marker's top edge below panel's top edge?\ns9q3 Which of marker and tile has the larger area?\ns9q4 What is the six-digit hex fill of panel?\ns9q5 Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?\n\nLayout 10\napp diagram version=1 brand=false{\npage home \"Layout\"{\nstack frame @position=relative @x=0 @y=0 @width=240 @height=170 @bg=\"#f4f3fa\"{\nstack panel @position=absolute @x=62 @y=50 @width=145 @height=100 @bg=\"#9dadf2\"{\nstack marker @position=absolute @x=28 @y=12 @width=24 @height=28 @bg=\"#2841a0\"\n}\nstack tile @position=absolute @x=126 @y=50 @width=40 @height=35 @bg=\"#a74419\"\n}\n}\n}\ns10q1 What is the x,y,width,height of marker relative to frame?\ns10q2 How many pixels is marker's top edge below panel's top edge?\ns10q3 Which of marker and tile has the larger area?\ns10q4 What is the six-digit hex fill of panel?\ns10q5 Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?\n\nLayout 11\napp diagram version=1 brand=false{\npage home \"Layout\"{\nstack frame @position=relative @x=0 @y=0 @width=240 @height=170 @bg=\"#f4f3fa\"{\nstack panel @position=absolute @x=67 @y=53 @width=145 @height=100 @bg=\"#9dadf2\"{\nstack marker @position=absolute @x=30 @y=12 @width=40 @height=50 @bg=\"#2841a0\"\n}\nstack tile @position=absolute @x=127 @y=52 @width=40 @height=34 @bg=\"#a74419\"\n}\n}\n}\ns11q1 What is the x,y,width,height of marker relative to frame?\ns11q2 How many pixels is marker's top edge below panel's top edge?\ns11q3 Which of marker and tile has the larger area?\ns11q4 What is the six-digit hex fill of panel?\ns11q5 Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?",
+      "answer": "{\n  \"answers\": {\n    \"s6q1\": [62, 50, 24, 24],\n    \"s6q2\": 12,\n    \"s6q3\": \"tile\",\n    \"s6q4\": \"#9dadf2\",\n    \"s6q5\": true,\n    \"s7q1\": [69, 53, 40, 50],\n    \"s7q2\": 12,\n    \"s7q3\": \"marker\",\n    \"s7q4\": \"#9dadf2\",\n    \"s7q5\": false,\n    \"s8q1\": [76, 56, 24, 26],\n    \"s8q2\": 12,\n    \"s8q3\": \"tile\",\n    \"s8q4\": \"#9dadf2\",\n    \"s8q5\": true,\n    \"s9q1\": [83, 59, 40, 50],\n    \"s9q2\": 12,\n    \"s9q3\": \"marker\",\n    \"s9q4\": \"#9dadf2\",\n    \"s9q5\": false,\n    \"s10q1\": [90, 62, 24, 28],\n    \"s10q2\": 12,\n    \"s10q3\": \"tile\",\n    \"s10q4\": \"#9dadf2\",\n    \"s10q5\": false,\n    \"s11q1\": [97, 65, 40, 50],\n    \"s11q2\": 12,\n    \"s11q3\": \"marker\",\n    \"s11q4\": \"#9dadf2\",\n    \"s11q5\": true\n  }\n}",
+      "usage": {
+        "input": 17517,
+        "output": 471,
+        "cachedInput": 15648,
+        "promptBytes": 4705,
+        "workInput": 3918,
+        "codexUsage": {
+          "input": 46767,
+          "output": 867,
+          "cachedInput": 39050
+        }
+      },
+      "elapsedMs": 13132
+    },
+    {
+      "task": "nested",
+      "representation": "solui-rows",
+      "prompt": "The box table gives x,y,width,height relative to the named origin. A proposed move relative to a parent changes the corresponding local offset.\n\nLayout 6\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 390 light 1\nbox frame home stack 0 0 240 170 grid/1 - bg=\"#f4f3fa\"\nbox panel frame stack 42 38 145 100 grid/1 - bg=\"#9dadf2\"\nbox marker panel stack 62 50 24 24 grid/1 - bg=\"#2841a0\"\nbox tile frame stack 122 42 40 39 grid/1 - bg=\"#a74419\"\nfinding overlap tile panel modeled\ns6q1 What is the x,y,width,height of marker relative to frame?\ns6q2 How many pixels is marker's top edge below panel's top edge?\ns6q3 Which of marker and tile has the larger area?\ns6q4 What is the six-digit hex fill of panel?\ns6q5 Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?\n\nLayout 7\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 390 light 1\nbox frame home stack 0 0 240 170 grid/1 - bg=\"#f4f3fa\"\nbox panel frame stack 47 41 145 100 grid/1 - bg=\"#9dadf2\"\nbox marker panel stack 69 53 40 50 grid/1 - bg=\"#2841a0\"\nbox tile frame stack 123 44 40 38 grid/1 - bg=\"#a74419\"\nfinding overlap tile panel modeled\ns7q1 What is the x,y,width,height of marker relative to frame?\ns7q2 How many pixels is marker's top edge below panel's top edge?\ns7q3 Which of marker and tile has the larger area?\ns7q4 What is the six-digit hex fill of panel?\ns7q5 Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?\n\nLayout 8\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 390 light 1\nbox frame home stack 0 0 240 170 grid/1 - bg=\"#f4f3fa\"\nbox panel frame stack 52 44 145 100 grid/1 - bg=\"#9dadf2\"\nbox marker panel stack 76 56 24 26 grid/1 - bg=\"#2841a0\"\nbox tile frame stack 124 46 40 37 grid/1 - bg=\"#a74419\"\nfinding overlap tile panel modeled\ns8q1 What is the x,y,width,height of marker relative to frame?\ns8q2 How many pixels is marker's top edge below panel's top edge?\ns8q3 Which of marker and tile has the larger area?\ns8q4 What is the six-digit hex fill of panel?\ns8q5 Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?\n\nLayout 9\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 390 light 1\nbox frame home stack 0 0 240 170 grid/1 - bg=\"#f4f3fa\"\nbox panel frame stack 57 47 145 100 grid/1 - bg=\"#9dadf2\"\nbox marker panel stack 83 59 40 50 grid/1 - bg=\"#2841a0\"\nbox tile frame stack 125 48 40 36 grid/1 - bg=\"#a74419\"\nfinding overlap tile panel modeled\ns9q1 What is the x,y,width,height of marker relative to frame?\ns9q2 How many pixels is marker's top edge below panel's top edge?\ns9q3 Which of marker and tile has the larger area?\ns9q4 What is the six-digit hex fill of panel?\ns9q5 Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?\n\nLayout 10\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 390 light 1\nbox frame home stack 0 0 240 170 grid/1 - bg=\"#f4f3fa\"\nbox panel frame stack 62 50 145 100 grid/1 - bg=\"#9dadf2\"\nbox marker panel stack 90 62 24 28 grid/1 - bg=\"#2841a0\"\nbox tile frame stack 126 50 40 35 grid/1 - bg=\"#a74419\"\nfinding overlap tile panel modeled\ns10q1 What is the x,y,width,height of marker relative to frame?\ns10q2 How many pixels is marker's top edge below panel's top edge?\ns10q3 Which of marker and tile has the larger area?\ns10q4 What is the six-digit hex fill of panel?\ns10q5 Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?\n\nLayout 11\nplan home pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 844 390 light 1\nbox frame home stack 0 0 240 170 grid/1 - bg=\"#f4f3fa\"\nbox panel frame stack 67 53 145 100 grid/1 - bg=\"#9dadf2\"\nbox marker panel stack 97 65 40 50 grid/1 - bg=\"#2841a0\"\nbox tile frame stack 127 52 40 34 grid/1 - bg=\"#a74419\"\nfinding overlap tile panel modeled\ns11q1 What is the x,y,width,height of marker relative to frame?\ns11q2 How many pixels is marker's top edge below panel's top edge?\ns11q3 Which of marker and tile has the larger area?\ns11q4 What is the six-digit hex fill of panel?\ns11q5 Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?",
+      "answer": "{\n  \"answers\": {\n    \"s6q1\": [62, 50, 24, 24],\n    \"s6q2\": 12,\n    \"s6q3\": \"tile\",\n    \"s6q4\": \"#9dadf2\",\n    \"s6q5\": true,\n    \"s7q1\": [69, 53, 40, 50],\n    \"s7q2\": 12,\n    \"s7q3\": \"marker\",\n    \"s7q4\": \"#9dadf2\",\n    \"s7q5\": false,\n    \"s8q1\": [76, 56, 24, 26],\n    \"s8q2\": 12,\n    \"s8q3\": \"tile\",\n    \"s8q4\": \"#9dadf2\",\n    \"s8q5\": true,\n    \"s9q1\": [83, 59, 40, 50],\n    \"s9q2\": 12,\n    \"s9q3\": \"marker\",\n    \"s9q4\": \"#9dadf2\",\n    \"s9q5\": false,\n    \"s10q1\": [90, 62, 24, 28],\n    \"s10q2\": 12,\n    \"s10q3\": \"tile\",\n    \"s10q4\": \"#9dadf2\",\n    \"s10q5\": false,\n    \"s11q1\": [97, 65, 40, 50],\n    \"s11q2\": 12,\n    \"s11q3\": \"marker\",\n    \"s11q4\": \"#9dadf2\",\n    \"s11q5\": true\n  }\n}",
+      "usage": {
+        "input": 17763,
+        "output": 458,
+        "cachedInput": 15771,
+        "promptBytes": 5487,
+        "workInput": 4164,
+        "codexUsage": {
+          "input": 47136,
+          "output": 878,
+          "cachedInput": 43269
+        }
+      },
+      "elapsedMs": 12815
+    },
+    {
+      "task": "nested",
+      "representation": "svg",
+      "prompt": "Layout 6\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"170\" fill=\"#f4f3fa\"/>\n<g transform=\"translate(42 38)\">\n<rect id=\"panel\" x=\"0\" y=\"0\" width=\"145\" height=\"100\" fill=\"#9dadf2\"/>\n<rect id=\"marker\" x=\"20\" y=\"12\" width=\"24\" height=\"24\" fill=\"#2841a0\"/>\n</g>\n<rect id=\"tile\" x=\"122\" y=\"42\" width=\"40\" height=\"39\" fill=\"#a74419\"/>\n</svg>\ns6q1 What is the x,y,width,height of marker relative to frame?\ns6q2 How many pixels is marker's top edge below panel's top edge?\ns6q3 Which of marker and tile has the larger area?\ns6q4 What is the six-digit hex fill of panel?\ns6q5 Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?\n\nLayout 7\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"170\" fill=\"#f4f3fa\"/>\n<g transform=\"translate(47 41)\">\n<rect id=\"panel\" x=\"0\" y=\"0\" width=\"145\" height=\"100\" fill=\"#9dadf2\"/>\n<rect id=\"marker\" x=\"22\" y=\"12\" width=\"40\" height=\"50\" fill=\"#2841a0\"/>\n</g>\n<rect id=\"tile\" x=\"123\" y=\"44\" width=\"40\" height=\"38\" fill=\"#a74419\"/>\n</svg>\ns7q1 What is the x,y,width,height of marker relative to frame?\ns7q2 How many pixels is marker's top edge below panel's top edge?\ns7q3 Which of marker and tile has the larger area?\ns7q4 What is the six-digit hex fill of panel?\ns7q5 Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?\n\nLayout 8\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"170\" fill=\"#f4f3fa\"/>\n<g transform=\"translate(52 44)\">\n<rect id=\"panel\" x=\"0\" y=\"0\" width=\"145\" height=\"100\" fill=\"#9dadf2\"/>\n<rect id=\"marker\" x=\"24\" y=\"12\" width=\"24\" height=\"26\" fill=\"#2841a0\"/>\n</g>\n<rect id=\"tile\" x=\"124\" y=\"46\" width=\"40\" height=\"37\" fill=\"#a74419\"/>\n</svg>\ns8q1 What is the x,y,width,height of marker relative to frame?\ns8q2 How many pixels is marker's top edge below panel's top edge?\ns8q3 Which of marker and tile has the larger area?\ns8q4 What is the six-digit hex fill of panel?\ns8q5 Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?\n\nLayout 9\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"170\" fill=\"#f4f3fa\"/>\n<g transform=\"translate(57 47)\">\n<rect id=\"panel\" x=\"0\" y=\"0\" width=\"145\" height=\"100\" fill=\"#9dadf2\"/>\n<rect id=\"marker\" x=\"26\" y=\"12\" width=\"40\" height=\"50\" fill=\"#2841a0\"/>\n</g>\n<rect id=\"tile\" x=\"125\" y=\"48\" width=\"40\" height=\"36\" fill=\"#a74419\"/>\n</svg>\ns9q1 What is the x,y,width,height of marker relative to frame?\ns9q2 How many pixels is marker's top edge below panel's top edge?\ns9q3 Which of marker and tile has the larger area?\ns9q4 What is the six-digit hex fill of panel?\ns9q5 Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?\n\nLayout 10\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"170\" fill=\"#f4f3fa\"/>\n<g transform=\"translate(62 50)\">\n<rect id=\"panel\" x=\"0\" y=\"0\" width=\"145\" height=\"100\" fill=\"#9dadf2\"/>\n<rect id=\"marker\" x=\"28\" y=\"12\" width=\"24\" height=\"28\" fill=\"#2841a0\"/>\n</g>\n<rect id=\"tile\" x=\"126\" y=\"50\" width=\"40\" height=\"35\" fill=\"#a74419\"/>\n</svg>\ns10q1 What is the x,y,width,height of marker relative to frame?\ns10q2 How many pixels is marker's top edge below panel's top edge?\ns10q3 Which of marker and tile has the larger area?\ns10q4 What is the six-digit hex fill of panel?\ns10q5 Set marker's x offset relative to panel to 110px. Does its rectangle intersect tile?\n\nLayout 11\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\">\n<rect id=\"frame\" x=\"0\" y=\"0\" width=\"240\" height=\"170\" fill=\"#f4f3fa\"/>\n<g transform=\"translate(67 53)\">\n<rect id=\"panel\" x=\"0\" y=\"0\" width=\"145\" height=\"100\" fill=\"#9dadf2\"/>\n<rect id=\"marker\" x=\"30\" y=\"12\" width=\"40\" height=\"50\" fill=\"#2841a0\"/>\n</g>\n<rect id=\"tile\" x=\"127\" y=\"52\" width=\"40\" height=\"34\" fill=\"#a74419\"/>\n</svg>\ns11q1 What is the x,y,width,height of marker relative to frame?\ns11q2 How many pixels is marker's top edge below panel's top edge?\ns11q3 Which of marker and tile has the larger area?\ns11q4 What is the six-digit hex fill of panel?\ns11q5 Set marker's x offset relative to panel to 22px. Does its rectangle intersect tile?",
+      "answer": "{\n  \"answers\": {\n    \"s6q1\": [62, 50, 24, 24],\n    \"s6q2\": 12,\n    \"s6q3\": \"tile\",\n    \"s6q4\": \"#9dadf2\",\n    \"s6q5\": true,\n    \"s7q1\": [69, 53, 40, 50],\n    \"s7q2\": 12,\n    \"s7q3\": \"marker\",\n    \"s7q4\": \"#9dadf2\",\n    \"s7q5\": false,\n    \"s8q1\": [76, 56, 24, 26],\n    \"s8q2\": 12,\n    \"s8q3\": \"tile\",\n    \"s8q4\": \"#9dadf2\",\n    \"s8q5\": true,\n    \"s9q1\": [83, 59, 40, 50],\n    \"s9q2\": 12,\n    \"s9q3\": \"marker\",\n    \"s9q4\": \"#9dadf2\",\n    \"s9q5\": false,\n    \"s10q1\": [90, 62, 24, 28],\n    \"s10q2\": 12,\n    \"s10q3\": \"tile\",\n    \"s10q4\": \"#9dadf2\",\n    \"s10q5\": false,\n    \"s11q1\": [97, 65, 40, 50],\n    \"s11q2\": 12,\n    \"s11q3\": \"marker\",\n    \"s11q4\": \"#9dadf2\",\n    \"s11q5\": true\n  }\n}",
+      "usage": {
+        "input": 17559,
+        "output": 473,
+        "cachedInput": 15648,
+        "promptBytes": 4574,
+        "workInput": 3960,
+        "codexUsage": {
+          "input": 46809,
+          "output": 897,
+          "cachedInput": 39050
+        }
+      },
+      "elapsedMs": 13012
+    },
+    {
+      "task": "responsive-grid",
+      "representation": "solui-rows",
+      "prompt": "The box table gives x,y,width,height relative to the named origin. A proposed move relative to a parent changes the corresponding local offset.\n\nLayout 6\nplan index pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 390 844 light 1\nbox frame index stack 0 0 208 176 grid/1 - style=\"layout\"\nbox amber frame stack 8 8 192 42 grid/1 -\nbox teal frame stack 8 56 192 64 grid/1 -\nbox coral frame stack 8 126 192 34 grid/1 -\nview 844 390 light 1\nbox frame index stack 0 0 276 140 grid/3 - style=\"layout\"\nbox amber frame stack 8 8 82.7 42 grid/1 -\nbox teal frame stack 96.7 8 82.7 64 grid/1 -\nbox coral frame stack 185.3 8 82.7 34 grid/1 -\ns6q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns6q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns6q3 In portrait, what is frame's width in CSS pixels?\ns6q4 In portrait, is teal entirely below amber?\n\nLayout 7\nplan index pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 390 844 light 1\nbox frame index stack 0 0 212 178 grid/1 - style=\"layout\"\nbox amber frame stack 8 8 196 43 grid/1 -\nbox teal frame stack 8 57 196 65 grid/1 -\nbox coral frame stack 8 128 196 34 grid/1 -\nview 844 390 light 1\nbox frame index stack 0 0 282 140 grid/3 - style=\"layout\"\nbox amber frame stack 189.3 8 84.7 43 grid/1 -\nbox teal frame stack 98.7 8 84.7 65 grid/1 -\nbox coral frame stack 8 8 84.7 34 grid/1 -\ns7q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns7q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns7q3 In portrait, what is frame's width in CSS pixels?\ns7q4 In portrait, is teal entirely below amber?\n\nLayout 8\nplan index pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 390 844 light 1\nbox frame index stack 0 0 216 180 grid/1 - style=\"layout\"\nbox amber frame stack 8 8 200 44 grid/1 -\nbox teal frame stack 8 58 200 66 grid/1 -\nbox coral frame stack 8 130 200 34 grid/1 -\nview 844 390 light 1\nbox frame index stack 0 0 288 140 grid/3 - style=\"layout\"\nbox amber frame stack 8 8 86.7 44 grid/1 -\nbox teal frame stack 100.7 8 86.7 66 grid/1 -\nbox coral frame stack 193.3 8 86.7 34 grid/1 -\ns8q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns8q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns8q3 In portrait, what is frame's width in CSS pixels?\ns8q4 In portrait, is teal entirely below amber?\n\nLayout 9\nplan index pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 390 844 light 1\nbox frame index stack 0 0 220 182 grid/1 - style=\"layout\"\nbox amber frame stack 8 8 204 45 grid/1 -\nbox teal frame stack 8 59 204 67 grid/1 -\nbox coral frame stack 8 132 204 34 grid/1 -\nview 844 390 light 1\nbox frame index stack 0 0 294 140 grid/3 - style=\"layout\"\nbox amber frame stack 197.3 8 88.7 45 grid/1 -\nbox teal frame stack 102.7 8 88.7 67 grid/1 -\nbox coral frame stack 8 8 88.7 34 grid/1 -\ns9q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns9q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns9q3 In portrait, what is frame's width in CSS pixels?\ns9q4 In portrait, is teal entirely below amber?\n\nLayout 10\nplan index pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 390 844 light 1\nbox frame index stack 0 0 224 184 grid/1 - style=\"layout\"\nbox amber frame stack 8 8 208 46 grid/1 -\nbox teal frame stack 8 60 208 68 grid/1 -\nbox coral frame stack 8 134 208 34 grid/1 -\nview 844 390 light 1\nbox frame index stack 0 0 300 140 grid/3 - style=\"layout\"\nbox amber frame stack 8 8 90.7 46 grid/1 -\nbox teal frame stack 104.7 8 90.7 68 grid/1 -\nbox coral frame stack 201.3 8 90.7 34 grid/1 -\ns10q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns10q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns10q3 In portrait, what is frame's width in CSS pixels?\ns10q4 In portrait, is teal entirely below amber?\n\nLayout 11\nplan index pre-render #6750a4\nbox id parent kind x y w h layout caveats appearance\nfinding code id relativeTo evidence\nunverified intrinsic-font-metrics,browser-and-device-styles,post-action-and-host-state,paint-and-accessibility\norigin frame\nview 390 844 light 1\nbox frame index stack 0 0 228 186 grid/1 - style=\"layout\"\nbox amber frame stack 8 8 212 47 grid/1 -\nbox teal frame stack 8 61 212 69 grid/1 -\nbox coral frame stack 8 136 212 34 grid/1 -\nview 844 390 light 1\nbox frame index stack 0 0 306 140 grid/3 - style=\"layout\"\nbox amber frame stack 205.3 8 92.7 47 grid/1 -\nbox teal frame stack 106.7 8 92.7 69 grid/1 -\nbox coral frame stack 8 8 92.7 34 grid/1 -\ns11q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns11q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns11q3 In portrait, what is frame's width in CSS pixels?\ns11q4 In portrait, is teal entirely below amber?",
+      "answer": "{\n  \"answers\": {\n    \"s6q1\": [8, 56, 192, 64],\n    \"s6q2\": \"coral\",\n    \"s6q3\": 208,\n    \"s6q4\": true,\n    \"s7q1\": [8, 57, 196, 65],\n    \"s7q2\": \"amber\",\n    \"s7q3\": 212,\n    \"s7q4\": true,\n    \"s8q1\": [8, 58, 200, 66],\n    \"s8q2\": \"coral\",\n    \"s8q3\": 216,\n    \"s8q4\": true,\n    \"s9q1\": [8, 59, 204, 67],\n    \"s9q2\": \"amber\",\n    \"s9q3\": 220,\n    \"s9q4\": true,\n    \"s10q1\": [8, 60, 208, 68],\n    \"s10q2\": \"coral\",\n    \"s10q3\": 224,\n    \"s10q4\": true,\n    \"s11q1\": [8, 61, 212, 69],\n    \"s11q2\": \"amber\",\n    \"s11q3\": 228,\n    \"s11q4\": true\n  }\n}",
+      "usage": {
+        "input": 15966,
+        "output": 310,
+        "cachedInput": 14096,
+        "promptBytes": 5960,
+        "workInput": 2367,
+        "codexUsage": {
+          "input": 29565,
+          "output": 315,
+          "cachedInput": 23312
+        }
+      },
+      "elapsedMs": 13717
+    },
+    {
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "prompt": "Layout 6\n<!doctype html><html lang=\"en\" dir=\"ltr\"><meta charset=\"utf-8\"><title>Grid</title>\n<style>\n#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:276px;\nheight:140px;padding:8px;gap:6px;align-content:start}\n#amber{height:42px}#teal{height:64px}#coral{height:34px}\n@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:208px;height:176px}}\n</style><main><section id=\"frame\"><div id=\"amber\"></div><div id=\"teal\"></div><div id=\"coral\"></div></section></main></html>\ns6q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns6q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns6q3 In portrait, what is frame's width in CSS pixels?\ns6q4 In portrait, is teal entirely below amber?\n\nLayout 7\n<!doctype html><html lang=\"en\" dir=\"rtl\"><meta charset=\"utf-8\"><title>Grid</title>\n<style>\n#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:282px;\nheight:140px;padding:8px;gap:6px;align-content:start}\n#amber{height:43px}#teal{height:65px}#coral{height:34px}\n@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:212px;height:178px}}\n</style><main><section id=\"frame\"><div id=\"amber\"></div><div id=\"teal\"></div><div id=\"coral\"></div></section></main></html>\ns7q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns7q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns7q3 In portrait, what is frame's width in CSS pixels?\ns7q4 In portrait, is teal entirely below amber?\n\nLayout 8\n<!doctype html><html lang=\"en\" dir=\"ltr\"><meta charset=\"utf-8\"><title>Grid</title>\n<style>\n#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:288px;\nheight:140px;padding:8px;gap:6px;align-content:start}\n#amber{height:44px}#teal{height:66px}#coral{height:34px}\n@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:216px;height:180px}}\n</style><main><section id=\"frame\"><div id=\"amber\"></div><div id=\"teal\"></div><div id=\"coral\"></div></section></main></html>\ns8q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns8q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns8q3 In portrait, what is frame's width in CSS pixels?\ns8q4 In portrait, is teal entirely below amber?\n\nLayout 9\n<!doctype html><html lang=\"en\" dir=\"rtl\"><meta charset=\"utf-8\"><title>Grid</title>\n<style>\n#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:294px;\nheight:140px;padding:8px;gap:6px;align-content:start}\n#amber{height:45px}#teal{height:67px}#coral{height:34px}\n@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:220px;height:182px}}\n</style><main><section id=\"frame\"><div id=\"amber\"></div><div id=\"teal\"></div><div id=\"coral\"></div></section></main></html>\ns9q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns9q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns9q3 In portrait, what is frame's width in CSS pixels?\ns9q4 In portrait, is teal entirely below amber?\n\nLayout 10\n<!doctype html><html lang=\"en\" dir=\"ltr\"><meta charset=\"utf-8\"><title>Grid</title>\n<style>\n#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:300px;\nheight:140px;padding:8px;gap:6px;align-content:start}\n#amber{height:46px}#teal{height:68px}#coral{height:34px}\n@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:224px;height:184px}}\n</style><main><section id=\"frame\"><div id=\"amber\"></div><div id=\"teal\"></div><div id=\"coral\"></div></section></main></html>\ns10q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns10q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns10q3 In portrait, what is frame's width in CSS pixels?\ns10q4 In portrait, is teal entirely below amber?\n\nLayout 11\n<!doctype html><html lang=\"en\" dir=\"rtl\"><meta charset=\"utf-8\"><title>Grid</title>\n<style>\n#frame{box-sizing:border-box; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:306px;\nheight:140px;padding:8px;gap:6px;align-content:start}\n#amber{height:47px}#teal{height:69px}#coral{height:34px}\n@media(max-width:599px){#frame{grid-template-columns:minmax(0,1fr);width:228px;height:186px}}\n</style><main><section id=\"frame\"><div id=\"amber\"></div><div id=\"teal\"></div><div id=\"coral\"></div></section></main></html>\ns11q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns11q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns11q3 In portrait, what is frame's width in CSS pixels?\ns11q4 In portrait, is teal entirely below amber?",
+      "answer": "{\n  \"answers\": {\n    \"s6q1\": [8, 56, 192, 64],\n    \"s6q2\": \"coral\",\n    \"s6q3\": 208,\n    \"s6q4\": true,\n    \"s7q1\": [8, 57, 196, 65],\n    \"s7q2\": \"amber\",\n    \"s7q3\": 212,\n    \"s7q4\": true,\n    \"s8q1\": [8, 58, 200, 66],\n    \"s8q2\": \"coral\",\n    \"s8q3\": 216,\n    \"s8q4\": true,\n    \"s9q1\": [8, 59, 204, 67],\n    \"s9q2\": \"amber\",\n    \"s9q3\": 220,\n    \"s9q4\": true,\n    \"s10q1\": [8, 60, 208, 68],\n    \"s10q2\": \"coral\",\n    \"s10q3\": 224,\n    \"s10q4\": true,\n    \"s11q1\": [8, 61, 212, 69],\n    \"s11q2\": \"amber\",\n    \"s11q3\": 228,\n    \"s11q4\": true\n  }\n}",
+      "usage": {
+        "input": 15651,
+        "output": 351,
+        "cachedInput": 14096,
+        "promptBytes": 4971,
+        "workInput": 2052,
+        "codexUsage": {
+          "input": 29250,
+          "output": 356,
+          "cachedInput": 23312
+        }
+      },
+      "elapsedMs": 16810
+    },
+    {
+      "task": "responsive-grid",
+      "representation": "solui-source",
+      "prompt": "A SOLUI stack is a box. With position=absolute, x and y are offsets from the nearest positioned ancestor. Numeric dimensions are CSS pixels. bg is fill. Inline @ properties style the element. A page supplies a main container. Grid columns divide the content width evenly after gaps. At compact applies below 600px. Column one is on the right in RTL. Numeric dimensions are CSS pixels.\n\nLayout 6\napp gridExample version=1 brand=false dir=ltr{\nstyle layout display=grid columns=3 width=276 height=140 padding=8 gap=6{\nat compact columns=1 width=208 height=176\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=42\nstack teal @height=64\nstack coral @height=34\n}\n}\n}\n\ns6q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns6q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns6q3 In portrait, what is frame's width in CSS pixels?\ns6q4 In portrait, is teal entirely below amber?\n\nLayout 7\napp gridExample version=1 brand=false dir=rtl{\nstyle layout display=grid columns=3 width=282 height=140 padding=8 gap=6{\nat compact columns=1 width=212 height=178\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=43\nstack teal @height=65\nstack coral @height=34\n}\n}\n}\n\ns7q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns7q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns7q3 In portrait, what is frame's width in CSS pixels?\ns7q4 In portrait, is teal entirely below amber?\n\nLayout 8\napp gridExample version=1 brand=false dir=ltr{\nstyle layout display=grid columns=3 width=288 height=140 padding=8 gap=6{\nat compact columns=1 width=216 height=180\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=44\nstack teal @height=66\nstack coral @height=34\n}\n}\n}\n\ns8q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns8q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns8q3 In portrait, what is frame's width in CSS pixels?\ns8q4 In portrait, is teal entirely below amber?\n\nLayout 9\napp gridExample version=1 brand=false dir=rtl{\nstyle layout display=grid columns=3 width=294 height=140 padding=8 gap=6{\nat compact columns=1 width=220 height=182\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=45\nstack teal @height=67\nstack coral @height=34\n}\n}\n}\n\ns9q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns9q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns9q3 In portrait, what is frame's width in CSS pixels?\ns9q4 In portrait, is teal entirely below amber?\n\nLayout 10\napp gridExample version=1 brand=false dir=ltr{\nstyle layout display=grid columns=3 width=300 height=140 padding=8 gap=6{\nat compact columns=1 width=224 height=184\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=46\nstack teal @height=68\nstack coral @height=34\n}\n}\n}\n\ns10q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns10q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns10q3 In portrait, what is frame's width in CSS pixels?\ns10q4 In portrait, is teal entirely below amber?\n\nLayout 11\napp gridExample version=1 brand=false dir=rtl{\nstyle layout display=grid columns=3 width=306 height=140 padding=8 gap=6{\nat compact columns=1 width=228 height=186\n}\npage index \"Grid\"{\nstack frame style=layout{\nstack amber @height=47\nstack teal @height=69\nstack coral @height=34\n}\n}\n}\n\ns11q1 In portrait (390x844), what is teal's rectangle relative to frame?\ns11q2 In landscape (844x390), which of amber, teal and coral is farthest right?\ns11q3 In portrait, what is frame's width in CSS pixels?\ns11q4 In portrait, is teal entirely below amber?",
+      "answer": "{\n  \"answers\": {\n    \"s6q1\": [8, 56, 192, 64],\n    \"s6q2\": \"coral\",\n    \"s6q3\": 208,\n    \"s6q4\": true,\n    \"s7q1\": [8, 57, 196, 65],\n    \"s7q2\": \"amber\",\n    \"s7q3\": 212,\n    \"s7q4\": true,\n    \"s8q1\": [8, 58, 200, 66],\n    \"s8q2\": \"coral\",\n    \"s8q3\": 216,\n    \"s8q4\": true,\n    \"s9q1\": [8, 59, 204, 67],\n    \"s9q2\": \"amber\",\n    \"s9q3\": 220,\n    \"s9q4\": true,\n    \"s10q1\": [8, 60, 208, 68],\n    \"s10q2\": \"coral\",\n    \"s10q3\": 224,\n    \"s10q4\": true,\n    \"s11q1\": [8, 61, 212, 69],\n    \"s11q2\": \"amber\",\n    \"s11q3\": 228,\n    \"s11q4\": true\n  }\n}",
+      "usage": {
+        "input": 15186,
+        "output": 466,
+        "cachedInput": 14096,
+        "promptBytes": 3923,
+        "workInput": 1587,
+        "codexUsage": {
+          "input": 28785,
+          "output": 471,
+          "cachedInput": 27408
+        }
+      },
+      "elapsedMs": 16909
+    }
+  ],
+  "runs": [
+    {
+      "seed": 6,
+      "task": "static",
+      "representation": "svg",
+      "expected": [
+        [
+          30,
+          30,
+          74,
+          36
+        ],
+        "teal",
+        24,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          30,
+          30,
+          74,
+          36
+        ],
+        "teal",
+        24,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 7,
+      "task": "static",
+      "representation": "svg",
+      "expected": [
+        [
+          33,
+          32,
+          78,
+          36
+        ],
+        "teal",
+        22,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          33,
+          32,
+          78,
+          36
+        ],
+        "teal",
+        22,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 8,
+      "task": "static",
+      "representation": "svg",
+      "expected": [
+        [
+          36,
+          34,
+          82,
+          36
+        ],
+        "teal",
+        20,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          36,
+          34,
+          82,
+          36
+        ],
+        "teal",
+        20,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 9,
+      "task": "static",
+      "representation": "svg",
+      "expected": [
+        [
+          39,
+          36,
+          86,
+          36
+        ],
+        "teal",
+        18,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          39,
+          36,
+          86,
+          36
+        ],
+        "teal",
+        18,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 10,
+      "task": "static",
+      "representation": "svg",
+      "expected": [
+        [
+          42,
+          38,
+          90,
+          36
+        ],
+        "teal",
+        16,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          42,
+          38,
+          90,
+          36
+        ],
+        "teal",
+        16,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 11,
+      "task": "static",
+      "representation": "svg",
+      "expected": [
+        [
+          45,
+          40,
+          94,
+          36
+        ],
+        "teal",
+        14,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          45,
+          40,
+          94,
+          36
+        ],
+        "teal",
+        14,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6,
+      "task": "static",
+      "representation": "solui-source",
+      "expected": [
+        [
+          30,
+          30,
+          74,
+          36
+        ],
+        "teal",
+        24,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          30,
+          30,
+          74,
+          36
+        ],
+        "teal",
+        24,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 7,
+      "task": "static",
+      "representation": "solui-source",
+      "expected": [
+        [
+          33,
+          32,
+          78,
+          36
+        ],
+        "teal",
+        22,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          33,
+          32,
+          78,
+          36
+        ],
+        "teal",
+        22,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 8,
+      "task": "static",
+      "representation": "solui-source",
+      "expected": [
+        [
+          36,
+          34,
+          82,
+          36
+        ],
+        "teal",
+        20,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          36,
+          34,
+          82,
+          36
+        ],
+        "teal",
+        20,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 9,
+      "task": "static",
+      "representation": "solui-source",
+      "expected": [
+        [
+          39,
+          36,
+          86,
+          36
+        ],
+        "teal",
+        18,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          39,
+          36,
+          86,
+          36
+        ],
+        "teal",
+        18,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 10,
+      "task": "static",
+      "representation": "solui-source",
+      "expected": [
+        [
+          42,
+          38,
+          90,
+          36
+        ],
+        "teal",
+        16,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          42,
+          38,
+          90,
+          36
+        ],
+        "teal",
+        16,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 11,
+      "task": "static",
+      "representation": "solui-source",
+      "expected": [
+        [
+          45,
+          40,
+          94,
+          36
+        ],
+        "teal",
+        14,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          45,
+          40,
+          94,
+          36
+        ],
+        "teal",
+        14,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6,
+      "task": "static",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          30,
+          30,
+          74,
+          36
+        ],
+        "teal",
+        24,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          30,
+          30,
+          74,
+          36
+        ],
+        "teal",
+        24,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 7,
+      "task": "static",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          33,
+          32,
+          78,
+          36
+        ],
+        "teal",
+        22,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          33,
+          32,
+          78,
+          36
+        ],
+        "teal",
+        22,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 8,
+      "task": "static",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          36,
+          34,
+          82,
+          36
+        ],
+        "teal",
+        20,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          36,
+          34,
+          82,
+          36
+        ],
+        "teal",
+        20,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 9,
+      "task": "static",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          39,
+          36,
+          86,
+          36
+        ],
+        "teal",
+        18,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          39,
+          36,
+          86,
+          36
+        ],
+        "teal",
+        18,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 10,
+      "task": "static",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          42,
+          38,
+          90,
+          36
+        ],
+        "teal",
+        16,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          42,
+          38,
+          90,
+          36
+        ],
+        "teal",
+        16,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 11,
+      "task": "static",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          45,
+          40,
+          94,
+          36
+        ],
+        "teal",
+        14,
+        "#b13c45",
+        true
+      ],
+      "actual": [
+        [
+          45,
+          40,
+          94,
+          36
+        ],
+        "teal",
+        14,
+        "#b13c45",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6,
+      "task": "nested",
+      "representation": "solui-source",
+      "expected": [
+        [
+          62,
+          50,
+          24,
+          24
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "actual": [
+        [
+          62,
+          50,
+          24,
+          24
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 7,
+      "task": "nested",
+      "representation": "solui-source",
+      "expected": [
+        [
+          69,
+          53,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "actual": [
+        [
+          69,
+          53,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 8,
+      "task": "nested",
+      "representation": "solui-source",
+      "expected": [
+        [
+          76,
+          56,
+          24,
+          26
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "actual": [
+        [
+          76,
+          56,
+          24,
+          26
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 9,
+      "task": "nested",
+      "representation": "solui-source",
+      "expected": [
+        [
+          83,
+          59,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "actual": [
+        [
+          83,
+          59,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 10,
+      "task": "nested",
+      "representation": "solui-source",
+      "expected": [
+        [
+          90,
+          62,
+          24,
+          28
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        false
+      ],
+      "actual": [
+        [
+          90,
+          62,
+          24,
+          28
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 11,
+      "task": "nested",
+      "representation": "solui-source",
+      "expected": [
+        [
+          97,
+          65,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        true
+      ],
+      "actual": [
+        [
+          97,
+          65,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6,
+      "task": "nested",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          62,
+          50,
+          24,
+          24
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "actual": [
+        [
+          62,
+          50,
+          24,
+          24
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 7,
+      "task": "nested",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          69,
+          53,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "actual": [
+        [
+          69,
+          53,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 8,
+      "task": "nested",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          76,
+          56,
+          24,
+          26
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "actual": [
+        [
+          76,
+          56,
+          24,
+          26
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 9,
+      "task": "nested",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          83,
+          59,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "actual": [
+        [
+          83,
+          59,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 10,
+      "task": "nested",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          90,
+          62,
+          24,
+          28
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        false
+      ],
+      "actual": [
+        [
+          90,
+          62,
+          24,
+          28
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 11,
+      "task": "nested",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          97,
+          65,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        true
+      ],
+      "actual": [
+        [
+          97,
+          65,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6,
+      "task": "nested",
+      "representation": "svg",
+      "expected": [
+        [
+          62,
+          50,
+          24,
+          24
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "actual": [
+        [
+          62,
+          50,
+          24,
+          24
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 7,
+      "task": "nested",
+      "representation": "svg",
+      "expected": [
+        [
+          69,
+          53,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "actual": [
+        [
+          69,
+          53,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 8,
+      "task": "nested",
+      "representation": "svg",
+      "expected": [
+        [
+          76,
+          56,
+          24,
+          26
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "actual": [
+        [
+          76,
+          56,
+          24,
+          26
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 9,
+      "task": "nested",
+      "representation": "svg",
+      "expected": [
+        [
+          83,
+          59,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "actual": [
+        [
+          83,
+          59,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 10,
+      "task": "nested",
+      "representation": "svg",
+      "expected": [
+        [
+          90,
+          62,
+          24,
+          28
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        false
+      ],
+      "actual": [
+        [
+          90,
+          62,
+          24,
+          28
+        ],
+        12,
+        "tile",
+        "#9dadf2",
+        false
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 11,
+      "task": "nested",
+      "representation": "svg",
+      "expected": [
+        [
+          97,
+          65,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        true
+      ],
+      "actual": [
+        [
+          97,
+          65,
+          40,
+          50
+        ],
+        12,
+        "marker",
+        "#9dadf2",
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6,
+      "task": "responsive-grid",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          8,
+          56,
+          192,
+          64
+        ],
+        "coral",
+        208,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          56,
+          192,
+          64
+        ],
+        "coral",
+        208,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 7,
+      "task": "responsive-grid",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          8,
+          57,
+          196,
+          65
+        ],
+        "amber",
+        212,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          57,
+          196,
+          65
+        ],
+        "amber",
+        212,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 8,
+      "task": "responsive-grid",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          8,
+          58,
+          200,
+          66
+        ],
+        "coral",
+        216,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          58,
+          200,
+          66
+        ],
+        "coral",
+        216,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 9,
+      "task": "responsive-grid",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          8,
+          59,
+          204,
+          67
+        ],
+        "amber",
+        220,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          59,
+          204,
+          67
+        ],
+        "amber",
+        220,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 10,
+      "task": "responsive-grid",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          8,
+          60,
+          208,
+          68
+        ],
+        "coral",
+        224,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          60,
+          208,
+          68
+        ],
+        "coral",
+        224,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 11,
+      "task": "responsive-grid",
+      "representation": "solui-rows",
+      "expected": [
+        [
+          8,
+          61,
+          212,
+          69
+        ],
+        "amber",
+        228,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          61,
+          212,
+          69
+        ],
+        "amber",
+        228,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6,
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "expected": [
+        [
+          8,
+          56,
+          192,
+          64
+        ],
+        "coral",
+        208,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          56,
+          192,
+          64
+        ],
+        "coral",
+        208,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 7,
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "expected": [
+        [
+          8,
+          57,
+          196,
+          65
+        ],
+        "amber",
+        212,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          57,
+          196,
+          65
+        ],
+        "amber",
+        212,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 8,
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "expected": [
+        [
+          8,
+          58,
+          200,
+          66
+        ],
+        "coral",
+        216,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          58,
+          200,
+          66
+        ],
+        "coral",
+        216,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 9,
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "expected": [
+        [
+          8,
+          59,
+          204,
+          67
+        ],
+        "amber",
+        220,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          59,
+          204,
+          67
+        ],
+        "amber",
+        220,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 10,
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "expected": [
+        [
+          8,
+          60,
+          208,
+          68
+        ],
+        "coral",
+        224,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          60,
+          208,
+          68
+        ],
+        "coral",
+        224,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 11,
+      "task": "responsive-grid",
+      "representation": "html-css",
+      "expected": [
+        [
+          8,
+          61,
+          212,
+          69
+        ],
+        "amber",
+        228,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          61,
+          212,
+          69
+        ],
+        "amber",
+        228,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 6,
+      "task": "responsive-grid",
+      "representation": "solui-source",
+      "expected": [
+        [
+          8,
+          56,
+          192,
+          64
+        ],
+        "coral",
+        208,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          56,
+          192,
+          64
+        ],
+        "coral",
+        208,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 7,
+      "task": "responsive-grid",
+      "representation": "solui-source",
+      "expected": [
+        [
+          8,
+          57,
+          196,
+          65
+        ],
+        "amber",
+        212,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          57,
+          196,
+          65
+        ],
+        "amber",
+        212,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 8,
+      "task": "responsive-grid",
+      "representation": "solui-source",
+      "expected": [
+        [
+          8,
+          58,
+          200,
+          66
+        ],
+        "coral",
+        216,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          58,
+          200,
+          66
+        ],
+        "coral",
+        216,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 9,
+      "task": "responsive-grid",
+      "representation": "solui-source",
+      "expected": [
+        [
+          8,
+          59,
+          204,
+          67
+        ],
+        "amber",
+        220,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          59,
+          204,
+          67
+        ],
+        "amber",
+        220,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 10,
+      "task": "responsive-grid",
+      "representation": "solui-source",
+      "expected": [
+        [
+          8,
+          60,
+          208,
+          68
+        ],
+        "coral",
+        224,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          60,
+          208,
+          68
+        ],
+        "coral",
+        224,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "seed": 11,
+      "task": "responsive-grid",
+      "representation": "solui-source",
+      "expected": [
+        [
+          8,
+          61,
+          212,
+          69
+        ],
+        "amber",
+        228,
+        true
+      ],
+      "actual": [
+        [
+          8,
+          61,
+          212,
+          69
+        ],
+        "amber",
+        228,
+        true
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "summary": {
+    "static:svg": {
+      "correct": 30,
+      "questions": 30
+    },
+    "static:solui-source": {
+      "correct": 30,
+      "questions": 30
+    },
+    "static:solui-rows": {
+      "correct": 30,
+      "questions": 30
+    },
+    "nested:solui-source": {
+      "correct": 30,
+      "questions": 30
+    },
+    "nested:solui-rows": {
+      "correct": 30,
+      "questions": 30
+    },
+    "nested:svg": {
+      "correct": 30,
+      "questions": 30
+    },
+    "responsive-grid:solui-rows": {
+      "correct": 24,
+      "questions": 24
+    },
+    "responsive-grid:html-css": {
+      "correct": 24,
+      "questions": 24
+    },
+    "responsive-grid:solui-source": {
+      "correct": 24,
+      "questions": 24
+    }
+  },
+  "comparisons": [
+    {
+      "task": "static",
+      "candidate": "solui-source",
+      "baseline": "svg",
+      "seeds": 6,
+      "questions": 30,
+      "observed": 30,
+      "svg": 30,
+      "lower95": 0.05,
+      "passed": true
+    },
+    {
+      "task": "static",
+      "candidate": "solui-rows",
+      "baseline": "svg",
+      "seeds": 6,
+      "questions": 30,
+      "observed": 30,
+      "svg": 30,
+      "lower95": 0.05,
+      "passed": true
+    },
+    {
+      "task": "nested",
+      "candidate": "solui-source",
+      "baseline": "svg",
+      "seeds": 6,
+      "questions": 30,
+      "observed": 30,
+      "svg": 30,
+      "lower95": 0.05,
+      "passed": true
+    },
+    {
+      "task": "nested",
+      "candidate": "solui-rows",
+      "baseline": "svg",
+      "seeds": 6,
+      "questions": 30,
+      "observed": 30,
+      "svg": 30,
+      "lower95": 0.05,
+      "passed": true
+    },
+    {
+      "task": "responsive-grid",
+      "candidate": "solui-source",
+      "baseline": "html-css",
+      "seeds": 6,
+      "questions": 24,
+      "observed": 24,
+      "baselineCorrect": 24,
+      "lower95": 0.050000000000000044
+    },
+    {
+      "task": "responsive-grid",
+      "candidate": "solui-rows",
+      "baseline": "html-css",
+      "seeds": 6,
+      "questions": 24,
+      "observed": 24,
+      "baselineCorrect": 24,
+      "lower95": 0.050000000000000044
+    }
+  ],
+  "setup": {
+    "static/svg": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    },
+    "static/solui-source": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    },
+    "static/solui-rows": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 13312,
+      "promptBytes": 95
+    },
+    "responsive/solui-rows": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    },
+    "responsive/html-css": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    },
+    "responsive/solui-source": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 13312,
+      "promptBytes": 95
+    }
+  }
+}

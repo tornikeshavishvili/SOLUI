@@ -173,7 +173,7 @@ async function verifyNative(fixtures) {
     const browser = await browserType.launch();
     try {
       const page = await browser.newPage();
-      for (const { seed, markup, oracleFor } of fixtures) {
+      for (const { seed, fixture, markup, oracleFor } of fixtures) {
         for (const { width, height } of layouts) {
           await page.setViewportSize({ width, height });
           await page.setContent(markup);
@@ -189,7 +189,7 @@ async function verifyNative(fixtures) {
             box.map((value, index) => Math.abs(value - oracle[id][index]))));
           const elements = Object.entries(oracle).map(([id, box]) => [id, "", id === "frame" ? null : "frame", box]);
           const relations = checkRelations(elements, new Map(Object.entries(boxes)));
-          results.push({ engine, browser: browser.version(), seed, width, height, boxes, oracle, maxError,
+          results.push({ engine, browser: browser.version(), ...(fixture && { fixture }), seed, width, height, boxes, oracle, maxError,
             relations, passed: relationsAgree(relations) });
         }
       }
@@ -267,8 +267,13 @@ try {
     const { html, phone, wide } = gridCase(seed % 2 === 1, seed);
     return { seed, markup: html, oracleFor: width => width < 600 ? phone : wide };
   })) : [];
-  const nativeSvg = equivalentNested ? await verifyNative(nested.map(({ seed, svg, boxes }) =>
-    ({ seed, markup: svg, oracleFor: () => boxes }))) : [];
+  const nativeSvg = equivalentNested ? await verifyNative([
+    ...seeds.map(seed => {
+      const { svg, base } = spatialCase(seed);
+      return { seed, fixture: "static", markup: svg, oracleFor: () => base };
+    }),
+    ...nested.map(({ seed, svg, boxes }) => ({ seed, fixture: "nested", markup: svg, oracleFor: () => boxes })),
+  ]) : [];
   const result = { protocol: "spatial-browser-v7", scope: releaseAppsOnly ? "release-apps" : "full",
     node: process.version, platform: process.platform, playwright, firstSeed, layouts, engines,
     modeledByEngine, summary, cases,

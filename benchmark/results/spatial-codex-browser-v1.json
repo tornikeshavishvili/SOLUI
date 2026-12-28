@@ -1,0 +1,1888 @@
+{
+  "protocol": "spatial-browser-v7",
+  "scope": "full",
+  "node": "v24.21.0",
+  "platform": "win32",
+  "playwright": "1.66.1",
+  "firstSeed": 6,
+  "layouts": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "width": 844,
+      "height": 390
+    },
+    {
+      "width": 320,
+      "height": 800,
+      "textScale": 2
+    }
+  ],
+  "engines": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "modeledByEngine": [
+    {
+      "engine": "chromium",
+      "boxes": 660,
+      "within2px": 660
+    },
+    {
+      "engine": "firefox",
+      "boxes": 660,
+      "within2px": 660
+    },
+    {
+      "engine": "webkit",
+      "boxes": 660,
+      "within2px": 660
+    }
+  ],
+  "summary": [
+    {
+      "name": "geometry-6",
+      "predictionMs": 8.682400000000001,
+      "browserMs": 2913.746,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "revision-6",
+      "predictionMs": 0.7898999999997613,
+      "browserMs": 2877.3192,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 12,
+          "found": 12,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "inline-6",
+      "predictionMs": 0.5841000000000349,
+      "browserMs": 2809.487,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "geometry-7",
+      "predictionMs": 0.7716000000000349,
+      "browserMs": 2789.6782999999996,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "revision-7",
+      "predictionMs": 0.5648000000001048,
+      "browserMs": 2795.5162,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 12,
+          "found": 12,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "inline-7",
+      "predictionMs": 0.5780999999988126,
+      "browserMs": 2794.2094000000016,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "geometry-8",
+      "predictionMs": 0.6199000000015076,
+      "browserMs": 2863.5265,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "revision-8",
+      "predictionMs": 0.5830999999998312,
+      "browserMs": 2840.692899999998,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 12,
+          "found": 12,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "inline-8",
+      "predictionMs": 0.5776000000005297,
+      "browserMs": 2808.5838000000003,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "geometry-9",
+      "predictionMs": 0.4521999999997206,
+      "browserMs": 2812.8384000000005,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "revision-9",
+      "predictionMs": 0.49870000000009895,
+      "browserMs": 2791.576399999998,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 12,
+          "found": 12,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "inline-9",
+      "predictionMs": 0.505700000001525,
+      "browserMs": 2864.1939999999995,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "geometry-10",
+      "predictionMs": 0.49390000000130385,
+      "browserMs": 3082.7511000000013,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "revision-10",
+      "predictionMs": 0.5206000000034692,
+      "browserMs": 2823.2567999999956,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 12,
+          "found": 12,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "inline-10",
+      "predictionMs": 0.5112000000008265,
+      "browserMs": 2790.915399999998,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "geometry-11",
+      "predictionMs": 0.5051000000021304,
+      "browserMs": 2826.8143000000055,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "revision-11",
+      "predictionMs": 0.5642000000007101,
+      "browserMs": 2854.8691000000035,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 12,
+          "found": 12,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "inline-11",
+      "predictionMs": 0.5553999999974621,
+      "browserMs": 2878.0832999999984,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "grid-ltr",
+      "predictionMs": 0.4879999999975553,
+      "browserMs": 2879.559199999996,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "grid-rtl",
+      "predictionMs": 0.7699000000066007,
+      "browserMs": 2798.6630000000005,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "matched-grid-6",
+      "predictionMs": 0.4793999999965308,
+      "browserMs": 2841.191200000001,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "matched-grid-7",
+      "predictionMs": 0.53519999999844,
+      "browserMs": 2911.7608000000037,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "matched-grid-8",
+      "predictionMs": 0.4268999999985681,
+      "browserMs": 2840.1079000000027,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "matched-grid-9",
+      "predictionMs": 0.5513000000064494,
+      "browserMs": 2833.0745999999926,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "matched-grid-10",
+      "predictionMs": 0.557699999990291,
+      "browserMs": 2790.999499999991,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "matched-grid-11",
+      "predictionMs": 0.46149999999033753,
+      "browserMs": 2850.0337,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "nested-6",
+      "predictionMs": 0.44759999999951106,
+      "browserMs": 2883.0674,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 12,
+          "matched": 12
+        },
+        "verticalOrder": {
+          "total": 12,
+          "matched": 12
+        },
+        "overlap": {
+          "total": 12,
+          "expected": 12,
+          "found": 12,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "nested-7",
+      "predictionMs": 0.4992999999958556,
+      "browserMs": 2883.4245999999985,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 12,
+          "matched": 12
+        },
+        "verticalOrder": {
+          "total": 12,
+          "matched": 12
+        },
+        "overlap": {
+          "total": 12,
+          "expected": 12,
+          "found": 12,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "nested-8",
+      "predictionMs": 0.5457000000023982,
+      "browserMs": 2799.8007999999973,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 12,
+          "matched": 12
+        },
+        "verticalOrder": {
+          "total": 12,
+          "matched": 12
+        },
+        "overlap": {
+          "total": 12,
+          "expected": 12,
+          "found": 12,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "nested-9",
+      "predictionMs": 0.6199999999953434,
+      "browserMs": 2905.1777,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 12,
+          "matched": 12
+        },
+        "verticalOrder": {
+          "total": 12,
+          "matched": 12
+        },
+        "overlap": {
+          "total": 12,
+          "expected": 12,
+          "found": 12,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "nested-10",
+      "predictionMs": 0.4676000000035856,
+      "browserMs": 2886.23060000001,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 12,
+          "matched": 12
+        },
+        "verticalOrder": {
+          "total": 12,
+          "matched": 12
+        },
+        "overlap": {
+          "total": 12,
+          "expected": 12,
+          "found": 12,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "nested-11",
+      "predictionMs": 0.5175000000017462,
+      "browserMs": 2910.9256999999925,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 12,
+          "matched": 12
+        },
+        "verticalOrder": {
+          "total": 12,
+          "matched": 12
+        },
+        "overlap": {
+          "total": 12,
+          "expected": 12,
+          "found": 12,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 48,
+          "found": 48,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "clipping",
+      "predictionMs": 0.4748000000108732,
+      "browserMs": 2840.3276999999944,
+      "matched": 60,
+      "within2px": 60,
+      "modeled": 60,
+      "modeledWithin2px": 60,
+      "oracleBoxes": 48,
+      "oracleObserved": 48,
+      "oracleWithin1px": 48,
+      "oracleModeled": 48,
+      "overlapChecks": 12,
+      "overlapCorrect": 12,
+      "clippingChecks": 12,
+      "clippingCorrect": 12,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 48,
+          "expected": 36,
+          "found": 36,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "appointment",
+      "predictionMs": 2.4778999999980442,
+      "browserMs": 4520.928599999999,
+      "matched": 192,
+      "within2px": 144,
+      "modeled": 0,
+      "modeledWithin2px": 0,
+      "oracleBoxes": 0,
+      "oracleObserved": 0,
+      "oracleWithin1px": 0,
+      "oracleModeled": 0,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 108,
+          "matched": 108
+        },
+        "verticalOrder": {
+          "total": 108,
+          "matched": 108
+        },
+        "overlap": {
+          "total": 108,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 168,
+          "expected": 168,
+          "found": 168,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "workboard",
+      "predictionMs": 8.587799999993877,
+      "browserMs": 4488.823100000009,
+      "matched": 480,
+      "within2px": 101,
+      "modeled": 0,
+      "modeledWithin2px": 0,
+      "oracleBoxes": 0,
+      "oracleObserved": 0,
+      "oracleWithin1px": 0,
+      "oracleModeled": 0,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 564,
+          "matched": 564
+        },
+        "verticalOrder": {
+          "total": 564,
+          "matched": 558
+        },
+        "overlap": {
+          "total": 564,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 456,
+          "expected": 456,
+          "found": 456,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "availability",
+      "predictionMs": 1.897899999996298,
+      "browserMs": 3054.103099999993,
+      "matched": 96,
+      "within2px": 42,
+      "modeled": 0,
+      "modeledWithin2px": 0,
+      "oracleBoxes": 0,
+      "oracleObserved": 0,
+      "oracleWithin1px": 0,
+      "oracleModeled": 0,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 36,
+          "matched": 35
+        },
+        "verticalOrder": {
+          "total": 36,
+          "matched": 36
+        },
+        "overlap": {
+          "total": 36,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 72,
+          "expected": 72,
+          "found": 72,
+          "falseAlarms": 0
+        }
+      }
+    },
+    {
+      "name": "directory",
+      "predictionMs": 3.0936000000074273,
+      "browserMs": 2971.0436999999947,
+      "matched": 156,
+      "within2px": 156,
+      "modeled": 0,
+      "modeledWithin2px": 0,
+      "oracleBoxes": 0,
+      "oracleObserved": 0,
+      "oracleWithin1px": 0,
+      "oracleModeled": 0,
+      "overlapChecks": 0,
+      "overlapCorrect": 0,
+      "clippingChecks": 0,
+      "clippingCorrect": 0,
+      "missingInPlan": 0,
+      "missingInBrowser": 0,
+      "layoutRelations": {
+        "horizontalOrder": {
+          "total": 96,
+          "matched": 96
+        },
+        "verticalOrder": {
+          "total": 96,
+          "matched": 96
+        },
+        "overlap": {
+          "total": 96,
+          "expected": 0,
+          "found": 0,
+          "falseAlarms": 0
+        },
+        "containment": {
+          "total": 120,
+          "expected": 120,
+          "found": 120,
+          "falseAlarms": 0
+        }
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "geometry-6",
+      "sourceSha256": "eab0efe03aff17f47daa4541bb6736d0a43f65457e21d14ea3ca7a0953c49a54"
+    },
+    {
+      "name": "revision-6",
+      "sourceSha256": "2b4b39222cd755e094b1b3513441a988fec9c9a864836d4622eb3fe055a59013"
+    },
+    {
+      "name": "inline-6",
+      "sourceSha256": "8e8faa55a22512f398681eea3da4cde2c5fe5e16aad8e9dc4a6c15edd9e0734c"
+    },
+    {
+      "name": "geometry-7",
+      "sourceSha256": "82761eea3920bcb0032a21158ae07986809bca36a9924ab264459077c6fcfe45"
+    },
+    {
+      "name": "revision-7",
+      "sourceSha256": "3614ca78bfec3ab065932572bddda6e93e0d09cb62ebb1fb800a64091f2c1642"
+    },
+    {
+      "name": "inline-7",
+      "sourceSha256": "f3d34c902f3aa9edc8482118a0a79e47aca2f7985a958672de04bbaf04f84875"
+    },
+    {
+      "name": "geometry-8",
+      "sourceSha256": "0de68818345e4ac8e948aa02d059e245168c645d6a424761f6d05821e3a81fff"
+    },
+    {
+      "name": "revision-8",
+      "sourceSha256": "133abeeee2c141745d0f2ae39a3b1acbdfe6e6a9777b85380c34503361fed4a2"
+    },
+    {
+      "name": "inline-8",
+      "sourceSha256": "6a516e68d1ee3acf5ff7bcafc8368c744b002e2c7aa31fd64b6bdd87207ffa78"
+    },
+    {
+      "name": "geometry-9",
+      "sourceSha256": "158078b7632ebe895670d13a239c994426927a282f9205fa5664ebd873034b46"
+    },
+    {
+      "name": "revision-9",
+      "sourceSha256": "8599747d6fd20a30dd510714d73502dfd2565361c42a513e52ad34cf1e65f641"
+    },
+    {
+      "name": "inline-9",
+      "sourceSha256": "8adeee62915b7c4da5bdc239d241e9320323d5df4ae6311f1bf90af12f106678"
+    },
+    {
+      "name": "geometry-10",
+      "sourceSha256": "cbcc3dc8c91d2569c5dad4ef9c8ad34688a9c466ddfc328454ad5e108911c2b0"
+    },
+    {
+      "name": "revision-10",
+      "sourceSha256": "901a062bd4a1021f511ffd0766ae4c3bcd45238732fadef9b62beb3c7ec3b3a0"
+    },
+    {
+      "name": "inline-10",
+      "sourceSha256": "4bea051a79c0cbe4a20381769a7e6e5472655f01647329e65636c2dc99013b9f"
+    },
+    {
+      "name": "geometry-11",
+      "sourceSha256": "e2aba6a0a43c902ed42cd05a72b23d3693ea846e398595fab266511a04f62c12"
+    },
+    {
+      "name": "revision-11",
+      "sourceSha256": "2e4a3b81fed2504741b10b99a1c55a5d6e7e60a7129058fd8c35f0d66498e8ac"
+    },
+    {
+      "name": "inline-11",
+      "sourceSha256": "29f338236554fd0522326a7985e3f8c7ae758db3e904df2b0f234848d78b0341"
+    },
+    {
+      "name": "grid-ltr",
+      "sourceSha256": "120e739826c298a6cfff403c67929739a76830c1021e07d35b009dc25c5ef094"
+    },
+    {
+      "name": "grid-rtl",
+      "sourceSha256": "bf665018a5e877e1b8304735320eee0ae44450f822ba31520a8ab76f4f92ef28"
+    },
+    {
+      "name": "matched-grid-6",
+      "sourceSha256": "8ac15263e1389c7bf3c945688e35be9a70cd548e66a979ded7f4387683f98fdf"
+    },
+    {
+      "name": "matched-grid-7",
+      "sourceSha256": "a0f55620ef4d711dfb0a002cb5adc546ed6731be97baf8d1d5cc69c3e1d90fcf"
+    },
+    {
+      "name": "matched-grid-8",
+      "sourceSha256": "292f04f36ae69188e6e5f8911a8e496faeba747a04c5f583d8398d72e30aa359"
+    },
+    {
+      "name": "matched-grid-9",
+      "sourceSha256": "ef722370cfc140dc3cfee61111540cf34ea5039d54ff0d6fb16e855d8819faa1"
+    },
+    {
+      "name": "matched-grid-10",
+      "sourceSha256": "f48fbad164e31fba8e8035fbadd872d74288e13f572bb2139e4188fd519e68a3"
+    },
+    {
+      "name": "matched-grid-11",
+      "sourceSha256": "a7c22c01bb446bb9e8f4968aa12ed34a4293800a0eb3bed22fb0b927ee349b3b"
+    },
+    {
+      "name": "nested-6",
+      "sourceSha256": "b641fbdffd219021adf0580900dbc7220373aa6bc41b0aaa204fff0907bb56b1"
+    },
+    {
+      "name": "nested-7",
+      "sourceSha256": "7f56de723ebfb146df9f90bdfde45105782dc6393fdcc712deb4674c5264d1c6"
+    },
+    {
+      "name": "nested-8",
+      "sourceSha256": "12420b586696acd218c88607343feff2938cdb6e6004d2305e29b1c3a0e940a5"
+    },
+    {
+      "name": "nested-9",
+      "sourceSha256": "93475b7b82a9ab7b2e3b9271f44f9646432461ad8e97b51f2afe2064bd6f46e0"
+    },
+    {
+      "name": "nested-10",
+      "sourceSha256": "7e40b0d2df8769042cb31829e4513bce82f5517da2a39fc357b02745989f02bd"
+    },
+    {
+      "name": "nested-11",
+      "sourceSha256": "7dc026efc2f23c463055988b63b3c44b62baf255e7fdf4aa3025be9a22f335ff"
+    },
+    {
+      "name": "clipping",
+      "sourceSha256": "d46eec3e6d37ded399bc34a137455af2cbad4bdb2b5a26278eda9530ca23838a"
+    },
+    {
+      "name": "appointment",
+      "sourceSha256": "7e2cf78b5de8d407b1949d9a7c70a61160d67d7a853fbe4ceae6e5eae82a5e0e"
+    },
+    {
+      "name": "workboard",
+      "sourceSha256": "deebad5d6c7f585defea653806820f1c5a023dbd70e6c7cde7ba6eab9931ddee"
+    },
+    {
+      "name": "availability",
+      "sourceSha256": "0dbc882b70617127f3599a03a86af96bbfbfc384d8e49ffbad4f9fed718a4435"
+    },
+    {
+      "name": "directory",
+      "sourceSha256": "0f36cd55efd2d2688c6451121b2d2d3888dee3219ebc96a54800923b79ceb5af"
+    }
+  ],
+  "native": [
+    {
+      "fixture": "static",
+      "tested": 72,
+      "passed": 72,
+      "maxError": 0,
+      "engines": [
+        {
+          "engine": "chromium",
+          "browser": "161.0.8219.4",
+          "seeds": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "tested": 24,
+          "passed": 24,
+          "maxError": 0,
+          "failures": []
+        },
+        {
+          "engine": "firefox",
+          "browser": "162.0.1",
+          "seeds": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "tested": 24,
+          "passed": 24,
+          "maxError": 0,
+          "failures": []
+        },
+        {
+          "engine": "webkit",
+          "browser": "27.2",
+          "seeds": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "tested": 24,
+          "passed": 24,
+          "maxError": 0,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "fixture": "nested",
+      "tested": 72,
+      "passed": 72,
+      "maxError": 0,
+      "engines": [
+        {
+          "engine": "chromium",
+          "browser": "161.0.8219.4",
+          "seeds": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "tested": 24,
+          "passed": 24,
+          "maxError": 0,
+          "failures": []
+        },
+        {
+          "engine": "firefox",
+          "browser": "162.0.1",
+          "seeds": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "tested": 24,
+          "passed": 24,
+          "maxError": 0,
+          "failures": []
+        },
+        {
+          "engine": "webkit",
+          "browser": "27.2",
+          "seeds": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "tested": 24,
+          "passed": 24,
+          "maxError": 0,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "fixture": "responsive-grid",
+      "tested": 72,
+      "passed": 72,
+      "maxError": 0.01562500000001421,
+      "engines": [
+        {
+          "engine": "chromium",
+          "browser": "161.0.8219.4",
+          "seeds": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "tested": 24,
+          "passed": 24,
+          "maxError": 0.01562500000001421,
+          "failures": []
+        },
+        {
+          "engine": "firefox",
+          "browser": "162.0.1",
+          "seeds": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "tested": 24,
+          "passed": 24,
+          "maxError": 0.00004069010418561447,
+          "failures": []
+        },
+        {
+          "engine": "webkit",
+          "browser": "27.2",
+          "seeds": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "tested": 24,
+          "passed": 24,
+          "maxError": 0.010416666666685614,
+          "failures": []
+        }
+      ]
+    }
+  ]
+}
