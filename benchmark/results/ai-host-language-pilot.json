@@ -1,0 +1,141 @@
+{
+  "versions": {
+    "Node": "v24.21.0",
+    "CoffeeScript": "2.7.1",
+    "Tel": "0.2.0",
+    "TL": "c75d15f14748340423c61ab21825cabd1317c0d8",
+    "0x": "0.1.29"
+  },
+  "scope": "Equivalent starter catalog adapters. Source totals include the TL dictionary and Tel bridge module. TL setup guidance is reported separately. No model was invoked.",
+  "tlCoreGuideTokens": {
+    "o200k_base": 1720,
+    "cl100k_base": 1700
+  },
+  "candidates": [
+    {
+      "language": "JavaScript",
+      "tokens": {
+        "o200k_base": {
+          "source": 128,
+          "support": 0,
+          "total": 128
+        },
+        "cl100k_base": {
+          "source": 127,
+          "support": 0,
+          "total": 127
+        }
+      },
+      "nodeHttpCasesPassed": 4,
+      "browserEnginesPassed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ]
+    },
+    {
+      "language": "Concise JavaScript",
+      "tokens": {
+        "o200k_base": {
+          "source": 122,
+          "support": 0,
+          "total": 122
+        },
+        "cl100k_base": {
+          "source": 121,
+          "support": 0,
+          "total": 121
+        }
+      },
+      "nodeHttpCasesPassed": 4,
+      "browserEnginesPassed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ]
+    },
+    {
+      "language": "CoffeeScript",
+      "tokens": {
+        "o200k_base": {
+          "source": 116,
+          "support": 0,
+          "total": 116
+        },
+        "cl100k_base": {
+          "source": 115,
+          "support": 0,
+          "total": 115
+        }
+      },
+      "nodeHttpCasesPassed": 4,
+      "browserEnginesPassed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ]
+    },
+    {
+      "language": "Tel",
+      "tokens": {
+        "o200k_base": {
+          "source": 137,
+          "support": 5,
+          "total": 142
+        },
+        "cl100k_base": {
+          "source": 136,
+          "support": 5,
+          "total": 141
+        }
+      },
+      "nodeHttpCasesPassed": 4,
+      "browserEnginesPassed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ]
+    },
+    {
+      "language": "TL",
+      "tokens": {
+        "o200k_base": {
+          "source": 102,
+          "support": 5,
+          "total": 107
+        },
+        "cl100k_base": {
+          "source": 101,
+          "support": 4,
+          "total": 105
+        }
+      },
+      "nodeHttpCasesPassed": 4,
+      "browserBundle": {
+        "passed": false,
+        "diagnostics": [
+          "Could not resolve \"node:fs\"",
+          "Could not resolve \"node:path\"",
+          "Could not resolve \"node:child_process\"",
+          "Could not resolve \"node:http\""
+        ]
+      },
+      "minimalBrowserBundle": {
+        "passed": false,
+        "diagnostics": [
+          "Could not resolve \"node:fs\"",
+          "Could not resolve \"node:path\"",
+          "Could not resolve \"node:child_process\"",
+          "Could not resolve \"node:http\""
+        ]
+      },
+      "minimalWithoutUnusedImport": {
+        "passed": true
+      }
+    }
+  ],
+  "zeroX": {
+    "reactCompiled": true,
+    "directJavaScriptTarget": false
+  }
+}

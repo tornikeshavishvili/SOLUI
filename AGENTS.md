@@ -42,6 +42,7 @@ D-020 authorizes revising the architecture and language for full-cycle AI effici
 - For comparisons, identify exact versions, models, tokenizers, conditions and equivalence of tasks. Recheck current public documentation when needed.
 - Compare against strong established approaches, not only deliberately weak or verbose baselines. Measure full-cycle tokens/time, successful completion, visual and functional defects, repair iterations, regressions and performance.
 - Treat contributors' reported metrics as claims until independently reproduced. Do not mistake lines of code for model tokens.
+- When a check fails, first verify your own inputs, commands, environment, and assumptions. Correct any mistakes and rerun the check. Use a minimal reproduction before attributing a failure to an external dependency when the cause is uncertain.
 - If an existing system can achieve the same results at lower cost, say so and reassess the need for a new language.
 
 ## Collaboration and record keeping

@@ -80,5 +80,6 @@ AI agents start at [AI onboarding](docs/16_AI_ONBOARDING.md) before editing. Pro
 | [15_STARTER_AND_REST_PROXY.md](docs/15_STARTER_AND_REST_PROXY.md) | Scaffolding, REST contracts, and server credentials. |
 | [16_AI_ONBOARDING.md](docs/16_AI_ONBOARDING.md) | Required AI reading order, project map, and verification workflow. |
 | [17_IMPORT.md](docs/17_IMPORT.md) | Local design and web-page import, trusted scripts, and browser comparisons. |
+| [18_HOST_LANGUAGE_RESEARCH.md](docs/18_HOST_LANGUAGE_RESEARCH.md) | Compact integration languages, browser compatibility, and adapter token counts. |
 
 The first six documents preserve the original English handoff and decision log. The prototype guide records implementation evidence separately.

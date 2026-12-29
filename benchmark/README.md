@@ -6,6 +6,8 @@ Run `node benchmark/toon-config.mjs` to measure the starter contract, fixtures a
 
 The runner measures a text-only model building a Preferences app and revising its description after browser verification. It tests SOLUI, native HTML/CSS/JavaScript, and React with Material UI on the same brief and browser checks. It includes failed attempts in the token and time totals.
 
+For the catalog integration comparison, see the [host language pilot and reproduction commands](../docs/18_HOST_LANGUAGE_RESEARCH.md). The pilot executes equivalent adapters and measures their source with two tokenizers. [Raw result](results/ai-host-language-pilot.json)
+
 ## Reproduce
 
 Use Node 24, Playwright Chromium, a llama-server executable and a compatible GGUF model. Set SOLUI_BENCH_DEVICE to a device listed by llama-server when the default Vulkan1 does not apply.

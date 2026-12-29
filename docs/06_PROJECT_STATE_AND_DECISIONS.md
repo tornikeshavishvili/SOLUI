@@ -109,6 +109,8 @@ The answers should emerge from architecture discussion and evidence, not be infe
 - [x] **TOON configuration.** The starter uses TOON for its proxy contract, fixtures and scenarios. SOLUI accepts TOON and JSON through the same validators, converts either way, and retains JSON build manifests and npm metadata. [Formats](09_LANGUAGE.md#configuration-formats) · [Measured file tokens](../benchmark/results/toon-configuration-tokens.json)
 - [x] **Declarative service-result triggers.** A SOLUI service dispatches a declared action after committing the current result. The generated catalog opens Product not found on every empty search and supports dismissal with OK and Escape. Chromium, Firefox, and WebKit verify success, empty, error, timeout and superseded-request behavior. [Language reference](09_LANGUAGE.md#actions)
 
+- [x] **Research token-efficient languages for SOLUI integration code.** Benchmarked the catalog adapter in JavaScript, CoffeeScript, Tel and TL. Recorded the candidates, their compiler targets and a recommendation for architecture review. [Research and evidence](18_HOST_LANGUAGE_RESEARCH.md)
+
 ## 6. Next proposed workflow in Codex
 
 1. Read and understand every handoff document. Confirm the product definition, identify unresolved requirement conflicts, and ask only material clarifying questions.
