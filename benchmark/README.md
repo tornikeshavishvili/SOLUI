@@ -98,7 +98,7 @@ The fresh-turn mixed-language Booking comparison passed automated checks in all 
 
 The continuing Preferences pilot passed in all three stacks with zero repairs. Estimated project tokens were 1,025 for SOLUI, 2,177 for native HTML/CSS/JS and 1,492 for React + MUI. That is 52.9% below native. Raw work-turn tokens including recurring Codex context were 28,223, 29,375 and 28,690 respectively. All three artifacts passed 12 Firefox and WebKit replay views. React + MUI retained a manual input contrast check. [Continuing results](results/codex-preferences-continuing.runs.json) · [Replay results](results/codex-preferences-continuing-cross-browser.json)
 
-The CLI `0.1.1` rerun used the same GPT-6.2 Sol Preferences brief and revision. Each stack passed Chromium generation and revision without repairs. All 12 Firefox and WebKit replays passed. React + MUI retained a manual input contrast check.
+The CLI `0.1.1` rerun used the same GPT-6.2 Sol Preferences brief and revision. Each stack passed Chromium generation and revision without repairs. All 12 Firefox and WebKit replays passed. A follow-up resolved the React + MUI input contrast flag for the measured light-scheme states. The field had no text in six initial views. All 12 filled states passed, with the lowest measured text contrast at 14.94:1. [Contrast evidence](results/codex-preferences-cli-0.1.1-input-contrast.json)
 
 | Stack | Estimated project tokens | Raw work-turn tokens | Estimated peak project input | Work time |
 | --- | ---: | ---: | ---: | ---: |
@@ -107,6 +107,8 @@ The CLI `0.1.1` rerun used the same GPT-6.2 Sol Preferences brief and revision. 
 | React + MUI | 1,551 | 28,749 | 758 | 24.3 s |
 
 SOLUI used 53.4% fewer estimated project tokens than native HTML/CSS/JS and 34.3% fewer than React + MUI. Raw work-turn reductions were 4.0% and 1.9%. The initial setup turn is accounted for separately. Raw work turns include the context replayed during active work. This is one matched task on the release code. The benchmark gives no individual estimate for onboarding, import, TOON or service-result triggers. [Runs](results/codex-preferences-cli-0.1.1.runs.json) · [Configuration](results/codex-preferences-cli-0.1.1.metadata.json) · [Cross-browser replay](results/codex-preferences-cli-0.1.1-cross-browser.json)
+
+Run `node benchmark/review-input-contrast.mjs <contrast-report.json> <preferences-workspace> --preferences-replay <replay-report.json>` to repeat the input contrast follow-up on the accepted React artifact.
 
 The continuing mixed-language Booking pilot also passed in all three stacks with zero repairs. Estimated project tokens were 2,475 for SOLUI, 5,615 for native HTML/CSS/JS and 5,305 for React + MUI. That is 55.9% below native. Raw work-turn tokens were 29,681, 32,821 and 32,511 respectively. All three artifacts passed 12 Firefox and WebKit replay views. React + MUI retained manual date and email input contrast checks. Each continuing pilot covers one trial per stack. [Continuing results](results/codex-booking-continuing.runs.json) · [Replay results](results/codex-booking-continuing-cross-browser.json)
 

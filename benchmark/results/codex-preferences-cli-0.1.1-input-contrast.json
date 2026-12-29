@@ -1,0 +1,534 @@
+{
+  "criterion": "WCAG 2.2 SC 1.4.3",
+  "threshold": 4.5,
+  "scheme": "light",
+  "method": "Compare the checked field before and after hiding its ink. Compute the nominal ratio against pixels under changed ink. Native date segments are unverified because user-agent styles can differ from input styles.",
+  "sourceCases": [
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "replay": "benchmark/results/codex-preferences-cli-0.1.1-cross-browser.json",
+      "assets": {
+        "index.html": "562a084645c0bf316f5290857f4acacbb02c707280cc1535a403a85c0900aaf1",
+        "app.js": "203e054dad0e2fad64c3ed6652508bbe01de2a00365077cc15c0c2b139fcd0d2"
+      }
+    }
+  ],
+  "summary": {
+    "pass": 12,
+    "fail": 0,
+    "empty": 6,
+    "unverified": 0
+  },
+  "evidence": [
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "initial",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": false,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 0,
+      "backgrounds": [],
+      "backgroundCount": 0,
+      "computedMinimum": null,
+      "peakObserved": null,
+      "status": "empty"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "focused with value",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 254,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 14.938418916797357,
+      "status": "pass"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "unfocused with value",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 254,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 14.938418916797357,
+      "status": "pass"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "initial",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": false,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 0,
+      "backgrounds": [],
+      "backgroundCount": 0,
+      "computedMinimum": null,
+      "peakObserved": null,
+      "status": "empty"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "focused with value",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 254,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 14.938418916797357,
+      "status": "pass"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "unfocused with value",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 254,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 14.938418916797357,
+      "status": "pass"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "initial",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": false,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 0,
+      "backgrounds": [],
+      "backgroundCount": 0,
+      "computedMinimum": null,
+      "peakObserved": null,
+      "status": "empty"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "focused with value",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 216,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 16.102191704447957,
+      "status": "pass"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "unfocused with value",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 216,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 16.102191704447957,
+      "status": "pass"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "initial",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": false,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 0,
+      "backgrounds": [],
+      "backgroundCount": 0,
+      "computedMinimum": null,
+      "peakObserved": null,
+      "status": "empty"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "focused with value",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 216,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 16.102191704447957,
+      "status": "pass"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "unfocused with value",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 216,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 16.102191704447957,
+      "status": "pass"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "webkit",
+      "version": "27.2",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "initial",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": false,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 0,
+      "backgrounds": [],
+      "backgroundCount": 0,
+      "computedMinimum": null,
+      "peakObserved": null,
+      "status": "empty"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "webkit",
+      "version": "27.2",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "focused with value",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 216,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 16.102191704447957,
+      "status": "pass"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "webkit",
+      "version": "27.2",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "state": "unfocused with value",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 216,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 16.102191704447957,
+      "status": "pass"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "webkit",
+      "version": "27.2",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "initial",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": false,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 0,
+      "backgrounds": [],
+      "backgroundCount": 0,
+      "computedMinimum": null,
+      "peakObserved": null,
+      "status": "empty"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "webkit",
+      "version": "27.2",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "focused with value",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 216,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 16.102191704447957,
+      "status": "pass"
+    },
+    {
+      "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+      "browser": "webkit",
+      "version": "27.2",
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      },
+      "state": "unfocused with value",
+      "selector": "#preferred-name",
+      "inputType": "text",
+      "hasValue": true,
+      "placeholder": false,
+      "ink": [
+        0,
+        0,
+        0,
+        0.87
+      ],
+      "effects": false,
+      "changed": 216,
+      "backgrounds": [
+        "#ffffff"
+      ],
+      "backgroundCount": 1,
+      "computedMinimum": 16.07342873234395,
+      "peakObserved": 16.102191704447957,
+      "status": "pass"
+    }
+  ]
+}

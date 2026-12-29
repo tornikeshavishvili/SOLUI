@@ -6,11 +6,14 @@ import { previewArtifact } from "./artifact-preview.mjs";
 import { measureContrastPaint } from "./input-contrast-paint.mjs";
 
 const [output, preferences, booking, directory] = process.argv.slice(2);
+const preferencesOnly = booking === "--preferences-replay";
 if (!output || !preferences || !booking || !directory) {
-  throw new Error("Usage: node benchmark/review-input-contrast.mjs <report.json> <preferences-workspace> <booking-workspace> <directory-workspace>");
+  throw new Error("Usage: node benchmark/review-input-contrast.mjs <report.json> <preferences-workspace> <booking-workspace> <directory-workspace> or <report.json> <preferences-workspace> --preferences-replay <replay.json>");
 }
-const profiles = [
-  { root: preferences, replay: "codex-preferences-continuing-cross-browser.json", fields: [["#preferred-name", "Avery"]] },
+const preferencesProfile = { root: preferences, replay: "codex-preferences-continuing-cross-browser.json",
+  fields: [["#preferred-name", "Avery"]] };
+const profiles = preferencesOnly ? [preferencesProfile] : [
+  preferencesProfile,
   { root: booking, replay: "codex-booking-setup-rerun-cross-browser.json", fields: [
     ["#appointment-date", "2027-02-15"], ["#email", "avery@example.test"],
   ] },
@@ -63,7 +66,8 @@ async function inputPaint(page, decoder, selector) {
 for (const profile of profiles) {
   const metadata = await read(join(profile.root, "metadata.json"));
   const runs = await read(join(profile.root, "runs.json"));
-  const archived = await read(new URL("./results/" + profile.replay, import.meta.url));
+  const replay = preferencesOnly ? directory : profile.replay;
+  const archived = await read(preferencesOnly ? replay : new URL("./results/" + replay, import.meta.url));
   for (const run of runs.filter(item => item.stack === "react-mui" && item.verified)) {
     const published = archived.cases.find(item => item.id === run.id);
     if (!published || !/^react-mui-[a-zA-Z0-9]+$/.test(run.artifactDirectory)) throw new Error("Missing reviewed artifact for " + run.id);
@@ -72,7 +76,7 @@ for (const profile of profiles) {
       const digest = createHash("sha256").update(await readFile(join(folder, name))).digest("hex");
       if (published.files[name] !== digest) throw new Error("Published asset changed for " + run.id + ": " + name);
     }
-    sourceCases.push({ id: run.id, replay: profile.replay, assets: published.files });
+    sourceCases.push({ id: run.id, replay, assets: published.files });
     const preview = await previewArtifact(folder, profile.directory);
     try {
       for (const browserType of [chromium, firefox, webkit]) {
