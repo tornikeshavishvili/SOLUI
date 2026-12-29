@@ -2,14 +2,13 @@
 
 ## Project purpose and reading order
 
-Before significant work, read README.md and the following documents:
+Before your first edit in a fresh task, complete the [AI onboarding](docs/16_AI_ONBOARDING.md). Read the required files in its checklist and identify the source, runtime boundary, and verification command for the work. Repeat the checklist when working from a different SOLUI version or project.
 
-1. `docs/01_PRODUCT_REQUIREMENTS.md`
-2. `docs/02_REQUIREMENTS_CHECKLIST.md`
-3. `docs/03_COMPETITIVE_RESEARCH.md`
-4. `docs/04_COMPETITIVE_MATRIX.md`
-5. `docs/05_EVALUATION_PLAN.md`
-6. `docs/06_PROJECT_STATE_AND_DECISIONS.md`
+For architecture or benchmark changes, also read the original research baseline:
+
+1. `docs/03_COMPETITIVE_RESEARCH.md`
+2. `docs/04_COMPETITIVE_MATRIX.md`
+3. `docs/05_EVALUATION_PLAN.md`
 
 SOLUI is an AI-first UI description language **and** its execution environment. The target is maximum efficiency of the full process from a user request to a verified working interface, not merely a shorter source language.
 

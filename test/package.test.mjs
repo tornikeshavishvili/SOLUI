@@ -72,6 +72,12 @@ test("a fresh tarball installation builds, verifies and exports the appointment 
   }
   assert.ok(!generated.includes(".env"));
   assert.match(await readFile(join(starter, ".gitignore"), "utf8"), /^\.env$/m);
+  const agentInstructions = await readFile(join(starter, "AGENTS.md"), "utf8");
+  assert.match(agentInstructions, /Before your first edit[\s\S]+ONBOARDING\.md/);
+  const { stdout: onboarding } = await run(process.execPath, [cli, "guide", "onboarding"], starterOptions);
+  const onboardingText = JSON.parse(onboarding).text;
+  assert.match(onboardingText, /before your first edit[\s\S]+solui plan[\s\S]+solui inspect[\s\S]+npm run verify/i);
+  assert.equal(await readFile(join(starter, "ONBOARDING.md"), "utf8"), "# SOLUI onboarding\n\n" + onboardingText + "\n");
   const { stdout: operation } = await run(process.execPath, [cli, "proxy", "proxy.json", "search", "--proxy-fixtures", "fixtures.json"], starterOptions);
   assert.deepEqual(Object.keys(JSON.parse(operation).operations), ["search"]);
   const { stdout: guide } = await run(process.execPath, [cli, "guide", "rest-proxy-quickstart"], starterOptions);

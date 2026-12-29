@@ -2,6 +2,17 @@
 
 SOLUI v1 describes web interfaces, state, and actions. The compiler emits HTML, CSS, and a browser module. Trusted application JavaScript supplies external services and custom components.
 
+## Onboarding
+
+Complete onboarding before your first edit. Read the project's `AGENTS.md`, README, package scripts, SOLUI entry and included modules. Locate its styles, assets, integration adapters, and verification scenarios. Start with the source and tests involved in the task. Use `solui guide` to list the authoritative language topics and read the ones that govern the change.
+
+- An `app` contains routes, state, actions, collections, services, and reusable components. A `page` supplies the main landmark. Keep rendered IDs stable so source lookup, tests, and repairs address the same elements. Read the grammar, application declarations, actions, and style or component topics relevant to the task.
+- `solui build` emits HTML, CSS, and a JavaScript runtime. The browser owns state and interaction. A trusted host module registers external providers and components. With the REST proxy, the browser calls a named same-origin operation and the server reads credentials from its environment. Use the credential variable name when editing a contract.
+- Use `solui source` to locate a declaration, `solui plan` to estimate layout before rendering, and `solui inspect` to observe actual browser output. Edit the authored source or use guarded repair. Treat compiled files as generated output.
+- Run the project's baseline scenarios. After editing, build and rerun the affected scenarios and relevant existing checks. Use the browser result for acceptance and identify subjective or manual checks that still need review.
+
+Before editing, identify the entry file, the declarations and integrations involved, and the command and expected result that will verify the change. For the generated catalog starter, use `npm run verify` for fixture-based tests and `solui guide rest-proxy-quickstart` for live API configuration.
+
 ## Grammar
 
 ~~~ebnf

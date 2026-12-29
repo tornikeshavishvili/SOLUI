@@ -1,0 +1,14 @@
+{
+  "task": "Change the generated catalog page heading and verify it",
+  "model": "gpt-6.2-sol",
+  "environment": "Fresh Codex session and isolated Windows npm install with the existing ChatGPT login",
+  "observed": {
+    "readBeforeFirstEdit": ["README.md", "package.json", "app.solui", "fixtures.json", "scenarios.json", "guide onboarding", "guide grammar", "guide application-declarations", "guide styles-localization-and-edits"],
+    "baselineBrowserViewsPassed": 3,
+    "filesChanged": ["app.solui", "scenarios.json"],
+    "postEditBrowserViewsPassed": 3,
+    "addedCheck": "The main heading has accessible name Find an item"
+  },
+  "scope": "One trial against the CLI onboarding topic. The packaged regression checks that generated ONBOARDING.md matches that topic. Early PowerShell command approvals failed, then the agent completed the baseline, edit and verification.",
+  "rawCodexUsage": { "input": 309245, "cachedInput": 293025, "output": 1712 }
+}
