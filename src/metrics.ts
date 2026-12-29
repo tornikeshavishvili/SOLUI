@@ -250,3 +250,16 @@ export function compareRuns(json: unknown, candidate = "solui") {
   }
   return { totals: summarizeRuns(json), comparisons };
 }
+
+export function estimateSavings(comparison: ReturnType<typeof compareRuns>["comparisons"][number], observed: number) {
+  const counts = comparison.verifiedPairTokens;
+  if (!counts || !counts.candidate || !counts.baseline || !Number.isSafeInteger(observed) || observed <= 0 ||
+      comparison.verifiedPairs !== comparison.pairs.length) return undefined;
+
+  // Only scale down from observed work. A small-task benchmark cannot price a longer session.
+  const largestObserved = Math.max(...comparison.pairs.map(pair => pair.candidate!.observedTokens));
+  if (observed > largestObserved) return undefined;
+  const baseline = Math.round(observed * counts.baseline / counts.candidate);
+  if (!Number.isSafeInteger(baseline)) return undefined;
+  return { baseline, saved: baseline - observed };
+}

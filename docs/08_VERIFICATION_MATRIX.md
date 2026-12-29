@@ -56,6 +56,8 @@ CLI `0.1.2` adds local live reporting for Codex and Claude Code usage. On Window
 
 CLI `0.1.3` shows metrics automatically in the normal development server output. All 59 core tests and the fresh package test passed on Windows. The end-to-end test serves the app, reads both providers' project logs and observes an updated total. The globally installed CLI also picked up an active Codex session in the preview log. [Dev server test](../test/live-metrics.test.mjs)
 
+CLI `0.1.4` separates cached input in the live display and adds a benchmark estimate table. The live test verifies the measured 20,000-token example path at a passing project checkpoint, then confirms that a much larger session receives no estimate. All 60 core tests and the fresh package test passed on Windows. [Estimate test](../test/live-metrics.test.mjs) · [Comparable task configuration](15_STARTER_AND_REST_PROXY.md#follow-token-usage-and-verification)
+
 Owner items 7, 11 and 25 need independent design and accessibility review of the release UIs and comparison artifacts. Owner item 22 needs verification against the intended deployment. No staging environment was supplied for this review.
 
 The local deployment check now verifies sign-in on eight HTTPS paths, including the API and static assets. It caught an isolated gateway with a public API and a protected home page. The Windows run on the reference configuration completed 120 browser cycles and restored a 637-row SQLite snapshot with zero browser errors. [Protected routes replay](../benchmark/results/directory-https-protected-routes.json)

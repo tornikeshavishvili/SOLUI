@@ -2,7 +2,7 @@
 
 ## Start from an empty directory
 
-Install Node.js 24 or later and the SOLUI CLI. From a checkout, `npm ci` and `npm pack` build the package. Install or update the CLI with `npm install --global ./solui-0.1.3.tgz`.
+Install Node.js 24 or later and the SOLUI CLI. From a checkout, `npm ci` and `npm pack` build the package. Install or update the CLI with `npm install --global ./solui-0.1.4.tgz`.
 
 ~~~sh
 solui init my-app
@@ -14,11 +14,19 @@ Open the printed loopback URL. Search for `notebook` to see a product. Search fo
 
 ## Follow token usage and verification
 
-Run `npm run dev` as usual. The server terminal shows live usage for Codex or Claude Code sessions started in the same project directory. It prints a new line when token usage or verification changes. The server shows the latest session for each client and reads additional transcript records as they arrive. Claude Code totals include cache reads and cache creation. All processing is local.
+Run `npm run dev` as usual. The server terminal shows live usage for Codex or Claude Code sessions started in the same project directory, including reported cached input. It prints a new line when token usage or verification changes. The server shows the latest session for each client and reads additional transcript records as they arrive. Claude Code totals include cache reads and cache creation. All processing is local.
 
 `npm run verify` publishes the last browser run, its result, number of views and manual findings. A run from before the current recorded turn is marked as previous. Start the development server and your assistant from the project root so both report against the same project.
 
-The development log labels the bundled Preferences benchmark as a separate reference. For a standalone view, use `solui metrics --watch` or `solui metrics --watch --provider claude`. You can add `--session <id-or-session.jsonl>` to select another local session, `--once` for a snapshot, or `--benchmark <runs.json>` for your own matched results. [Benchmark protocol](../benchmark/README.md#continuing-codex-sessions)
+The development log labels the bundled Preferences benchmark separately and shows an example estimate for a comparable task using 20,000 SOLUI tokens. To estimate one comparable task in your project, create `solui.metrics.toon` in the project root before starting `npm run dev`.
+
+~~~toon
+task: preferences-generation-and-revision
+~~~
+
+Choose the task only when the work matches the benchmark brief. You can set `benchmark` to the path of your own paired runs report, using its task ID. Start the monitor before the task and run verification when the work is ready. At a passing check the log can show measured SOLUI usage since attachment and estimated comparator usage and savings. It requires an identified matching model, an unambiguous measured session, fully verified benchmark pairs, and observed usage no larger than the largest matched SOLUI run. The estimate scales the benchmark's raw token ratio. Cached tokens remain part of that count, so the estimate is not a billing estimate.
+
+For a standalone usage view, use `solui metrics --watch` or `solui metrics --watch --provider claude`. You can add `--session <id-or-session.jsonl>` to select another local session, `--once` for a snapshot, or `--benchmark <runs.json>` for your own measured comparisons. [Benchmark protocol](../benchmark/README.md#continuing-codex-sessions)
 
 ## Connect an API
 

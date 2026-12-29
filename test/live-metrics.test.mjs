@@ -133,9 +133,54 @@ test("the normal dev command reports token usage from both clients and keeps ser
   await seen(/^http:\/\/127\.0\.0\.1:\d+\//);
   await seen(/\[SOLUI metrics\] Codex: 30 session tokens.*Claude Code: 70 session tokens.*Tests: pending/);
   await seen(/Preferences reference benchmark \(separate from your session\).*HTML\/CSS\/JS: 4\.0% fewer tokens/);
+  await seen(/HTML\/CSS\/JS\s*\| ~20,830 estimated\s*\| ~830 saved/);
+  await seen(/React \+ MUI\s*\| ~20,380 estimated\s*\| ~380 saved/);
   await appendFile(rollout, event("token_usage_record", { thread_token_usage: counters(36, 9) }));
   await seen(/Codex: 45 session tokens \(\+15 since attached\)/);
   const response = await fetch(output.match(/^http:\/\/127\.0\.0\.1:\d+\//)[0]);
   assert.equal(response.status, 200);
   assert.match(await response.text(), /Preview is working/);
+});
+
+test("preview estimates a matching verified task and declines an oversized workload", { timeout: 22_000 }, async t => {
+  await mkdir(".solui", { recursive: true });
+  const cwd = resolve(await mkdtemp(join(".solui", "savings-preview-")));
+  const home = join(cwd, "codex-home");
+  const sessions = join(home, "sessions");
+  const checks = join(cwd, ".solui", "metrics");
+  await mkdir(sessions, { recursive: true });
+  await mkdir(checks, { recursive: true });
+  await writeFile(join(cwd, "app.solui"), 'app demo "Demo" version=1 { page home "Home" { heading title "Preview"; } }');
+  await writeFile(join(cwd, "solui.metrics.toon"), "task: preferences-generation-and-revision\n");
+  const log = join(sessions, `rollout-2026-12-29-${id}.jsonl`);
+  const use = (input, output, cached) => event("token_usage_record", {
+    model: "gpt-6.2-sol", thread_token_usage: { ...counters(input, output), cached_input_tokens: cached },
+  });
+  await writeFile(log, event("session_meta", { cwd, id }) + use(100, 10, 10));
+  const child = run(cwd, { ...process.env, CODEX_HOME: home, CLAUDE_CONFIG_DIR: join(cwd, "empty") }, cli, "dev", "app.solui", "site", "0");
+  const closed = once(child, "close");
+  t.after(async () => { child.kill(); await closed; });
+  let output = "", errors = "";
+  child.stdout.setEncoding("utf8").on("data", data => { output += data; });
+  child.stderr.setEncoding("utf8").on("data", data => { errors += data; });
+  async function seen(pattern) {
+    const deadline = Date.now() + 6_000;
+    while (!pattern.test(output) && child.exitCode === null && Date.now() < deadline) await wait(35);
+    assert.match(output, pattern, errors || String(pattern));
+  }
+  async function pass() {
+    const now = Date.now();
+    await writeFile(join(checks, `${now}-${id}.json`), JSON.stringify({ startedAt: now, state: "passed", views: 3 }));
+  }
+  await seen(/110 session tokens \(10 cached input\)/);
+  await appendFile(log, event("event_msg", { type: "task_started" }) + use(19_100, 1_010, 18_000));
+  await seen(/20,110 session tokens \(18,000 cached input\) \(\+20,000 since attached\)/);
+  assert.doesNotMatch(output, /at the verified checkpoint/);
+  await pass();
+  await seen(/at the verified checkpoint[^\n]+\n[^\n]+\n\s+SOLUI\s+\| 20,000 measured/);
+  await appendFile(log, event("event_msg", { type: "task_started" }) + use(2_145_303, 17_476, 2_069_180));
+  await seen(/2,162,779 session tokens \(2,069,180 cached input\)/);
+  await pass();
+  await seen(/No comparable estimate for this verification/);
+  assert.equal(output.match(/at the verified checkpoint/g).length, 1);
 });

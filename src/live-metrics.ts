@@ -7,7 +7,7 @@ import { StringDecoder } from "node:string_decoder";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { readConfig } from "./config.js";
-import { compareRuns } from "./metrics.js";
+import { compareRuns, estimateSavings } from "./metrics.js";
 
 const sessionId = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
 const number = new Intl.NumberFormat("en-US");
@@ -15,7 +15,7 @@ const benchmark = fileURLToPath(new URL("../benchmark/results/codex-preferences-
 const chunkBytes = 64 * 1024;
 const metricsDirectory = join(".solui", "metrics");
 
-type Usage = { input: number; output: number };
+type Usage = { input: number; output: number; cached: number };
 type Provider = "codex" | "claude";
 const assistants = { codex: "Codex", claude: "Claude Code" } satisfies Record<Provider, string>;
 type VerificationState = { startedAt: number; state: "running" | "passed" | "failed"; views?: number; manual?: number };
@@ -32,11 +32,13 @@ function parse(line: string) {
 function usage(value: unknown, includeCache = false): Usage | undefined {
   const row = record(value);
   const parts = [row?.input_tokens, row?.output_tokens];
-  if (includeCache) parts.push(row?.cache_creation_input_tokens ?? 0, row?.cache_read_input_tokens ?? 0);
+  parts.push(includeCache ? row?.cache_creation_input_tokens ?? 0 : 0,
+    (includeCache ? row?.cache_read_input_tokens : row?.cached_input_tokens) ?? 0);
   if (!parts.every((entry): entry is number => typeof entry === "number" && entry >= 0 && Number.isSafeInteger(entry))) return undefined;
   const [input, output, written = 0, cached = 0] = parts;
-  if (input === undefined || output === undefined || !Number.isSafeInteger(input + output + written + cached)) return undefined;
-  return { input: input + written + cached, output };
+  if (input === undefined || output === undefined || !Number.isSafeInteger(input + output + written + (includeCache ? cached : 0)) ||
+      !includeCache && cached > input) return undefined;
+  return { input: input + written + (includeCache ? cached : 0), output, cached };
 }
 
 function isMissing(error: unknown) {
@@ -112,11 +114,24 @@ class SessionUsage {
   private initialized = false;
   private reset = false;
   private messages = new Map<string, Usage>();
+  private models = new Set<string>();
+  private modelUnknown = false;
   current?: Usage;
+  attachedAt?: number;
   turnStarted?: number;
   phase?: "working" | "finished" | "interrupted";
 
   constructor(private readonly provider: Provider) {}
+
+  private recordUsage(next: Usage, model: unknown) {
+    const current = this.current;
+    if (this.initialized && (next.input !== (current?.input ?? 0) || next.output !== (current?.output ?? 0))) {
+      if (typeof model === "string" && model) this.models.add(model);
+      else this.modelUnknown = true;
+      if (current && (next.input < current.input || next.output < current.output)) this.reset = true;
+    }
+    this.current = next;
+  }
 
   private acceptClaude(row: Record<string, unknown>) {
     if (row.isSidechain === true || row.isMeta === true) return;
@@ -130,11 +145,13 @@ class SessionUsage {
     if (row.type !== "assistant" || typeof message?.id !== "string") return;
     const part = usage(message.usage, true);
     if (!part) return;
-    const previous = this.messages.get(message.id) ?? { input: 0, output: 0 };
-    const next = { input: Math.max(part.input, previous.input), output: Math.max(part.output, previous.output) };
-    const current = this.current ?? { input: 0, output: 0 };
+    const previous = this.messages.get(message.id) ?? { input: 0, output: 0, cached: 0 };
+    const next = { input: Math.max(part.input, previous.input), output: Math.max(part.output, previous.output),
+      cached: Math.max(part.cached, previous.cached) };
+    const current = this.current ?? { input: 0, output: 0, cached: 0 };
     this.messages.set(message.id, next);
-    this.current = { input: current.input + next.input - previous.input, output: current.output + next.output - previous.output };
+    this.recordUsage({ input: current.input + next.input - previous.input, output: current.output + next.output - previous.output,
+      cached: current.cached + next.cached - previous.cached }, message.model);
     if (message.stop_reason && message.stop_reason !== "tool_use") this.phase = "finished";
   }
 
@@ -163,10 +180,7 @@ class SessionUsage {
       ? usage(record(payload?.info)?.total_token_usage) : undefined;
     if (!next) return;
     this.structured ||= modern;
-    if (this.initialized && this.current && (next.input < this.current.input || next.output < this.current.output)) {
-      this.reset = true;
-    }
-    this.current = next;
+    this.recordUsage(next, payload?.model);
   }
 
   async refresh(path: string) {
@@ -205,12 +219,17 @@ class SessionUsage {
     if (!this.initialized) {
       this.initial = this.current;
       this.initialized = true;
+      this.attachedAt = Date.now();
     }
   }
 
   get extra() {
     if (!this.current || this.reset) return undefined;
     return this.current.input + this.current.output - (this.initial?.input ?? 0) - (this.initial?.output ?? 0);
+  }
+
+  get model() {
+    return !this.modelUnknown && this.models.size === 1 ? this.models.values().next().value : undefined;
   }
 }
 
@@ -226,17 +245,20 @@ export async function trackVerification() {
   return (passed: boolean, details?: { views: number; manual: number }) => publish(passed ? "passed" : "failed", details);
 }
 
-async function verificationLabel(turnStarted?: number) {
+async function readVerification(): Promise<VerificationState | undefined | null> {
   const files = await readdir(metricsDirectory).catch(error => {
     if (isMissing(error)) return [];
     throw error;
   });
   const latest = files.filter(file => /^\d{13}-[\da-f-]+\.json$/i.test(file)).sort().at(-1);
-  if (!latest) return "Tests: pending (npm run verify)";
+  if (!latest) return undefined;
   const check = parse(await readFile(join(metricsDirectory, latest), "utf8"));
-  if (!check || typeof check.startedAt !== "number" || !["running", "passed", "failed"].includes(String(check.state))) {
-    return "Tests: status unavailable";
-  }
+  if (!check || typeof check.startedAt !== "number" || !["running", "passed", "failed"].includes(String(check.state))) return null;
+  return check as VerificationState;
+}
+
+function verificationLabel(check: Awaited<ReturnType<typeof readVerification>>, turnStarted?: number) {
+  if (!check) return check === null ? "Tests: status unavailable" : "Tests: pending (npm run verify)";
   if (turnStarted && check.startedAt < turnStarted) return `Tests: previous ${check.state}`;
   const views = typeof check.views === "number" ? ` (${number.format(check.views)} views)` : "";
   const manual = typeof check.manual === "number" && check.manual > 0 ? `; ${number.format(check.manual)} manual findings` : "";
@@ -248,6 +270,7 @@ function plainLabel(value: string) {
 }
 
 type Benchmark = ReturnType<typeof compareRuns>["comparisons"][number];
+type EstimateProfile = { task: string; comparisons: Benchmark[] };
 
 function percentageChange(item: Benchmark) {
   const counts = item.verifiedPairTokens;
@@ -257,6 +280,43 @@ function percentageChange(item: Benchmark) {
   return `${(Math.abs(delta) / counts.baseline * 100).toFixed(1)}% ${delta < 0 ? "more" : "fewer"} tokens`;
 }
 
+function stackName(stack: string) {
+  return plainLabel(stack === "html-css-js" ? "HTML/CSS/JS" : stack === "react-mui" ? "React + MUI" : stack);
+}
+
+function estimateTable(comparisons: Benchmark[], observed: number, example = false) {
+  const rows = comparisons.flatMap(item => {
+    const estimate = estimateSavings(item, observed);
+    if (!estimate) return [];
+    const round = (value: number) => number.format(Math.round(value / 10) * 10);
+    const saved = Math.abs(estimate.saved) < 5 ? "About the same" :
+      `~${round(Math.abs(estimate.saved))} ${estimate.saved >= 0 ? "saved" : "more"}`;
+    return [[stackName(item.baseline), `~${round(estimate.baseline)} estimated`, saved]];
+  });
+  if (!rows.length) return undefined;
+  rows.unshift(["Stack", "Token count", "Estimated SOLUI savings"],
+    ["SOLUI", `${number.format(observed)} ${example ? "example" : "measured"}`, "—"]);
+  const widths = rows[0]!.map((_, index) => Math.max(...rows.map(row => row[index]!.length)));
+  return rows.map(row => "  " + row.map((cell, index) => cell.padEnd(widths[index]!)).join(" | ").trimEnd()).join("\n");
+}
+
+async function estimateProfile(cwd: string): Promise<EstimateProfile | undefined> {
+  const config = await readConfig(join(cwd, "solui.metrics.toon")).catch(error => {
+    if (isMissing(error)) return undefined;
+    throw error;
+  });
+  if (config === undefined) return undefined;
+  const row = record(config);
+  if (!row || typeof row.task !== "string" || !row.task.trim() ||
+      (row.benchmark !== undefined && (typeof row.benchmark !== "string" || !row.benchmark.trim()))) {
+    throw new Error("Expected a task and optional benchmark path in solui.metrics.toon.");
+  }
+  const { comparisons } = compareRuns(await readConfig(typeof row.benchmark === "string" ? resolve(cwd, row.benchmark) : benchmark));
+  const matched = comparisons.filter(item => item.task === row.task);
+  if (!matched.length) throw new Error("The selected task is absent from the benchmark.");
+  return { task: row.task, comparisons: matched };
+}
+
 export function startPreviewMetrics(cwd: string) {
   const readers = (["codex", "claude"] as const).map(provider => ({
     provider, path: undefined as string | undefined, session: new SessionUsage(provider), nextLookup: 0,
@@ -264,6 +324,11 @@ export function startPreviewMetrics(cwd: string) {
   let latest = "";
   let stopped = false;
   let timer: NodeJS.Timeout | undefined;
+  let checkpoint = 0;
+  const profile = estimateProfile(cwd).catch(error => {
+    if (!stopped) console.log("[SOLUI metrics] Savings estimate unavailable: " + plainLabel(error instanceof Error ? error.message : String(error)));
+    return undefined;
+  });
 
   async function refresh() {
     try {
@@ -285,6 +350,7 @@ export function startPreviewMetrics(cwd: string) {
           const name = assistants[reader.provider];
           const extra = reader.session.extra;
           return `${name}: ${number.format(usage.input + usage.output)} session tokens` +
+            (usage.cached ? ` (${number.format(usage.cached)} cached input)` : "") +
             (extra === undefined ? "" : ` (+${number.format(extra)} since attached)`);
         } catch {
           reader.nextLookup = now + 5_000;
@@ -293,10 +359,25 @@ export function startPreviewMetrics(cwd: string) {
       }));
       const active = totals.filter(Boolean).join(" · ") || "Waiting for a Codex or Claude Code session in this project";
       const turn = Math.max(0, ...readers.map(reader => reader.session.turnStarted ?? 0));
-      const line = `${active} · ${await verificationLabel(turn)}`;
+      const check = await readVerification();
+      const line = `${active} · ${verificationLabel(check, turn)}`;
       if (!stopped && latest !== line) {
         latest = line;
         console.log("[SOLUI metrics] " + line);
+      }
+      if (!stopped && check?.state === "passed" && check.startedAt >= turn && checkpoint !== check.startedAt) {
+        checkpoint = check.startedAt;
+        const selected = await profile;
+        if (!stopped && selected) {
+          const observed = readers.filter(({ session }) => session.attachedAt !== undefined &&
+            session.attachedAt <= check.startedAt && (session.extra ?? 0) > 0);
+          const session = observed.length === 1 ? observed[0]!.session : undefined;
+          const matches = session?.model ? selected.comparisons.filter(item => item.model === session.model) : [];
+          const table = session && matches.length && new Set(matches.map(item => JSON.stringify([item.protocol, item.mode, item.tokenizer]))).size === 1
+            ? estimateTable(matches, session.extra!) : undefined;
+          console.log(table ? `[SOLUI metrics] Estimated savings since attachment at the verified checkpoint · ${plainLabel(selected.task)}\n${table}` :
+            "[SOLUI metrics] No comparable estimate for this verification. Check task scope, model, workload size and session attribution.");
+        }
       }
     } catch {
       if (!stopped && latest !== "unavailable") {
@@ -312,12 +393,17 @@ export function startPreviewMetrics(cwd: string) {
     const comparisons = compareRuns(runs).comparisons;
     const summary = comparisons.flatMap(item => {
       const change = percentageChange(item);
-      const name = item.baseline === "html-css-js" ? "HTML/CSS/JS" : item.baseline === "react-mui" ? "React + MUI" : item.baseline!;
+      const name = stackName(item.baseline!);
       return change ? [`${name}: ${change}`] : [];
     }).join(" · ");
     if (!stopped && summary) console.log(`[SOLUI metrics] Preferences reference benchmark (separate from your session) · ${summary}`);
+    const table = estimateTable(comparisons, 20_000, true);
+    if (!stopped && table) console.log(`[SOLUI metrics] Example estimate for a comparable Preferences task · GPT-6.2 Sol\n${table}`);
   }).catch(() => {
     if (!stopped) console.log("[SOLUI metrics] Reference benchmark unavailable");
+  });
+  void profile.then(selected => {
+    if (!stopped && !selected) console.log("[SOLUI metrics] Project estimate: select a comparable task in solui.metrics.toon.");
   });
   void refresh();
   return () => {
@@ -372,7 +458,8 @@ export async function watchMetrics(args: string[]) {
       `Since opening: ${extra === undefined ? "unavailable" : `+${number.format(extra)}`}` :
       path ? "Waiting for reported token usage" : `Waiting for a ${assistant} session in this project`;
     const pending = session.phase === "working" ? " · working" : session.phase === "interrupted" ? " · interrupted" : "";
-    const line = `${tokens}${pending} · ${await verificationLabel(session.turnStarted)}`;
+    const cached = used?.cached ? ` · ${number.format(used.cached)} cached input` : "";
+    const line = `${tokens}${cached}${pending} · ${verificationLabel(await readVerification(), session.turnStarted)}`;
     if (line !== last) {
       const width = process.stdout.columns ?? 0;
       if (!once && process.stdout.isTTY && last.length < width && line.length < width) {
