@@ -50,6 +50,8 @@ Local Windows verification on Node.js 24 covered 55 compiler, build, layout and 
 
 The continuing GPT‑6.2 Sol comparisons added seven matched app authoring and revision pairs and separate visual and functional repair trials. They measure tokens, peak input, elapsed time, successful verification and repair attempts. Scope and negative results are retained. The quality comparison still needs the owner's independent review. [Protocol and results](../benchmark/README.md#continuing-codex-sessions)
 
+On CLI `0.1.1`, a fresh matched GPT‑6.2 Sol Preferences run used 1,019 estimated project tokens on SOLUI, 2,189 on native HTML/CSS/JS and 1,551 on React + MUI. All three passed their Chromium checks without repairs, then passed 12 Firefox and WebKit replay views. The React + MUI field contrast check remains manual. [Runs](../benchmark/results/codex-preferences-cli-0.1.1.runs.json) · [Cross-browser replay](../benchmark/results/codex-preferences-cli-0.1.1-cross-browser.json)
+
 Owner items 7, 11 and 25 need independent design and accessibility review of the release UIs and comparison artifacts. Owner item 22 needs verification against the intended deployment. No staging environment was supplied for this review.
 
 The local deployment check now verifies sign-in on eight HTTPS paths, including the API and static assets. It caught an isolated gateway with a public API and a protected home page. The Windows run on the reference configuration completed 120 browser cycles and restored a 637-row SQLite snapshot with zero browser errors. [Protected routes replay](../benchmark/results/directory-https-protected-routes.json)

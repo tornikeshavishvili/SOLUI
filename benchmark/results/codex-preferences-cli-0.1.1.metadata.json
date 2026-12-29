@@ -1,0 +1,51 @@
+{
+  "protocol": "paired-v57-codex-continuing",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "transport": "Codex CLI",
+  "seedControl": "fixed task and settings",
+  "session": "continuing with common setup measured separately",
+  "tokenAccounting": "Successive Codex session totals give turn usage. Subtract setup input from each work turn to estimate project input.",
+  "compilerSha256": "c36011429c06b063e4b20eb6b855ba8ab43f5a99cd21f5d4c054d3d3afe2f8b9",
+  "runnerSha256": "a4359d7d38e5ea53a48c686d6b448b861e2aef857d995df09d10e772d71c3a71",
+  "browser": "161.0.8219.4",
+  "node": "v24.21.0",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285HX"
+  },
+  "inference": "codex-cli 0.180.0",
+  "repeats": 1,
+  "task": "preferences-generation-and-revision",
+  "stackVersions": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "views": [
+    {
+      "width": 360,
+      "height": 780
+    },
+    {
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "maxCalls": 5,
+  "retries": "Exact artifact edits with compact observations from the rendered page.",
+  "preferencesGrammar": "Constrain one page in SOLUI and require an exact description edit after the keyboard, validation, layout and accessibility checks pass. All stacks retain the previous draft for a targeted repair.",
+  "initialPrompt": "SOLUI receives the packaged form echo quickstart. The task, baseline prompts, grammar, repair and browser checks match v55.",
+  "fieldRepair": "SOLUI can repair a form reference through the compiler's scoped field choices.",
+  "referenceManualChecks": {
+    "solui": [],
+    "html-css-js": [],
+    "react-mui": [
+      "color-contrast for #_r_0_"
+    ]
+  }
+}

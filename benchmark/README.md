@@ -4,6 +4,8 @@
 
 Run `node benchmark/toon-config.mjs` to measure the starter contract, fixtures and scenarios plus two larger browser suites. In the `fd32a7f` snapshot, TOON used 1,631 `o200k_base` tokens versus 2,453 for formatted JSON and 1,317 for compact JSON. The second tokenizer showed the same ordering. The test decodes each format to the same values. These counts measure input files only. [Configuration measurements](results/toon-configuration-tokens.json)
 
+With CLI `0.1.1`, the current inputs use 1,938 TOON tokens, 2,895 formatted JSON tokens and 1,560 compact JSON tokens under `o200k_base`. TOON uses 33% fewer file tokens than formatted JSON and 24% more than compact JSON. [CLI 0.1.1 configuration counts](results/toon-config-cli-0.1.1.json)
+
 The runner measures a text-only model building a Preferences app and revising its description after browser verification. It tests SOLUI, native HTML/CSS/JavaScript, and React with Material UI on the same brief and browser checks. It includes failed attempts in the token and time totals.
 
 For the catalog integration comparison, see the [host language pilot and reproduction commands](../docs/18_HOST_LANGUAGE_RESEARCH.md). The pilot executes equivalent adapters and measures their source with two tokenizers. [Raw result](results/ai-host-language-pilot.json)
@@ -95,6 +97,16 @@ For Preferences, set `SOLUI_BENCH_GUIDE=preferences-form-guide`. For mixed-langu
 The fresh-turn mixed-language Booking comparison passed automated checks in all three stacks with zero repairs. SOLUI used 28,533 tokens against 30,111 for native HTML/CSS/JS and 29,976 for React + MUI. SOLUI emitted 304 output tokens against 1,630 for native. React + MUI retained manual contrast checks. The three artifacts passed 12 Firefox and WebKit replay views. [Fresh-turn results](results/codex-booking-fresh.runs.json) · [Replay results](results/codex-booking-fresh-cross-browser.json)
 
 The continuing Preferences pilot passed in all three stacks with zero repairs. Estimated project tokens were 1,025 for SOLUI, 2,177 for native HTML/CSS/JS and 1,492 for React + MUI. That is 52.9% below native. Raw work-turn tokens including recurring Codex context were 28,223, 29,375 and 28,690 respectively. All three artifacts passed 12 Firefox and WebKit replay views. React + MUI retained a manual input contrast check. [Continuing results](results/codex-preferences-continuing.runs.json) · [Replay results](results/codex-preferences-continuing-cross-browser.json)
+
+The CLI `0.1.1` rerun used the same GPT-6.2 Sol Preferences brief and revision. Each stack passed Chromium generation and revision without repairs. All 12 Firefox and WebKit replays passed. React + MUI retained a manual input contrast check.
+
+| Stack | Estimated project tokens | Raw work-turn tokens | Estimated peak project input | Work time |
+| --- | ---: | ---: | ---: | ---: |
+| SOLUI | 1,019 | 28,217 | 518 | 19.5 s |
+| Native HTML/CSS/JS | 2,189 | 29,387 | 1,108 | 29.6 s |
+| React + MUI | 1,551 | 28,749 | 758 | 24.3 s |
+
+SOLUI used 53.4% fewer estimated project tokens than native HTML/CSS/JS and 34.3% fewer than React + MUI. Raw work-turn reductions were 4.0% and 1.9%. The initial setup turn is accounted for separately. Raw work turns include the context replayed during active work. This is one matched task on the release code. The benchmark gives no individual estimate for onboarding, import, TOON or service-result triggers. [Runs](results/codex-preferences-cli-0.1.1.runs.json) · [Configuration](results/codex-preferences-cli-0.1.1.metadata.json) · [Cross-browser replay](results/codex-preferences-cli-0.1.1-cross-browser.json)
 
 The continuing mixed-language Booking pilot also passed in all three stacks with zero repairs. Estimated project tokens were 2,475 for SOLUI, 5,615 for native HTML/CSS/JS and 5,305 for React + MUI. That is 55.9% below native. Raw work-turn tokens were 29,681, 32,821 and 32,511 respectively. All three artifacts passed 12 Firefox and WebKit replay views. React + MUI retained manual date and email input contrast checks. Each continuing pilot covers one trial per stack. [Continuing results](results/codex-booking-continuing.runs.json) · [Replay results](results/codex-booking-continuing-cross-browser.json)
 

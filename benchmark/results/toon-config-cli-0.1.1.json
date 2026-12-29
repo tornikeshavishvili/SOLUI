@@ -1,0 +1,82 @@
+{
+  "scope": "Identical structured input files. File tokens only. Excludes guide, model output, retries and context.",
+  "codec": "@toon-format/toon 4.4.0",
+  "tokenizer": "js-tiktoken 1.0.21",
+  "results": [
+    {
+      "file": "starter/proxy.toon",
+      "tokens": {
+        "o200k_base": {
+          "toon": 78,
+          "formattedJson": 132,
+          "compactJson": 71
+        },
+        "cl100k_base": {
+          "toon": 78,
+          "formattedJson": 131,
+          "compactJson": 67
+        }
+      }
+    },
+    {
+      "file": "starter/fixtures.toon",
+      "tokens": {
+        "o200k_base": {
+          "toon": 54,
+          "formattedJson": 103,
+          "compactJson": 46
+        },
+        "cl100k_base": {
+          "toon": 54,
+          "formattedJson": 103,
+          "compactJson": 43
+        }
+      }
+    },
+    {
+      "file": "starter/scenarios.toon",
+      "tokens": {
+        "o200k_base": {
+          "toon": 329,
+          "formattedJson": 492,
+          "compactJson": 263
+        },
+        "cl100k_base": {
+          "toon": 321,
+          "formattedJson": 485,
+          "compactJson": 254
+        }
+      }
+    },
+    {
+      "file": "examples/directory.scenarios.json",
+      "tokens": {
+        "o200k_base": {
+          "toon": 625,
+          "formattedJson": 923,
+          "compactJson": 500
+        },
+        "cl100k_base": {
+          "toon": 625,
+          "formattedJson": 923,
+          "compactJson": 497
+        }
+      }
+    },
+    {
+      "file": "examples/workboard.scenarios.json",
+      "tokens": {
+        "o200k_base": {
+          "toon": 852,
+          "formattedJson": 1245,
+          "compactJson": 680
+        },
+        "cl100k_base": {
+          "toon": 858,
+          "formattedJson": 1250,
+          "compactJson": 682
+        }
+      }
+    }
+  ]
+}

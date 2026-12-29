@@ -1,0 +1,279 @@
+[
+  {
+    "id": "gpt-6.2-sol/preferences-generation-and-revision/1/solui",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "solui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "solui-9QnZ5Z",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v57-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 19522,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13884,
+        "output": 169,
+        "cachedInput": 13630,
+        "promptBytes": 1063,
+        "workInput": 285,
+        "codexUsage": {
+          "input": 27483,
+          "output": 174,
+          "cachedInput": 22846
+        }
+      },
+      {
+        "input": 14117,
+        "output": 47,
+        "cachedInput": 13890,
+        "promptBytes": 454,
+        "workInput": 518,
+        "codexUsage": {
+          "input": 41600,
+          "output": 221,
+          "cachedInput": 36736
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13884,
+          "output": 169,
+          "cachedInput": 13630,
+          "promptBytes": 1063,
+          "workInput": 285,
+          "codexUsage": {
+            "input": 27483,
+            "output": 174,
+            "cachedInput": 22846
+          }
+        },
+        "elapsedMs": 14160,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 14117,
+          "output": 47,
+          "cachedInput": 13890,
+          "promptBytes": 454,
+          "workInput": 518,
+          "codexUsage": {
+            "input": 41600,
+            "output": 221,
+            "cachedInput": 36736
+          }
+        },
+        "elapsedMs": 5362,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ],
+    "setup": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/preferences-generation-and-revision/1/html-css-js",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "html-css-js",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "html-css-js-FybNll",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v57-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 29612,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13836,
+        "output": 791,
+        "cachedInput": 13648,
+        "promptBytes": 877,
+        "workInput": 237,
+        "codexUsage": {
+          "input": 27435,
+          "output": 796,
+          "cachedInput": 22864
+        }
+      },
+      {
+        "input": 14707,
+        "output": 53,
+        "cachedInput": 13824,
+        "promptBytes": 454,
+        "workInput": 1108,
+        "codexUsage": {
+          "input": 42142,
+          "output": 849,
+          "cachedInput": 36688
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13836,
+          "output": 791,
+          "cachedInput": 13648,
+          "promptBytes": 877,
+          "workInput": 237,
+          "codexUsage": {
+            "input": 27435,
+            "output": 796,
+            "cachedInput": 22864
+          }
+        },
+        "elapsedMs": 24048,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 14707,
+          "output": 53,
+          "cachedInput": 13824,
+          "promptBytes": 454,
+          "workInput": 1108,
+          "codexUsage": {
+            "input": 42142,
+            "output": 849,
+            "cachedInput": 36688
+          }
+        },
+        "elapsedMs": 5564,
+        "manualChecks": [],
+        "repairing": false,
+        "observations": []
+      }
+    ],
+    "setup": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  },
+  {
+    "id": "gpt-6.2-sol/preferences-generation-and-revision/1/react-mui",
+    "pair": "1",
+    "task": "preferences-generation-and-revision",
+    "stack": "react-mui",
+    "model": "gpt-6.2-sol",
+    "artifactDirectory": "react-mui-xUKuiO",
+    "tokenizer": "gpt-6.2-sol reported usage",
+    "protocol": "paired-v57-codex-continuing",
+    "mode": "text",
+    "verified": true,
+    "elapsedMs": 24254,
+    "defects": 0,
+    "repairIterations": 0,
+    "regressions": 0,
+    "usageComplete": true,
+    "calls": [
+      {
+        "input": 13848,
+        "output": 497,
+        "cachedInput": 13630,
+        "promptBytes": 1027,
+        "workInput": 249,
+        "codexUsage": {
+          "input": 27447,
+          "output": 502,
+          "cachedInput": 22846
+        }
+      },
+      {
+        "input": 14357,
+        "output": 47,
+        "cachedInput": 13854,
+        "promptBytes": 454,
+        "workInput": 758,
+        "codexUsage": {
+          "input": 41804,
+          "output": 549,
+          "cachedInput": 36700
+        }
+      }
+    ],
+    "rounds": [
+      {
+        "revision": false,
+        "defects": [],
+        "tokens": {
+          "input": 13848,
+          "output": 497,
+          "cachedInput": 13630,
+          "promptBytes": 1027,
+          "workInput": 249,
+          "codexUsage": {
+            "input": 27447,
+            "output": 502,
+            "cachedInput": 22846
+          }
+        },
+        "elapsedMs": 18996,
+        "manualChecks": [
+          "color-contrast for #preferred-name"
+        ],
+        "repairing": false,
+        "observations": []
+      },
+      {
+        "revision": true,
+        "defects": [],
+        "tokens": {
+          "input": 14357,
+          "output": 47,
+          "cachedInput": 13854,
+          "promptBytes": 454,
+          "workInput": 758,
+          "codexUsage": {
+            "input": 41804,
+            "output": 549,
+            "cachedInput": 36700
+          }
+        },
+        "elapsedMs": 5257,
+        "manualChecks": [
+          "color-contrast for #preferred-name"
+        ],
+        "repairing": false,
+        "observations": []
+      }
+    ],
+    "setup": {
+      "input": 13599,
+      "output": 5,
+      "cachedInput": 9216,
+      "promptBytes": 95
+    }
+  }
+]
