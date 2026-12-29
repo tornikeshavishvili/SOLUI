@@ -1,5 +1,5 @@
 {
-  "observedAt": "2026-12-27T06:09:42.3366638Z",
+  "observedAt": "2026-12-29T09:08:03.333Z",
   "registry": "https://registry.npmjs.org",
   "node": "v24.21.0",
   "npm": "11.19.0",
@@ -8,7 +8,7 @@
       "scope": "production",
       "command": "npm audit --json --omit=dev",
       "lockfile": "package-lock.json",
-      "lockfileSha256": "4cd4075117ae7da40260fc9361ba14f9d3468132977e591d5a4bb18ff517f3ec",
+      "lockfileSha256": "8d0195e34b3572053a8482e4bf17bdb804d4ddec4bf38a2c1035b6a98c9a3e1d",
       "exitCode": 0,
       "report": {
         "auditReportVersion": 2,
@@ -23,12 +23,12 @@
             "total": 0
           },
           "dependencies": {
-            "prod": 8,
-            "dev": 24,
+            "prod": 18,
+            "dev": 26,
             "optional": 21,
             "peer": 0,
             "peerOptional": 0,
-            "total": 31
+            "total": 43
           }
         }
       }
@@ -37,7 +37,7 @@
       "scope": "project",
       "command": "npm audit --json",
       "lockfile": "package-lock.json",
-      "lockfileSha256": "4cd4075117ae7da40260fc9361ba14f9d3468132977e591d5a4bb18ff517f3ec",
+      "lockfileSha256": "8d0195e34b3572053a8482e4bf17bdb804d4ddec4bf38a2c1035b6a98c9a3e1d",
       "exitCode": 0,
       "report": {
         "auditReportVersion": 2,
@@ -52,12 +52,12 @@
             "total": 0
           },
           "dependencies": {
-            "prod": 8,
-            "dev": 24,
+            "prod": 18,
+            "dev": 26,
             "optional": 21,
             "peer": 0,
             "peerOptional": 0,
-            "total": 31
+            "total": 43
           }
         }
       }
@@ -66,7 +66,7 @@
       "scope": "benchmark",
       "command": "npm audit --json --prefix benchmark",
       "lockfile": "benchmark/package-lock.json",
-      "lockfileSha256": "83faeb59859bffcc2267ce58f4fb82e766280d71bef9cc8dce36e789d08c4f41",
+      "lockfileSha256": "82b72fe12914fdc3fafe170229380c0a8e77208372fc0cf79b72a7a55cbdef6e",
       "exitCode": 0,
       "report": {
         "auditReportVersion": 2,
@@ -81,12 +81,12 @@
             "total": 0
           },
           "dependencies": {
-            "prod": 85,
+            "prod": 114,
             "dev": 0,
             "optional": 26,
             "peer": 1,
             "peerOptional": 0,
-            "total": 111
+            "total": 140
           }
         }
       }
