@@ -1,6 +1,6 @@
 {
   "name": "solui",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "bin": {
@@ -18,7 +18,8 @@
     "styles",
     "docs/09_LANGUAGE.md",
     "docs/15_STARTER_AND_REST_PROXY.md",
-    "docs/17_IMPORT.md"
+    "docs/17_IMPORT.md",
+    "benchmark/results/codex-preferences-cli-0.1.1.runs.json"
   ],
   "engines": {
     "node": ">=24"
@@ -27,7 +28,7 @@
     "compile": "tsc",
     "prepack": "npm run compile",
     "build": "npm run compile && node dist/cli.js build examples/appointment.solui .solui/appointment",
-    "test": "npm run compile && node --test test/compiler.test.mjs test/build.test.mjs test/spatial.test.mjs test/proxy.test.mjs",
+    "test": "npm run compile && node --test test/compiler.test.mjs test/build.test.mjs test/spatial.test.mjs test/proxy.test.mjs test/live-metrics.test.mjs",
     "test:browser": "npm run compile && node --test test/browser.test.mjs",
     "test:layout": "npm run compile && node --test test/spatial.test.mjs && node --test --test-name-pattern=\"projects runtime|layout constraints|cross-module repairs|clipping defect|measured sibling intersections\" test/browser.test.mjs",
     "test:package": "node --test test/package.test.mjs",

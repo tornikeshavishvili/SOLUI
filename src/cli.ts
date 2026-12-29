@@ -16,6 +16,7 @@ import { compareImport } from "./import-compare.js";
 import { loadRestProxy, proxyRoute } from "./proxy.js";
 import { parseProxyConfig } from "./proxy-config.js";
 import { compareRuns, summarizeRuns } from "./metrics.js";
+import { trackVerification, watchMetrics } from "./live-metrics.js";
 import { applyDiagnosticEdit, removeRedundantAssignment, replaceProperty, sourceEntry } from "./repair.js";
 import { serve, type ApiHandler } from "./serve.js";
 import { compareLayouts, formatLayoutRows, predictLayout, type SpatialOptions } from "./spatial.js";
@@ -62,16 +63,26 @@ async function main() {
     const suitePath = args[0]?.startsWith("--") ? undefined : args.shift();
     let reportPath: string | undefined;
     let summary = false;
+    let track = false;
     for (let index = 0; index < args.length; index++) {
       const option = args[index];
       if (option === "--summary" && !summary) summary = true;
+      else if (option === "--track" && !track) track = true;
       else if (option === "--report" && !reportPath && args[index + 1]) reportPath = args[++index];
       else throw new Error("Invalid verification option " + option);
     }
-    const { views, scenarios, exceptions } = parseSuite(suitePath ? await readConfig(suitePath) : []);
-    const report = await verify(input, views, scenarios, undefined, api, exceptions);
+    const finish = track ? await trackVerification() : undefined;
+    const report = await (async () => {
+      const { views, scenarios, exceptions } = parseSuite(suitePath ? await readConfig(suitePath) : []);
+      return verify(input, views, scenarios, undefined, api, exceptions);
+    })().catch(async error => {
+      if (finish) await finish(false);
+      throw error;
+    });
+    const details = summary || finish ? summarizeVerification(report) : undefined;
+    if (finish && details) await finish(report.passed, { views: details.views.length, manual: details.accessibilityReview.length });
     if (reportPath) await writeConfig(reportPath, report);
-    console.log(summary ? JSON.stringify(summarizeVerification(report)) : JSON.stringify(report, null, 2));
+    console.log(summary ? JSON.stringify(details) : JSON.stringify(report, null, 2));
     process.exitCode = report.passed ? 0 : 1;
     return;
   }
@@ -139,6 +150,10 @@ async function main() {
   }
   if (command === "guide" && !output) {
     console.log(JSON.stringify(await languageGuide(input), null, 2));
+    return;
+  }
+  if (command === "metrics" && input === "--watch") {
+    await watchMetrics(args);
     return;
   }
   if (command === "metrics" && input && (!output || output === "--paired" && flags.length <= 1)) {
@@ -225,7 +240,7 @@ async function main() {
       "  solui dev <source.solui> <output-directory> [port] [build options] [--api <trusted.mjs>]",
       "  solui inspect <output-directory> [element-id] [page-id] [--offset n] [--limit n] [--after scenarios.json] [--aria]",
       "  solui plan <source.solui> [options.json] [--rows | [--against <candidate.solui> | --changes <changes.json>] [--after <options.json>]]",
-      "  solui verify <output-directory> [scenarios.json] [--summary] [--report report.json] [--api <trusted.mjs>]",
+      "  solui verify <output-directory> [scenarios.json] [--summary] [--report report.json] [--track] [--api <trusted.mjs>]",
       "  solui source <source.solui> <element-id>",
       "  solui compact <source.solui> <new-source.solui>",
       "  solui fix-syntax <source.solui> <new-source.solui>",
@@ -234,6 +249,7 @@ async function main() {
       "  solui repair <source.solui> <repair.json> <new-source.solui> [build options] [--api <trusted.mjs>]",
       "  solui repair-project <entry.solui> <repair.json> <new-source-directory> [build options] [--api <trusted.mjs>]",
       "  solui metrics <runs.json> [--paired [candidate-stack]]",
+      "  solui metrics --watch [--provider codex|claude] [--session <id-or-session.jsonl>] [--benchmark <runs.json>] [--once]",
       "  solui export <build-directory> <new-public-directory> [--proof report.json]",
       "  solui guide [topic]",
       "Structured input files accept JSON or TOON according to the extension.",

@@ -91,6 +91,11 @@ test("a fresh tarball installation builds, verifies and exports the appointment 
   assert.match(JSON.parse(guide).text, /POST \/api\/solui\//);
   const npmVerify = await run(process.execPath, [npm, "run", "--silent", "verify"], starterOptions);
   assert.equal(JSON.parse(npmVerify.stdout.trim().split(/\r?\n/).at(-1)).passed, true);
+  const metrics = await run(process.execPath, [cli, "metrics", "--watch", "--once"], {
+    ...starterOptions, env: { ...process.env, CODEX_HOME: join(root, "empty-codex-home"), CODEX_THREAD_ID: "" },
+  });
+  assert.match(metrics.stdout, /Reference benchmark · separate from your session/);
+  assert.match(metrics.stdout, /Tests: passed/);
 
   const received = [];
   const upstream = createServer((request, response) => {

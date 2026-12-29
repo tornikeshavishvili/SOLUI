@@ -6,7 +6,8 @@
     "dev": "solui dev app.solui .solui/site --host host.js --proxy proxy.toon --proxy-fixtures fixtures.toon",
     "dev:connected": "solui dev app.solui .solui/site --host host.js --proxy proxy.toon --proxy-env .env",
     "build": "solui build app.solui .solui/site --host host.js",
-    "verify": "npm run build && solui verify .solui/site scenarios.toon --proxy proxy.toon --proxy-fixtures fixtures.toon --summary",
+    "verify": "npm run build && solui verify .solui/site scenarios.toon --proxy proxy.toon --proxy-fixtures fixtures.toon --summary --track",
+    "metrics": "solui metrics --watch",
     "check:proxy": "solui proxy proxy.toon --proxy-fixtures fixtures.toon"
   }
 }

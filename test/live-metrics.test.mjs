@@ -1,0 +1,107 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { appendFile, mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { setTimeout as wait } from "node:timers/promises";
+import test from "node:test";
+
+const cli = resolve("dist/cli.js");
+const id = "a1234567-2345-3456-4567-567890abcdef";
+
+function event(type, payload) {
+  return JSON.stringify({ type, timestamp: new Date().toISOString(), payload }) + "\n";
+}
+
+function counters(input, output) {
+  return { input_tokens: input, output_tokens: output, total_tokens: input + output };
+}
+
+function run(cwd, env, ...args) {
+  return spawn(process.execPath, args, { cwd, env, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+}
+
+test("live metrics follow one project rollout and distinguish it from reference benchmarks", { timeout: 30_000 }, async t => {
+  await mkdir(".solui", { recursive: true });
+  const cwd = resolve(await mkdtemp(join(".solui", "live-metrics-")));
+  const home = join(cwd, "codex-home");
+  const sessions = join(home, "sessions", "2026", "12", "29");
+  await mkdir(sessions, { recursive: true });
+  const rollout = join(sessions, "rollout-2026-12-29-" + id + ".jsonl");
+  const other = join(sessions, "rollout-2026-12-29-b1234567-2345-3456-4567-567890abcdef.jsonl");
+  const legacy = (input, output) => event("event_msg", { type: "token_count", info: { total_token_usage: counters(input, output) } });
+  const modern = (input, output) => event("token_usage_record", { thread_token_usage: counters(input, output) });
+  await writeFile(rollout, event("session_meta", { id, cwd }) + legacy(20, 5));
+  await writeFile(other, event("session_meta", { cwd: join(cwd, "unrelated") }) + legacy(9001, 0));
+
+  const env = { ...process.env, CODEX_HOME: home, CODEX_THREAD_ID: "" };
+  const child = run(cwd, env, cli, "metrics", "--watch");
+  const closed = once(child, "close");
+  t.after(async () => { child.kill(); await closed; });
+  let output = "", errors = "";
+  child.stdout.setEncoding("utf8").on("data", chunk => { output += chunk; });
+  child.stderr.setEncoding("utf8").on("data", chunk => { errors += chunk; });
+
+  async function seen(pattern) {
+    const deadline = Date.now() + 8_000;
+    while (!pattern.test(output) && child.exitCode === null && Date.now() < deadline) await wait(40);
+    assert.match(output, pattern, errors || String(pattern));
+  }
+
+  await seen(/Tokens: 25 · Since opening: \+0/);
+  assert.match(output, /Reference benchmark · separate from your session/);
+  assert.match(output, /28,217 vs 29,387 tokens · 4.0% fewer · 1\/1 verified pairs/);
+  assert.doesNotMatch(output, /9,001/);
+
+  const next = modern(31, 9);
+  await appendFile(rollout, event("event_msg", { type: "task_started" }) + next.slice(0, -2));
+  await seen(/Since opening: \+0 · working/);
+  await appendFile(rollout, next.slice(-2) + legacy(31, 9) + event("response_item", { private: "DO_NOT_PRINT_THIS" }));
+  await seen(/Tokens: 40 · Since opening: \+15 · working/);
+  assert.doesNotMatch(output, /DO_NOT_PRINT_THIS|Tokens: 80/);
+
+  const track = new URL("../dist/live-metrics.js", import.meta.url).href;
+  const checker = run(cwd, env, "--input-type=module", "-e", `
+    const { trackVerification } = await import(${JSON.stringify(track)});
+    const finish = await trackVerification();
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    await finish(true, { views: 3, manual: 1 });
+  `);
+  const checked = once(checker, "close");
+  t.after(async () => { checker.kill(); await checked; });
+  await seen(/Tests: running/);
+  assert.equal((await checked)[0], 0);
+  await seen(/Tests: passed \(3 views\); 1 manual findings/);
+  await appendFile(rollout, event("event_msg", { type: "task_started" }) + modern(34, 10));
+  await seen(/Tokens: 44 .*Tests: previous passed/);
+  await appendFile(rollout, modern(1, 1));
+  await seen(/Tokens: 2 · Since opening: unavailable/);
+  assert.equal(errors, "");
+});
+
+test("Claude Code uses per-message totals including cache reads and writes", { timeout: 25_000 }, async t => {
+  await mkdir(".solui", { recursive: true });
+  const cwd = resolve(await mkdtemp(join(".solui", "claude-metrics-")));
+  const home = join(cwd, "claude-home");
+  const sessions = join(home, "projects", "local-project");
+  await mkdir(sessions, { recursive: true });
+  const file = join(sessions, id + ".jsonl");
+  const message = (id, input, output, created, cached, isSidechain = false) => JSON.stringify({
+    type: "assistant", cwd, isSidechain, message: { id, stop_reason: "end_turn", usage: {
+      input_tokens: input, output_tokens: output, cache_creation_input_tokens: created, cache_read_input_tokens: cached,
+    } },
+  }) + "\n";
+  await writeFile(file, message("msg_1", 2, 1, 20, 50) + message("msg_1", 2, 6, 20, 50));
+  const child = run(cwd, { ...process.env, CLAUDE_CONFIG_DIR: home }, cli, "metrics", "--watch", "--provider", "claude");
+  const closed = once(child, "close");
+  t.after(async () => { child.kill(); await closed; });
+  let output = "";
+  child.stdout.setEncoding("utf8").on("data", chunk => { output += chunk; });
+  const deadline = Date.now() + 8_000;
+  while (!output.includes("Tokens: 78") && child.exitCode === null && Date.now() < deadline) await wait(40);
+  assert.match(output, /Claude Code session/);
+  assert.match(output, /Tokens: 78 · Since opening: \+0/);
+  await appendFile(file, message("msg_1", 2, 1, 20, 50) + message("msg_2", 5, 7, 0, 33) + message("agent", 1000, 1000, 0, 0, true));
+  while (!output.includes("Tokens: 123") && child.exitCode === null && Date.now() < deadline) await wait(40);
+  assert.match(output, /Tokens: 123 · Since opening: \+45/);
+});
