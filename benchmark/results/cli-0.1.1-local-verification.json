@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-29",
+  "platform": "win32",
+  "node": "v24.21.0",
+  "runtimeAndExamplesCommit": "7513723",
+  "packageCommit": "60c7488",
+  "localReleaseSuite": {
+    "command": "npm run test:verify",
+    "passed": true,
+    "core": 56,
+    "package": 1,
+    "browserReleaseIntegrationRepairAndImport": 88,
+    "total": 145,
+    "failed": 0,
+    "skipped": 0,
+    "workboardScenarioRuns": 24
+  },
+  "https": {
+    "protocol": "directory-https-soak-v7",
+    "gateway": "Caddy 2.11.9",
+    "transportChecks": 11,
+    "clients": 4,
+    "cyclesPerClient": 3,
+    "persistedWorkloadContacts": 28,
+    "restoredSnapshotContacts": 33,
+    "concurrentWritesRestored": 4,
+    "browserErrors": 0
+  },
+  "cliPackage": {
+    "name": "solui-0.1.1.tgz",
+    "bytes": 120624,
+    "sha256": "e1d15185684b5645925a6947ec153e475b1afa3bf0553995628dc210ea4ec290",
+    "freshPackageTestPassed": true,
+    "isolatedGlobalInstallPassed": true,
+    "installedInitPassed": true,
+    "installedImportComparisonPassed": true
+  }
+}

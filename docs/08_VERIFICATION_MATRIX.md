@@ -8,7 +8,7 @@ The Windows release suite passed 126 tests, followed by local authenticated HTTP
 
 The subsequent Windows verification passed 127 compiler, package, browser, release and repair tests. The HTTPS step initially stopped because Caddy was outside PATH. Rerunning that step with the existing Caddy 2.11.9 executable passed all 11 transport checks and persisted 28 contacts with zero browser errors. The current default design packet contains 54 local captures with zero document overflow. [Windows rerun](../benchmark/results/codex-visual-reasoning-local-verification.json)
 
-The current Windows suite passed all 130 tests and the authenticated HTTPS rehearsal in one run. The rehearsal persisted 28 contacts with zero browser errors. The local design packet was regenerated after the compact heading fix. [Current Windows evidence](../benchmark/results/compact-heading-local-verification.json)
+The Windows release-suite rerun passed 145 tests and the authenticated HTTPS rehearsal. The rehearsal persisted 28 workload contacts, restored a 33-contact snapshot and recorded zero browser errors. A separate fresh install verified CLI `0.1.1`. [Windows and package evidence](../benchmark/results/cli-0.1.1-local-verification.json)
 
 | # | Owner | Status | Acceptance criterion | Evidence | Scope or remaining work |
 |---|---|---|---|---|---|
