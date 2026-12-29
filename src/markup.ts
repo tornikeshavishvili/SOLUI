@@ -1,3 +1,4 @@
+import { parseSrcset } from "srcset";
 import type { Element } from "./language.js";
 import { escape, fail } from "./values.js";
 
@@ -17,10 +18,20 @@ export function allowedMarkupTag(tag: string) {
   return tags.has(tag) || /^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$/.test(tag);
 }
 
+export function imageCandidates(value: string) {
+  try {
+    const candidates = parseSrcset(value, { strict: true });
+    return candidates.length ? candidates : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function allowedMarkupAttribute(name: string, value: string) {
   const key = name.toLowerCase();
   return /^(?:[A-Za-z_][\w.-]*|xml:lang|xlink:href|xmlns:xlink)$/.test(name) &&
-    !key.startsWith("on") && !internal.test(key) && !["srcdoc", "ping", "autofocus", "srcset"].includes(key) &&
+    !key.startsWith("on") && !internal.test(key) && !["srcdoc", "ping", "autofocus"].includes(key) &&
+    (key !== "srcset" || imageCandidates(value)?.every(candidate => allowedURL(candidate.url)) === true) &&
     (!urls.has(key) || allowedURL(value));
 }
 

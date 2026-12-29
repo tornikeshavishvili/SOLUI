@@ -3,9 +3,10 @@ import { isAbsolute, join, posix, relative, sep } from "node:path";
 import { init, parse as moduleImports } from "es-module-lexer";
 import postcss from "postcss";
 import parseValue, { type Node } from "postcss-value-parser";
-import { validAssetPath } from "./assets.js";
+import { mediaType, validAssetPath } from "./assets.js";
 
 type Report = (code: string, detail: string) => void;
+type AssetKind = "asset" | "css" | "script" | "image";
 const fileLimit = 16 * 1024 * 1024;
 const totalLimit = 64 * 1024 * 1024;
 
@@ -49,18 +50,19 @@ export function importAssets(root: string, report: Report) {
     }
   }
 
-  function resolve(value: string, from: string, kind: "asset" | "css" | "script" = "asset") {
+  function resolve(value: string, from: string, kind: AssetKind) {
     const ref = reference(value, from);
     if (!ref || (kind === "css" && !/\.css$/i.test(ref.path)) ||
       (kind === "script" && !/\.(?:m?js|json)$/i.test(ref.path)) ||
-      (kind === "asset" && /\.(?:m?js|json)$/i.test(ref.path))) {
+      (kind === "asset" && /\.(?:m?js|json)$/i.test(ref.path)) ||
+      (kind === "image" && !mediaType(ref.path)?.startsWith("image/"))) {
       report("unpackaged-reference", value);
       return;
     }
     return ref;
   }
 
-  async function include(value: string, from = "", kind: "asset" | "css" | "script" = "asset") {
+  async function include(value: string, from = "", kind: AssetKind = "asset") {
     const ref = resolve(value, from, kind);
     if (!ref || failed.has(ref.path)) return;
     if (visited.has(ref.path)) return ref;

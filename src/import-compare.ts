@@ -6,7 +6,14 @@ import { readConfig } from "./config.js";
 import { serve } from "./serve.js";
 import { parseSuite, stepThrough } from "./verify.js";
 
-type Box = { tag: string; rect: number[]; visible: boolean; text: string; colors: string[] } | { private: true };
+type Box = {
+  tag: string;
+  rect: number[];
+  visible: boolean;
+  text: string;
+  colors: string[];
+  image?: { resource: string; width: number; height: number };
+} | { private: true };
 
 async function measure(page: Page, ids: string[]): Promise<Record<string, Box>> {
   return page.evaluate(async addresses => {
@@ -21,6 +28,7 @@ async function measure(page: Page, ids: string[]): Promise<Record<string, Box>> 
       }
       const { x, y, width, height } = element.getBoundingClientRect();
       const style = getComputedStyle(element);
+      const image = element instanceof HTMLImageElement && element.currentSrc ? new URL(element.currentSrc) : undefined;
       result[id] = {
         tag: element.tagName.toLowerCase(),
         rect: [x, y, width, height].map(value => Math.round(value * 100) / 100),
@@ -28,6 +36,11 @@ async function measure(page: Page, ids: string[]): Promise<Record<string, Box>> 
         text: [...element.childNodes].filter(node => node.nodeType === Node.TEXT_NODE)
           .map(node => node.textContent).join("").trim().slice(0, 120),
         colors: [style.color, style.backgroundColor, style.fontSize],
+        ...(image && element instanceof HTMLImageElement && { image: {
+          resource: image.origin === location.origin ? image.pathname : "external",
+          width: element.naturalWidth,
+          height: element.naturalHeight,
+        } }),
       };
     }
     return result;

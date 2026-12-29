@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import test from "node:test";
 import { buildFile, compile, readConfig, verify, writeConfig } from "../dist/index.js";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 import { serve } from "../dist/serve.js";
 
 const run = promisify(execFile);
@@ -147,4 +147,51 @@ test("imports declarative modal commands as SOLUI actions", async () => {
     { op: "visible", id: "details", value: false },
   ] }]);
   assert.equal(result.passed, true, JSON.stringify(result, null, 2));
+});
+
+test("preserves responsive picture candidates and the image chosen by each browser", async t => {
+  await mkdir(".solui", { recursive: true });
+  const root = await mkdtemp(join(".solui", "import-images-"));
+  const input = join(root, "source.html");
+  await writeFile(input, '<!doctype html><title>Responsive images</title><main><h1>Shop</h1><picture>' +
+    '<source media="(max-width: 500px)" srcset="small.svg 1x, https://images.example.test/remote.svg 2x">' +
+    '<img id="cover" src="wide.svg" srcset="wide.svg 120w, wide-hd.svg 240w" sizes="120px" alt="Shop cover">' +
+    '</picture></main>');
+  for (const [name, width] of [["small", 40], ["wide", 120], ["wide-hd", 240]]) {
+    await writeFile(join(root, name + ".svg"), '<svg xmlns="http://www.w3.org/2000/svg" width="' +
+      width + '" height="30"><rect width="100%" height="100%" fill="steelblue"/></svg>');
+  }
+  const project = join(root, "project");
+  const report = JSON.parse((await cli("import", input, project)).stdout);
+  assert.deepEqual(report.assets.sort(), ["small.svg", "wide-hd.svg", "wide.svg"]);
+  assert.ok(report.review.some(item => item.code === "unpackaged-reference"));
+  const entry = join(project, "app.solui");
+  const published = join(project, "built");
+  await buildFile(entry, published, { css: join(project, "imported.css"), assets: join(project, "assets") });
+  const app = await serve(published, 0);
+  t.after(() => new Promise(done => app.server.close(done)));
+  for (const engine of [chromium, firefox, webkit]) {
+    const browser = await engine.launch();
+    try {
+      for (const [width, density, image] of [[360, 1, "small"], [1000, 1, "wide"], [1000, 2, "wide-hd"]]) {
+        const page = await browser.newPage({ viewport: { width, height: 700 }, deviceScaleFactor: density });
+        await page.goto(app.url);
+        const chosen = await page.getByRole("img", { name: "Shop cover" }).evaluate(async node => {
+          await node.decode();
+          return new URL(node.currentSrc).pathname;
+        });
+        assert.equal(chosen, "/assets/" + image + ".svg", engine.name() + " at " + width + " and " + density + "x");
+        await page.close();
+      }
+    } finally { await browser.close(); }
+  }
+  const source = await readFile(entry, "utf8");
+  await writeFile(entry, source.replace("assets/small.svg 1x", "assets/wide.svg 1x"));
+  const scenario = join(project, "check.toon");
+  await writeConfig(scenario, { views: [{ width: 360, height: 700 }], scenarios: [] });
+  await assert.rejects(cli("compare-import", project, scenario), error => {
+    const change = JSON.parse(error.stdout).results[0].differences.find(item => item.id === "cover");
+    return error.code === 1 && change?.reference.image.resource === "/assets/small.svg" &&
+      change?.solui.image.resource === "/assets/wide.svg";
+  });
 });

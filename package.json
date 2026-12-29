@@ -53,6 +53,7 @@
     "parse5": "8.1.1",
     "playwright": "1.66.1",
     "postcss": "8.5.35",
-    "postcss-value-parser": "4.2.0"
+    "postcss-value-parser": "4.2.0",
+    "srcset": "5.0.3"
   }
 }

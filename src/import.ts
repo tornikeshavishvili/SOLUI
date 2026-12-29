@@ -1,11 +1,12 @@
 import { readFile, mkdir, realpath, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { parse, type DefaultTreeAdapterTypes as Tree } from "parse5";
+import { stringifySrcset } from "srcset";
 import { importAssets } from "./import-assets.js";
 import { compile } from "./compiler.js";
 import { readConfig, writeConfig } from "./config.js";
 import { languageGuide } from "./guide.js";
-import { allowedMarkupAttribute, allowedMarkupTag, voidMarkup } from "./markup.js";
+import { allowedMarkupAttribute, allowedMarkupTag, imageCandidates, voidMarkup } from "./markup.js";
 import { escape } from "./values.js";
 
 type Attributes = Record<string, string>;
@@ -178,6 +179,17 @@ export async function importProject(input: string, output: string, options: { tr
   async function safeAttributes(props: Attributes, label: string) {
     const result: Attributes = Object.create(null);
     for (const [key, raw] of Object.entries(props)) {
+      if (key.toLowerCase() === "srcset") {
+        const candidates = (label === "img" || label === "source") && imageCandidates(raw);
+        if (!candidates) { report("unsupported-source-set", label); continue; }
+        const local = [];
+        for (const candidate of candidates) {
+          const asset = await store.include(candidate.url, "", "image");
+          if (asset) local.push({ ...candidate, url: "assets/" + asset.path + asset.suffix });
+        }
+        if (local.length) result[key] = stringifySrcset(local, { strict: true });
+        continue;
+      }
       if (!allowedMarkupAttribute(key, raw)) { report("unsupported-attribute", label + "." + key); continue; }
       if (resourceAttributes.has(key) || label === "image" && ["href", "xlink:href"].includes(key)) {
         const asset = await store.include(raw);
