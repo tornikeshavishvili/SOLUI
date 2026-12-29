@@ -271,6 +271,7 @@ function plainLabel(value: string) {
 
 type Benchmark = ReturnType<typeof compareRuns>["comparisons"][number];
 type EstimateProfile = { task: string; comparisons: Benchmark[] };
+type SavingsRow = { stack: string; baseline: number; saved: number };
 
 function percentageChange(item: Benchmark) {
   const counts = item.verifiedPairTokens;
@@ -284,18 +285,25 @@ function stackName(stack: string) {
   return plainLabel(stack === "html-css-js" ? "HTML/CSS/JS" : stack === "react-mui" ? "React + MUI" : stack);
 }
 
-function estimateTable(comparisons: Benchmark[], observed: number, example = false) {
-  const rows = comparisons.flatMap(item => {
+function savingsRows(comparisons: Benchmark[], observed: number): SavingsRow[] {
+  return comparisons.flatMap(item => {
     const estimate = estimateSavings(item, observed);
-    if (!estimate) return [];
-    const round = (value: number) => number.format(Math.round(value / 10) * 10);
-    const saved = Math.abs(estimate.saved) < 5 ? "About the same" :
-      `~${round(Math.abs(estimate.saved))} ${estimate.saved >= 0 ? "saved" : "more"}`;
-    return [[stackName(item.baseline), `~${round(estimate.baseline)} estimated`, saved]];
+    return estimate ? [{ stack: stackName(item.baseline), ...estimate }] : [];
   });
-  if (!rows.length) return undefined;
-  rows.unshift(["Stack", "Token count", "Estimated SOLUI savings"],
-    ["SOLUI", `${number.format(observed)} ${example ? "example" : "measured"}`, "—"]);
+}
+
+function rounded(value: number) {
+  return number.format(Math.round(value / 10) * 10);
+}
+
+function savingsLabel(value: number) {
+  return Math.abs(value) < 5 ? "About the same" : `~${rounded(Math.abs(value))} ${value >= 0 ? "saved" : "more"}`;
+}
+
+function estimateTable(estimates: SavingsRow[], observed: number, example = false) {
+  const rows = [["Stack", "Token count", "Estimated SOLUI savings"],
+    ["SOLUI", `${number.format(observed)} ${example ? "example" : "measured"}`, "—"],
+    ...estimates.map(({ stack, baseline, saved }) => [stack, `~${rounded(baseline)} estimated`, savingsLabel(saved)])];
   const widths = rows[0]!.map((_, index) => Math.max(...rows.map(row => row[index]!.length)));
   return rows.map(row => "  " + row.map((cell, index) => cell.padEnd(widths[index]!)).join(" | ").trimEnd()).join("\n");
 }
@@ -324,11 +332,40 @@ export function startPreviewMetrics(cwd: string) {
   let latest = "";
   let stopped = false;
   let timer: NodeJS.Timeout | undefined;
-  let checkpoint = 0;
+  let checkpoint: { check: number; session: SessionUsage; tokens: number; estimates: SavingsRow[] } | undefined;
   const profile = estimateProfile(cwd).catch(error => {
     if (!stopped) console.log("[SOLUI metrics] Savings estimate unavailable: " + plainLabel(error instanceof Error ? error.message : String(error)));
     return undefined;
   });
+
+  function previewEstimate(selected: EstimateProfile | undefined, check: Awaited<ReturnType<typeof readVerification>>, turn: number):
+    { label: string; table?: string } {
+    const unavailable = (reason: string) => ({ label: `Savings estimate: unavailable (${reason})` });
+    if (!selected) return unavailable("no comparable task selected");
+    const active = readers.map(reader => reader.session).filter(session => (session.extra ?? 0) > 0);
+    if (!active.length) return unavailable("waiting for task usage");
+    if (active.length !== 1) return unavailable("more than one session used tokens");
+    const session = active[0]!;
+    const tokens = session.extra!;
+    const matches = session.model ? selected.comparisons.filter(item => item.model === session.model) : [];
+    if (!matches.length) return unavailable("no matching model in the selected benchmark");
+    if (new Set(matches.map(item => JSON.stringify([item.protocol, item.mode, item.tokenizer]))).size !== 1) {
+      return unavailable("benchmark reports use different measurement protocols");
+    }
+    const estimates = savingsRows(matches, tokens);
+    if (!estimates.length) return unavailable("outside the verified benchmark range");
+    if (session.attachedAt === undefined || check?.state !== "passed" || check.startedAt < turn || check.startedAt < session.attachedAt) {
+      return unavailable("waiting for a passing check for this work");
+    }
+    const isNew = checkpoint?.check !== check.startedAt || checkpoint.session !== session;
+    if (isNew) checkpoint = { check: check.startedAt, session, tokens, estimates };
+    const verified = checkpoint!;
+    const inline = verified.estimates.map(item => `${item.stack} ${savingsLabel(item.saved)}`).join("; ");
+    return {
+      label: `Estimated savings at ${number.format(verified.tokens)}-token check: ${inline}`,
+      table: isNew ? estimateTable(verified.estimates, verified.tokens) : undefined,
+    };
+  }
 
   async function refresh() {
     try {
@@ -360,24 +397,15 @@ export function startPreviewMetrics(cwd: string) {
       const active = totals.filter(Boolean).join(" · ") || "Waiting for a Codex or Claude Code session in this project";
       const turn = Math.max(0, ...readers.map(reader => reader.session.turnStarted ?? 0));
       const check = await readVerification();
-      const line = `${active} · ${verificationLabel(check, turn)}`;
+      const selected = await profile;
+      const { label, table } = previewEstimate(selected, check, turn);
+      const line = `${active} · ${verificationLabel(check, turn)} · ${label}`;
       if (!stopped && latest !== line) {
         latest = line;
         console.log("[SOLUI metrics] " + line);
       }
-      if (!stopped && check?.state === "passed" && check.startedAt >= turn && checkpoint !== check.startedAt) {
-        checkpoint = check.startedAt;
-        const selected = await profile;
-        if (!stopped && selected) {
-          const observed = readers.filter(({ session }) => session.attachedAt !== undefined &&
-            session.attachedAt <= check.startedAt && (session.extra ?? 0) > 0);
-          const session = observed.length === 1 ? observed[0]!.session : undefined;
-          const matches = session?.model ? selected.comparisons.filter(item => item.model === session.model) : [];
-          const table = session && matches.length && new Set(matches.map(item => JSON.stringify([item.protocol, item.mode, item.tokenizer]))).size === 1
-            ? estimateTable(matches, session.extra!) : undefined;
-          console.log(table ? `[SOLUI metrics] Estimated savings since attachment at the verified checkpoint · ${plainLabel(selected.task)}\n${table}` :
-            "[SOLUI metrics] No comparable estimate for this verification. Check task scope, model, workload size and session attribution.");
-        }
+      if (!stopped && table && selected) {
+        console.log(`[SOLUI metrics] Estimated savings since attachment at the verified checkpoint · ${plainLabel(selected.task)}\n${table}`);
       }
     } catch {
       if (!stopped && latest !== "unavailable") {
@@ -397,8 +425,10 @@ export function startPreviewMetrics(cwd: string) {
       return change ? [`${name}: ${change}`] : [];
     }).join(" · ");
     if (!stopped && summary) console.log(`[SOLUI metrics] Preferences reference benchmark (separate from your session) · ${summary}`);
-    const table = estimateTable(comparisons, 20_000, true);
-    if (!stopped && table) console.log(`[SOLUI metrics] Example estimate for a comparable Preferences task · GPT-6.2 Sol\n${table}`);
+    const estimates = savingsRows(comparisons, 20_000);
+    if (!stopped && estimates.length) {
+      console.log(`[SOLUI metrics] Example estimate for a comparable Preferences task · GPT-6.2 Sol\n${estimateTable(estimates, 20_000, true)}`);
+    }
   }).catch(() => {
     if (!stopped) console.log("[SOLUI metrics] Reference benchmark unavailable");
   });

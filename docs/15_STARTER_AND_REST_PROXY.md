@@ -2,7 +2,7 @@
 
 ## Start from an empty directory
 
-Install Node.js 24 or later and the SOLUI CLI. From a checkout, `npm ci` and `npm pack` build the package. Install or update the CLI with `npm install --global ./solui-0.1.4.tgz`.
+Install Node.js 24 or later and the SOLUI CLI. From a checkout, `npm ci` and `npm pack` build the package. Install or update the CLI with `npm install --global ./solui-0.1.5.tgz`.
 
 ~~~sh
 solui init my-app
@@ -25,6 +25,8 @@ task: preferences-generation-and-revision
 ~~~
 
 Choose the task only when the work matches the benchmark brief. You can set `benchmark` to the path of your own paired runs report, using its task ID. Start the monitor before the task and run verification when the work is ready. At a passing check the log can show measured SOLUI usage since attachment and estimated comparator usage and savings. It requires an identified matching model, an unambiguous measured session, fully verified benchmark pairs, and observed usage no larger than the largest matched SOLUI run. The estimate scales the benchmark's raw token ratio. Cached tokens remain part of that count, so the estimate is not a billing estimate.
+
+Each live usage line includes the estimate at the latest comparable passing check or the reason it is unavailable. If token usage rises after the check, the estimate still shows the token count it was based on. A new passing check prints the full table.
 
 For a standalone usage view, use `solui metrics --watch` or `solui metrics --watch --provider claude`. You can add `--session <id-or-session.jsonl>` to select another local session, `--once` for a snapshot, or `--benchmark <runs.json>` for your own measured comparisons. [Benchmark protocol](../benchmark/README.md#continuing-codex-sessions)
 

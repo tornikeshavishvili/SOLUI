@@ -131,7 +131,7 @@ test("the normal dev command reports token usage from both clients and keeps ser
     assert.match(output, pattern, errors || String(pattern));
   }
   await seen(/^http:\/\/127\.0\.0\.1:\d+\//);
-  await seen(/\[SOLUI metrics\] Codex: 30 session tokens.*Claude Code: 70 session tokens.*Tests: pending/);
+  await seen(/\[SOLUI metrics\] Codex: 30 session tokens.*Claude Code: 70 session tokens.*Tests: pending.*Savings estimate: unavailable \(no comparable task selected\)/);
   await seen(/Preferences reference benchmark \(separate from your session\).*HTML\/CSS\/JS: 4\.0% fewer tokens/);
   await seen(/HTML\/CSS\/JS\s*\| ~20,830 estimated\s*\| ~830 saved/);
   await seen(/React \+ MUI\s*\| ~20,380 estimated\s*\| ~380 saved/);
@@ -174,13 +174,16 @@ test("preview estimates a matching verified task and declines an oversized workl
   }
   await seen(/110 session tokens \(10 cached input\)/);
   await appendFile(log, event("event_msg", { type: "task_started" }) + use(19_100, 1_010, 18_000));
-  await seen(/20,110 session tokens \(18,000 cached input\) \(\+20,000 since attached\)/);
+  await seen(/20,110 session tokens \(18,000 cached input\) \(\+20,000 since attached\).*Savings estimate: unavailable \(waiting for a passing check for this work\)/);
   assert.doesNotMatch(output, /at the verified checkpoint/);
   await pass();
+  await seen(/20,110 session tokens.*Tests: passed.*Estimated savings at 20,000-token check: HTML\/CSS\/JS ~830 saved; React \+ MUI ~380 saved/);
   await seen(/at the verified checkpoint[^\n]+\n[^\n]+\n\s+SOLUI\s+\| 20,000 measured/);
+  await appendFile(log, use(21_100, 1_010, 18_200));
+  await seen(/22,110 session tokens.*Estimated savings at 20,000-token check: HTML\/CSS\/JS ~830 saved/);
   await appendFile(log, event("event_msg", { type: "task_started" }) + use(2_145_303, 17_476, 2_069_180));
-  await seen(/2,162,779 session tokens \(2,069,180 cached input\)/);
+  await seen(/2,162,779 session tokens \(2,069,180 cached input\).*Savings estimate: unavailable \(outside the verified benchmark range\)/);
   await pass();
-  await seen(/No comparable estimate for this verification/);
+  await seen(/2,162,779 session tokens.*Tests: passed.*Savings estimate: unavailable \(outside the verified benchmark range\)/);
   assert.equal(output.match(/at the verified checkpoint/g).length, 1);
 });
