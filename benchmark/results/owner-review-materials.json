@@ -3,7 +3,7 @@
   "visual": [
     {
       "title": "Default release apps",
-      "source": "compact-heading-local-verification.json",
+      "source": "benchmark/review-defaults.mjs",
       "browser": "161.0.8219.4",
       "screenshots": [
         {
@@ -32,7 +32,7 @@
         },
         {
           "filename": "appointment-320-invalid-email.png",
-          "sha256": "7f586b8ed75072c00497886d9624635ab4a0b4fc0099a4fe1e3bf53f434ffc0b"
+          "sha256": "a246b6917acda0953c220e37470fdf665a31e0239080e961668ceb1e800d6b49"
         },
         {
           "filename": "appointment-320-return-with-fields-preserved.png",
@@ -48,7 +48,7 @@
         },
         {
           "filename": "appointment-390-invalid-email.png",
-          "sha256": "0d05d1205efea9de39a2c98426db0d2d926e251e455c81abfa00fc1a406f241d"
+          "sha256": "4c297605f8c3ce452438285bb6214b98a098e1493898fa81c6cc4772073f5ef7"
         },
         {
           "filename": "appointment-390-return-with-fields-preserved.png",
@@ -156,7 +156,7 @@
         },
         {
           "filename": "directory-390-search-in-progress.png",
-          "sha256": "b14fecf2f535efdd516220e92b3f982597e37a65488fd22848f68fffdb05be17"
+          "sha256": "90011f9078b75450701660c1bb3bf782735404c4ea4840affe25a4b9206ccfd1"
         },
         {
           "filename": "directory-390-search-results.png",
@@ -164,63 +164,63 @@
         },
         {
           "filename": "workboard-1280-filtered-projects.png",
-          "sha256": "9fd24252aac82d37edf2ab611bfedc6f02c99657712adf273c618a8a8940c658"
+          "sha256": "6fde33098b76311e39c9cc8789246f090ab26e7f76b0f4720165b2c7e83f9140"
         },
         {
           "filename": "workboard-1280-initial.png",
-          "sha256": "ced2840e0e9ba7f0a7b71dc52259e0a970eb2319a5b0172e794a422c7468d964"
+          "sha256": "cd5f9223793c7241b0f6f3014805f6deaac0549c4d9e2ea8dea4058f94c88fb7"
         },
         {
           "filename": "workboard-1280-project-added.png",
-          "sha256": "de09f7c6101466fa871a4b0c4e5c91b5501d18920f2a175407de9d39c3354685"
+          "sha256": "de2657ff63776001a227a4e1d93ea90180235275df51652911d037f23a4ba211"
         },
         {
           "filename": "workboard-1280-project-dialog.png",
-          "sha256": "97e0a6432d1083458ce62b0f0518e18286d96581624f89d590d2809aeecbf8b1"
+          "sha256": "8d7d501cfacfedf60bd60d0bfe47f4026083c45955347b333d80202d997ca842"
         },
         {
           "filename": "workboard-1280-required-name.png",
-          "sha256": "e9078a22fd3466994beea8224be295154aebdd4fb71933718795340902cf12c5"
+          "sha256": "964f96c5ee5cc17d5f1d66621efa57f54760b25b8a51512db9d5649efb0f6089"
         },
         {
           "filename": "workboard-320-filtered-projects.png",
-          "sha256": "f49ddad26400071e75cd020a0fb06d20b4a14baa5a0f0338622619f1af901d25"
+          "sha256": "51147bc862890140c1f1bd415624f4240b4586fc0ade2a77d5f89070ff9af419"
         },
         {
           "filename": "workboard-320-initial.png",
-          "sha256": "cd508fd6b16cc04f8b5e7b312ed58de1fc899f41b4703844071a236f91d0ec10"
+          "sha256": "7fb444c8d4f87dcba30c4ef45fa0a3f24608b92ab64c2702853ccd06dc6e797a"
         },
         {
           "filename": "workboard-320-project-added.png",
-          "sha256": "74e9badbfd9f587b7ce6f375798906c264f8f6fb61e63a2c04d82a641130c0f9"
+          "sha256": "74bb8b7eeff5d3d68924eea21e78667631c8707d4e9af26381f877fc86662f75"
         },
         {
           "filename": "workboard-320-project-dialog.png",
-          "sha256": "f6bbf4da5dc15fdcf64960a7e9cd021491e6f142fcbca57b88ef269972e44b6f"
+          "sha256": "1f67d23d451fc4e6ab2b979afb5574e4308256da62f53de627c5b594509f404c"
         },
         {
           "filename": "workboard-320-required-name.png",
-          "sha256": "3bd2c36846acae5110d29b3fb7fd19b524ebdeee949838ff92fe3ca710997761"
+          "sha256": "b91afebaf38708f892d36373d3cd24aa68e389b77b2a40e60f203531b28ffec8"
         },
         {
           "filename": "workboard-390-filtered-projects.png",
-          "sha256": "9ad995905af15553f49426b053be9a4cfae0d1c1f782460025b98ece2b3dad26"
+          "sha256": "6af918170e8ba744dd3645a6631a561e55e2fa854c73203e671a1b68e975d69e"
         },
         {
           "filename": "workboard-390-initial.png",
-          "sha256": "4ca72ab1c9777ff7e1e0e6542b0c0e53fc037effb8a72b05f882f398ba0c1671"
+          "sha256": "c9d1fce8cbb60bfb8ff2299e4703ae970c65282bec4fea7c5f55d56132d0634e"
         },
         {
           "filename": "workboard-390-project-added.png",
-          "sha256": "4bea2e4c46f5a35fe9a71964131f59b9bdc439f402d92c16d50c4c64422f8b32"
+          "sha256": "57366069772daffd7cb251a515d1cbae5de4eada5bc9f05c5fad4599053e2f8f"
         },
         {
           "filename": "workboard-390-project-dialog.png",
-          "sha256": "b9d16cdb225fb502e48fb5c6588b16c908af08d5f8ec20c1b4379c95d21a13fe"
+          "sha256": "499463c4cb05708416f63dd6cd0175fb48c287076b2e7c1c431f66b52417697b"
         },
         {
           "filename": "workboard-390-required-name.png",
-          "sha256": "b396bed2097be3569d5a967a4119280a5c366d94892ed2d998c7bbef5c754a2f"
+          "sha256": "a424dddd13bac641db55352b9faa9fc8f5f095783ff3551a8445c4250678de3d"
         }
       ]
     },

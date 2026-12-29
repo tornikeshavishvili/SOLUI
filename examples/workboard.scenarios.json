@@ -2,6 +2,13 @@
   {
     "name": "Filter, create, complete and remove a project",
     "steps": [
+      { "op": "accessible", "id": "search", "role": "searchbox", "name": "Find projects by name, team or owner" },
+      { "op": "fill", "id": "search", "value": "design" },
+      { "op": "visible", "id": "cards--project--item--atlas", "value": true },
+      { "op": "visible", "id": "cards--project--item--habitat", "value": false },
+      { "op": "fill", "id": "search", "value": "nina west" },
+      { "op": "visible", "id": "cards--project--item--atlas", "value": false },
+      { "op": "visible", "id": "cards--project--item--dispatch", "value": true },
       { "op": "fill", "id": "search", "value": "habitat" },
       { "op": "visible", "id": "cards--project--item--atlas", "value": false },
       { "op": "visible", "id": "cards--project--item--habitat", "value": true },

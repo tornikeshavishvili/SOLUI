@@ -49,7 +49,7 @@ app studio "Studio" version=1 theme=auto accent="#315e51" icon=layers {
   page board "Project board" {
     heading boardTitle message=overviewTitle;
     row tools {
-      input search "Find projects" type=search bind=query placeholder="Search by project, team or owner";
+      input search "Find projects by name, team or owner" type=search bind=query;
       button create message=addLabel icon=add action=start;
     }
     text update bind=status live=true style=statusLine;
