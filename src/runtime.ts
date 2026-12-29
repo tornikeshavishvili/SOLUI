@@ -9,6 +9,7 @@ export type RuntimeConfig = {
   collections: Record<string, Row[]>;
   services: Record<string, Service>;
   pages: string[];
+  document?: true;
 };
 
 export function browserRuntime(config: RuntimeConfig, makeCollections: typeof collectionRenderer, makeExtensions: typeof installExtensions,
@@ -129,6 +130,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
   const extensions = makeExtensions(config.services, commit);
 
   function route(focus: boolean) {
+    if (config.document) return;
     const requested = location.hash.slice(1);
     const active = config.pages.includes(requested) ? requested : config.pages[0];
     for (const node of pages) {
@@ -293,7 +295,13 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
         detail: { id: trigger.dataset.solui, action: name, message }, cancelable: true,
       });
       if (document.dispatchEvent(event)) {
-        const status = document.querySelector<HTMLElement>("[data-solui-error]");
+        let status = document.querySelector<HTMLElement>("[data-solui-error]");
+        if (!status && config.document) {
+          status = document.createElement("div");
+          status.setAttribute("role", "alert");
+          status.setAttribute("data-solui-error", "");
+          document.body.append(status);
+        }
         if (status) {
           status.hidden = false;
           status.textContent = message;
@@ -311,7 +319,10 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
       return;
     }
     if (button.type === "submit" && button.form) temporalInputs.prepare(button.form);
-    if (button.dataset.action && !button.matches(":disabled")) dispatch(button.dataset.action, button);
+    if (button.dataset.action && !button.matches(":disabled")) {
+      if (config.document && button.hasAttribute("commandfor")) event.preventDefault();
+      dispatch(button.dataset.action, button);
+    }
   });
   document.addEventListener("submit", event => {
     const form = event.target;

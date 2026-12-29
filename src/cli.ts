@@ -11,6 +11,8 @@ import { loadProject } from "./project.js";
 import { compactSource, SourceError, type DiagnosticEdit } from "./language.js";
 import { watchApp } from "./live.js";
 import { initProject } from "./init.js";
+import { importProject } from "./import.js";
+import { compareImport } from "./import-compare.js";
 import { loadRestProxy, proxyRoute } from "./proxy.js";
 import { parseProxyConfig } from "./proxy-config.js";
 import { compareRuns, summarizeRuns } from "./metrics.js";
@@ -24,6 +26,21 @@ async function main() {
   if (command === "init") {
     if (!input || input.startsWith("-") || args.length) throw new Error("Usage: solui init <new-directory>");
     console.log(JSON.stringify(await initProject(input), null, 2));
+    return;
+  }
+  if (command === "import") {
+    const [output, trust, ...extra] = args;
+    if (!input || !output || trust !== undefined && trust !== "--trust-scripts" || extra.length) {
+      throw new Error("Usage: solui import <local-document> <new-directory> [--trust-scripts]");
+    }
+    console.log(JSON.stringify(await importProject(input, output, { trustedScripts: trust === "--trust-scripts" }), null, 2));
+    return;
+  }
+  if (command === "compare-import") {
+    if (!input || args.length > 1) throw new Error("Usage: solui compare-import <project> [scenarios.toon]");
+    const comparison = await compareImport(input, args[0]);
+    console.log(JSON.stringify(comparison, null, 2));
+    process.exitCode = comparison.passed ? 0 : 1;
     return;
   }
   if (command === "proxy") {
@@ -199,6 +216,8 @@ async function main() {
     throw new Error([
       "Usage:",
       "  solui init <new-directory>",
+      "  solui import <local-document> <new-directory> [--trust-scripts]",
+      "  solui compare-import <project> [scenarios.toon]",
       "  solui config <input.toon|input.json> <output.toon|output.json>",
       "  solui proxy <proxy.toon|proxy.json> [operation] [--proxy-fixtures <file>]",
       "  solui build <source.solui> <output-directory> [--css <trusted.css>] [--host <trusted.js>] [--assets <directory>]",

@@ -6,6 +6,7 @@ import { appMaxWidth, icon, palette, styleDeclaration, styleProperty } from "./t
 import { renderMedia } from "./assets.js";
 import { installExtensions } from "./extensions.js";
 import { temporalInputFallback } from "./temporal-input.js";
+import { allowedMarkupTag, markupAttributes, voidMarkup } from "./markup.js";
 
 export type SourceEntry = {
   kind: string;
@@ -32,8 +33,8 @@ type SpatialNode = {
   label?: string;
 };
 
-const containers = new Set(["page", "nav", "stack", "row", "card", "grid", "form", "when", "repeat", "select", "table", "menu", "dialog", "slot"]);
-const visual = new Set([...containers, "heading", "text", "input", "textarea", "button", "link", "use", "badge", "image", "video", "audio", "divider", "progress"]);
+const containers = new Set(["page", "nav", "stack", "row", "card", "grid", "form", "when", "repeat", "select", "table", "menu", "dialog", "slot", "element"]);
+const visual = new Set([...containers, "heading", "text", "input", "textarea", "button", "link", "use", "badge", "image", "video", "audio", "divider", "progress", "literal"]);
 const layout = new Set(["stack", "row", "card", "grid", "form", "text", "repeat"]);
 const staticLayout = new Set(["stack", "row", "card", "grid"]);
 const staticContent = new Set([...staticLayout, "heading", "text", "badge", "divider"]);
@@ -100,8 +101,10 @@ type RenderContext = {
 export function compile(source: string, options: { spatial?: boolean } = {}) {
   const root = parse(source);
   if (root.kind !== "app") fail(root, "Root must be an app");
-  properties(root, "version title lang dir theme accent icon brand maxWidth", "version");
+  properties(root, "version title lang dir theme accent icon brand maxWidth document attrs", "version");
   if (root.props.version !== 1) fail(root, "Supported language version is 1");
+  const documentMode = flag(root, "document");
+  if (root.props.attrs !== undefined && !documentMode) fail(root, "App attrs requires document=true");
   const direction = directionOf(root, "ltr");
   const theme = string(root, "theme", "light");
   const accent = string(root, "accent", "#6750a4");
@@ -110,7 +113,7 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
   if (!/^#[0-9a-f]{6}$/i.test(accent)) fail(root, "Accent must be a six-digit hex color");
   const config: RuntimeConfig = {
     initial: Object.create(null), collections: Object.create(null), actions: Object.create(null),
-    services: Object.create(null), pages: [],
+    services: Object.create(null), pages: [], ...(documentMode && { document: true }),
   };
   const components = new Map<string, Element>();
   const messages = new Map<string, Map<string, { tag: string; value: string }>>();
@@ -127,6 +130,7 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
   const formInputs = new Map<string, Set<string>>();
   const handlers = new Map<string, { node: Element; form?: string; repeat?: string }[]>();
   const collectionViews = new Map<string, { node: Element; name: string; fields: Set<string> }>();
+  const nativeDialogs = new Set<string>();
   const globalIds = new Map<string, Element>();
   for (const node of root.children) {
     const original = globalIds.get(node.id);
@@ -233,6 +237,9 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
     if (property) unknownReference("state", target, node.values[property] ?? node.location);
     fail(node, "Unknown state " + target);
   };
+  if (documentMode && (config.pages.length !== 1 || root.children.some(node => node.kind === "nav"))) {
+    fail(root, "A document app requires one page. Put native navigation inside that page.");
+  }
   const writes = new Map<string, NonNullable<SourceEntry["writes"]>>();
   const claimed = new Set<string>();
   const outcomeActions = new Set<string>();
@@ -520,10 +527,10 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
       if (!config.pages.includes(name)) unknownReference("page", name, node.values.to ?? node.location);
       return name;
     };
-    const inner = () => node.children.map((child) =>
+    const inner = (separator = "\n") => node.children.map((child) =>
       render(child, path.length || repeatId || node.kind === "repeat" ? nestedId(id, child.id) : child.id,
         { path, instance, parent: id, formId: node.kind === "form" ? id : formId,
-          repeatId: node.kind === "repeat" ? id : repeatId, params, locale })).join("\n");
+          repeatId: node.kind === "repeat" ? id : repeatId, params, locale })).join(separator);
     const labelValue = () => {
       const value = translatedLabel(node, locale);
       if (spatialNode && !spatialNode.private) spatialNode.label = value;
@@ -572,8 +579,30 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
     const unavailableField = repeatId === undefined ? "field" : undefined;
     switch (node.kind) {
       case "page":
-        properties(node, "title", "title");
+        properties(node, documentMode ? "title attrs" : "title", "title");
+        if (documentMode) {
+          return "<body" + attrs + markupAttributes(node, ["lang", "dir"]) + ' data-page="' + id + '">' + inner("") + "</body>";
+        }
         return "<main" + attrs + ' data-page="' + id + '" tabindex="-1"' + (id === config.pages[0] ? "" : " hidden") + ' aria-label="' + escape(string(node, "title")) + '">' + inner() + "</main>";
+      case "element": {
+        properties(node, "tag attrs action", "tag");
+        const tag = string(node, "tag");
+        if (!allowedMarkupTag(tag)) fail(node, "Unsupported document element " + tag);
+        const handler = node.props.action !== undefined;
+        if (handler && tag !== "button") fail(node, "An element action requires a button tag");
+        if (tag === "dialog") nativeDialogs.add(id);
+        const open = "<" + tag + attrs + markupAttributes(node, ["lang", "dir"]) + (handler ? action() : "") + ">";
+        if (voidMarkup.has(tag)) {
+          if (node.children.length) fail(node, tag + " cannot contain children");
+          return open;
+        }
+        const children = inner("");
+        const leadingNewline = (tag === "pre" || tag === "textarea") && children.startsWith("\n") ? "\n" : "";
+        return open + leadingNewline + children + "</" + tag + ">";
+      }
+      case "literal":
+        properties(node, "label", "label");
+        return escape(string(node, "label"));
       case "nav":
         properties(node, "label message");
         requireLabel();
@@ -823,7 +852,7 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
     const references = handlers.get(action.id) ?? [];
     for (const step of action.children) {
       const kind = sourceMap[step.id]?.kind;
-      if ((step.kind === "open" || step.kind === "close") && kind !== "dialog") fail(step, "Unknown dialog " + step.id);
+      if ((step.kind === "open" || step.kind === "close") && kind !== "dialog" && !nativeDialogs.has(step.id)) fail(step, "Unknown dialog " + step.id);
       if (step.kind === "reset" && kind !== "form") fail(step, "Unknown form " + step.id);
       if (step.kind === "focus" && !kind) fail(step, "Unknown focus target " + step.id);
       if (step.kind === "append") {
@@ -875,12 +904,15 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
   const defaultPage = root.children.find(node => node.kind === "page")!;
   const brandTitle = string(root, "title", string(defaultPage, "title"));
   const title = escape(brandTitle);
-  const brand = root.props.brand === undefined || flag(root, "brand") ? '<div class="brand">' + icon(root) + title + "</div>" : "";
+  const brand = !documentMode && (root.props.brand === undefined || flag(root, "brand"))
+    ? '<div class="brand">' + icon(root) + title + "</div>" : "";
   const header = brand || navigation ? '<header><div class="app-bar">' + brand + navigation + "</div></header>" : "";
-  const html = '<!doctype html>\n<html lang="' + lang + '" dir="' + direction + '" data-theme="' + theme + '">\n' +
+  const documentAttributes = documentMode ? " data-solui-document" + markupAttributes(root, ["lang", "dir"]) : "";
+  const html = '<!doctype html>\n<html lang="' + lang + '" dir="' + direction + '"' +
+    (documentMode ? documentAttributes : ' data-theme="' + theme + '"') + '>\n' +
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + title + '</title><link rel="stylesheet" href="app.css"><script type="module" src="app.js"></script>\n' +
-    "<body>" + header + '<div role="alert" data-solui-error hidden></div>' + body + "</body>\n</html>\n";
+    (documentMode ? body : "<body>" + header + '<div role="alert" data-solui-error hidden></div>' + body + "</body>") + "\n</html>\n";
   const js = copyCollectionRows.toString() + "\n" + selectCollectionRows.toString() + "\n" +
     "(" + browserRuntime.toString() + ")(JSON.parse(" + JSON.stringify(JSON.stringify(config)) + "), " +
     collectionRenderer.toString() + ", " + installExtensions.toString() + ", " + temporalInputFallback.toString() + ");\n";
@@ -893,9 +925,9 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
     compatibleHtml = compatibleHtml.replace(region.markup + region.children + close, () => region.markup + close);
   }
   const { actions: hotActions, initial: hotState, ...runtimeShape } = config;
-  return { html, js, sourceMap, assets: [...assets], hotLabels, compatibleHtml, hotActions, hotState, runtimeShape,
+  return { html, js, sourceMap, assets: [...assets], hotLabels, compatibleHtml, hotActions, hotState, runtimeShape, documentMode,
     spatial: spatialNodes && collectionFields && { nodes: spatialNodes, styles, direction, lang, brand: Boolean(brand), brandTitle,
       brandIcon: Boolean(brand && root.props.icon), collectionFields, theme, accent, maxWidth },
     hotRegions: Object.fromEntries([...hotRegions].map(([id, region]) => [id, { children: region.children, form: region.form }])),
-    cssOverrides: [colors, ...cssOverrides].join("\n") };
+    cssOverrides: (documentMode ? cssOverrides : [colors, ...cssOverrides]).join("\n") };
 }

@@ -314,7 +314,7 @@ async function preserve(page: Page, step: Extract<Step, { op: "preserve" }>) {
   }, step.properties);
 }
 
-async function stepThrough(page: Page, step: Exclude<Step, { op: "preserve" }>) {
+export async function stepThrough(page: Page, step: Exclude<Step, { op: "preserve" }>) {
   const element = target(page, step.id);
   if (step.op === "click") {
     // Keep down and up apart so a browser processes the press before the release.

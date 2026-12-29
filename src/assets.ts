@@ -6,6 +6,8 @@ const mediaTypes = new Map(Object.entries({
   svg: "image/svg+xml", webp: "image/webp", woff: "font/woff", woff2: "font/woff2", ttf: "font/ttf",
   otf: "font/otf", webm: "video/webm", mp4: "video/mp4", mp3: "audio/mpeg", wav: "audio/wav",
   m4a: "audio/mp4", ogg: "audio/ogg", vtt: "text/vtt; charset=utf-8",
+  css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", mjs: "text/javascript; charset=utf-8",
+  json: "application/json; charset=utf-8", ico: "image/x-icon",
 }));
 
 export function mediaType(path: string) {
@@ -18,6 +20,8 @@ export function validAssetPath(path: string) {
     /^[\w-][\w.-]*$/.test(part) && !part.endsWith(".") && !/^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)/i.test(part)
   ) && segments.at(-1)!.includes(".") && mediaType(path) !== undefined;
 }
+
+export const documentAsset = (path: string) => /\.(?:css|js|mjs|json|ico)$/i.test(path);
 
 export function renderMedia(node: Element, attrs: string, lang: string, assets: Set<string>) {
   const image = node.kind === "image";

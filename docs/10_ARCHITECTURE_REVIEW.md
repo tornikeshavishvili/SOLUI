@@ -123,6 +123,17 @@ These choices were made during implementation under the delegated scope. They de
 | A-109 | Teach one-field forms with a complete example in the existing language guide. Measure the same guide text through the Preferences runner. | The fragment pilot produced invalid programs. Qwen passed all three trials with the complete example and no repairs, with 16% fewer total tokens than v55. Its successful matched trial still used a larger peak prompt than native HTML/CSS/JS. [Guide](09_LANGUAGE.md#form-echo-quickstart) · [Benchmark results](../benchmark/README.md#reproduce) |
 | A-110 | Use the document's measured width as a fallback when no SOLUI element explains horizontal overflow. | A CSS pseudo-element on a secondary route escaped the previous check. Chromium, Firefox and WebKit now flag the affected route at 390px, while the 1200px views pass. [Browser regression](../test/browser.test.mjs) |
 
+## Starter and import decisions
+
+The [AI-native register](13_AI_NATIVE_LAYOUT.md#implementation-decisions) contains A-111 through A-129.
+
+| ID | Decision | Evidence and trade-off |
+| --- | --- | --- |
+| A-130 | Require an onboarding preflight through `AGENTS.md`. Generate the starter's local onboarding file from the packaged guide. | A fresh Codex pilot read the guide and app files, verified the baseline, and completed a checked edit. The installed package test compares the generated guide with the CLI topic. [Onboarding](16_AI_ONBOARDING.md) |
+| A-131 | Decode SOLUI-owned TOON or JSON by extension into the same validated values. Use TOON in the starter and preserve JSON output for existing tool interfaces. | Five measured files used fewer tokens in TOON than in formatted JSON. Compact JSON used fewer tokens than TOON on those files. Both formats pass the installed CLI workflow. [Measurements](../benchmark/results/toon-configuration-tokens.json) |
+| A-132 | Dispatch a declared service outcome action after the active request commits its result. Use app state across the asynchronous boundary and reject automatic request cycles. | Browser tests cover each outcome and a superseded request. The catalog dialog uses the ordinary SOLUI `open` and `close` actions. [Language reference](09_LANGUAGE.md#actions) |
+| A-133 | Import local HTML and design data into a document page with editable native elements. Package referenced CSS and assets, retain approved JavaScript through a trusted host, and keep an independent reference snapshot. | The browser comparator detects CSS changes and replays supplied interactions. Imports report excluded or unresolved resources, script behavior and unsupported markup. [Import guide](17_IMPORT.md) |
+
 ## Trade-offs to revisit
 
 - A-01 and A-03 keep app assets portable and browser-native. A framework-based output would add a client dependency and give existing framework users a more familiar component model. Review bundle size, integration effort and runtime behavior before choosing another output format.

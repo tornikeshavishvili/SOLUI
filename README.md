@@ -27,6 +27,8 @@ npm run dev
 
 The starter opens a local catalog app with a working search and retry flow. Edit the named operation in `proxy.toon`, set the credential in the server environment, and run `npm run dev:connected` to use a real API. [Starter and REST proxy](docs/15_STARTER_AND_REST_PROXY.md)
 
+Run `solui import <local-document> <new-directory>` to start from a local HTML page, SVG, or structured design export. The generated project has editable SOLUI source and a browser comparison workflow. [Import guide](docs/17_IMPORT.md)
+
 For development in this repository:
 
 ~~~sh
@@ -77,5 +79,6 @@ AI agents start at [AI onboarding](docs/16_AI_ONBOARDING.md) before editing. Pro
 | [14_CONTEXT_USAGE.md](docs/14_CONTEXT_USAGE.md) | Context and token measurements for scoped development. |
 | [15_STARTER_AND_REST_PROXY.md](docs/15_STARTER_AND_REST_PROXY.md) | Scaffolding, REST contracts, and server credentials. |
 | [16_AI_ONBOARDING.md](docs/16_AI_ONBOARDING.md) | Required AI reading order, project map, and verification workflow. |
+| [17_IMPORT.md](docs/17_IMPORT.md) | Local design and web-page import, trusted scripts, and browser comparisons. |
 
 The first six documents preserve the original English handoff and decision log. The prototype guide records implementation evidence separately.

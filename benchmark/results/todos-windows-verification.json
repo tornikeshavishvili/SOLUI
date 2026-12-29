@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-29",
+  "platform": "Windows",
+  "node": "v24.21.0",
+  "command": "npm run test:verify",
+  "passed": {
+    "compilerBuildSpatialProxy": 56,
+    "freshPackage": 1,
+    "browserReleaseRepairImportIntegration": 87
+  },
+  "failed": 0,
+  "engines": ["Chromium", "Firefox", "WebKit"],
+  "import": {
+    "matchingInitialViews": 6,
+    "matchingScenarioReplays": 6,
+    "changedCssDetected": true,
+    "editableSvgAndToonDesign": true,
+    "nativeDialogCommandActions": true
+  },
+  "localHttps": {
+    "protocol": "directory-https-soak-v7",
+    "persistedContacts": 28,
+    "restoredSnapshotContacts": 33,
+    "browserErrors": 0
+  },
+  "finalPackage": {
+    "coreAndFreshInstallChecksRepeated": true,
+    "bytes": 120061,
+    "sha256": "d8fa49f2f0642e23653d22d4a712b2dfa5128f6a01f19035872c149ceeeea3fc"
+  },
+  "openOwnerReleaseRequirements": [7, 11, 22, 25]
+}

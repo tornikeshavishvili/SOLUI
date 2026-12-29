@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { lstat, mkdir, open, readFile, readdir, realpath, rename, unlink, writeFile } from "node:fs/promises";
-import { validAssetPath } from "./assets.js";
+import { documentAsset, validAssetPath } from "./assets.js";
 import { compile } from "./compiler.js";
 import { loadProject } from "./project.js";
 import { theme } from "./theme.js";
@@ -49,13 +49,15 @@ export async function readPublishedFiles(directory: string, manifest: Buffer, in
   return { files, assets };
 }
 
-async function collectAssets(root: string, dir = "", assets = new Map<string, Buffer>()) {
+async function collectAssets(root: string, documentMode: boolean, dir = "", assets = new Map<string, Buffer>()) {
   for (const entry of await readdir(join(root, dir), { withFileTypes: true })) {
     const relative = dir ? dir + "/" + entry.name : entry.name;
     if (entry.name.startsWith(".")) continue;
     if (entry.isSymbolicLink()) throw new Error("Asset directories cannot contain links: " + relative);
-    if (entry.isDirectory()) await collectAssets(root, relative, assets);
-    else if (entry.isFile() && validAssetPath(relative)) assets.set(relative, await readFile(join(root, relative)));
+    if (entry.isDirectory()) await collectAssets(root, documentMode, relative, assets);
+    else if (entry.isFile() && validAssetPath(relative) && (documentMode || !documentAsset(relative))) {
+      assets.set(relative, await readFile(join(root, relative)));
+    }
   }
   return assets;
 }
@@ -74,7 +76,7 @@ export async function prepareBuild(source: string, options: BuildOptions, app = 
   const [customCss, host, media, material] = await Promise.all([
     options.css ? readFile(options.css, "utf8") : "",
     options.host ? readFile(options.host, "utf8") : "",
-    options.assets ? collectAssets(options.assets) : new Map<string, Buffer>(),
+    options.assets ? collectAssets(options.assets, app.documentMode) : new Map<string, Buffer>(),
     materialAssets(),
   ]);
   for (const path of app.assets) {
@@ -85,7 +87,8 @@ export async function prepareBuild(source: string, options: BuildOptions, app = 
   files.set("roboto.woff2", material.font);
   files.set("third-party-licenses.txt", Buffer.from(material.licenses));
   files.set("host.js", Buffer.from(host));
-  files.set("app.css", Buffer.from(theme + "\n" + app.cssOverrides + "\n" + customCss));
+  const css = app.documentMode ? customCss + "\n" + app.cssOverrides : theme + "\n" + app.cssOverrides + "\n" + customCss;
+  files.set("app.css", Buffer.from(css));
   files.set("app.js", Buffer.from(app.js + (host ? 'await import("./host.js");\n' : "")));
   files.set("solui-map.json", Buffer.from(JSON.stringify(app.sourceMap, null, 2) + "\n"));
   files.set("index.html", Buffer.from(app.html));

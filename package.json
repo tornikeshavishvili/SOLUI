@@ -17,7 +17,8 @@
     "starter",
     "styles",
     "docs/09_LANGUAGE.md",
-    "docs/15_STARTER_AND_REST_PROXY.md"
+    "docs/15_STARTER_AND_REST_PROXY.md",
+    "docs/17_IMPORT.md"
   ],
   "engines": {
     "node": ">=24"
@@ -32,8 +33,9 @@
     "test:package": "node --test test/package.test.mjs",
     "test:release": "npm run compile && node --test test/release.test.mjs",
     "test:regression": "npm run compile && node --test test/repair-release.test.mjs",
+    "test:import": "npm run compile && node --test test/import.test.mjs",
     "test:directory": "node benchmark/directory-soak.mjs --https 3 16",
-    "test:verify": "npm test && npm run test:package && node --test --test-concurrency=1 test/browser.test.mjs test/release.test.mjs test/repair-release.test.mjs benchmark/integration.test.mjs benchmark/repair-artifact.test.mjs && npm run test:directory",
+    "test:verify": "npm test && npm run test:package && node --test --test-concurrency=1 test/browser.test.mjs test/release.test.mjs test/repair-release.test.mjs test/import.test.mjs benchmark/integration.test.mjs benchmark/repair-artifact.test.mjs && npm run test:directory",
     "test:accessibility": "npm run compile && node benchmark/screen-reader-local.mjs"
   },
   "devDependencies": {
@@ -47,6 +49,10 @@
     "@material-design-icons/svg": "0.14.15",
     "@material/material-color-utilities": "0.3.0",
     "@toon-format/toon": "4.4.0",
-    "playwright": "1.66.1"
+    "es-module-lexer": "3.0.6",
+    "parse5": "8.1.1",
+    "playwright": "1.66.1",
+    "postcss": "8.5.35",
+    "postcss-value-parser": "4.2.0"
   }
 }

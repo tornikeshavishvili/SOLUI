@@ -146,6 +146,8 @@ Top-level declarations and rendered elements have separate ID namespaces. Instan
 
 ## Projects and modules
 
+Run `solui import <local-document> <new-directory>` to convert a local web page, SVG, or structured design into a SOLUI project. The generated app uses `document=true` for a single body page. The `element` declaration emits a supported native HTML or SVG tag with optional `attrs` supplied as a JSON object string. A `literal` emits editable text without adding a wrapper. Run `solui compare-import <project>` to compare the browser output with the saved reference. [Import guide](17_IMPORT.md)
+
 Put reusable declarations in a .solui file with a module root and version=1. In the app or another module, an include declaration names a relative file. Imports stay within the app entry file's directory tree, including when files are linked. A module contributes its children to the application's shared declaration namespace. The compiler reports duplicate includes and cycles.
 
 ~~~solui

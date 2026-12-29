@@ -4,6 +4,8 @@ export { compile } from "./compiler.js";
 export { readConfig, writeConfig } from "./config.js";
 export { exportSite } from "./export.js";
 export { languageGuide } from "./guide.js";
+export { importProject } from "./import.js";
+export { compareImport } from "./import-compare.js";
 export { loadProject } from "./project.js";
 export type { SourceEntry } from "./compiler.js";
 export { compactSource, parse, SourceError } from "./language.js";

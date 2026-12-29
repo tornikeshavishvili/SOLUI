@@ -82,6 +82,7 @@ export async function serve(dir: string, port = 0, api?: ApiHandler, live?: Live
         body = live.html().replace("</body>", () =>
           '<script type="module" src="/__solui/live.js" data-solui-dev-revision="' + revision + '"></script></body>');
       }
+      const documentStyles = name === "index.html" && /^<!doctype html>\s*<html[^>]* data-solui-document(?:\s|>)/i.test(body.toString());
       response.writeHead(200, {
         "Content-Type": type,
         "Cache-Control": "no-store",
@@ -89,7 +90,8 @@ export async function serve(dir: string, port = 0, api?: ApiHandler, live?: Live
         "Referrer-Policy": "no-referrer",
         "Content-Security-Policy": type === "image/svg+xml"
           ? "default-src 'none'; style-src 'unsafe-inline'; sandbox"
-          : "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+          : "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" +
+            (documentStyles ? "; style-src-attr 'unsafe-inline'" : ""),
       }).end(body);
     } catch {
       if (!response.headersSent) response.writeHead(path.startsWith("/api/") ? 500 : 404).end();
