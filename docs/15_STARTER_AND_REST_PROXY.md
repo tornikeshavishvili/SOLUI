@@ -2,7 +2,7 @@
 
 ## Start from an empty directory
 
-Install Node.js 24 or later and the SOLUI CLI. From a checkout, `npm ci` and `npm pack` build the package. Install or update the CLI with `npm install --global ./solui-0.1.2.tgz`.
+Install Node.js 24 or later and the SOLUI CLI. From a checkout, `npm ci` and `npm pack` build the package. Install or update the CLI with `npm install --global ./solui-0.1.3.tgz`.
 
 ~~~sh
 solui init my-app
@@ -14,13 +14,11 @@ Open the printed loopback URL. Search for `notebook` to see a product. Search fo
 
 ## Follow token usage and verification
 
-Open a second terminal pane in the project directory and run `npm run metrics` while working in Codex. For Claude Code, run `npm run metrics -- --provider claude`. The same commands work in an existing project as `solui metrics --watch` and `solui metrics --watch --provider claude`. Use `--session` with a session ID or local JSONL path to select a particular session. Add `--once` for a snapshot. Press Ctrl+C to stop the monitor.
+Run `npm run dev` as usual. The server terminal shows live usage for Codex or Claude Code sessions started in the same project directory. It prints a new line when token usage or verification changes. The server shows the latest session for each client and reads additional transcript records as they arrive. Claude Code totals include cache reads and cache creation. All processing is local.
 
-The panel updates as the assistant writes usage to its local transcript. It shows reported tokens for the selected session and the increase since the monitor opened. Claude Code totals include cache reads and cache creation. The monitor reads one session and does not count separate agent sessions. It neither sends transcript data nor starts model calls.
+`npm run verify` publishes the last browser run, its result, number of views and manual findings. A run from before the current recorded turn is marked as previous. Start the development server and your assistant from the project root so both report against the same project.
 
-The starter's `npm run verify` publishes the last browser run to the panel, including its result, number of views and outstanding manual findings. In an existing project, append `--track` to `solui verify`. A browser run from before the current recorded turn is marked as previous. The panel displays the last verification run and does not infer whether later edits passed it.
-
-The reference benchmark lists separately measured token comparisons using a bundled SOLUI run. It does not estimate savings for the live session. Pass `--benchmark <runs.json>` to show your own matched results. [Benchmark protocol](../benchmark/README.md#continuing-codex-sessions)
+The development log labels the bundled Preferences benchmark as a separate reference. For a standalone view, use `solui metrics --watch` or `solui metrics --watch --provider claude`. You can add `--session <id-or-session.jsonl>` to select another local session, `--once` for a snapshot, or `--benchmark <runs.json>` for your own matched results. [Benchmark protocol](../benchmark/README.md#continuing-codex-sessions)
 
 ## Connect an API
 

@@ -16,7 +16,7 @@ import { compareImport } from "./import-compare.js";
 import { loadRestProxy, proxyRoute } from "./proxy.js";
 import { parseProxyConfig } from "./proxy-config.js";
 import { compareRuns, summarizeRuns } from "./metrics.js";
-import { trackVerification, watchMetrics } from "./live-metrics.js";
+import { startPreviewMetrics, trackVerification, watchMetrics } from "./live-metrics.js";
 import { applyDiagnosticEdit, removeRedundantAssignment, replaceProperty, sourceEntry } from "./repair.js";
 import { serve, type ApiHandler } from "./serve.js";
 import { compareLayouts, formatLayoutRows, predictLayout, type SpatialOptions } from "./spatial.js";
@@ -71,16 +71,24 @@ async function main() {
       else if (option === "--report" && !reportPath && args[index + 1]) reportPath = args[++index];
       else throw new Error("Invalid verification option " + option);
     }
-    const finish = track ? await trackVerification() : undefined;
+    const finish = await trackVerification().catch(error => {
+      if (track) throw error;
+      return undefined;
+    });
+    const publish = async (passed: boolean, details?: { views: number; manual: number }) => {
+      await finish?.(passed, details).catch(error => {
+        if (track) throw error;
+      });
+    };
     const report = await (async () => {
       const { views, scenarios, exceptions } = parseSuite(suitePath ? await readConfig(suitePath) : []);
       return verify(input, views, scenarios, undefined, api, exceptions);
     })().catch(async error => {
-      if (finish) await finish(false);
+      await publish(false);
       throw error;
     });
     const details = summary || finish ? summarizeVerification(report) : undefined;
-    if (finish && details) await finish(report.passed, { views: details.views.length, manual: details.accessibilityReview.length });
+    if (finish && details) await publish(report.passed, { views: details.views.length, manual: details.accessibilityReview.length });
     if (reportPath) await writeConfig(reportPath, report);
     console.log(summary ? JSON.stringify(details) : JSON.stringify(report, null, 2));
     process.exitCode = report.passed ? 0 : 1;
@@ -224,7 +232,9 @@ async function main() {
     const hasPort = flags[0] && !flags[0].startsWith("--");
     const port = Number(hasPort ? flags.shift() : 4173);
     if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error("Invalid preview port");
-    console.log((await watchApp(input, output, port, buildOptions(flags), api)).url);
+    const preview = await watchApp(input, output, port, buildOptions(flags), api);
+    console.log(preview.url);
+    preview.server.once("close", startPreviewMetrics(process.cwd()));
     return;
   }
   if (command !== "build" || !input || !output) {

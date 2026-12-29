@@ -54,6 +54,8 @@ On CLI `0.1.1`, a fresh matched GPT‑6.2 Sol Preferences run used 1,019 estimat
 
 CLI `0.1.2` adds local live reporting for Codex and Claude Code usage. On Windows, all 58 core tests and the fresh package test passed. The CLI tests cover newly written usage records, repeated provider records, verification updates and isolation from another project. The globally installed package also read real local transcripts from both clients. The panel labels archived paired benchmarks separately from current usage. [Live metrics tests](../test/live-metrics.test.mjs) · [Usage](15_STARTER_AND_REST_PROXY.md#follow-token-usage-and-verification)
 
+CLI `0.1.3` shows metrics automatically in the normal development server output. All 59 core tests and the fresh package test passed on Windows. The end-to-end test serves the app, reads both providers' project logs and observes an updated total. The globally installed CLI also picked up an active Codex session in the preview log. [Dev server test](../test/live-metrics.test.mjs)
+
 Owner items 7, 11 and 25 need independent design and accessibility review of the release UIs and comparison artifacts. Owner item 22 needs verification against the intended deployment. No staging environment was supplied for this review.
 
 The local deployment check now verifies sign-in on eight HTTPS paths, including the API and static assets. It caught an isolated gateway with a public API and a protected home page. The Windows run on the reference configuration completed 120 browser cycles and restored a 637-row SQLite snapshot with zero browser errors. [Protected routes replay](../benchmark/results/directory-https-protected-routes.json)

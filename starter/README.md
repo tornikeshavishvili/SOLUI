@@ -4,6 +4,8 @@ AI agents complete the reading order in [AGENTS.md](AGENTS.md) before editing.
 
 Use Node.js 24 or newer and an installed SOLUI CLI. In this directory, run `npm run dev` and open the printed address. Search for `notebook` to see a product, `offline` to try the retry flow, or `unmatched` to open the Product not found dialog. This preview uses the local responses in `fixtures.toon`.
 
+The development terminal also shows local Codex and Claude Code token usage for this project and the latest browser verification result. The reference benchmark is labeled separately.
+
 ## Connect a REST API
 
 1. In `proxy.toon`, set the catalog upstream to your API origin. Edit the named `search` operation's endpoint, query mapping and response fields.

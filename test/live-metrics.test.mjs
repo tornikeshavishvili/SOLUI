@@ -105,3 +105,37 @@ test("Claude Code uses per-message totals including cache reads and writes", { t
   while (!output.includes("Tokens: 123") && child.exitCode === null && Date.now() < deadline) await wait(40);
   assert.match(output, /Tokens: 123 · Since opening: \+45/);
 });
+
+test("the normal dev command reports token usage from both clients and keeps serving", { timeout: 25_000 }, async t => {
+  await mkdir(".solui", { recursive: true });
+  const cwd = resolve(await mkdtemp(join(".solui", "dev-metrics-")));
+  const codex = join(cwd, "codex-home");
+  const claude = join(cwd, "claude-home");
+  await mkdir(join(codex, "sessions"), { recursive: true });
+  await mkdir(join(claude, "projects"), { recursive: true });
+  await writeFile(join(cwd, "app.solui"), 'app demo "Demo" version=1 { page home "Home" { heading title "Preview is working"; } }');
+  const rollout = join(codex, "sessions", `rollout-2026-12-29-${id}.jsonl`);
+  const log = join(claude, "projects", `${id}.jsonl`);
+  await writeFile(rollout, event("session_meta", { cwd, id }) + event("token_usage_record", { thread_token_usage: counters(24, 6) }));
+  await writeFile(log, JSON.stringify({ type: "assistant", cwd, message: { id: "msg_1", usage: counters(60, 10) } }) + "\n");
+  const env = { ...process.env, CODEX_HOME: codex, CLAUDE_CONFIG_DIR: claude };
+  const child = run(cwd, env, cli, "dev", "app.solui", "site", "0");
+  const closed = once(child, "close");
+  t.after(async () => { child.kill(); await closed; });
+  let output = "", errors = "";
+  child.stdout.setEncoding("utf8").on("data", chunk => { output += chunk; });
+  child.stderr.setEncoding("utf8").on("data", chunk => { errors += chunk; });
+  async function seen(pattern) {
+    const deadline = Date.now() + 8_000;
+    while (!pattern.test(output) && child.exitCode === null && Date.now() < deadline) await wait(40);
+    assert.match(output, pattern, errors || String(pattern));
+  }
+  await seen(/^http:\/\/127\.0\.0\.1:\d+\//);
+  await seen(/\[SOLUI metrics\] Codex: 30 session tokens.*Claude Code: 70 session tokens.*Tests: pending/);
+  await seen(/Preferences reference benchmark \(separate from your session\).*HTML\/CSS\/JS: 4\.0% fewer tokens/);
+  await appendFile(rollout, event("token_usage_record", { thread_token_usage: counters(36, 9) }));
+  await seen(/Codex: 45 session tokens \(\+15 since attached\)/);
+  const response = await fetch(output.match(/^http:\/\/127\.0\.0\.1:\d+\//)[0]);
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /Preview is working/);
+});

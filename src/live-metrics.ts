@@ -17,6 +17,7 @@ const metricsDirectory = join(".solui", "metrics");
 
 type Usage = { input: number; output: number };
 type Provider = "codex" | "claude";
+const assistants = { codex: "Codex", claude: "Claude Code" } satisfies Record<Provider, string>;
 type VerificationState = { startedAt: number; state: "running" | "passed" | "failed"; views?: number; manual?: number };
 
 function record(value: unknown): Record<string, unknown> | undefined {
@@ -47,7 +48,7 @@ function sameDirectory(left: string, right: string) {
   return process.platform === "win32" ? a.toLowerCase() === b.toLowerCase() : a === b;
 }
 
-async function locateSession(provider: Provider, cwd: string, selected?: string) {
+async function locateSession(provider: Provider, cwd: string, selected?: string, projectOnly = false) {
   if (selected && !sessionId.test(selected)) return resolve(selected);
   const codex = provider === "codex";
   const home = codex ? process.env.CODEX_HOME || join(homedir(), ".codex") :
@@ -59,7 +60,7 @@ async function locateSession(provider: Provider, cwd: string, selected?: string)
   });
   const sessions = entries.filter(entry => entry.isFile() && entry.name.endsWith(".jsonl") &&
     (codex ? entry.name.startsWith("rollout-") : sessionId.test(entry.name.slice(0, -6))));
-  const id = selected ?? (codex ? process.env.CODEX_THREAD_ID : undefined);
+  const id = selected ?? (codex && !projectOnly ? process.env.CODEX_THREAD_ID : undefined);
   const exact = id && sessionId.test(id) ? sessions.find(entry => codex
     ? entry.name.toLowerCase().endsWith("-" + id.toLowerCase() + ".jsonl")
     : entry.name.toLowerCase() === id.toLowerCase() + ".jsonl") : undefined;
@@ -246,6 +247,85 @@ function plainLabel(value: string) {
   return value.replace(/[\p{Cc}\p{Cf}]/gu, " ");
 }
 
+type Benchmark = ReturnType<typeof compareRuns>["comparisons"][number];
+
+function percentageChange(item: Benchmark) {
+  const counts = item.verifiedPairTokens;
+  if (!counts || !counts.baseline) return undefined;
+  const delta = counts.baseline - counts.candidate;
+  if (delta === 0) return "same token count";
+  return `${(Math.abs(delta) / counts.baseline * 100).toFixed(1)}% ${delta < 0 ? "more" : "fewer"} tokens`;
+}
+
+export function startPreviewMetrics(cwd: string) {
+  const readers = (["codex", "claude"] as const).map(provider => ({
+    provider, path: undefined as string | undefined, session: new SessionUsage(provider), nextLookup: 0,
+  }));
+  let latest = "";
+  let stopped = false;
+  let timer: NodeJS.Timeout | undefined;
+
+  async function refresh() {
+    try {
+      const now = Date.now();
+      const totals = await Promise.all(readers.map(async reader => {
+        try {
+          if (now >= reader.nextLookup) {
+            const path = await locateSession(reader.provider, cwd, undefined, true);
+            reader.nextLookup = now + (path ? 15_000 : 5_000);
+            if (path !== reader.path) {
+              reader.session = new SessionUsage(reader.provider);
+              reader.path = path;
+            }
+          }
+          if (!reader.path) return;
+          await reader.session.refresh(reader.path);
+          const usage = reader.session.current;
+          if (!usage) return;
+          const name = assistants[reader.provider];
+          const extra = reader.session.extra;
+          return `${name}: ${number.format(usage.input + usage.output)} session tokens` +
+            (extra === undefined ? "" : ` (+${number.format(extra)} since attached)`);
+        } catch {
+          reader.nextLookup = now + 5_000;
+          return `${assistants[reader.provider]}: usage unavailable`;
+        }
+      }));
+      const active = totals.filter(Boolean).join(" · ") || "Waiting for a Codex or Claude Code session in this project";
+      const turn = Math.max(0, ...readers.map(reader => reader.session.turnStarted ?? 0));
+      const line = `${active} · ${await verificationLabel(turn)}`;
+      if (!stopped && latest !== line) {
+        latest = line;
+        console.log("[SOLUI metrics] " + line);
+      }
+    } catch {
+      if (!stopped && latest !== "unavailable") {
+        latest = "unavailable";
+        console.log("[SOLUI metrics] Local status unavailable");
+      }
+    } finally {
+      if (!stopped) timer = setTimeout(() => void refresh(), 1_000).unref();
+    }
+  }
+
+  void readConfig(benchmark).then(runs => {
+    const comparisons = compareRuns(runs).comparisons;
+    const summary = comparisons.flatMap(item => {
+      const change = percentageChange(item);
+      const name = item.baseline === "html-css-js" ? "HTML/CSS/JS" : item.baseline === "react-mui" ? "React + MUI" : item.baseline!;
+      return change ? [`${name}: ${change}`] : [];
+    }).join(" · ");
+    if (!stopped && summary) console.log(`[SOLUI metrics] Preferences reference benchmark (separate from your session) · ${summary}`);
+  }).catch(() => {
+    if (!stopped) console.log("[SOLUI metrics] Reference benchmark unavailable");
+  });
+  void refresh();
+  return () => {
+    stopped = true;
+    clearTimeout(timer);
+  };
+}
+
 export async function watchMetrics(args: string[]) {
   const flags = new Map<string, string>();
   const once = args.includes("--once");
@@ -260,7 +340,7 @@ export async function watchMetrics(args: string[]) {
   }
   const provider = flags.get("--provider") ?? "codex";
   if (provider !== "codex" && provider !== "claude") throw new Error("Expected --provider codex or claude.");
-  const assistant = provider === "codex" ? "Codex" : "Claude Code";
+  const assistant = assistants[provider];
   const selected = flags.get("--session");
   let path = await locateSession(provider, process.cwd(), selected);
   if (selected && !path) throw new Error(`Could not find that ${assistant} session.`);
@@ -276,10 +356,8 @@ export async function watchMetrics(args: string[]) {
       console.log(`  ${title}: no verified token comparison`);
       continue;
     }
-    const delta = counts.baseline - counts.candidate;
-    const percentage = (Math.abs(delta) / counts.baseline * 100).toFixed(1);
     console.log(`  ${title}: ${number.format(counts.candidate)} vs ${number.format(counts.baseline)} tokens · ` +
-      `${percentage}% ${delta < 0 ? "more" : "fewer"} · ${item.verifiedPairs}/${item.pairedRuns} verified pairs`);
+      `${percentageChange(item)?.replace(" tokens", "")} · ${item.verifiedPairs}/${item.pairedRuns} verified pairs`);
   }
   if (!comparisons.length) console.log("  No SOLUI baseline pairs in this report.");
   if (path) console.log("Tracking one session. Restart the monitor to switch sessions.");
