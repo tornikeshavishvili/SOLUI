@@ -1,0 +1,37 @@
+{
+  "commit": "96aa466",
+  "command": "node benchmark/review-defaults.mjs [chromium|firefox|webkit]",
+  "platform": "win32",
+  "apps": [
+    "appointment",
+    "workboard",
+    "availability",
+    "directory"
+  ],
+  "runs": [
+    {
+      "engine": "chromium",
+      "browser": "161.0.8219.4",
+      "captures": 54,
+      "enlarged": 18,
+      "overflow": 0,
+      "captureManifestSha256": "ee05633a50767ef22df4afcc3fc7732c5df8b329e72bfa576cfadc91af0c0998"
+    },
+    {
+      "engine": "firefox",
+      "browser": "162.0.1",
+      "captures": 54,
+      "enlarged": 18,
+      "overflow": 0,
+      "captureManifestSha256": "e5e93cedb0c038e98d085972a7469a053f62609774dc16b97d24a84546d59018"
+    },
+    {
+      "engine": "webkit",
+      "browser": "27.2",
+      "captures": 54,
+      "enlarged": 18,
+      "overflow": 0,
+      "captureManifestSha256": "8f17341853d6351b23850e4b0de6825a91ae18b33faf8ab50a5573abe183f923"
+    }
+  ]
+}

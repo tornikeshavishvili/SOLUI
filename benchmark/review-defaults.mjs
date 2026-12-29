@@ -2,11 +2,17 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 import { buildFile, serve } from "../dist/index.js";
 import availability from "../examples/availability.api.mjs";
 import { openDirectory } from "../examples/directory-store.mjs";
 
+const [engineName = "chromium", ...extra] = process.argv.slice(2);
+const engines = { chromium, firefox, webkit };
+if (extra.length || !Object.hasOwn(engines, engineName)) {
+  throw new Error("Usage: node benchmark/review-defaults.mjs [chromium|firefox|webkit]");
+}
+const engine = engines[engineName];
 await mkdir(".solui", { recursive: true });
 const workspace = await mkdtemp(join(".solui", "release-design-review-"));
 const directory = openDirectory(join(workspace, "contacts.sqlite"));
@@ -106,7 +112,7 @@ const examples = [
   },
 ];
 
-const browser = await chromium.launch();
+const browser = await engine.launch();
 const evidence = [];
 try {
   for (const example of examples) {
@@ -165,14 +171,14 @@ try {
       await new Promise(resolve => server.close(resolve));
     }
   }
-  await writeFile(join(workspace, "captures.json"), JSON.stringify({ browser: browser.version(), evidence }, null, 2) + "\n");
+  await writeFile(join(workspace, "captures.json"), JSON.stringify({ engine: engineName, browser: browser.version(), evidence }, null, 2) + "\n");
 } finally {
   await browser.close();
   directory.close();
 }
 
 const review = [
-  "# SOLUI default design review", "",
+  "# SOLUI default design review · " + engineName, "",
   "Review hierarchy, spacing, legibility, visible focus and form feedback. At each width, check whether someone can tell what to do next during loading, errors and recovery. Note the screenshot, visible issue and whether it blocks the interaction. Browser validation popups may appear outside a screenshot.",
 ];
 for (const example of examples) {
