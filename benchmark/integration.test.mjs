@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { build as bundle } from "esbuild";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
+import { compile as compileSvelte } from "svelte/compiler";
 import { prepareBuild, publish } from "../dist/build.js";
 import { serve } from "../dist/serve.js";
 import { assessDirectory, directoryCopy, openDirectoryFixture } from "./directory-case.mjs";
@@ -89,6 +90,109 @@ test("a bundled React component integrates with SOLUI state and unmounts with it
   } finally {
     await browser.close();
   }
+});
+
+test("Vue, Svelte and custom elements use the SOLUI host lifecycle in three browsers", async t => {
+  await mkdir(".solui", { recursive: true });
+  const dir = await mkdtemp(join(".solui", "external-hosts-"));
+  const host = join(dir, "widgets.js");
+  const svelteModule = resolve(dir, "counter.js");
+  const svelte = compileSvelte(`<script>
+    import { onDestroy } from "svelte";
+    let { increment, disposed } = $props();
+    onDestroy(disposed);
+  </script>
+  <button type="button" onclick={increment}>Increment Svelte</button>`, {
+    filename: "Counter.svelte", generate: "client",
+  });
+  await writeFile(svelteModule, svelte.js.code);
+  const widgets = await bundle({
+    stdin: {
+      resolveDir: fileURLToPath(new URL(".", import.meta.url)),
+      contents: `
+        import { createApp, h, onUnmounted } from "vue";
+        import { mount, unmount } from "svelte";
+        import Counter from ${JSON.stringify(svelteModule)};
+        const increment = () => window.solui.set("count", window.solui.get("count") + 1);
+        const disposed = name => () => { document.body.dataset[name + "Unmounted"] = "true"; };
+        window.solui.define("vueCounter", root => {
+          const app = createApp({ setup() {
+            onUnmounted(disposed("vue"));
+            return () => h("button", { type: "button", onClick: increment }, "Increment Vue");
+          } });
+          app.mount(root);
+          return () => app.unmount();
+        });
+        window.solui.define("svelteCounter", root => {
+          const app = mount(Counter, { target: root, props: { increment, disposed: disposed("svelte") } });
+          return () => { void unmount(app); };
+        });
+        customElements.define("test-solui-counter", class extends HTMLElement {
+          connectedCallback() {
+            const root = this.attachShadow({ mode: "open" });
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = "Increment Custom Element";
+            button.onclick = increment;
+            root.append(button);
+          }
+          disconnectedCallback() { disposed("custom")(); }
+        });
+        window.solui.define("customCounter", root => {
+          const widget = document.createElement("test-solui-counter");
+          root.append(widget);
+          return () => widget.remove();
+        });`,
+    },
+    nodePaths: [fileURLToPath(new URL("./node_modules/", import.meta.url))],
+    bundle: true,
+    format: "esm",
+    platform: "browser",
+    define: { "process.env.NODE_ENV": '"production"' },
+    write: false,
+  });
+  await writeFile(host, widgets.outputFiles[0].contents);
+  const source = `app example "Integration" version=1 {
+    state count value=0;
+    collection rows { item alpha; }
+    action clear { remove rows key=alpha; }
+    page home "Integration" {
+      heading title "Integration";
+      text total bind=count;
+      repeat list collection=rows {
+        slot vue component=vueCounter {}
+        slot svelte component=svelteCounter {}
+        slot custom component=customCounter {}
+      }
+      button clearRows "Remove widgets" action=clear;
+    }
+  }`;
+  const output = join(dir, "site");
+  await publish(output, await prepareBuild(source, { host }));
+  const boundary = await serve(output);
+  t.after(() => new Promise(resolve => boundary.server.close(resolve)));
+  for (const engine of [chromium, firefox, webkit]) await t.test(engine.name(), async () => {
+    const browser = await engine.launch();
+    try {
+      const page = await browser.newPage();
+      const errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+      await page.goto(boundary.url);
+      const total = page.locator('[data-solui="total"]');
+      const labels = ["Increment Vue", "Increment Svelte", "Increment Custom Element"];
+      for (const [index, name] of labels.entries()) {
+        await page.getByRole("button", { name }).click();
+        assert.equal(await total.textContent(), String(index + 1));
+      }
+      await page.getByRole("button", { name: "Remove widgets" }).click();
+      await page.locator('body[data-vue-unmounted="true"][data-svelte-unmounted="true"][data-custom-unmounted="true"]').waitFor();
+      for (const name of labels) assert.equal(await page.getByRole("button", { name }).count(), 0);
+      assert.equal(await total.textContent(), "3");
+      assert.deepEqual(errors, []);
+    } finally {
+      await browser.close();
+    }
+  });
 });
 
 test("the benchmark preview renders Material UI styles injected by the browser bundle", async () => {

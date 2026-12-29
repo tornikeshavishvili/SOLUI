@@ -74,7 +74,7 @@ Qwen v57 passed all three SOLUI trials without repairs. Total SOLUI tokens fell 
 
 The single Gemma seed passed on SOLUI with 498 total tokens, a peak prompt of 256 and zero repairs. Neither Gemma baseline passed. All five accepted v57 artifacts passed their 20 Firefox and WebKit replay views with zero automated accessibility follow-ups. Independent design and manual accessibility review remain open. [Gemma runs](results/gemma4-e2b-unsloth-preferences-v57.runs.json) · [Configuration](results/gemma4-e2b-unsloth-preferences-v57.metadata.json) · [Cross-browser replay](results/preferences-v57-cross-browser.json)
 
-The integration test also bundles a real React component as a SOLUI host module. It verifies that the component updates declared SOLUI state and unmounts when its owning row is removed.
+The integration suite bundles React 19, Vue 3.5 and Svelte 5.63 components as SOLUI host modules. It verifies that a widget updates declared SOLUI state and runs its cleanup when its owning row is removed. Vue, Svelte and a native custom element pass this test in Chromium, Firefox and WebKit. These framework dependencies are installed in the benchmark workspace. [Integration tests](integration.test.mjs)
 
 ## Compact syntax and pre-render reasoning
 
