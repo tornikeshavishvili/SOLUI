@@ -25,7 +25,7 @@ cd my-app
 npm run dev
 ~~~
 
-The starter opens a local catalog app with a working search and retry flow. Edit the named operation in `proxy.json`, set the credential in the server environment, and run `npm run dev:connected` to use a real API. [Starter and REST proxy](docs/15_STARTER_AND_REST_PROXY.md)
+The starter opens a local catalog app with a working search and retry flow. Edit the named operation in `proxy.toon`, set the credential in the server environment, and run `npm run dev:connected` to use a real API. [Starter and REST proxy](docs/15_STARTER_AND_REST_PROXY.md)
 
 For development in this repository:
 

@@ -1,0 +1,11 @@
+search[3]:
+  - when:
+      query: offline
+    status: 503
+  - when:
+      query: notebook
+    value:
+      products[1]{id,title}:
+        notebook,Grid notebook
+  - value:
+      products: []

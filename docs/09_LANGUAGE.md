@@ -13,6 +13,12 @@ Complete onboarding before your first edit. Read the project's `AGENTS.md`, READ
 
 Before editing, identify the entry file, the declarations and integrations involved, and the command and expected result that will verify the change. For the generated catalog starter, use `npm run verify` for fixture-based tests and `solui guide rest-proxy-quickstart` for live API configuration.
 
+## Configuration formats
+
+SOLUI-owned structured inputs accept both TOON and JSON. Use the `.toon` extension for TOON. The generated starter uses it for the proxy contract, local fixtures, and browser scenarios. TOON and JSON pass through the same schema validators. The language source remains `.solui`. [TOON specification](https://github.com/toon-format/spec/blob/main/SPEC.md)
+
+Use `solui config config.toon config.json` to produce JSON when a downstream tool requires it, or reverse the extensions to migrate to TOON. The converter writes a new file. App build manifests, `package.json`, server environment files, and REST request and response bodies keep their existing formats. `solui verify --report <file>` writes JSON or TOON by extension. `solui export --proof <file>` reads either format.
+
 ## Grammar
 
 ~~~ebnf
@@ -190,13 +196,13 @@ Action values can read "$state.name", "$form.field" and "$item.field". The speci
 
 ## REST proxy quickstart
 
-A SOLUI service can call a named same-origin REST operation. Use `solui proxy proxy.json <operation>` to load the operation contract.
+A SOLUI service can call a named same-origin REST operation. Use `solui proxy proxy.toon <operation>` to load the operation contract. The equivalent JSON input is accepted.
 
 - Declare the upstream's origin and, if needed, the server environment variable for its bearer token or API key.
 - Declare the operation's method and path. `query` and `body` map upstream field names to browser argument names. A `{name}` path segment reads the argument with that name.
 - Select the public response fields explicitly. The response may be a JSON object or a list of objects. Convert projected list entries to SOLUI rows in the host service provider when its result is a collection.
 - The browser calls `POST /api/solui/<operation>` with a JSON object of arguments. The proxy builds the upstream request and keeps its credentials on the server.
-- Use `--proxy proxy.json` on the local server and verifier. Use `--proxy-fixtures fixtures.json` for offline verification, or `--proxy-env .env` to read private server credentials for a connected server.
+- Use `--proxy proxy.toon` on the local server and verifier. Use `--proxy-fixtures fixtures.toon` for offline verification, or `--proxy-env .env` to read private server credentials for a connected server.
 
 [Starter and full proxy configuration](15_STARTER_AND_REST_PROXY.md)
 

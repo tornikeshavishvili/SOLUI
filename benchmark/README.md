@@ -1,5 +1,9 @@
 # Paired model evaluation
 
+## Configuration token counts
+
+Run `node benchmark/toon-config.mjs` to reproduce token counts for the starter contract, fixtures and scenarios plus two larger browser suites. Across these five files, TOON used 1,631 `o200k_base` tokens versus 2,453 for formatted JSON and 1,317 for compact JSON. The second tokenizer showed the same ordering. The test decodes each format to the same values. These counts measure input files only. [Configuration measurements](results/toon-configuration-tokens.json)
+
 The runner measures a text-only model building a Preferences app and revising its description after browser verification. It tests SOLUI, native HTML/CSS/JavaScript, and React with Material UI on the same brief and browser checks. It includes failed attempts in the token and time totals.
 
 ## Reproduce

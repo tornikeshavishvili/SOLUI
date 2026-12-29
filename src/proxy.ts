@@ -5,6 +5,7 @@ import { request as httpsRequest, type RequestOptions } from "node:https";
 import { BlockList } from "node:net";
 import { readFile } from "node:fs/promises";
 import { parseEnv } from "node:util";
+import { readConfig } from "./config.js";
 import { object, parseProxyConfig, routeParameter, scalar, type Operation, type ProxyConfig, type Scalar, type Upstream } from "./proxy-config.js";
 import type { ApiHandler } from "./serve.js";
 
@@ -238,12 +239,8 @@ export function createRestProxy(input: unknown, options: ProxyOptions = {}): Api
 }
 
 export async function loadRestProxy(path: string, options: { envFile?: string; fixturesFile?: string } = {}): Promise<ApiHandler> {
-  const loadJson = async (file: string, description: string): Promise<unknown> => {
-    const source = await readFile(file, "utf8");
-    try { return JSON.parse(source); } catch { throw new Error(description + " contains invalid JSON."); }
-  };
-  const config = await loadJson(path, "Proxy configuration");
-  const fixtures = options.fixturesFile === undefined ? undefined : await loadJson(options.fixturesFile, "Proxy fixtures");
+  const config = await readConfig(path);
+  const fixtures = options.fixturesFile === undefined ? undefined : await readConfig(options.fixturesFile);
   const env = options.envFile ? { ...parseEnv(await readFile(options.envFile, "utf8")), ...process.env } : process.env;
   return createRestProxy(config, { env, fixtures });
 }

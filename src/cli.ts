@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 import { readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { extname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { buildFile } from "./build.js";
+import { readConfig, writeConfig } from "./config.js";
 import { applyProjectChanges, guardedProjectRepair, guardedRepair, parseChange, parseChanges } from "./guarded-repair.js";
 import { exportSite } from "./export.js";
 import { languageGuide } from "./guide.js";
 import { loadProject } from "./project.js";
-import { compactSource, SourceError } from "./language.js";
+import { compactSource, SourceError, type DiagnosticEdit } from "./language.js";
 import { watchApp } from "./live.js";
 import { initProject } from "./init.js";
 import { loadRestProxy, proxyRoute } from "./proxy.js";
@@ -28,10 +29,10 @@ async function main() {
   if (command === "proxy") {
     const operation = args[0] && !args[0].startsWith("--") ? args.shift() : undefined;
     if (!input || args.length && (args.length !== 2 || args[0] !== "--proxy-fixtures")) {
-      throw new Error("Usage: solui proxy <proxy.json> [operation] [--proxy-fixtures <fixtures.json>]");
+      throw new Error("Usage: solui proxy <proxy.toon|proxy.json> [operation] [--proxy-fixtures <file>]");
     }
     await loadRestProxy(input, { fixturesFile: args[1] });
-    const config = parseProxyConfig(JSON.parse(await readFile(input, "utf8")));
+    const config = parseProxyConfig(await readConfig(input));
     if (operation && !Object.hasOwn(config.operations, operation)) throw new Error("Unknown proxy operation.");
     const operations = operation ? { [operation]: config.operations[operation] } : config.operations;
     console.log(JSON.stringify({ version: 1, routePrefix: proxyRoute, operations }, null, 2));
@@ -50,14 +51,22 @@ async function main() {
       else if (option === "--report" && !reportPath && args[index + 1]) reportPath = args[++index];
       else throw new Error("Invalid verification option " + option);
     }
-    const { views, scenarios, exceptions } = parseSuite(suitePath ? JSON.parse(await readFile(suitePath, "utf8")) : []);
+    const { views, scenarios, exceptions } = parseSuite(suitePath ? await readConfig(suitePath) : []);
     const report = await verify(input, views, scenarios, undefined, api, exceptions);
-    if (reportPath) await writeFile(reportPath, JSON.stringify(report, null, 2) + "\n", { flag: "wx" });
+    if (reportPath) await writeConfig(reportPath, report);
     console.log(summary ? JSON.stringify(summarizeVerification(report)) : JSON.stringify(report, null, 2));
     process.exitCode = report.passed ? 0 : 1;
     return;
   }
   const [output, ...flags] = args;
+  if (command === "config") {
+    if (!input || !output || flags.length ||
+      ![input, output].every(path => [".toon", ".json"].includes(extname(path).toLowerCase()))) {
+      throw new Error("Usage: solui config <input.toon|input.json> <output.toon|output.json>");
+    }
+    await writeConfig(output, await readConfig(input));
+    return;
+  }
   if (command === "compact" && input && output && !flags.length) {
     await writeFile(output, compactSource(await readFile(input, "utf8")), { flag: "wx" });
     return;
@@ -70,7 +79,7 @@ async function main() {
     return;
   }
   if (command === "apply-diagnostic" && input && output && flags.length === 1) {
-    const { edit, choice } = JSON.parse(await readFile(output, "utf8"));
+    const { edit, choice } = await readConfig(output) as { edit: DiagnosticEdit; choice: string };
     const fixed = applyDiagnosticEdit(await readFile(input, "utf8"), edit, choice);
     await writeFile(flags[0]!, fixed.source, { flag: "wx" });
     console.log(JSON.stringify({ status: "patched", location: fixed.location }));
@@ -98,7 +107,7 @@ async function main() {
     if (comparison.size) {
       const afterFile = comparison.get("--after");
       const edits = changeFile ? await applyProjectChanges(input, project,
-        parseChanges(JSON.parse(await readFile(changeFile, "utf8"))), compileOptions) : undefined;
+        parseChanges(await readConfig(changeFile)), compileOptions) : undefined;
       const candidate = candidateFile ? await loadProject(candidateFile, undefined, compileOptions) : edits?.project ?? project;
       const after = predictLayout(candidate.app, afterFile ? { ...options, ...await readSpatialOptions(afterFile) } : options, options.id);
       console.log(JSON.stringify({ authority: before.authority, page: before.page, schema: before.schema.slice(1),
@@ -116,12 +125,12 @@ async function main() {
     return;
   }
   if (command === "metrics" && input && (!output || output === "--paired" && flags.length <= 1)) {
-    const runs = JSON.parse(await readFile(input, "utf8"));
+    const runs = await readConfig(input);
     console.log(JSON.stringify(output === "--paired" ? compareRuns(runs, flags[0]) : summarizeRuns(runs), null, 2));
     return;
   }
   if (command === "export" && input && output && (!flags.length || flags.length === 2 && flags[0] === "--proof")) {
-    const proof = flags[1] ? JSON.parse(await readFile(flags[1], "utf8")) : undefined;
+    const proof = flags[1] ? await readConfig(flags[1]) : undefined;
     console.log(JSON.stringify(await exportSite(input, output, proof)));
     return;
   }
@@ -147,7 +156,7 @@ async function main() {
       options.set(flag, value);
     }
     const after = options.get("--after");
-    const scenario = after ? parseScenarios(JSON.parse(await readFile(after, "utf8")))[0] : undefined;
+    const scenario = after ? parseScenarios(await readConfig(after))[0] : undefined;
     if (after && !scenario) throw new Error("Expected an inspection scenario");
     const limit = options.get("--limit");
     console.log(JSON.stringify(await verify(input, [defaultViews[0]!], [], {
@@ -165,7 +174,7 @@ async function main() {
     return;
   }
   if (command === "patch" && input && output && flags.length === 1) {
-    const change = parseChange(JSON.parse(await readFile(output, "utf8")));
+    const change = parseChange(await readConfig(output));
     const result = replaceProperty(await readFile(input, "utf8"), change.id, change.property, change.expected, change.value);
     await writeFile(flags[0]!, result.source, { flag: "wx" });
     console.log(JSON.stringify({ status: "patched", affected: result.affected }));
@@ -174,7 +183,7 @@ async function main() {
   if ((command === "repair" || command === "repair-project") && input && output && flags.length >= 1) {
     const [target, ...options] = flags;
     const repair = command === "repair-project" ? guardedProjectRepair : guardedRepair;
-    const repaired = await repair(input, target!, JSON.parse(await readFile(output, "utf8")), buildOptions(options), api);
+    const repaired = await repair(input, target!, await readConfig(output), buildOptions(options), api);
     console.log(JSON.stringify(repaired, null, 2));
     process.exitCode = repaired.saved ? 0 : 1;
     return;
@@ -190,7 +199,8 @@ async function main() {
     throw new Error([
       "Usage:",
       "  solui init <new-directory>",
-      "  solui proxy <proxy.json> [operation] [--proxy-fixtures <fixtures.json>]",
+      "  solui config <input.toon|input.json> <output.toon|output.json>",
+      "  solui proxy <proxy.toon|proxy.json> [operation] [--proxy-fixtures <file>]",
       "  solui build <source.solui> <output-directory> [--css <trusted.css>] [--host <trusted.js>] [--assets <directory>]",
       "  solui serve <output-directory> [port] [--api <trusted.mjs>]",
       "  solui dev <source.solui> <output-directory> [port] [build options] [--api <trusted.mjs>]",
@@ -207,7 +217,8 @@ async function main() {
       "  solui metrics <runs.json> [--paired [candidate-stack]]",
       "  solui export <build-directory> <new-public-directory> [--proof report.json]",
       "  solui guide [topic]",
-      "Server commands also accept --proxy <proxy.json> [--proxy-env <.env>] [--proxy-fixtures <fixtures.json>].",
+      "Structured input files accept JSON or TOON according to the extension.",
+      "Server commands also accept --proxy <file> [--proxy-env <.env>] [--proxy-fixtures <file>].",
     ].join("\n"));
   }
   console.log(JSON.stringify(await buildFile(input, output, buildOptions(flags))));
@@ -240,7 +251,7 @@ async function apiOptions(args: string[]): Promise<ApiHandler | undefined> {
 }
 
 async function readSpatialOptions(path: string): Promise<SpatialOptions> {
-  const options = JSON.parse(await readFile(path, "utf8"));
+  const options = await readConfig(path);
   if (!options || typeof options !== "object" || Array.isArray(options)) throw new Error("Expected a spatial options object");
   return options;
 }

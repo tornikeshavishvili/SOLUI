@@ -38,6 +38,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.12",
+    "js-tiktoken": "1.0.21",
     "typescript": "7.1.2"
   },
   "dependencies": {
@@ -45,6 +46,7 @@
     "@fontsource-variable/roboto": "6.0.0",
     "@material-design-icons/svg": "0.14.15",
     "@material/material-color-utilities": "0.3.0",
+    "@toon-format/toon": "4.4.0",
     "playwright": "1.66.1"
   }
 }

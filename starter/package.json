@@ -3,10 +3,10 @@
   "private": true,
   "engines": { "node": ">=24" },
   "scripts": {
-    "dev": "solui dev app.solui .solui/site --host host.js --proxy proxy.json --proxy-fixtures fixtures.json",
-    "dev:connected": "solui dev app.solui .solui/site --host host.js --proxy proxy.json --proxy-env .env",
+    "dev": "solui dev app.solui .solui/site --host host.js --proxy proxy.toon --proxy-fixtures fixtures.toon",
+    "dev:connected": "solui dev app.solui .solui/site --host host.js --proxy proxy.toon --proxy-env .env",
     "build": "solui build app.solui .solui/site --host host.js",
-    "verify": "npm run build && solui verify .solui/site scenarios.json --proxy proxy.json --proxy-fixtures fixtures.json --summary",
-    "check:proxy": "solui proxy proxy.json --proxy-fixtures fixtures.json"
+    "verify": "npm run build && solui verify .solui/site scenarios.toon --proxy proxy.toon --proxy-fixtures fixtures.toon --summary",
+    "check:proxy": "solui proxy proxy.toon --proxy-fixtures fixtures.toon"
   }
 }

@@ -14,30 +14,29 @@ Open the printed loopback URL. Search for `notebook` to see a product. Search fo
 
 ## Connect an API
 
-Edit `proxy.json` to declare the upstream origin, operation, and the request and response fields. The starter's `search` operation maps the SOLUI `query` argument to the upstream `q` query parameter. It reads the upstream `products` array and exposes `id` and `name` to the browser.
+Edit `proxy.toon` to declare the upstream origin, operation, and the request and response fields. Existing JSON contracts are still accepted. This starter operation maps the SOLUI `query` argument to the upstream `q` query parameter. It reads the upstream `products` array and exposes `id` and `name` to the browser.
 
-~~~json
-{
-  "version": 1,
-  "upstreams": {
-    "catalog": {
-      "origin": "https://catalog.example.com",
-      "bearerEnv": "CATALOG_TOKEN"
-    }
-  },
-  "operations": {
-    "search": {
-      "upstream": "catalog",
-      "method": "GET",
-      "path": "/products",
-      "query": { "q": "query" },
-      "response": { "path": "products", "fields": { "id": "id", "name": "title" } }
-    }
-  }
-}
+~~~toon
+version: 1
+upstreams:
+  catalog:
+    origin: "https://catalog.example.com"
+    bearerEnv: CATALOG_TOKEN
+operations:
+  search:
+    upstream: catalog
+    method: GET
+    path: /products
+    query:
+      q: query
+    response:
+      path: products
+      fields:
+        id: id
+        name: title
 ~~~
 
-Copy `.env.example` to `.env` and set the credential privately. For an API that accepts a key, replace `bearerEnv` with `"apiKey": {"header": "x-api-key", "env": "CATALOG_TOKEN"}`. Omit the credential option for a public upstream. The connected starter loads `.env` into the proxy only, and process environment values take precedence.
+Copy `.env.example` to `.env` and set the credential privately. For an API that accepts a key, replace `bearerEnv` with an `apiKey` object containing `header: x-api-key` and `env: CATALOG_TOKEN`. Omit the credential option for a public upstream. The connected starter loads `.env` into the proxy only, and process environment values take precedence.
 
 ~~~sh
 npm run check:proxy
@@ -50,9 +49,9 @@ The browser invokes an operation by POSTing a JSON object to `/api/solui/<operat
 
 ## AI-controlled workflow
 
-An AI agent can read and edit `proxy.json`, `host.js`, and `app.solui` to add an operation or change its mapping. It can run `solui proxy proxy.json search` to read just the named operation, or `solui proxy proxy.json --proxy-fixtures fixtures.json` to validate the manifest and fixtures. It needs the credential variable name. The operator supplies the value in the server environment. The project runs through the normal SOLUI compiler and runtime.
+An AI agent can read and edit `proxy.toon`, `host.js`, and `app.solui` to add an operation or change its mapping. It can run `solui proxy proxy.toon search` to read just the named operation, or `solui proxy proxy.toon --proxy-fixtures fixtures.toon` to validate the manifest and fixtures. It needs the credential variable name. The operator supplies the value in the server environment. The project runs through the normal SOLUI compiler and runtime.
 
-Install Playwright browser binaries matching the CLI package before running `npm run verify`. The starter's verification uses its local success, retry and empty-result scenarios. `solui dev`, `serve`, `verify`, `inspect`, `repair` and `repair-project` accept `--proxy proxy.json`, optional `--proxy-env .env` and optional `--proxy-fixtures fixtures.json`. A trusted `--api` handler can serve other routes at the same origin.
+Install Playwright browser binaries matching the CLI package before running `npm run verify`. The starter's verification uses its local success, retry and empty-result scenarios. `solui dev`, `serve`, `verify`, `inspect`, `repair` and `repair-project` accept `--proxy proxy.toon`, optional `--proxy-env .env` and optional `--proxy-fixtures fixtures.toon`. A trusted `--api` handler can serve other routes at the same origin. See [configuration formats](09_LANGUAGE.md#configuration-formats) for JSON conversion.
 
 ## Server controls
 

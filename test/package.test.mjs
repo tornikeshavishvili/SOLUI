@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { createServer } from "node:http";
 import { promisify } from "node:util";
 import test from "node:test";
+import { decode, encode } from "@toon-format/toon";
 
 const run = promisify(execFile);
 const repository = fileURLToPath(new URL("../", import.meta.url));
@@ -43,9 +44,9 @@ test("a fresh tarball installation builds, verifies and exports the appointment 
   const options = { cwd: consumer, maxBuffer: 8 * 1024 * 1024 };
   await writeFile(join(consumer, "scenarios.json"), JSON.stringify({ views, scenarios }));
   await run(process.execPath, [cli, "build", app, "site"], options);
-  const verification = await run(process.execPath, [cli, "verify", "site", "scenarios.json", "--report", "verification.json", "--summary"], options);
+  const verification = await run(process.execPath, [cli, "verify", "site", "scenarios.json", "--report", "verification.toon", "--summary"], options);
   const summary = JSON.parse(verification.stdout);
-  const report = JSON.parse(await readFile(join(consumer, "verification.json"), "utf8"));
+  const report = decode(await readFile(join(consumer, "verification.toon"), "utf8"));
   assert.equal(report.passed, true);
   assert.equal(summary.passed, true);
   assert.equal(summary.build, report.build);
@@ -58,7 +59,7 @@ test("a fresh tarball installation builds, verifies and exports the appointment 
     assert.ok(result.scenarios.every(scenario => scenario.passed));
   }
 
-  await run(process.execPath, [cli, "export", "site", "public", "--proof", "verification.json"], options);
+  await run(process.execPath, [cli, "export", "site", "public", "--proof", "verification.toon"], options);
   const files = await readdir(join(consumer, "public"));
   for (const name of ["index.html", "app.css", "app.js", "solui-assets.json"]) assert.ok(files.includes(name), name);
   for (const name of ["solui-build.json", "solui-map.json"]) assert.ok(!files.includes(name), name);
@@ -67,7 +68,7 @@ test("a fresh tarball installation builds, verifies and exports the appointment 
   const starter = join(consumer, "catalog");
   const starterOptions = { ...options, cwd: starter };
   const generated = await readdir(starter);
-  for (const name of [".gitignore", ".env.example", "app.solui", "host.js", "proxy.json", "fixtures.json", "scenarios.json"]) {
+  for (const name of [".gitignore", ".env.example", "app.solui", "host.js", "proxy.toon", "fixtures.toon", "scenarios.toon"]) {
     assert.ok(generated.includes(name), name);
   }
   assert.ok(!generated.includes(".env"));
@@ -78,8 +79,14 @@ test("a fresh tarball installation builds, verifies and exports the appointment 
   const onboardingText = JSON.parse(onboarding).text;
   assert.match(onboardingText, /before your first edit[\s\S]+solui plan[\s\S]+solui inspect[\s\S]+npm run verify/i);
   assert.equal(await readFile(join(starter, "ONBOARDING.md"), "utf8"), "# SOLUI onboarding\n\n" + onboardingText + "\n");
-  const { stdout: operation } = await run(process.execPath, [cli, "proxy", "proxy.json", "search", "--proxy-fixtures", "fixtures.json"], starterOptions);
+  const { stdout: operation } = await run(process.execPath, [cli, "proxy", "proxy.toon", "search", "--proxy-fixtures", "fixtures.toon"], starterOptions);
   assert.deepEqual(Object.keys(JSON.parse(operation).operations), ["search"]);
+  await run(process.execPath, [cli, "config", "proxy.toon", "converted.json"], starterOptions);
+  const { stdout: converted } = await run(process.execPath, [cli, "proxy", "converted.json", "search"], starterOptions);
+  assert.deepEqual(JSON.parse(converted), JSON.parse(operation));
+  await assert.rejects(run(process.execPath, [cli, "config", "proxy.toon", "converted.json"], starterOptions), /EEXIST/);
+  await writeFile(join(starter, "malformed.toon"), "version: 1\nversion: 2\n");
+  await assert.rejects(run(process.execPath, [cli, "config", "malformed.toon", "malformed.json"], starterOptions), /invalid TOON at line 2/);
   const { stdout: guide } = await run(process.execPath, [cli, "guide", "rest-proxy-quickstart"], starterOptions);
   assert.match(JSON.parse(guide).text, /POST \/api\/solui\//);
   const npmVerify = await run(process.execPath, [npm, "run", "--silent", "verify"], starterOptions);
@@ -95,19 +102,19 @@ test("a fresh tarball installation builds, verifies and exports the appointment 
   });
   await new Promise(resolve => upstream.listen(0, "127.0.0.1", resolve));
   t.after(() => new Promise(resolve => upstream.close(resolve)));
-  const proxy = JSON.parse(await readFile(join(starter, "proxy.json"), "utf8"));
+  const proxy = decode(await readFile(join(starter, "proxy.toon"), "utf8"));
   proxy.upstreams.catalog.origin = "http://127.0.0.1:" + upstream.address().port;
   proxy.upstreams.catalog.loopback = true;
-  await writeFile(join(starter, "proxy.json"), JSON.stringify(proxy));
+  await writeFile(join(starter, "proxy.toon"), encode(proxy) + "\n");
   await writeFile(join(starter, ".env"), "CATALOG_TOKEN=starter-token-for-testing\n");
-  const connectedScenarios = JSON.parse(await readFile(join(starter, "scenarios.json"), "utf8"));
+  const connectedScenarios = decode(await readFile(join(starter, "scenarios.toon"), "utf8"));
   await writeFile(join(starter, "connected.json"), JSON.stringify({ ...connectedScenarios, views: ["chromium", "firefox", "webkit"].map(engine => ({
     engine, width: 390, height: 844,
   })) }));
   const connectedEnv = { ...process.env };
   delete connectedEnv.CATALOG_TOKEN;
   const connected = await run(process.execPath, [
-    cli, "verify", ".solui/site", "connected.json", "--proxy", "proxy.json", "--proxy-env", ".env", "--summary",
+    cli, "verify", ".solui/site", "connected.json", "--proxy", "proxy.toon", "--proxy-env", ".env", "--summary",
   ], { ...starterOptions, env: connectedEnv });
   assert.equal(JSON.parse(connected.stdout).passed, true);
   assert.deepEqual(new Set(received.map(request => request.term)), new Set(["offline", "notebook", "unmatched"]));
