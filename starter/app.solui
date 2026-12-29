@@ -3,11 +3,14 @@ app catalog "Catalog" version=1 theme=auto {
   state busy value=false;
   state feedback value="";
   collection products {}
-  service search status=status result=products busy=busy feedback=feedback loadingMessage="Searching…" emptyMessage="No products found." failure="Search is temporarily unavailable. Try again.";
+  service search status=status result=products busy=busy feedback=feedback loadingMessage="Searching…" failure="Search is temporarily unavailable. Try again." onEmpty=showProductNotFound;
 
   action lookup {
     request search query="$form.query";
   }
+
+  action showProductNotFound { open productNotFound; }
+  action dismissProductNotFound { close productNotFound; }
 
   page home "Catalog" {
     heading title "Find a product";
@@ -23,6 +26,11 @@ app catalog "Catalog" version=1 theme=auto {
           heading productName level=2 field=name;
         }
       }
+    }
+    dialog productNotFound "Product not found" {
+      heading productNotFoundTitle "Product not found" level=2;
+      text productNotFoundMessage "Try a different product name.";
+      button confirmNoProduct "OK" action=dismissProductNotFound;
     }
   }
 }

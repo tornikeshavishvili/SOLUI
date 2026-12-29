@@ -728,6 +728,73 @@ test("keyboard focus stays visible on the directory search button while it is bu
   }
 });
 
+test("service outcome actions run once for the current request after committing its result", async t => {
+  await mkdir(".solui", { recursive: true });
+  const root = await mkdtemp(join(".solui", "service-outcomes-"));
+  const source = join(root, "app.solui");
+  const host = join(root, "host.js");
+  const output = join(root, "site");
+  await writeFile(source, `app serviceTest version=1 {
+    state status=idle; state result="";
+    state successes=0; state empties=0; state failures=0; state timeouts=0;
+    service lookup status=status result=result timeout=1500
+      onSuccess=accepted onEmpty=missing onError=failed onTimeout=expired;
+    action accepted { add successes; emit observe; }
+    action missing { add empties; }
+    action failed { add failures; }
+    action expired { add timeouts; }
+    action search { request lookup query="$form.query"; }
+    page home "Service results" {
+      heading title "Service results";
+      form inputForm=search { input query "Query" required=true; button send "Search"; }
+      text progress bind=status;
+    }
+  }`);
+  await writeFile(host, `window.solui.provide("lookup", ["query"], ({query}) => {
+    if (query === "slow") return new Promise(resolve => { window.finishSlow = resolve; });
+    if (query === "timeout") return new Promise(() => {});
+    if (query === "failure") throw new Error("Requested test failure");
+    return query === "empty" ? "" : query;
+  });
+  document.addEventListener("solui:action", event => {
+    if (event.detail.name === "observe") window.committedResult = window.solui.get("result");
+  });`);
+  await exec(process.execPath, ["dist/cli.js", "build", source, output, "--host", host]);
+  const { server, url } = await serve(output, 0);
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  for (const engine of [chromium, firefox, webkit]) await t.test(engine.name(), async () => {
+    const browser = await engine.launch();
+    try {
+      const page = await browser.newPage();
+      await page.goto(url);
+      const search = async query => {
+        await page.getByRole("textbox", { name: "Query" }).fill(query);
+        await page.getByRole("button", { name: "Search" }).click();
+      };
+      const count = (name, value) => page.waitForFunction(([state, expected]) => window.solui.get(state) === expected,
+        [name, value], { timeout: 5000 });
+      await search("empty");
+      await count("empties", 1);
+      await search("empty");
+      await count("empties", 2);
+      await search("failure");
+      await count("failures", 1);
+      await search("slow");
+      await search("available");
+      await count("successes", 1);
+      await page.evaluate(async () => { window.finishSlow(""); await new Promise(resolve => setTimeout(resolve, 0)); });
+      await search("timeout");
+      await count("timeouts", 1);
+      assert.deepEqual(await page.evaluate(() => ({
+        counts: ["empties", "successes", "failures", "timeouts"].map(key => window.solui.get(key)),
+        committed: window.committedResult,
+      })), { counts: [2, 1, 1, 1], committed: "available" });
+    } finally {
+      await browser.close();
+    }
+  });
+});
+
 test("service and component re-registration preserve the latest live instance and request", async t => {
   await mkdir(".solui", { recursive: true });
   const output = await mkdtemp(join(".solui", "directory-restart-"));

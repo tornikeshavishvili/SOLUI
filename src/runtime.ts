@@ -247,7 +247,7 @@ export function browserRuntime(config: RuntimeConfig, makeCollections: typeof co
         case "request": {
           const params: Record<string, Scalar> = Object.create(null);
           for (const [key, raw] of Object.entries(props)) params[key] = resolve(raw);
-          effects.push(extensions.prepare(id, params, values));
+          effects.push(extensions.prepare(id, params, values, action => dispatch(action, trigger)));
           break;
         }
         case "emit":

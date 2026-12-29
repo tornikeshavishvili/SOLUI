@@ -41,6 +41,7 @@ const editableControls = new Set([...staticContent, "form", "input", "textarea",
 const textPropertyHints = new Map([
   ["value", 'Use bind=stateId to display state or label="literal text" to display fixed text.'],
 ]);
+const serviceOutcomes = ["onSuccess", "onEmpty", "onError", "onTimeout"] as const;
 
 function matchesReferenceToken(spelling: string, value: string) {
   return spelling === value || (spelling.startsWith('"') && JSON.parse(spelling) === value);
@@ -192,7 +193,8 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
       properties(node, "");
       if (!node.children.length) fail(node, "Action requires at least one step");
     } else if (node.kind === "service") {
-      properties(node, "status result error busy failure timeout timeoutMessage feedback loadingMessage emptyMessage successMessage announceResult", "status result");
+      properties(node, "status result error busy failure timeout timeoutMessage feedback loadingMessage emptyMessage successMessage announceResult " +
+        serviceOutcomes.join(" "), "status result");
       if (node.children.length) fail(node, "Service cannot contain children");
     } else if (node.kind === "page") {
       config.pages.push(node.id);
@@ -233,6 +235,8 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
   };
   const writes = new Map<string, NonNullable<SourceEntry["writes"]>>();
   const claimed = new Set<string>();
+  const outcomeActions = new Set<string>();
+  const outcomeRequests = new Map<string, Set<string>>();
   for (const node of root.children.filter(entry => entry.kind === "service")) {
     const status = string(node, "status");
     const result = string(node, "result");
@@ -244,6 +248,7 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
       fail(node, "Service timeout must be a positive integer in milliseconds within the browser timer range");
     }
     if (node.props.timeoutMessage !== undefined && timeout === undefined) fail(node, "Service timeoutMessage requires timeout");
+    if (node.props.onTimeout !== undefined && timeout === undefined) fail(node, "Service onTimeout requires timeout");
     const collection = Object.hasOwn(config.collections, result);
     const announceResult = flag(node, "announceResult");
     if (node.props.feedback !== undefined && !feedback) fail(node, "Service feedback requires a text state");
@@ -262,8 +267,21 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
       if (claimed.has(key)) fail(node, "Service outputs must be distinct: " + key);
       claimed.add(key);
     }
+    const outcome: Partial<Record<typeof serviceOutcomes[number], string>> = {};
+    for (const property of serviceOutcomes) {
+      if (node.props[property] === undefined) continue;
+      const target = string(node, property);
+      const action = globalIds.get(target);
+      if (action?.kind !== "action") unknownReference("action", target, node.values[property] ?? node.location);
+      outcome[property] = target;
+      outcomeActions.add(target);
+      const requests = outcomeRequests.get(node.id) ?? new Set<string>();
+      for (const step of action!.children) if (step.kind === "request") requests.add(step.id);
+      outcomeRequests.set(node.id, requests);
+    }
     config.services[node.id] = {
       status, result, error, busy, collection, timeout,
+      ...outcome,
       failure: string(node, "failure", "Request failed. Please try again."),
       timeoutMessage: timeout === undefined ? undefined : string(node, "timeoutMessage", "The request timed out. Please try again."),
       ...(feedback && {
@@ -292,6 +310,10 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
   for (const action of root.children.filter((node) => node.kind === "action")) {
     for (const [index, step] of action.children.entries()) {
       if (step.children.length) fail(step, "Action step cannot contain children");
+      if (outcomeActions.has(action.id) && (step.kind === "set" && step.props.from !== undefined ||
+        Object.values(step.props).some(value => typeof value === "string" && /^\$(form|item)\./.test(value)))) {
+        fail(step, "A service outcome action cannot read form fields or a collection row. Use service results or app state.");
+      }
       switch (step.kind) {
         case "set":
           properties(step, "value from");
@@ -347,6 +369,23 @@ export function compile(source: string, options: { spatial?: boolean } = {}) {
       }
     }
     config.actions[action.id] = action.children.map(({ kind, id, props }) => ({ kind, id, props }));
+  }
+  const incoming = new Map([...outcomeRequests.keys()].map(id => [id, 0]));
+  for (const requests of outcomeRequests.values()) {
+    for (const service of requests) if (incoming.has(service)) incoming.set(service, incoming.get(service)! + 1);
+  }
+  const ready = [...incoming].filter(([, count]) => count === 0).map(([id]) => id);
+  for (let index = 0; index < ready.length; index++) {
+    for (const service of outcomeRequests.get(ready[index]!)!) {
+      const remaining = incoming.get(service);
+      if (remaining === undefined) continue;
+      incoming.set(service, remaining - 1);
+      if (remaining === 1) ready.push(service);
+    }
+  }
+  if (ready.length < incoming.size) {
+    const [id] = [...incoming].find(([, count]) => count > 0)!;
+    fail(globalIds.get(id)!, "Service outcome actions cannot form a cycle of automatic requests");
   }
 
   let renderedCount = 0;

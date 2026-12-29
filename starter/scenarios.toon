@@ -1,6 +1,6 @@
 scenarios[1]:
   - name: Recover from a catalog failure and show a product
-    steps[9]:
+    steps[18]:
       - op: fill
         id: query
         value: offline
@@ -9,6 +9,9 @@ scenarios[1]:
       - op: text
         id: searchStatus
         value: Search is temporarily unavailable. Try again.
+      - op: visible
+        id: productNotFound
+        value: false
       - op: fill
         id: query
         value: notebook
@@ -17,11 +20,34 @@ scenarios[1]:
       - op: text
         id: results--product--productName--item--notebook
         value: Grid notebook
+      - op: visible
+        id: productNotFound
+        value: false
       - op: fill
         id: query
         value: unmatched
       - op: click
         id: submit
-      - op: text
-        id: searchStatus
-        value: No products found.
+      - op: visible
+        id: productNotFound
+        value: true
+      - op: accessible
+        id: productNotFound
+        role: dialog
+        name: Product not found
+      - op: click
+        id: confirmNoProduct
+      - op: visible
+        id: productNotFound
+        value: false
+      - op: click
+        id: submit
+      - op: visible
+        id: productNotFound
+        value: true
+      - op: press
+        id: confirmNoProduct
+        value: Escape
+      - op: visible
+        id: productNotFound
+        value: false

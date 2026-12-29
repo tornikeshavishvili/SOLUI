@@ -328,6 +328,23 @@ test("validates opt-in service deadlines", async () => {
   assert.throws(() => compile(directory.replace("timeout=10000", 'timeoutMessage="Try later"')), /timeoutMessage requires timeout/);
 });
 
+test("validates service outcome actions and prevents automatic request cycles", () => {
+  const source = `app app version=1 {
+    state phase=idle; state result=""; state nextPhase=idle; state nextResult="";
+    service first status=phase result=result timeout=500 onEmpty=retry;
+    service second status=nextPhase result=nextResult;
+    action retry { request second query="$state.result"; }
+    page home "Home" { heading title "Home"; }
+  }`;
+  assert.doesNotThrow(() => compile(source));
+  assert.throws(() => compile(source.replace("onEmpty=retry", "onEmpty=missing")), /Unknown action missing/);
+  assert.throws(() => compile(source.replace("timeout=500 onEmpty=retry", "onTimeout=retry")), /onTimeout requires timeout/);
+  assert.throws(() => compile(source.replace("$state.result", "$form.query")), /cannot read form fields/);
+  assert.throws(() => compile(source.replace("request second", "request first")), /cycle of automatic requests/);
+  assert.throws(() => compile(source.replace("result=nextResult;", "result=nextResult onSuccess=returnToFirst;")
+    .replace('    page home', '    action returnToFirst { request first; } page home')), /cycle of automatic requests/);
+});
+
 test("applies local language metadata to form controls, live text and component parameters", () => {
   const source = 'app localized "Support" version=1 lang=en {' +
     'message fieldName en="Appointment" ar="موعد";' +

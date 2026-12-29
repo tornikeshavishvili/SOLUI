@@ -15,6 +15,10 @@ export type Service = {
   announceResult?: boolean;
   timeout?: number;
   timeoutMessage?: string;
+  onSuccess?: string;
+  onEmpty?: string;
+  onError?: string;
+  onTimeout?: string;
 };
 export type ComponentContext = { value: string; key?: string; signal: AbortSignal };
 export type Component = (element: HTMLElement, context: ComponentContext) => void | (() => void);
@@ -63,7 +67,7 @@ export function installExtensions(
     };
   }
 
-  function prepare(name: string, params: Record<string, Scalar>, values: Map<string, Scalar>) {
+  function prepare(name: string, params: Record<string, Scalar>, values: Map<string, Scalar>, dispatch: (action: string) => void) {
     const service = services[name]!;
     const provider = providers.get(name);
     if (!provider) throw new Error("Missing trusted provider for " + name);
@@ -85,6 +89,8 @@ export function installExtensions(
       if (service.busy) finish.set(service.busy, false);
       let timer: number | undefined;
       let timedOut = false;
+      let outcome: string | undefined;
+      let current = false;
       // Brief requests can announce their result without a competing loading message.
       const loadingTimer = feedback && loadingMessage ? window.setTimeout(() => {
         if (active.get(name) === controller && !controller.signal.aborted) {
@@ -123,6 +129,7 @@ export function installExtensions(
           finish.set(feedback, message ?? "");
         }
         commit(finish, rows);
+        outcome = empty ? service.onEmpty : service.onSuccess;
       } catch (error) {
         if (active.get(name) !== controller || (controller.signal.aborted && !timedOut)) return;
         finish.delete(service.result);
@@ -134,11 +141,14 @@ export function installExtensions(
           if (feedback) finish.set(feedback, displayMessage);
         }
         commit(finish, new Map());
+        outcome = timedOut ? service.onTimeout ?? service.onError : service.onError;
       } finally {
         if (loadingTimer !== undefined) window.clearTimeout(loadingTimer);
         if (timer !== undefined) window.clearTimeout(timer);
-        if (active.get(name) === controller) active.delete(name);
+        current = active.get(name) === controller;
+        if (current) active.delete(name);
       }
+      if (current && outcome) dispatch(outcome);
     };
   }
 

@@ -185,6 +185,15 @@ Dialog uses the browser modal and keyboard behavior. Menu uses native disclosure
 
 A service can set timeout in milliseconds and provide a localized timeoutMessage. A timed-out request clears busy state, reports an error and aborts the provider signal. The browser ignores any later result from that request. The external system controls whether an operation that was already accepted can be canceled.
 
+A service can run a named action with `onSuccess`, `onEmpty`, `onError`, or `onTimeout`. An empty result is an empty collection or an empty string. The runtime commits the result, status, and any feedback before running the selected action. Each request can run one outcome action. A canceled or superseded request runs none. A timeout uses `onTimeout` when declared, or `onError` otherwise. Declare a service `timeout` to use `onTimeout`.
+
+~~~solui
+service search status=status result=products onEmpty=showMissing;
+action showMissing { open productNotFound; }
+~~~
+
+Outcome actions can read app state and schedule another service request. They have no current form or collection row, so use state for data carried across the async boundary. The compiler rejects automatic request cycles. The catalog starter uses `onEmpty` to open its dismissible dialog and keeps its existing provider.
+
 A trusted provider can throw the result of window.solui.serviceError with a localized message up to 256 characters. The runtime uses it as the service's displayed error text. Use fixed messages chosen by the host for known outcomes such as invalid input or a duplicate record. The service's failure text covers other failures.
 
 Set `feedback` to a distinct text state and bind an always-present `text` with `live=true` to it. The service clears the old message when a request starts and writes `loadingMessage` if it is still pending after 150 ms. It uses `emptyMessage` or `successMessage` on completion and leaves the region empty when that message is omitted. Errors use the same message as the optional `error` state. A service with a scalar result can use `announceResult=true` in place of `successMessage`. Enable it for results intended for display and announcement. The region stays in the document before and during the request. [W3C technique for status messages](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22)
