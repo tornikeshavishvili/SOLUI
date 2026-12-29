@@ -110,7 +110,7 @@ The answers should emerge from architecture discussion and evidence, not be infe
 - [x] **Declarative service-result triggers.** A SOLUI service dispatches a declared action after committing the current result. The generated catalog opens Product not found on every empty search and supports dismissal with OK and Escape. Chromium, Firefox, and WebKit verify success, empty, error, timeout and superseded-request behavior. [Language reference](09_LANGUAGE.md#actions)
 
 - [x] **Research token-efficient languages for SOLUI integration code.** Benchmarked the catalog adapter in JavaScript, CoffeeScript, Tel and TL. Recorded the candidates, their compiler targets and a recommendation for architecture review. [Research and evidence](18_HOST_LANGUAGE_RESEARCH.md)
-- [x] **Live terminal metrics.** Show Codex and Claude Code token usage and the latest SOLUI browser verification by default in the development server's terminal. Keep measured benchmark comparisons separate from session usage. [Usage](15_STARTER_AND_REST_PROXY.md#follow-token-usage-and-verification)
+- [x] **Live terminal metrics.** Show Codex and Claude Code token usage and the latest SOLUI browser verification by default in the development server's terminal. Project rough savings from the bundled benchmark rates and the usage since attachment. A qualifying configured task adds an estimate tied to a passing check. Label both estimates separately from observed usage and benchmark results. [Usage](15_STARTER_AND_REST_PROXY.md#follow-token-usage-and-verification)
 
 ### Future ideas
 

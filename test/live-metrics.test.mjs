@@ -131,18 +131,21 @@ test("the normal dev command reports token usage from both clients and keeps ser
     assert.match(output, pattern, errors || String(pattern));
   }
   await seen(/^http:\/\/127\.0\.0\.1:\d+\//);
-  await seen(/\[SOLUI metrics\] Codex: 30 session tokens.*Claude Code: 70 session tokens.*Tests: pending.*Savings estimate: unavailable \(no comparable task selected\)/);
+  await seen(/\[SOLUI metrics\] Codex: 30 session tokens.*Claude Code: 70 session tokens.*Tests: pending.*Rough savings: waiting for tokens since attachment/);
   await seen(/Preferences reference benchmark \(separate from your session\).*HTML\/CSS\/JS: 4\.0% fewer tokens/);
   await seen(/HTML\/CSS\/JS\s*\| ~20,830 estimated\s*\| ~830 saved/);
   await seen(/React \+ MUI\s*\| ~20,380 estimated\s*\| ~380 saved/);
-  await appendFile(rollout, event("token_usage_record", { thread_token_usage: counters(36, 9) }));
-  await seen(/Codex: 45 session tokens \(\+15 since attached\)/);
+  await appendFile(rollout, event("token_usage_record", { thread_token_usage: counters(480_000, 23_120) }));
+  await seen(/Codex: 503,120 session tokens \(\+503,090 since attached\).*Rough savings if Preferences benchmark rates apply: HTML\/CSS\/JS ~21,000 saved; React \+ MUI ~9,500 saved/);
+  await appendFile(log, JSON.stringify({ type: "assistant", cwd, message: { id: "msg_2", usage: counters(9_000, 1_000) } }) + "\n");
+  await seen(/Claude Code: 10,070 session tokens.*Rough savings if Preferences benchmark rates apply: Codex \(HTML\/CSS\/JS ~21,000 saved; React \+ MUI ~9,500 saved\) · Claude Code \(HTML\/CSS\/JS ~410 saved; React \+ MUI ~190 saved\)/);
+  assert.doesNotMatch(output, /no comparable task selected/);
   const response = await fetch(output.match(/^http:\/\/127\.0\.0\.1:\d+\//)[0]);
   assert.equal(response.status, 200);
   assert.match(await response.text(), /Preview is working/);
 });
 
-test("preview estimates a matching verified task and declines an oversized workload", { timeout: 22_000 }, async t => {
+test("preview uses a verified task estimate in range and a rough projection outside it", { timeout: 22_000 }, async t => {
   await mkdir(".solui", { recursive: true });
   const cwd = resolve(await mkdtemp(join(".solui", "savings-preview-")));
   const home = join(cwd, "codex-home");
@@ -174,7 +177,7 @@ test("preview estimates a matching verified task and declines an oversized workl
   }
   await seen(/110 session tokens \(10 cached input\)/);
   await appendFile(log, event("event_msg", { type: "task_started" }) + use(19_100, 1_010, 18_000));
-  await seen(/20,110 session tokens \(18,000 cached input\) \(\+20,000 since attached\).*Savings estimate: unavailable \(waiting for a passing check for this work\)/);
+  await seen(/20,110 session tokens \(18,000 cached input\) \(\+20,000 since attached\).*Rough savings if Preferences benchmark rates apply/);
   assert.doesNotMatch(output, /at the verified checkpoint/);
   await pass();
   await seen(/20,110 session tokens.*Tests: passed.*Estimated savings at 20,000-token check: HTML\/CSS\/JS ~830 saved; React \+ MUI ~380 saved/);
@@ -182,8 +185,8 @@ test("preview estimates a matching verified task and declines an oversized workl
   await appendFile(log, use(21_100, 1_010, 18_200));
   await seen(/22,110 session tokens.*Estimated savings at 20,000-token check: HTML\/CSS\/JS ~830 saved/);
   await appendFile(log, event("event_msg", { type: "task_started" }) + use(2_145_303, 17_476, 2_069_180));
-  await seen(/2,162,779 session tokens \(2,069,180 cached input\).*Savings estimate: unavailable \(outside the verified benchmark range\)/);
+  await seen(/2,162,779 session tokens \(2,069,180 cached input\).*Rough savings if Preferences benchmark rates apply: HTML\/CSS\/JS ~90,000 saved; React \+ MUI ~41,000 saved/);
   await pass();
-  await seen(/2,162,779 session tokens.*Tests: passed.*Savings estimate: unavailable \(outside the verified benchmark range\)/);
+  await seen(/2,162,779 session tokens.*Tests: passed.*Rough savings if Preferences benchmark rates apply: HTML\/CSS\/JS ~90,000 saved; React \+ MUI ~41,000 saved/);
   assert.equal(output.match(/at the verified checkpoint/g).length, 1);
 });

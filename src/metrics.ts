@@ -251,15 +251,17 @@ export function compareRuns(json: unknown, candidate = "solui") {
   return { totals: summarizeRuns(json), comparisons };
 }
 
-export function estimateSavings(comparison: ReturnType<typeof compareRuns>["comparisons"][number], observed: number) {
+export function estimateSavings(comparison: ReturnType<typeof compareRuns>["comparisons"][number], observed: number,
+  scope: "matched-task" | "benchmark-projection" = "matched-task") {
   const counts = comparison.verifiedPairTokens;
   if (!counts || !counts.candidate || !counts.baseline || !Number.isSafeInteger(observed) || observed <= 0 ||
       comparison.verifiedPairs !== comparison.pairs.length) return undefined;
 
-  // Only scale down from observed work. A small-task benchmark cannot price a longer session.
-  const largestObserved = Math.max(...comparison.pairs.map(pair => pair.candidate!.observedTokens));
-  if (observed > largestObserved) return undefined;
-  const baseline = Math.round(observed * counts.baseline / counts.candidate);
-  if (!Number.isSafeInteger(baseline)) return undefined;
+  // Only the explicitly labeled projection can extend past observed task sizes.
+  if (scope === "matched-task" && observed > Math.max(...comparison.pairs.map(pair => pair.candidate!.observedTokens))) return undefined;
+  const projected = observed * counts.baseline / counts.candidate;
+  const wholeTokens = Math.round(projected);
+  if (!Number.isSafeInteger(wholeTokens)) return undefined;
+  const baseline = scope === "matched-task" ? wholeTokens : projected;
   return { baseline, saved: baseline - observed };
 }

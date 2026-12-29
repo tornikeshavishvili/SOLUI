@@ -2,7 +2,7 @@
 
 ## Start from an empty directory
 
-Install Node.js 24 or later and the SOLUI CLI. From a checkout, `npm ci` and `npm pack` build the package. Install or update the CLI with `npm install --global ./solui-0.1.5.tgz`.
+Install Node.js 24 or later and the SOLUI CLI. From a checkout, `npm ci` and `npm pack` build the package. Install or update the CLI with `npm install --global ./solui-0.1.6.tgz`.
 
 ~~~sh
 solui init my-app
@@ -18,7 +18,9 @@ Run `npm run dev` as usual. The server terminal shows live usage for Codex or Cl
 
 `npm run verify` publishes the last browser run, its result, number of views and manual findings. A run from before the current recorded turn is marked as previous. Start the development server and your assistant from the project root so both report against the same project.
 
-The development log labels the bundled Preferences benchmark separately and shows an example estimate for a comparable task using 20,000 SOLUI tokens. To estimate one comparable task in your project, create `solui.metrics.toon` in the project root before starting `npm run dev`.
+By default each live usage line projects rough savings against HTML/CSS/JS and React + MUI from the tokens used since attachment. It assumes the bundled Preferences benchmark ratio applies to your work. For each comparison, SOLUI multiplies your token count by the benchmark's baseline-to-SOLUI token ratio, subtracts your token count, and rounds the result. Actual savings depend on the task, model and context. The projection counts tokens, including cached input. Billing depends on the provider and cache pricing.
+
+For a narrower estimate tied to a comparable task and passing check in your project, create `solui.metrics.toon` in the project root before starting `npm run dev`.
 
 ~~~toon
 task: preferences-generation-and-revision
@@ -26,7 +28,7 @@ task: preferences-generation-and-revision
 
 Choose the task only when the work matches the benchmark brief. You can set `benchmark` to the path of your own paired runs report, using its task ID. Start the monitor before the task and run verification when the work is ready. At a passing check the log can show measured SOLUI usage since attachment and estimated comparator usage and savings. It requires an identified matching model, an unambiguous measured session, fully verified benchmark pairs, and observed usage no larger than the largest matched SOLUI run. The estimate scales the benchmark's raw token ratio. Cached tokens remain part of that count, so the estimate is not a billing estimate.
 
-Each live usage line includes the estimate at the latest comparable passing check or the reason it is unavailable. If token usage rises after the check, the estimate still shows the token count it was based on. A new passing check prints the full table.
+When a comparable passing checkpoint qualifies, its estimate takes precedence over the rough projection. If token usage rises after the check, the estimate still shows the token count it was based on. A new qualifying check prints the full table. Before a matching check or outside the benchmark's verified range, the live line shows the rough projection.
 
 For a standalone usage view, use `solui metrics --watch` or `solui metrics --watch --provider claude`. You can add `--session <id-or-session.jsonl>` to select another local session, `--once` for a snapshot, or `--benchmark <runs.json>` for your own measured comparisons. [Benchmark protocol](../benchmark/README.md#continuing-codex-sessions)
 
