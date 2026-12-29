@@ -172,6 +172,12 @@ input[type=checkbox] { order: -1; inline-size: 1.25rem; min-block-size: 1.25rem;
 input:not([type=checkbox]):user-invalid, textarea:user-invalid, select:user-invalid { border-color: var(--error); }
 .field:has(:user-invalid) { color: var(--error); }
 :is(input, textarea, select):focus { border-color: var(--focus); }
+/* Firefox paints focused date segments with system colors from the control's scheme. */
+@supports (-moz-appearance: none) {
+  @media (forced-colors: none) {
+    .date-field input[type=date]:focus { color-scheme: dark; }
+  }
+}
 button {
   display: inline-flex;
   align-items: center;

@@ -576,6 +576,14 @@ test("native and fallback date and time controls reject invalid values and prese
         await day.fill(dayEntry);
         assert.equal(await day.inputValue(), dayEntry);
         assert.equal(await day.evaluate(node => node.validity.valid), true);
+        if (engine === firefox && !dateFallback) {
+          assert.equal(await day.evaluate(node => getComputedStyle(node).colorScheme), "dark");
+          await page.emulateMedia({ forcedColors: "active" });
+          assert.ok(await day.evaluate(node => getComputedStyle(node).colorScheme === getComputedStyle(document.documentElement).colorScheme));
+          await page.emulateMedia({ forcedColors: "none" });
+          await hour.focus();
+          assert.ok(await day.evaluate(node => getComputedStyle(node).colorScheme === getComputedStyle(document.documentElement).colorScheme));
+        }
         for (const invalid of ["24:00", "13:00", "23:10"]) {
           assert.equal(await enter(hour, invalid), false, invalid);
           await submit.press("Enter");
