@@ -111,6 +111,10 @@ The answers should emerge from architecture discussion and evidence, not be infe
 
 - [x] **Research token-efficient languages for SOLUI integration code.** Benchmarked the catalog adapter in JavaScript, CoffeeScript, Tel and TL. Recorded the candidates, their compiler targets and a recommendation for architecture review. [Research and evidence](18_HOST_LANGUAGE_RESEARCH.md)
 
+### Future ideas
+
+- **Framework project importer.** Explore screen-by-screen migration from React, Vue and Svelte to SOLUI. Start with the existing HTML and design importer, convert common component patterns, and report routing, state, API calls and third-party widgets that need manual migration or an adapter. Verify migrated screens against the original app using browser scenarios and visual comparisons.
+
 ## 6. Next proposed workflow in Codex
 
 1. Read and understand every handoff document. Confirm the product definition, identify unresolved requirement conflicts, and ask only material clarifying questions.
