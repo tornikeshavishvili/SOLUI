@@ -2,7 +2,7 @@
 
 ## Start from an empty directory
 
-Install Node.js 24 or later and the SOLUI CLI. From a checkout, `npm ci` and `npm pack` build the package. Install or update the CLI with `npm install --global ./solui-0.1.6.tgz`.
+Install Node.js 24 or later and the SOLUI CLI. From a checkout, `npm ci` and `npm pack` build the package. Install or update the CLI using the tarball produced by that command, for example `npm install --global ./solui-0.1.7.tgz`. The npm registry package with the bare name `solui` is a different project.
 
 ~~~sh
 solui init my-app

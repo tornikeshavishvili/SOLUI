@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 export async function languageGuide(topic?: string) {
-  const reference = await readFile(new URL("../docs/09_LANGUAGE.md", import.meta.url), "utf8");
+  const reference = (await readFile(new URL("../docs/09_LANGUAGE.md", import.meta.url), "utf8")).replaceAll("\r\n", "\n");
   const sections = new Map<string, { title: string; text: string }>();
   for (const section of reference.split(/^## /m).slice(1)) {
     const line = section.indexOf("\n");

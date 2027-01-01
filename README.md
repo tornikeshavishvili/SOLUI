@@ -1,9 +1,8 @@
 # SOLUI
 
-**BLACK-SON — AI-first UI Language & Runtime**  
-Project owner: Tornike Shavishvili  
-Handoff snapshot: 2026-12-26  
-Status: web implementation under verification. SOLUI compiles to HTML, CSS, and JavaScript and can inspect, diagnose, and repair the rendered result.
+SOLUI is a UI language and toolchain for building web apps with AI coding assistants. It compiles to HTML, CSS, and JavaScript. It can predict parts of a layout, describe what the browser actually rendered, and check that a targeted edit preserves the behavior covered by your tests.
+
+SOLUI is early-stage software. The [verification matrix](docs/08_VERIFICATION_MATRIX.md) records the exercised workflows and the design, accessibility, and deployment checks still open.
 
 ## What we are building
 
@@ -15,7 +14,15 @@ The research hypothesis is that integrating language, design defaults, inspectio
 
 ## Run SOLUI
 
-Use Node.js 24 or newer.
+Use Node.js 24 or newer. From a checkout, build and install the SOLUI CLI:
+
+~~~sh
+npm ci
+npm pack
+npm install --global ./solui-0.1.7.tgz
+~~~
+
+Use the filename printed by `npm pack` if you checked out a different version. On Windows PowerShell, use `npm.cmd` if the shell blocks `npm.ps1`. Install from the tarball shown above. The public npm package named `solui` belongs to a different project.
 
 With the SOLUI CLI installed, start a project with:
 
@@ -55,6 +62,14 @@ npm run test:regression
 Run `npm run test:verify` for the local release suite and `npm run test:accessibility` for the platform's screen-reader audit. [Local prerequisites and reports](docs/12_RELEASE_REVIEW.md#local-verification)
 
 Run `npm run test:layout` while iterating on planning, declarative styles and layout repairs. It runs the spatial unit tests and focused browser workflows. Use the release suite before a milestone.
+
+## Contribute and report issues
+
+See [Contributing](CONTRIBUTING.md) for local checks and [Security](SECURITY.md) for reporting a vulnerability privately.
+
+## License
+
+SOLUI is available under the [Apache License 2.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for fonts, icons, verification dependencies and other separately licensed material.
 
 ## Read in this order
 

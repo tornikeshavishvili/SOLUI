@@ -34,7 +34,11 @@ test("a fresh tarball installation builds, verifies and exports the appointment 
     npm, "install", "--prefer-offline", "--ignore-scripts", "--no-audit", "--no-fund", join(root, tarball.filename),
   ], { cwd: consumer });
 
-  const cli = join(consumer, "node_modules", "solui", "dist", "cli.js");
+  const installation = join(consumer, "node_modules", "solui");
+  const cli = join(installation, "dist", "cli.js");
+  assert.match(await readFile(join(installation, "LICENSE"), "utf8"), /Apache License\s+Version 2\.0, January 2004/);
+  assert.match(await readFile(join(installation, "NOTICE"), "utf8"), /SOLUI/);
+  assert.match(await readFile(join(installation, "THIRD_PARTY_NOTICES.md"), "utf8"), /Roboto/);
   const app = join(repository, "examples", "appointment.solui");
   const scenarios = JSON.parse(await readFile(join(repository, "examples", "appointment.scenarios.json"), "utf8"));
   const views = ["chromium", "firefox", "webkit"].flatMap(engine => [

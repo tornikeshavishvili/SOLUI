@@ -1,6 +1,7 @@
 {
   "name": "solui",
-  "version": "0.1.6",
+  "version": "0.1.7",
+  "license": "Apache-2.0",
   "private": true,
   "type": "module",
   "bin": {
@@ -13,6 +14,8 @@
     }
   },
   "files": [
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
     "dist",
     "starter",
     "styles",

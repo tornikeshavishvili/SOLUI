@@ -3,3 +3,10 @@ dist/
 .solui/
 playwright-report/
 test-results/
+.env
+.env.*
+!.env.example
+/.npmrc
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
